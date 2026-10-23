@@ -54,7 +54,7 @@ export function Footer({ linkBase = "" }: { linkBase?: string } = {}) {
             <a
               href={`mailto:${site.email}`}
               aria-label="Email"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
             >
               <MailIcon className="h-[18px] w-[18px]" />
             </a>
@@ -63,7 +63,7 @@ export function Footer({ linkBase = "" }: { linkBase?: string } = {}) {
               target="_blank"
               rel="noreferrer noopener"
               aria-label="GitHub"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
             >
               <GitHubIcon className="h-[18px] w-[18px]" />
             </a>
@@ -73,7 +73,7 @@ export function Footer({ linkBase = "" }: { linkBase?: string } = {}) {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Discord"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
               >
                 <DiscordIcon className="h-[18px] w-[18px]" />
               </a>
@@ -84,7 +84,7 @@ export function Footer({ linkBase = "" }: { linkBase?: string } = {}) {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="LinkedIn"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
               >
                 <LinkedInIcon className="h-[18px] w-[18px]" />
               </a>
@@ -95,7 +95,7 @@ export function Footer({ linkBase = "" }: { linkBase?: string } = {}) {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Instagram"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
               >
                 <InstagramIcon className="h-[18px] w-[18px]" />
               </a>

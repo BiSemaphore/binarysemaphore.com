@@ -44,6 +44,8 @@ export type Project = {
   /** Optional: shown as a small monospace label on the card, e.g. "v0.3". */
   status?: string;
   featured?: boolean;
+  /** A short hand-written margin note beside the project on field pages. */
+  note?: string;
   /** When set, the card links to /projects/<slug> and a detail page is built. */
   slug?: string;
   /** When set, the product is served at <subdomain>.binarysemaphore.com. */
@@ -324,9 +326,10 @@ export type SiteConfig = {
   };
   /** Product-led landing hero. */
   hero: {
-    headline: string;
-    /** Trailing phrase rendered with the accent gradient. */
-    headlineAccent: string;
+    /** Small setup line above the punch line. */
+    setup: string;
+    /** The huge lowercase punch line, with its full stop. */
+    punch: string;
     subhead: string;
     primary: CTA;
     secondary: CTA;
@@ -341,6 +344,12 @@ export type SiteConfig = {
   clients: string[];
   /** Dense capability list grid. */
   featureList: FeatureItem[];
+  /** The closing band at the foot of the home page. */
+  closing: {
+    title: string;
+    body: string;
+    cta: CTA;
+  };
   /** Testimonials wall (placeholders for now). */
   testimonials: Testimonial[];
   /** Footer link columns. */

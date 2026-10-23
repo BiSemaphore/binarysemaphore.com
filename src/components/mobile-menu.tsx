@@ -43,7 +43,7 @@ export function MobileMenu({
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-card-hover"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-card-hover"
       >
         {open ? (
           <CloseIcon className="h-[18px] w-[18px]" />

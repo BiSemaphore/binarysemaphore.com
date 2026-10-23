@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
+import { BrandMark } from "@/components/field/figures";
 
 /**
  * Official Binary Semaphore lockup: the monogram tile (the "b." mark, where the
@@ -29,8 +30,10 @@ export function Wordmark({
         height={28}
         priority
         unoptimized
-        className="h-7 w-7 rounded-[0.45rem] ring-1 ring-black/5 dark:ring-white/10"
+        className="h-7 w-7 rounded-[0.45rem] ring-1 ring-black/5 field:hidden dark:ring-white/10"
       />
+      {/* On a field page the mark is the cream "b." with the red dot. */}
+      <BrandMark className="hidden h-7 w-8 text-cream field:block" />
       <span className={`inline-flex items-center ${textClassName}`}>
         {forceDark ? (
           <Image
@@ -51,7 +54,7 @@ export function Wordmark({
               height={20}
               priority
               unoptimized
-              className="h-[18px] w-auto dark:hidden"
+              className="h-[18px] w-auto field:hidden dark:hidden"
             />
             <Image
               src="/brand/logo-dark.svg"
@@ -60,7 +63,7 @@ export function Wordmark({
               height={20}
               priority
               unoptimized
-              className="hidden h-[18px] w-auto dark:block"
+              className="hidden h-[18px] w-auto field:block dark:block"
             />
           </>
         )}

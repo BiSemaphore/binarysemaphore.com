@@ -51,16 +51,42 @@ The full landing-page playbook lives alongside this at
   `what-local-first-buys-you.mdx` thread.)
 - Hero copy: outcome-first, plain, one sentence on what we do. One primary CTA.
 
-## Design language
+## Design language: the field
 
-- **Palette:** warm cream canvas, near-black ink, **coral** brand accent, candy
-  panel palette (coral, blue, violet, sun). Tokens drive Tailwind utilities.
-- **Fonts:** Bricolage Grotesque (display), Inter (sans), JetBrains Mono (mono),
-  Shantell Sans + Caveat for occasional doodle/handwritten accents.
-- **Shape:** rounded cards/panels/blobs; soft shadow. Lots of whitespace.
-  Confident and plain over decorated. No stock photography, no gradient soup.
-- **Motion:** lightweight scroll-reveal only, always gated behind
-  `prefers-reduced-motion`. No heavy animation libraries.
+The brand look is **the field**, the look of our Instagram explainers, approved
+for the web in October 2026. It is rolling out page by page: the home page is
+in it; every other page still wears the older light look below until it moves.
+Reference: `~/workspace/inode-studio/brand/references/studies/` (field-style,
+18-inspired) and the reel covers under `videos/shorts/`.
+
+- **The field:** deep forest green lit through leaves: soft, out-of-focus sunlit
+  patches drifting very slowly, fine grain over everything. Cream is the ink.
+- **Scale contrast:** tiny figures in a big empty field. Lots of space. One idea
+  per screen, at most three items on a sheet.
+- **Notebook sheets:** content sits on sheets whose straight ruled edges run
+  past each other at the corners. Never a rounded box, never a drop shadow.
+  Mint for section lines and proof, yellow marker for links and highlights.
+- **The red thread** joins things in order, and strikes things out. It is a
+  line colour only, never text (3.3:1 on green). Red text uses a light warning
+  red.
+- **Type:** a small setup line plus one huge lowercase punch line with a full
+  stop (Inter 900) for a hero; cream brush capitals (Mansalva) for the one line
+  that matters; Bricolage Grotesque 800 for sheet headings; Caveat for written
+  leads; Patrick Hand SC for small-caps hand notes beside drawn arrows;
+  JetBrains Mono for code and stacks.
+- **Legibility is measured, not judged:** every text colour is 4.5:1 or more on
+  what is actually under it. Text never sits straight on the leaf light, whose
+  brightest patch is too light for body text; it sits on a sheet or flat green.
+- **Restraint:** no stamps, badges, pop effects, gradient text, or logos that
+  carry no meaning. No stock photography.
+- **Motion:** the leaf drift and the scroll reveal, both gated behind
+  `prefers-reduced-motion`. No animation libraries.
+
+### The older light look (pages not yet moved)
+
+Neutral white canvas, near-black ink, a deep red accent, rounded cards and
+panels with a soft shadow, Inter Tight and Plus Jakarta Sans. Do not start new
+work in it; move a page to the field instead.
 
 ## Tech defaults (BS web/app work)
 

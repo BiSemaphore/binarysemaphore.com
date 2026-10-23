@@ -4,6 +4,9 @@
    Tailwind v4 default of prefers-color-scheme. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Inside a field page (styles/field.css): `field:hidden`, `field:block`, ... */
+@custom-variant field (&:where(.field, .field *));
+
 /* Split by surface. This file holds the design tokens, the base layer and the
    marketing site's own components; each import below owns one surface and
    nothing else, so a change to the resume canvas cannot reach the notebooks.
@@ -16,6 +19,7 @@
 @import "./styles/topics.css";
 @import "./styles/notebook.css";
 @import "./styles/resume.css";
+@import "./styles/field.css";
 
 /* ---- Design tokens --------------------------------------------------- */
 /* Adoxin-inspired: clean neutral-white canvas, near-black ink, a single deep
@@ -55,6 +59,18 @@
   /* Soft layered shadow */
   --shadow-soft:
     0 1px 2px rgba(17, 17, 17, 0.04), 0 10px 34px rgba(17, 17, 17, 0.08);
+
+  /* The field look (styles/field.css). Defined here too so the utilities
+     resolve on any page; only `.field` pages use them for now. */
+  --field: #0c3a21;
+  --punch: #0b452c;
+  --cream: #f7f3da;
+  --marker: #f8eb44;
+  --marker-hl: rgb(248 235 68 / 0.38);
+  --mint: #caffa6;
+  --divide: #9ed9a8;
+  --thread: #e8483b; /* lines and strikes only: 3.3:1 on the field */
+  --warn: #ff9b8a; /* red text, 6.3:1 on the field */
 }
 
 .dark {
@@ -109,10 +125,21 @@
   --color-violet: var(--violet);
   --color-sun: var(--sun);
 
-  /* Generous radii -> rounded-card, rounded-panel, rounded-blob */
-  --radius-card: 1.25rem;
-  --radius-panel: 2rem;
-  --radius-blob: 2.5rem;
+  /* Field palette -> bg-field, text-cream, text-marker, border-divide, ... */
+  --color-field: var(--field);
+  --color-punch: var(--punch);
+  --color-cream: var(--cream);
+  --color-marker: var(--marker);
+  --color-mint: var(--mint);
+  --color-divide: var(--divide);
+  --color-thread: var(--thread);
+  --color-warn: var(--warn);
+
+  /* Generous radii -> rounded-card, rounded-panel, rounded-blob. Through a
+     variable so the field look can square them off (it has no rounded boxes). */
+  --radius-card: var(--r-card, 1.25rem);
+  --radius-panel: var(--r-panel, 2rem);
+  --radius-blob: var(--r-blob, 2.5rem);
 
   /* Soft shadow -> shadow-soft */
   --shadow-soft: var(--shadow-soft);
@@ -124,6 +151,12 @@
   --font-doodle:
     var(--font-shantell), ui-rounded, "Segoe UI", system-ui, sans-serif;
   --font-hand: var(--font-caveat), "Comic Sans MS", ui-rounded, cursive;
+  /* Field faces, loaded only by field pages (components/field/fonts.ts):
+     brush capitals, small-caps hand notes, the punch line, sheet headings. */
+  --font-brush: var(--font-mansalva), var(--font-caveat), cursive;
+  --font-note: var(--font-patrick), var(--font-caveat), cursive;
+  --font-punch: var(--font-inter-punch), ui-sans-serif, system-ui, sans-serif;
+  --font-sheet: var(--font-bricolage), var(--font-display), sans-serif;
   /* Topic reading pane. Exposed as `font-reading`. */
   --font-reading:
     var(--font-ubuntu-mono), "Ubuntu Mono", ui-monospace, monospace;
@@ -132,150 +165,6 @@
 /* ---- Base ------------------------------------------------------------ */
 html {
   scroll-behavior: smooth;
-}
-
-/* Hero "Resume Builder" pill: on hover, a black fill sweeps in left to right
-   with a wavy (scalloped) leading edge, like water filling. Pure CSS; the fill
-   is a masked ::before, the label/arrow sit above it. */
-.resume-pill {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.resume-pill > * {
-  position: relative;
-  z-index: 1;
-}
-.resume-pill::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: calc(100% + 11px);
-  background: var(--foreground);
-  transform: translateX(-100%);
-  transition: transform 1.1s cubic-bezier(0.45, 0, 0.2, 1);
-  /* Solid block on the left + a smooth vertical sine wave on the leading edge
-     (a tiling SVG used as an alpha mask) = a real wavy water front. */
-  --rx-wave: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='12'%20height='40'%20viewBox='0%200%2012%2040'%3E%3Cpath%20d='M0%200%20L6%200%20C12%206.7%2012%2013.3%206%2020%20C0%2026.7%200%2033.3%206%2040%20L0%2040%20Z'%20fill='%23000'/%3E%3C/svg%3E");
-  -webkit-mask-image: linear-gradient(#000 0 0), var(--rx-wave);
-  mask-image: linear-gradient(#000 0 0), var(--rx-wave);
-  -webkit-mask-size:
-    calc(100% - 11px) 100%,
-    12px 40px;
-  mask-size:
-    calc(100% - 11px) 100%,
-    12px 40px;
-  -webkit-mask-repeat: no-repeat, repeat-y;
-  mask-repeat: no-repeat, repeat-y;
-  -webkit-mask-position:
-    left center,
-    right 0;
-  mask-position:
-    left center,
-    right 0;
-}
-.resume-pill:hover::before,
-.resume-pill:focus-visible::before {
-  transform: translateX(0);
-  animation: rx-ripple 1.8s linear infinite;
-}
-/* Scroll the wave vertically (one tile = 40px) so the edge ripples like water. */
-@keyframes rx-ripple {
-  from {
-    -webkit-mask-position:
-      left center,
-      right 0;
-    mask-position:
-      left center,
-      right 0;
-  }
-  to {
-    -webkit-mask-position:
-      left center,
-      right -40px;
-    mask-position:
-      left center,
-      right -40px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .resume-pill::before {
-    transition: none;
-  }
-  .resume-pill:hover::before,
-  .resume-pill:focus-visible::before {
-    animation: none;
-  }
-}
-
-/* "See our work" CTA: same water-fill on hover, but top to bottom (a
-   horizontal sine wave as the leading edge). */
-.cta-wave {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.cta-wave > * {
-  position: relative;
-  z-index: 1;
-}
-.cta-wave::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: calc(100% + 11px);
-  background: var(--foreground);
-  transform: translateY(-100%);
-  transition: transform 1.1s cubic-bezier(0.45, 0, 0.2, 1);
-  --rx-wave-x: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='40'%20height='12'%20viewBox='0%200%2040%2012'%3E%3Cpath%20d='M0%200%20L0%206%20C6.7%2012%2013.3%2012%2020%206%20C26.7%200%2033.3%200%2040%206%20L40%200%20Z'%20fill='%23000'/%3E%3C/svg%3E");
-  -webkit-mask-image: linear-gradient(#000 0 0), var(--rx-wave-x);
-  mask-image: linear-gradient(#000 0 0), var(--rx-wave-x);
-  -webkit-mask-size:
-    100% calc(100% - 11px),
-    40px 12px;
-  mask-size:
-    100% calc(100% - 11px),
-    40px 12px;
-  -webkit-mask-repeat: no-repeat, repeat-x;
-  mask-repeat: no-repeat, repeat-x;
-  -webkit-mask-position:
-    center top,
-    0 bottom;
-  mask-position:
-    center top,
-    0 bottom;
-}
-.cta-wave:hover::before,
-.cta-wave:focus-visible::before {
-  transform: translateY(0);
-  animation: rx-ripple-x 1.8s linear infinite;
-}
-@keyframes rx-ripple-x {
-  from {
-    -webkit-mask-position:
-      center top,
-      0 bottom;
-    mask-position:
-      center top,
-      0 bottom;
-  }
-  to {
-    -webkit-mask-position:
-      center top,
-      40px bottom;
-    mask-position:
-      center top,
-      40px bottom;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cta-wave::before {
-    transition: none;
-  }
-  .cta-wave:hover::before,
-  .cta-wave:focus-visible::before {
-    animation: none;
-  }
 }
 
 body {

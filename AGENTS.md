@@ -145,6 +145,19 @@ When using it:
 - Radii: `rounded-card` / `rounded-panel` / `rounded-blob`. Shadow: `shadow-soft`.
 - Font utilities: `font-display` (Bricolage Grotesque), `font-sans` (Inter), `font-mono` (JetBrains Mono), `font-doodle` (Shantell Sans), `font-hand` (Caveat).
 - Motion: scroll-reveal via `<Reveal>` (IntersectionObserver), gated behind `prefers-reduced-motion`.
+- **The field look** (`src/app/styles/field.css`, `src/components/field/`): a
+  page opts in by wrapping itself in `<FieldPage>`; the home page is the first.
+  `:root:has(.field)` swaps the tokens for the whole document (and outranks
+  `.dark`), squares every radius, and hides the theme toggle. The field faces
+  load from `components/field/fonts.ts`, so other routes never fetch them.
+  Utilities: `bg-field`, `bg-punch`, `text-cream`, `text-marker`, `text-mint`,
+  `border-divide`, `bg-thread`, `text-warn`; `font-punch`, `font-brush`,
+  `font-note`, `font-sheet`; the `field:` variant for shared components that
+  must adapt. Build with `<Sheet>`, `<SheetHeading>`, `<HandNote>`,
+  `<InkFigure>`. Rules and rationale in `docs/brand.md`.
+- **UI work goes through the `ui-iterate` skill**: one item at a time, then
+  `check.sh` (errors, copy, security) and `shoot.mjs` (screens, contrast,
+  overflow, a11y) before the next item.
 - Pen marks (`src/components/annotate.tsx`): `<Underline>`, `<Circle>`, `<Box>`,
   `<Strike>`, `<Highlight>`, `<Bold>`, available in any MDX. Geometry lives in
   `annotate/shapes.tsx` (server-renderable); `annotate.tsx` adds only the

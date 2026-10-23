@@ -265,8 +265,8 @@ export const site: SiteConfig = {
 
   // --- Landing hero ------------------------------------------------------
   hero: {
-    headline: "We build software for",
-    headlineAccent: "AI and distributed systems",
+    setup: "two engineers. ai, distributed systems, developer tools.",
+    punch: "we build.",
     subhead:
       "We build on the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",
     primary: { label: "See our work", href: "/#projects" },
@@ -365,6 +365,12 @@ export const site: SiteConfig = {
 
   // No testimonials yet. The Testimonials component renders nothing while this
   // is empty. Add real, attributable quotes when we have them.
+  closing: {
+    title: "Let's build something",
+    body: "Using the tools, building something, or just want to compare notes on developer tooling? Get in touch.",
+    cta: { label: "Get in touch", href: "/contact" },
+  },
+
   testimonials: [],
 
   // Footer link columns. Internal links point at dedicated pages.
@@ -939,6 +945,7 @@ export const projects: Project[] = [
     href: "https://github.com/shahid-io/inode",
     cover: "/projects/inode.png",
     featured: true,
+    note: "runs on your machine",
     slug: "inode",
     subdomain: "inode",
     detail: {
