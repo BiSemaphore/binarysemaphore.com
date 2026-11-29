@@ -43,6 +43,8 @@ export type Project = {
   cover?: string;
   /** Optional: shown as a small monospace label on the card, e.g. "v0.3". */
   status?: string;
+  /** What kind of thing it is, in plain words ("cli", "web app"), for the object label. */
+  kind?: string;
   featured?: boolean;
   /** A short hand-written margin note beside the project on field pages. */
   note?: string;
@@ -282,6 +284,15 @@ export type SiteConfig = {
   /** Handle without the @, used for labels. */
   instagramHandle: string;
   formspreeId: string;
+  /** Home page section headings, in two voices (docs/design-principles.md). */
+  home: {
+    work: { label: string; statement: string; aside: string; bench: string; all: string; github: string; see: string };
+    areas: { label: string; statement: string; aside: string; more: string };
+    steps: { label: string; statement: string; aside: string };
+    faq: { label: string; statement: string; aside: string };
+    tools: { word: string; aside: string };
+    closing: { strip: string };
+  };
   /** The global header, in the order visitors come for things. */
   nav: NavLinkItem[];
   about: string[];
@@ -338,6 +349,7 @@ export type SiteConfig = {
   hero: {
     /** Small setup line above the punch line. */
     setup: string;
+    pills: string[];
     /** The huge lowercase punch line, with its full stop. */
     punch: string;
     subhead: string;

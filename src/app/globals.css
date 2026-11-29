@@ -7,6 +7,9 @@
 /* Inside a field page (styles/field.css): `field:hidden`, `field:block`, ... */
 @custom-variant field (&:where(.field, .field *));
 
+/* Inside a desk page (styles/desk.css). */
+@custom-variant desk (&:where(.desk, .desk *));
+
 /* Split by surface. This file holds the design tokens, the base layer and the
    marketing site's own components; each import below owns one surface and
    nothing else, so a change to the resume canvas cannot reach the notebooks.
@@ -20,6 +23,7 @@
 @import "./styles/notebook.css";
 @import "./styles/resume.css";
 @import "./styles/field.css";
+@import "./styles/desk.css";
 
 /* ---- Design tokens --------------------------------------------------- */
 /* Adoxin-inspired: clean neutral-white canvas, near-black ink, a single deep
@@ -73,6 +77,19 @@
   --divide: #9ed9a8;
   --thread: #e8483b; /* lines and strikes only: 3.3:1 on the field */
   --warn: #ff9b8a; /* red text, 6.3:1 on the field */
+
+  /* The desk look (styles/desk.css, docs/design-principles.md): pastel
+     papers for objects, ink for the type on them, coral for hand marks. */
+  --paper: #f2ecde;
+  --paper-white: #fbfbf8;
+  --sticky: #f8f197;
+  --mist: #c3dae0;
+  --pear: #e1e5ac;
+  --marigold: #f0b74c;
+  --lavender: #b6b7d5;
+  --sage: #cfe8c4;
+  --ink: #1e1e1e;
+  --coral-mark: #f47554; /* hand marks and lines only, never small text */
 }
 
 .dark {
@@ -141,6 +158,18 @@
   --color-thread: var(--thread);
   --color-warn: var(--warn);
 
+  /* Desk papers -> bg-paper, bg-sticky, bg-mist, text-ink, stroke-coral-mark */
+  --color-paper: var(--paper);
+  --color-paper-white: var(--paper-white);
+  --color-sticky: var(--sticky);
+  --color-mist: var(--mist);
+  --color-pear: var(--pear);
+  --color-marigold: var(--marigold);
+  --color-lavender: var(--lavender);
+  --color-sage: var(--sage);
+  --color-ink: var(--ink);
+  --color-coral-mark: var(--coral-mark);
+
   /* Generous radii -> rounded-card, rounded-panel, rounded-blob. Through a
      variable so the field look can square them off (it has no rounded boxes). */
   --radius-card: var(--r-card, 1.25rem);
@@ -163,6 +192,11 @@
   --font-note: var(--font-patrick), var(--font-caveat), cursive;
   --font-punch: var(--font-inter-punch), ui-sans-serif, system-ui, sans-serif;
   --font-sheet: var(--font-bricolage), var(--font-display), sans-serif;
+  /* Desk voices (components/desk/fonts.ts): the italic aside, typed text on
+     objects, condensed caps labels. */
+  --font-aside: var(--font-newsreader), Georgia, serif;
+  --font-typed: var(--font-courier), "Courier New", ui-monospace, monospace;
+  --font-label: var(--font-barlow), var(--font-inter), sans-serif;
   /* Topic reading pane. Exposed as `font-reading`. */
   --font-reading:
     var(--font-ubuntu-mono), "Ubuntu Mono", ui-monospace, monospace;

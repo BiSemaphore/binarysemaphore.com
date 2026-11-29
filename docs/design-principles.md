@@ -42,16 +42,17 @@ pastel paper laid on it. At most one saturated accent per screen.
 - From: forest green as a place, not an accent (18, 21, 95); one bold ground
   per piece (93 red, 99 lime, 100 orange, 96 lilac); warm papers and pastels
   as objects, black for type (the Nov 6 colour study).
-- Two grounds:
-  - **Forest** `#0B452C`, for showcase pages (home, products, engineers,
-    about). Cream ink `#F7F3DA` on the ground.
-  - **Paper** `#EDE7D9`, for reading pages (a thread, legal pages), where long
-    text is easier on a light ground. Black ink `#111` on the ground.
+- **The ground is paper** `#EDE7D9` on every page, with black ink `#111`
+  (15.3:1), muted `#4A4A44` (7.2:1) and subtle `#5C5B52` (5.6:1). The owner
+  chose it over the forest mock on 2026-11-30 ("this was best design").
+  Forest `#0B452C` stays a brand colour for social and video, not a web
+  ground.
 - Object papers: cream `#F2ECDE`, white `#FBFBF8`, sticky yellow `#F8F197`,
   mist `#C3DAE0`, pear `#E1E5AC`, marigold `#F0B74C`, lavender `#B6B7D5`,
   mint `#CFE8C4`. Type on any paper is `#1E1E1E`.
-- Accent, one per screen: highlighter yellow `#F8EB44`, or the thread red
-  `#E8483B` on forest / coral `#F47554` on paper for hand marks and lines.
+- Accent, one per screen: highlighter yellow `#F8EB44` behind a phrase, or
+  coral `#F47554` for a hand loop, a dashed path, or one closing block (ink on
+  coral is 6.6:1). Coral is never small text.
 - Not: gradients, glow, a second saturated accent, pure white `#FFF` paper.
 
 ### 3. Three voices of type
@@ -163,14 +164,14 @@ These outrank every principle above.
 
 | Page                                     | Ground | Objects                                                                                                                                                                        |
 | ---------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Home                                     | forest | punch hero with pills and one loop; products as a card pile; areas as folder tabs; steps on a dashed path; questions as notes; tools as pills on a word; close on a torn strip |
-| Products                                 | forest | every product as a card in a loose grid of piles, grouped by kind                                                                                                              |
-| Product page                             | forest | the product as one large card, its facts as labelled slips, its story as typed notes                                                                                           |
+| Home                                     | paper  | punch hero with pills and one loop; products as a card pile; areas as folder tabs; steps on a dashed path; questions as notes; tools as pills on a word; close on a torn strip |
+| Products                                 | paper  | every product as a card in a loose grid of piles, grouped by kind                                                                                                              |
+| Product page                             | paper  | the product as one large card, its facts as labelled slips, its story as typed notes                                                                                           |
 | Threads list                             | paper  | threads as typed index cards in a stack, newest on top, tags as small pills                                                                                                    |
 | Thread page                              | paper  | a long typed sheet; the heading in two voices; pen marks in the prose                                                                                                          |
-| Engineers                                | forest | each person as an ID card with their portrait and a line figure                                                                                                                |
-| Profile                                  | forest | the ID card, then their work as a pile, events on a path                                                                                                                       |
-| About, contact                           | forest | a note sheet with the story; contact as one card                                                                                                                               |
+| Engineers                                | paper  | each person as an ID card with their portrait and a line figure                                                                                                                |
+| Profile                                  | paper  | the ID card, then their work as a pile, events on a path                                                                                                                       |
+| About, contact                           | paper  | a note sheet with the story; contact as one card                                                                                                                               |
 | Privacy, terms                           | paper  | one typed sheet                                                                                                                                                                |
 | App screens (account, login, resume app) | paper  | plain and functional; these are tools, not a showcase                                                                                                                          |
 

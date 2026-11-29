@@ -1,25 +1,28 @@
 import { Header } from "@/components/header";
-import { Hero } from "@/components/hero";
 import { Footer } from "@/components/footer";
-import { FieldPage } from "@/components/field/field-page";
-import { WorkSheet } from "@/components/field/work-sheet";
-import { HomeBoard } from "@/components/field/home-board";
-import { Closing } from "@/components/field/closing";
+import { DeskPage } from "@/components/desk/desk-page";
+import { Hero } from "@/components/home/hero";
+import { WorkPile } from "@/components/home/work-pile";
+import { AreasTabs, ClosingStrip, FaqNotes, StepsSection, ToolsWord } from "@/components/home/sections";
 
-// The home page in the field look (styles/field.css), laid out like a GitHub
-// repository: the punch hero on flat green, the work as the page's one sheet,
-// then a main column and a sidebar of boxes, and flat green again for the close.
+// The home page in the desk look (docs/design-principles.md): paper ground,
+// the punch hero with one hand loop, then each list as a real object: the work
+// as a card pile, the areas as folder tabs, the steps on a dashed path, the
+// questions as notes, the stack as pills round a word, and a torn strip to close.
 export default function Home() {
   return (
-    <FieldPage>
+    <DeskPage>
       <Header />
       <main className="flex-1">
         <Hero />
-        <WorkSheet />
-        <HomeBoard />
-        <Closing />
+        <WorkPile />
+        <AreasTabs />
+        <StepsSection />
+        <FaqNotes />
+        <ToolsWord />
+        <ClosingStrip />
       </main>
       <Footer />
-    </FieldPage>
+    </DeskPage>
   );
 }

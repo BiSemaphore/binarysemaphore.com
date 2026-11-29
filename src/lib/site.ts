@@ -39,6 +39,31 @@ export const site: SiteConfig = {
   mentorship,
   formspreeId: "", // TODO: e.g. "xrgkabcd" from https://formspree.io/f/xrgkabcd
 
+  // --- Home ------------------------------------------------------------------
+  // Each heading is a statement and an aside (docs/design-principles.md,
+  // principle 3). The work's count is written in from the data.
+  home: {
+    work: {
+      label: "what we've built",
+      statement: "tools,",
+      aside: "all open source.",
+      bench: "also on the bench",
+      all: "all products",
+      github: "github",
+      see: "see",
+    },
+    areas: {
+      label: "what we work on",
+      statement: "the problems",
+      aside: "we keep coming back to.",
+      more: "read more",
+    },
+    steps: { label: "how we work", statement: "small parts,", aside: "coordinated well." },
+    faq: { label: "questions", statement: "answered", aside: "plainly." },
+    tools: { word: "tools.", aside: "and the ideas behind them:" },
+    closing: { strip: "building something? bring the problem." },
+  },
+
   // --- Header --------------------------------------------------------------
   // The work first, then the writing and the people, then what we run, then
   // who we are. No "Company" menu and no contact button: this is a platform,
@@ -282,7 +307,9 @@ export const site: SiteConfig = {
 
   // --- Landing hero ------------------------------------------------------
   hero: {
-    setup: "two engineers. ai, distributed systems, developer tools.",
+    setup: "two engineers, one bench.",
+    /** Laid over the punch line, tilted (refs 97, 98). */
+    pills: ["ai", "distributed systems", "developer tools"],
     punch: "we build.",
     subhead:
       "We build on the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",
@@ -874,6 +901,7 @@ export function getService(slug: string) {
 export const projects: Project[] = [
   {
     name: "Resume",
+    kind: "web app",
     tagline: "Build a clean resume and export a pixel-perfect PDF.",
     description:
       "A resume builder with 21 templates, a live side-by-side editor, rich text, and one-click PDF export. Free, runs in your browser, and your data stays in your account.",
@@ -952,6 +980,7 @@ export const projects: Project[] = [
   },
   {
     name: "inode",
+    kind: "cli",
     tagline:
       "A Go CLI for retrieval-augmented search over notes, commands, and secrets.",
     description:
@@ -1143,6 +1172,7 @@ export const projects: Project[] = [
   },
   {
     name: "notchify",
+    kind: "macOS",
     tagline: "A developer toolbox that lives in your Mac's camera notch.",
     description:
       "Stays hidden until you move the cursor to the notch (or press a global hotkey), then drops a panel of small tools you reach for while building: a file shelf you can drag in and out of any app, searchable clipboard history grouped into links, colors, code, and text, format converters for JSON, Base64, and URLs, a screen color picker and generators (UUID, timestamps), and a port peek that shows what is listening and lets you free it. Follows light or dark mode, and runs entirely on your machine with no dock or menu-bar icon.",

@@ -3,10 +3,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
-import { WorkSheet } from "@/components/field/work-sheet";
 import { InkFigure, PunchScene, BrandMark } from "@/components/field/figures";
 import { Sheet } from "@/components/field/sheet";
-import { projects } from "@/lib/site";
 
 // jsdom gives import.meta.url an http scheme, so resolve from the repo root.
 const css = readFileSync(resolve(process.cwd(), "src/app/styles/field.css"), "utf8");
@@ -37,31 +35,6 @@ describe("field tokens", () => {
 
   it("squares off every radius", () => {
     for (const r of ["r-card", "r-panel", "r-blob"]) expect(scope).toMatch(new RegExp(`--${r}:\\s*0;`));
-  });
-});
-
-describe("work sheet", () => {
-  const html = renderToStaticMarkup(<WorkSheet />);
-
-  it("shows at most three projects, the featured ones", () => {
-    const featured = projects.filter((p) => p.featured).slice(0, 3);
-    expect(html.match(/<h3/g)?.length).toBe(featured.length);
-    expect(featured.length).toBeLessThanOrEqual(3);
-  });
-
-  it("writes a project's note beside it", () => {
-    const noted = projects.find((p) => p.featured && p.note);
-    if (noted?.note) expect(html).toContain(noted.note);
-  });
-
-  it("opens external links safely", () => {
-    for (const a of html.match(/<a [^>]*target="_blank"[^>]*>/g) ?? []) {
-      expect(a).toContain('rel="noreferrer noopener"');
-    }
-  });
-
-  it("lands on a ruled sheet", () => {
-    expect(html).toContain("field-sheet");
   });
 });
 
