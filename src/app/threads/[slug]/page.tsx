@@ -13,6 +13,8 @@ import { Photo } from "@/components/photo";
 import { Header } from "@/components/header";
 import { JsonLd, articleJsonLd } from "@/components/json-ld";
 import { Footer } from "@/components/footer";
+import { DeskPage } from "@/components/desk/desk-page";
+import { site } from "@/lib/site";
 import { TableOfContents } from "@/components/table-of-contents";
 
 type Params = { slug: string };
@@ -66,110 +68,93 @@ export default async function ThreadPage({
   ]);
   if (!thread || !body) notFound();
 
+  const t = site.threadsPage;
+  const cover = threadCovers[slug];
+
   return (
-    <>
+    <DeskPage>
       <JsonLd data={articleJsonLd(thread)} />
       <Header />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-6 pb-20">
-       <div className="relative">
-        <nav className="pt-10 pb-8 text-sm" aria-label="Breadcrumb">
-          <Link
-            href="/threads"
-            className="inline-flex items-center gap-1.5 font-mono text-subtle transition-colors hover:text-foreground"
-          >
-            <span aria-hidden="true">&larr;</span> Threads
-          </Link>
-        </nav>
+      <main className="flex-1 px-4 pb-24 sm:px-8">
+        <div className="relative mx-auto max-w-3xl">
+          <nav className="pt-10 pb-8" aria-label="Breadcrumb">
+            <Link href="/threads" className="inline-flex min-h-11 items-center gap-2 font-typed text-sm text-muted transition-colors hover:text-ink">
+              <span aria-hidden="true">&larr;</span> {t.back}
+            </Link>
+          </nav>
 
-        <header>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-subtle">
-            <time dateTime={thread.date}>{formatDate(thread.date)}</time>
-            <span aria-hidden="true">·</span>
-            <span>{thread.readingMinutes} min read</span>
-          </div>
+          <header>
+            <p className="flex flex-wrap items-center gap-x-2 font-label text-xs font-bold uppercase tracking-[0.14em]">
+              <time dateTime={thread.date}>{formatDate(thread.date)}</time>
+              <span aria-hidden="true">·</span>
+              <span>
+                {thread.readingMinutes} {t.minutes}
+              </span>
+            </p>
+            <h1 className="mt-4 font-aside text-[clamp(2.5rem,6vw,4.25rem)] font-light leading-[1.05] tracking-[-0.03em] text-balance">{thread.title}</h1>
+            {thread.description ? (
+              <p className="mt-5 max-w-[56ch] font-aside text-[clamp(1.25rem,2.2vw,1.5rem)] font-light italic leading-snug text-muted">{thread.description}</p>
+            ) : null}
+            {thread.tags.length > 0 ? (
+              <p className="mt-5 font-typed text-sm text-muted">{thread.tags.map((tag) => `#${tag}`).join("  ")}</p>
+            ) : null}
+          </header>
 
-          <h1 className="mt-4 text-balance font-display text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
-            {thread.title}
-          </h1>
-
-          <p className="mt-4 max-w-2xl text-lg leading-7 text-muted">
-            {thread.description}
-          </p>
-
-          {thread.tags.length > 0 ? (
-            <div className="mt-5 flex flex-wrap gap-2">
-              {thread.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full bg-card px-2.5 py-1 font-mono text-xs text-subtle ring-1 ring-inset ring-border"
-                >
-                  #{tag}
-                </span>
-              ))}
+          {/* The thread is one long sheet, on a small stack of papers. */}
+          <div className="relative mt-12">
+            <div aria-hidden className="desk-object absolute inset-0 hidden translate-x-3 translate-y-3 rotate-[0.8deg] bg-sticky sm:block" />
+            <div className="desk-object relative bg-paper-white px-6 pt-10 pb-12 text-ink sm:px-14 sm:pt-14 sm:pb-16">
+              {cover ? (
+                <div className="relative mb-10 -rotate-1">
+                  <span aria-hidden className="desk-tape -top-3 left-1/2 z-[1] -translate-x-1/2 -rotate-3" />
+                  <Photo src={cover} alt="" priority sizes="(min-width: 768px) 640px, 100vw" className="desk-object aspect-[2/1] w-full border-[6px] border-paper-white" />
+                </div>
+              ) : null}
+              <article className="thread">
+                <MdxBody source={body} />
+              </article>
             </div>
-          ) : null}
-        </header>
-
-        {threadCovers[slug] ? (
-          <Photo
-            src={threadCovers[slug]}
-            alt=""
-            priority
-            sizes="(min-width: 768px) 768px, 100vw"
-            className="mt-8 aspect-[2/1] w-full rounded-panel border border-border shadow-soft"
-          />
-        ) : null}
-
-        <hr className="my-10 border-0 border-t border-border" />
-
-        <article className="thread">
-          <MdxBody source={body} />
-        </article>
-
-        {related.length > 0 ? (
-          <section className="mt-14 border-t border-border pt-8">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">
-              Related threads
-            </h2>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-              {related.map((r) => (
-                <li key={r.slug}>
-                  <Link
-                    href={`/threads/${r.slug}`}
-                    className="group block rounded-panel border border-border bg-card p-5 shadow-soft transition-transform duration-200 hover:-translate-y-1"
-                  >
-                    <div className="font-mono text-xs text-subtle">
-                      {formatDate(r.date)} · {r.readingMinutes} min read
-                    </div>
-                    <h3 className="mt-2 font-display text-lg font-bold tracking-tight text-foreground transition-colors group-hover:text-accent-strong">
-                      {r.title}
-                    </h3>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-
-        <div className="mt-14 border-t border-border pt-8">
-          <Link
-            href="/threads"
-            className="inline-flex items-center gap-1.5 font-mono text-sm text-subtle transition-colors hover:text-foreground"
-          >
-            <span aria-hidden="true">&larr;</span> All threads
-          </Link>
-        </div>
-
-        <aside className="absolute left-full top-0 hidden h-full pl-10 min-[1300px]:block">
-          <div className="sticky top-24 w-52">
-            <TableOfContents />
           </div>
-        </aside>
-       </div>
+
+          {related.length > 0 ? (
+            <section aria-labelledby="related-title" className="mt-20">
+              <h2 id="related-title" className="font-aside text-[clamp(1.75rem,3.6vw,2.5rem)] font-light tracking-[-0.02em]">
+                {t.related}
+              </h2>
+              <ul className="mt-6 border-t-2 border-ink">
+                {related.map((r) => (
+                  <li key={r.slug} className="group relative border-b border-ink/30 py-5">
+                    <p className="font-typed text-xs text-muted">
+                      {formatDate(r.date)} · {r.readingMinutes} {t.minutes}
+                    </p>
+                    <h3 className="mt-1 font-aside text-2xl font-light leading-snug">
+                      <Link href={`/threads/${r.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+                        <span className="desk-hl-hover">{r.title}</span>
+                      </Link>
+                    </h3>
+                    <span aria-hidden className="pointer-events-none absolute inset-0 hidden outline-2 outline-ink group-has-[a:focus-visible]:block" />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          <div className="mt-12">
+            <Link href="/threads" className="inline-flex min-h-11 items-center gap-2 font-typed text-sm text-muted transition-colors hover:text-ink">
+              <span aria-hidden="true">&larr;</span> {t.allThreads}
+            </Link>
+          </div>
+
+          <aside className="absolute top-0 left-full hidden h-full pl-12 min-[1300px]:block">
+            <div className="sticky top-24 w-52">
+              <TableOfContents />
+            </div>
+          </aside>
+        </div>
       </main>
 
       <Footer />
-    </>
+    </DeskPage>
   );
 }

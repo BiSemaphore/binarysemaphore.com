@@ -43,7 +43,11 @@ export type Project = {
   cover?: string;
   /** Optional: shown as a small monospace label on the card, e.g. "v0.3". */
   status?: string;
+  /** What kind of thing it is, in plain words ("cli", "web app"), for the object label. */
+  kind?: string;
   featured?: boolean;
+  /** A short hand-written margin note beside the project on field pages. */
+  note?: string;
   /** When set, the card links to /projects/<slug> and a detail page is built. */
   slug?: string;
   /** When set, the product is served at <subdomain>.binarysemaphore.com. */
@@ -154,6 +158,9 @@ export type Feature = { title: string; body: string };
 export type FeatureItem = { label: string; body: string };
 
 export type Testimonial = { quote: string; name: string; role: string };
+
+/** A link in the global header. `external` opens a product on its own subdomain. */
+export type NavLinkItem = { href: string; label: string; external?: boolean };
 
 export type FooterColumn = {
   title: string;
@@ -277,6 +284,65 @@ export type SiteConfig = {
   /** Handle without the @, used for labels. */
   instagramHandle: string;
   formspreeId: string;
+  /** Home page section headings, in two voices (docs/design-principles.md). */
+  home: {
+    work: { label: string; statement: string; aside: string; bench: string; all: string; github: string; see: string };
+    areas: { label: string; statement: string; aside: string; more: string };
+    steps: { label: string; statement: string; aside: string };
+    faq: { label: string; statement: string; aside: string };
+    tools: { word: string; aside: string };
+    closing: { strip: string };
+  };
+  /** The engineers list (/engineers) and a profile (/engineers/<slug>). */
+  engineersPage: {
+    label: string;
+    statement: string;
+    aside: string;
+    lead: string;
+    builds: string;
+    latest: string;
+    profile: string;
+    email: string;
+  };
+  /** The products list (/projects) and a product page (/projects/<slug>). */
+  productsPage: {
+    label: string;
+    statement: string;
+    aside: string;
+    lead: string;
+    back: string;
+    visit: string;
+    github: string;
+    open: string;
+    overview: string;
+    facts: string;
+    screenshots: string;
+    howItWorks: string;
+    capabilities: string;
+    usage: string;
+    close: { repo: string; live: string };
+    /** The second voice of each section heading on a product page. */
+    asides: { shots: string; how: [string, string]; does: [string, string]; usage: [string, string] };
+  };
+  /** The threads list (/threads). */
+  threadsPage: {
+    label: string;
+    statement: string;
+    aside: string;
+    lead: string;
+    all: string;
+    filterLabel: string;
+    tagsField: string;
+    back: string;
+    related: string;
+    allThreads: string;
+    newest: string;
+    minutes: string;
+    more: { title: string; body: string; cta: string };
+    empty: { title: string; body: string };
+  };
+  /** The global header, in the order visitors come for things. */
+  nav: NavLinkItem[];
   about: string[];
   mentorship: Mentorship;
   /** Short "how we work" band: a lead line plus a couple of process notes. */
@@ -307,6 +373,8 @@ export type SiteConfig = {
   };
   /** Honest at-a-glance facts shown under the hero. */
   stats: { value: string; label: string }[];
+  /** Heading over the stats in the home sidebar. */
+  statsTitle: string;
   /** Tech stack: logo'd tools (marquee) plus concept items shown as text. */
   techStack: {
     label: string;
@@ -315,6 +383,9 @@ export type SiteConfig = {
     /** `slug` matches an SVG at /public/tech/<slug>.svg. */
     tools: { slug: string; name: string }[];
     concepts: string[];
+    /** Small headings over the two label lists in the home sidebar. */
+    toolsLabel: string;
+    conceptsLabel: string;
   };
   /** Frequently asked questions (honest Q&A accordion). */
   faq: {
@@ -324,9 +395,11 @@ export type SiteConfig = {
   };
   /** Product-led landing hero. */
   hero: {
-    headline: string;
-    /** Trailing phrase rendered with the accent gradient. */
-    headlineAccent: string;
+    /** Small setup line above the punch line. */
+    setup: string;
+    pills: string[];
+    /** The huge lowercase punch line, with its full stop. */
+    punch: string;
     subhead: string;
     primary: CTA;
     secondary: CTA;
@@ -341,8 +414,16 @@ export type SiteConfig = {
   clients: string[];
   /** Dense capability list grid. */
   featureList: FeatureItem[];
+  /** The closing band at the foot of the home page. */
+  closing: {
+    title: string;
+    body: string;
+    cta: CTA;
+  };
   /** Testimonials wall (placeholders for now). */
   testimonials: Testimonial[];
   /** Footer link columns. */
   footerColumns: FooterColumn[];
+  /** Small links beside the copyright. */
+  footerLegal: { label: string; href: string }[];
 };

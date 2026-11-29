@@ -26,9 +26,9 @@ export function TrayCard({
 }) {
   const body = (
     <div
-      className={`flex h-full flex-col rounded-[1.75rem] border p-1.5 pb-0 shadow-soft transition-shadow duration-300 group-hover:shadow-lg ${tray}`}
+      className={`flex h-full flex-col rounded-[1.75rem] desk:rounded-none border p-1.5 pb-0 shadow-soft transition-shadow duration-300 group-hover:shadow-lg ${tray}`}
     >
-      <div className="flex flex-1 flex-col rounded-[1.4rem] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_20px_-8px_rgba(0,0,0,0.12)] transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:-rotate-1">
+      <div className="flex flex-1 flex-col rounded-[1.4rem] desk:rounded-none border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_20px_-8px_rgba(0,0,0,0.12)] transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:-rotate-1">
         {children}
       </div>
       <div className="flex items-center justify-between gap-3 px-5 py-3.5 text-xs font-medium tracking-wide text-subtle transition-colors duration-300 group-hover:text-foreground">
@@ -41,7 +41,7 @@ export function TrayCard({
   );
 
   const wrap =
-    "group block h-full min-w-0 rounded-[1.75rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+    "group block h-full min-w-0 rounded-[1.75rem] desk:rounded-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
   if (!href) return <div className="h-full">{body}</div>;
   return internal ? (

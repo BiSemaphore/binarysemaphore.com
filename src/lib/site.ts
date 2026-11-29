@@ -39,6 +39,104 @@ export const site: SiteConfig = {
   mentorship,
   formspreeId: "", // TODO: e.g. "xrgkabcd" from https://formspree.io/f/xrgkabcd
 
+  // --- Home ------------------------------------------------------------------
+  // Each heading is a statement and an aside (docs/design-principles.md,
+  // principle 3). The work's count is written in from the data.
+  home: {
+    work: {
+      label: "what we've built",
+      statement: "tools,",
+      aside: "all open source.",
+      bench: "also on the bench",
+      all: "all products",
+      github: "github",
+      see: "see",
+    },
+    areas: {
+      label: "what we work on",
+      statement: "the problems",
+      aside: "we keep coming back to.",
+      more: "read more",
+    },
+    steps: { label: "how we work", statement: "small parts,", aside: "coordinated well." },
+    faq: { label: "questions", statement: "answered", aside: "plainly." },
+    tools: { word: "tools.", aside: "and the ideas behind them:" },
+    closing: { strip: "building something? bring the problem." },
+  },
+
+  // --- Engineers -----------------------------------------------------------
+  engineersPage: {
+    label: "the people",
+    statement: "engineers,",
+    aside: "one bench.",
+    lead: "The people behind the work, who build things and care about getting the fundamentals right.",
+    builds: "builds",
+    latest: "latest",
+    profile: "read the profile",
+    email: "Email",
+  },
+
+  // --- Products ------------------------------------------------------------
+  productsPage: {
+    label: "the bench",
+    statement: "products,",
+    aside: "each one still being sharpened.",
+    lead: "Tools we build and maintain across applied AI, distributed systems, and developer tooling. Most are open source; all of them are in use.",
+    back: "products",
+    visit: "Visit",
+    github: "View on GitHub",
+    open: "Open",
+    overview: "what it is",
+    facts: "on file",
+    screenshots: "pictures",
+    howItWorks: "how it works",
+    capabilities: "what it does",
+    usage: "try it",
+    close: { repo: "the code is open. read it, fork it, file an issue.", live: "it is live. go and try it." },
+    asides: {
+      shots: "up close.",
+      how: ["step by step,", "in order."],
+      does: ["what it does,", "plainly."],
+      usage: ["a few commands,", "to start."],
+    },
+  },
+
+  // --- Threads list --------------------------------------------------------
+  threadsPage: {
+    label: "the writing",
+    statement: "threads,",
+    aside: "pulled one at a time.",
+    lead: "Notes and deep-dives on backend and systems, Go, developer tools, and learning in public. Short ideas and long build logs alike.",
+    all: "all",
+    filterLabel: "Filter threads by tag",
+    tagsField: "tags",
+    back: "threads",
+    related: "pull another thread",
+    allThreads: "all threads",
+    newest: "newest",
+    minutes: "min read",
+    more: {
+      title: "more threads in progress",
+      body: "New notes and build logs land here as they are ready.",
+      cta: "Follow on GitHub",
+    },
+    empty: { title: "nothing tagged that yet", body: "The full pile is one click away." },
+  },
+
+  // --- Header --------------------------------------------------------------
+  // The work first, then the writing and the people, then what we run, then
+  // who we are. No "Company" menu and no contact button: this is a platform,
+  // and the ask is to see the work (docs/brand.md). Contact lives in the
+  // footer and at the end of the home page.
+  nav: [
+    { href: "/projects", label: "Products" },
+    { href: "/threads", label: "Threads" },
+    { href: "/engineers", label: "Engineers" },
+    { href: "https://learn.binarysemaphore.com", label: "Learn", external: true },
+    { href: "https://resume.binarysemaphore.com", label: "Resume", external: true },
+    { href: "/about", label: "About" },
+  ],
+
   // --- Behind the work ---------------------------------------------------
   // Frames the people behind the site.
   about: [
@@ -159,11 +257,14 @@ export const site: SiteConfig = {
     { value: "3", label: "Products shipped" },
     { value: "100%", label: "Type-safe" },
   ],
+  statsTitle: "At a glance",
 
   // --- Tech stack --------------------------------------------------------
   techStack: {
     label: "Tech stack",
     title: "What we build with",
+    toolsLabel: "Tools",
+    conceptsLabel: "Ideas we lean on",
     lead: "We are not loyal to any one tool. We reach for what fits the problem and what we can keep reliable in production. A fairly complete map of what we work with:",
     tools: [
       // Languages
@@ -265,8 +366,10 @@ export const site: SiteConfig = {
 
   // --- Landing hero ------------------------------------------------------
   hero: {
-    headline: "We build software for",
-    headlineAccent: "AI and distributed systems",
+    setup: "two engineers, one bench.",
+    /** Laid over the punch line, tilted (refs 97, 98). */
+    pills: ["ai", "distributed systems", "developer tools"],
+    punch: "we build.",
     subhead:
       "We build on the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",
     primary: { label: "See our work", href: "/#projects" },
@@ -365,18 +468,18 @@ export const site: SiteConfig = {
 
   // No testimonials yet. The Testimonials component renders nothing while this
   // is empty. Add real, attributable quotes when we have them.
+  closing: {
+    title: "Let's build something",
+    body: "Using the tools, building something, or just want to compare notes on developer tooling? Get in touch.",
+    cta: { label: "Get in touch", href: "/contact" },
+  },
+
   testimonials: [],
 
-  // Footer link columns. Internal links point at dedicated pages.
+  // Footer link columns: the work, the writing, the people. No "Company"
+  // column (a platform, not a company). The social profiles sit as icons in
+  // the bottom bar, and Privacy and Terms beside the copyright.
   footerColumns: [
-    {
-      title: "Company",
-      links: [
-        { label: "About", href: "/about" },
-        { label: "Services", href: "/services" },
-        { label: "Engineers", href: "/engineers" },
-      ],
-    },
     {
       title: "Work",
       links: [
@@ -385,23 +488,28 @@ export const site: SiteConfig = {
         { label: "notchify", href: "/projects/notchify" },
         { label: "Resume", href: "https://resume.binarysemaphore.com" },
         { label: "Learn", href: "https://learn.binarysemaphore.com" },
-        { label: "Threads", href: "/threads" },
       ],
     },
     {
-      title: "Contact",
+      title: "Writing",
       links: [
-        { label: "Get in touch", href: "/contact" },
-        { label: "Privacy", href: "/privacy" },
-        { label: "Terms", href: "/terms" },
-        { label: "Discord", href: "/discord" },
-        { label: "GitHub", href: "https://github.com/BiSemaphore" },
-        {
-          label: "Instagram",
-          href: "https://www.instagram.com/binary.semaphore/",
-        },
+        { label: "Threads", href: "/threads" },
+        { label: "What we work on", href: "/services" },
+        { label: "The AI engineering stack", href: "/ai-stack" },
       ],
     },
+    {
+      title: "People",
+      links: [
+        { label: "About", href: "/about" },
+        { label: "Engineers", href: "/engineers" },
+        { label: "Get in touch", href: "/contact" },
+      ],
+    },
+  ],
+  footerLegal: [
+    { label: "Privacy", href: "/privacy" },
+    { label: "Terms", href: "/terms" },
   ],
 };
 
@@ -853,6 +961,7 @@ export function getService(slug: string) {
 export const projects: Project[] = [
   {
     name: "Resume",
+    kind: "web app",
     tagline: "Build a clean resume and export a pixel-perfect PDF.",
     description:
       "A resume builder with 21 templates, a live side-by-side editor, rich text, and one-click PDF export. Free, runs in your browser, and your data stays in your account.",
@@ -931,6 +1040,7 @@ export const projects: Project[] = [
   },
   {
     name: "inode",
+    kind: "cli",
     tagline:
       "A Go CLI for retrieval-augmented search over notes, commands, and secrets.",
     description:
@@ -939,6 +1049,7 @@ export const projects: Project[] = [
     href: "https://github.com/shahid-io/inode",
     cover: "/projects/inode.png",
     featured: true,
+    note: "runs on your machine",
     slug: "inode",
     subdomain: "inode",
     detail: {
@@ -1033,6 +1144,7 @@ export const projects: Project[] = [
   },
   {
     name: "Ascent",
+    kind: "platform",
     tagline:
       "A cohort-based learning platform, built as a real distributed system.",
     description:
@@ -1121,6 +1233,7 @@ export const projects: Project[] = [
   },
   {
     name: "notchify",
+    kind: "macOS",
     tagline: "A developer toolbox that lives in your Mac's camera notch.",
     description:
       "Stays hidden until you move the cursor to the notch (or press a global hotkey), then drops a panel of small tools you reach for while building: a file shelf you can drag in and out of any app, searchable clipboard history grouped into links, colors, code, and text, format converters for JSON, Base64, and URLs, a screen color picker and generators (UUID, timestamps), and a port peek that shows what is listening and lets you free it. Follows light or dark mode, and runs entirely on your machine with no dock or menu-bar icon.",
@@ -1218,6 +1331,7 @@ export const projects: Project[] = [
   },
   {
     name: "Booking.go",
+    kind: "saas",
     tagline:
       "Slot-based booking for small businesses, multi-tenant from the start.",
     description:

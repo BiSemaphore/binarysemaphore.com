@@ -1,0 +1,44 @@
+import { Barlow_Semi_Condensed, Courier_Prime, Inter, Newsreader } from "next/font/google";
+
+// The desk voices (docs/design-principles.md, principle 3). Loaded here, not in
+// the root layout, so only a page that renders <DeskPage> fetches them. Caveat
+// (the hand voice) and JetBrains Mono already load globally.
+
+// Statement: the punch line is the largest text on the page, so it is the one
+// face worth preloading.
+const statement = Inter({
+  variable: "--font-inter-punch",
+  weight: ["800", "900"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Aside: the quiet second half of a heading.
+const aside = Newsreader({
+  variable: "--font-newsreader",
+  weight: "300",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+// Typed: text on cards and notes.
+const typed = Courier_Prime({
+  variable: "--font-courier",
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+// Label: condensed caps that name each object.
+const label = Barlow_Semi_Condensed({
+  variable: "--font-barlow",
+  weight: ["600", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+export const deskFonts = [statement, aside, typed, label].map((f) => f.variable).join(" ");

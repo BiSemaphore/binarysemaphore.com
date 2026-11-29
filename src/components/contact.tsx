@@ -131,22 +131,21 @@ export function Contact({ withForm = false }: { withForm?: boolean }) {
           />
 
           <div className="relative z-10">
-          <h2 className="text-balance text-4xl text-white sm:text-5xl lg:text-6xl">
-            Let&apos;s build something
-          </h2>
+          <h1 className="text-balance text-4xl text-white sm:text-5xl lg:text-6xl">
+            {site.closing.title}
+          </h1>
           <p className="mx-auto mt-5 max-w-xl text-balance text-lg leading-8 text-white/85">
-            Using the tools, building something, or just want to compare notes
-            on developer tooling? Get in touch.
+            {site.closing.body}
           </p>
           <div className="mt-9 flex justify-center">
             {withForm ? (
               <ContactForm />
             ) : (
               <Link
-                href="/contact"
+                href={site.closing.cta.href}
                 className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-base font-semibold text-neutral-900 transition-transform hover:-translate-y-0.5"
               >
-                Get in touch
+                {site.closing.cta.label}
                 <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             )}
