@@ -2,140 +2,95 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { Wordmark } from "@/components/wordmark";
 import { productSubdomainUrl } from "@/lib/subdomains";
-import {
-  DiscordIcon,
-  GitHubIcon,
-  InstagramIcon,
-  LinkedInIcon,
-  MailIcon,
-} from "@/components/icons";
+import { DiscordIcon, GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 
-function FooterLink({ href, label }: { href: string; label: string }) {
+const linkCls = "text-sm text-muted transition-colors hover:text-foreground hover:underline underline-offset-4";
+
+function FooterLink({ href, label, linkBase }: { href: string; label: string; linkBase: string }) {
   // A footer entry pointing at a product (/projects/<slug>) that has its own
   // subdomain links straight to the subdomain, opened in a new tab.
   const projectMatch = href.match(/^\/projects\/([^/]+)\/?$/);
-  const subdomainUrl = projectMatch
-    ? productSubdomainUrl(projectMatch[1])
-    : null;
-  const resolved = subdomainUrl ?? href;
-  const external = /^https?:\/\//.test(resolved);
-  const className =
-    "text-sm text-white/60 transition-colors duration-300 hover:text-white";
-  return external ? (
-    <a
-      href={resolved}
-      target="_blank"
-      rel="noreferrer noopener"
-      className={className}
-    >
-      {label}
-    </a>
-  ) : (
-    <Link href={resolved} className={className}>
+  const resolved = (projectMatch && productSubdomainUrl(projectMatch[1])) || href;
+  if (/^https?:\/\//.test(resolved)) {
+    return (
+      <a href={resolved} target="_blank" rel="noreferrer noopener" className={linkCls}>
+        {label}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    );
+  }
+  return (
+    <Link href={`${linkBase}${resolved}`} className={linkCls}>
       {label}
     </Link>
   );
 }
 
+/**
+ * The footer, quiet the way GitHub's is: the mark and one line on what we do,
+ * three short columns, then a bottom bar with the copyright, the legal pages
+ * and the profiles as icons. Tokens only, so it sits on whichever look the
+ * page wears, and it is opaque, so nothing in it lands on the leaf light.
+ */
 export function Footer({ linkBase = "" }: { linkBase?: string } = {}) {
   const year = new Date().getFullYear();
+  const socials = [
+    { href: `mailto:${site.email}`, label: "Email", Icon: MailIcon, external: false },
+    { href: site.org, label: "GitHub", Icon: GitHubIcon, external: true },
+    site.discord ? { href: "/discord", label: "Discord", Icon: DiscordIcon, external: true } : null,
+    site.linkedin ? { href: site.linkedin, label: "LinkedIn", Icon: LinkedInIcon, external: true } : null,
+    site.instagram ? { href: site.instagram, label: "Instagram", Icon: InstagramIcon, external: true } : null,
+  ].filter((s) => s !== null);
 
   return (
-    <footer className="bg-band text-white">
-      <div className="mx-auto w-full max-w-7xl px-6 py-16 lg:px-10">
-      <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
-        {/* Brand column */}
-        <div>
-          <Wordmark forceDark />
-          <p className="mt-4 max-w-xs text-sm leading-6 text-white/60">
-            {site.tagline}
-          </p>
-          <div className="mt-5 flex items-center gap-1">
-            <a
-              href={`mailto:${site.email}`}
-              aria-label="Email"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
-            >
-              <MailIcon className="h-[18px] w-[18px]" />
-            </a>
-            <a
-              href={site.org}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="GitHub"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
-            >
-              <GitHubIcon className="h-[18px] w-[18px]" />
-            </a>
-            {site.discord ? (
-              <a
-                href="/discord"
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="Discord"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
-              >
-                <DiscordIcon className="h-[18px] w-[18px]" />
-              </a>
-            ) : null}
-            {site.linkedin ? (
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="LinkedIn"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
-              >
-                <LinkedInIcon className="h-[18px] w-[18px]" />
-              </a>
-            ) : null}
-            {site.instagram ? (
-              <a
-                href={site.instagram}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="Instagram"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/60 transition-colors duration-300 hover:bg-white/10 hover:text-white"
-              >
-                <InstagramIcon className="h-[18px] w-[18px]" />
-              </a>
-            ) : null}
+    <footer className="border-t border-border bg-background">
+      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+            <Wordmark />
+            <p className="mt-4 max-w-xs text-sm leading-6 text-muted">{site.tagline}</p>
           </div>
+          {site.footerColumns.map((col) => (
+            <nav key={col.title} aria-labelledby={`footer-${col.title}`}>
+              <h2 id={`footer-${col.title}`} className="font-mono text-xs uppercase tracking-[0.16em] text-subtle">
+                {col.title}
+              </h2>
+              <ul className="mt-4 space-y-2.5">
+                {col.links.map((link) => (
+                  <li key={link.href + link.label}>
+                    <FooterLink href={link.href} label={link.label} linkBase={linkBase} />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        {/* Link columns */}
-        {site.footerColumns.map((col) => (
-          <div key={col.title}>
-            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-white/60">
-              {col.title}
-            </h3>
-            <ul className="mt-4 space-y-3">
-              {col.links.map((link) => (
-                <li key={link.href + link.label}>
-                  <FooterLink
-                    href={
-                      /^https?:\/\//.test(link.href)
-                        ? link.href
-                        : `${linkBase}${link.href}`
-                    }
-                    label={link.label}
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-
-      <p className="mt-12 border-t border-white/10 pt-6 font-mono text-xs text-white/60">
-        © {year} {site.wordmark}
-      </p>
-      </div>
-
-      {/* Oversized brand wordmark, in the current "big footer type" style. */}
-      <div aria-hidden className="overflow-hidden px-2 pb-3 pt-2 sm:pb-5">
-        <div className="whitespace-nowrap text-center font-display text-[12.5vw] font-semibold leading-[0.9] tracking-[-0.04em] text-white/[0.08]">
-          {site.wordmark}
+        <div className="mt-12 flex flex-col-reverse gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-subtle">
+            <span>
+              © {year} {site.wordmark}
+            </span>
+            {site.footerLegal.map((l) => (
+              <Link key={l.href} href={`${linkBase}${l.href}`} className="hover:text-foreground hover:underline underline-offset-4">
+                {l.label}
+              </Link>
+            ))}
+          </p>
+          <ul className="-ml-3 flex items-center sm:ml-0">
+            {socials.map(({ href, label, Icon, external }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  aria-label={external ? `${label} (opens in a new tab)` : label}
+                  {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+                  className="inline-flex size-11 items-center justify-center text-muted transition-colors hover:text-foreground"
+                >
+                  <Icon className="size-[18px]" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

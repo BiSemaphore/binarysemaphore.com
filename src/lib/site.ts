@@ -387,16 +387,10 @@ export const site: SiteConfig = {
 
   testimonials: [],
 
-  // Footer link columns. Internal links point at dedicated pages.
+  // Footer link columns: the work, the writing, the people. No "Company"
+  // column (a platform, not a company). The social profiles sit as icons in
+  // the bottom bar, and Privacy and Terms beside the copyright.
   footerColumns: [
-    {
-      title: "Company",
-      links: [
-        { label: "About", href: "/about" },
-        { label: "Services", href: "/services" },
-        { label: "Engineers", href: "/engineers" },
-      ],
-    },
     {
       title: "Work",
       links: [
@@ -405,23 +399,27 @@ export const site: SiteConfig = {
         { label: "notchify", href: "/projects/notchify" },
         { label: "Resume", href: "https://resume.binarysemaphore.com" },
         { label: "Learn", href: "https://learn.binarysemaphore.com" },
-        { label: "Threads", href: "/threads" },
       ],
     },
     {
-      title: "Contact",
+      title: "Writing",
       links: [
-        { label: "Get in touch", href: "/contact" },
-        { label: "Privacy", href: "/privacy" },
-        { label: "Terms", href: "/terms" },
-        { label: "Discord", href: "/discord" },
-        { label: "GitHub", href: "https://github.com/BiSemaphore" },
-        {
-          label: "Instagram",
-          href: "https://www.instagram.com/binary.semaphore/",
-        },
+        { label: "Threads", href: "/threads" },
+        { label: "What we work on", href: "/services" },
       ],
     },
+    {
+      title: "People",
+      links: [
+        { label: "About", href: "/about" },
+        { label: "Engineers", href: "/engineers" },
+        { label: "Get in touch", href: "/contact" },
+      ],
+    },
+  ],
+  footerLegal: [
+    { label: "Privacy", href: "/privacy" },
+    { label: "Terms", href: "/terms" },
   ],
 };
 

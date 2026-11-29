@@ -359,4 +359,6 @@ export type SiteConfig = {
   testimonials: Testimonial[];
   /** Footer link columns. */
   footerColumns: FooterColumn[];
+  /** Small links beside the copyright. */
+  footerLegal: { label: string; href: string }[];
 };
