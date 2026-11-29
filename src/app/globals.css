@@ -80,8 +80,8 @@
 
   /* The desk look (styles/desk.css, docs/design-principles.md): pastel
      papers for objects, ink for the type on them, coral for hand marks. */
-  --paper: #f2ecde;
-  --paper-white: #fbfbf8;
+  --paper: #f3f3f3; /* neutral, never a warm off-white (owner, 2026-11-30) */
+  --paper-white: #ffffff;
   --sticky: #f8f197;
   --mist: #c3dae0;
   --pear: #e1e5ac;
