@@ -293,6 +293,20 @@ export type SiteConfig = {
     tools: { word: string; aside: string };
     closing: { strip: string };
   };
+  /** The threads list (/threads). */
+  threadsPage: {
+    label: string;
+    statement: string;
+    aside: string;
+    lead: string;
+    all: string;
+    filterLabel: string;
+    tagsField: string;
+    newest: string;
+    minutes: string;
+    more: { title: string; body: string; cta: string };
+    empty: { title: string; body: string };
+  };
   /** The global header, in the order visitors come for things. */
   nav: NavLinkItem[];
   about: string[];

@@ -64,6 +64,25 @@ export const site: SiteConfig = {
     closing: { strip: "building something? bring the problem." },
   },
 
+  // --- Threads list --------------------------------------------------------
+  threadsPage: {
+    label: "the writing",
+    statement: "threads,",
+    aside: "pulled one at a time.",
+    lead: "Notes and deep-dives on backend and systems, Go, developer tools, and learning in public. Short ideas and long build logs alike.",
+    all: "all",
+    filterLabel: "Filter threads by tag",
+    tagsField: "tags",
+    newest: "newest",
+    minutes: "min read",
+    more: {
+      title: "more threads in progress",
+      body: "New notes and build logs land here as they are ready.",
+      cta: "Follow on GitHub",
+    },
+    empty: { title: "nothing tagged that yet", body: "The full pile is one click away." },
+  },
+
   // --- Header --------------------------------------------------------------
   // The work first, then the writing and the people, then what we run, then
   // who we are. No "Company" menu and no contact button: this is a platform,

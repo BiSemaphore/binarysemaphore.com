@@ -237,3 +237,36 @@
     stroke-dashoffset: 0;
   }
 }
+
+/* A strip of tape holding a photo to a card. */
+.desk-tape {
+  position: absolute;
+  width: 6.5rem;
+  height: 1.6rem;
+  background: rgb(248 241 151 / 0.7);
+  box-shadow: 0 1px 2px rgb(40 30 10 / 0.15);
+}
+
+/* The highlighter sweeps in behind a title while its row is hovered or
+   focused (ref 95): a quiet way to say "this one". */
+.desk-hl-hover {
+  background: linear-gradient(
+      transparent 58%,
+      var(--marker) 58%,
+      var(--marker) 94%,
+      transparent 94%
+    )
+    no-repeat 0 0 / 0% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 0.4s ease;
+}
+.group:hover .desk-hl-hover,
+.group:focus-within .desk-hl-hover {
+  background-size: 100% 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk-hl-hover {
+    transition: none;
+  }
+}
