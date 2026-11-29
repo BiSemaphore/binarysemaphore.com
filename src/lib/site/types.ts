@@ -333,6 +333,9 @@ export type SiteConfig = {
     all: string;
     filterLabel: string;
     tagsField: string;
+    back: string;
+    related: string;
+    allThreads: string;
     newest: string;
     minutes: string;
     more: { title: string; body: string; cta: string };

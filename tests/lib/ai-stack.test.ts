@@ -19,7 +19,10 @@ describe("the AI engineering stack data", () => {
   it("agrees with itself: a chapter's weeks list it, and its maths weeks exist", () => {
     for (const c of aiStack.chapters) {
       for (const w of c.weeks) expect(aiStack.weeks[w - 1].chapters).toContain(c.n);
-      for (const m of c.maths) expect(m).toBeGreaterThanOrEqual(1), expect(m).toBeLessThanOrEqual(12);
+      for (const m of c.maths) {
+        expect(m).toBeGreaterThanOrEqual(1);
+        expect(m).toBeLessThanOrEqual(12);
+      }
     }
   });
 

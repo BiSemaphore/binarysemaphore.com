@@ -110,6 +110,9 @@ export const site: SiteConfig = {
     all: "all",
     filterLabel: "Filter threads by tag",
     tagsField: "tags",
+    back: "threads",
+    related: "pull another thread",
+    allThreads: "all threads",
     newest: "newest",
     minutes: "min read",
     more: {

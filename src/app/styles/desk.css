@@ -301,3 +301,23 @@
     transition: none;
   }
 }
+
+/* Code in a thread is an ink slip on the white sheet: the dark half of the
+   dual syntax theme, which holds its contrast where the light half's orange
+   and red do not on paper. */
+.desk .thread pre:not([data-figure]) {
+  background: var(
+    --foreground
+  ); /* #111: the dimmed theme's grey comments pass 4.5:1 here, not on #1e1e1e */
+  border-color: var(--foreground);
+  border-radius: 0;
+  box-shadow: 0 14px 22px -14px rgb(40 30 10 / 0.5);
+}
+.desk .thread pre:not([data-figure]) code[data-theme],
+.desk .thread pre:not([data-figure]) code[data-theme] span {
+  color: var(--shiki-dark);
+}
+.desk .thread :not(pre) > code {
+  border-radius: 0;
+  background: var(--paper);
+}
