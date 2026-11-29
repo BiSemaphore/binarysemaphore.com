@@ -492,6 +492,7 @@ export const site: SiteConfig = {
       links: [
         { label: "Threads", href: "/threads" },
         { label: "What we work on", href: "/services" },
+        { label: "The AI engineering stack", href: "/ai-stack" },
       ],
     },
     {
