@@ -122,7 +122,10 @@ Reference, read before building: `~/workspace/inode-studio/brand/references/stud
   corners. Never a rounded box, never a drop shadow, never a card grid.
 - Mint for section lines and proof, yellow marker for links and highlights.
   Red (`#E8483B`) for lines and strikes only, never text; red text is `#FF9B8A`.
-- At most three items per sheet. One brush or punch line per screen.
+- At most three items per sheet. One brush or punch line per screen. Lists
+  of more go in a `<BorderBox>`, not a bigger sheet.
+- Page chrome (breadcrumbs, title, tabs) sits in `<PageHead>`, on flat green,
+  never straight on the leaf light.
 - Figures are small: scale contrast is the point. They are decoration
   (`aria-hidden`), never the only carrier of meaning.
 - No stamps, badges, gradient text, pop effects, or logos that do not carry

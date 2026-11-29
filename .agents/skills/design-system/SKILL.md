@@ -30,6 +30,17 @@ field"); the build loop and its checks are in the `ui-iterate` skill.
   `<SheetHeading>`, `<HandNote>` (note with a drawn arrow, in the flow),
   `<InkFigure pose>` (tiny cream figures), `<PunchScene>`, `<BrandMark>`.
   Classes: `field-marker` (yellow marker link), `field-strike`, `field-pen`.
+- **The dense kit** (GitHub's patterns, field skin), for lists and app-like
+  pages: `<PageHead>` (breadcrumbs, `h1`, actions and `<Tabs>` on a flat green
+  band), `<BorderBox>` with `<BorderBoxHeader>`, `<BorderBoxRow>`, `<BorderBoxFooter>`, `<Label tone>`
+  and `<Counter>`, `<Tabs>` (current tab underlined with the thread),
+  `<Breadcrumbs>`, `<Blankslate>` (empty state with a figure), `<Timeline>`
+  (ordered, on the thread), `<ButtonLink variant>` / `buttonClass()`
+  (primary marker, default outlined, invisible; all 44px tall). Tokens:
+  `border-border-strong` (a box's outline), `bg-inset` (header and footer
+  rows). Type on dense surfaces stays on `text-xs`, `text-sm`, `text-base`,
+  `text-xl`, `text-3xl`/`4xl`; spacing on the 4px steps 1, 2, 3, 4, 6, 8, 10,
+  12.
 - **Shared components** adapt with the `field:` variant (see `wordmark.tsx`)
   instead of forking.
 - **Legibility:** text never sits straight on the leaf light. Put it on a

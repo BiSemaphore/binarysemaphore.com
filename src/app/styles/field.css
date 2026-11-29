@@ -16,7 +16,9 @@
   --foreground: #f7f3da; /* cream ink, 11.4:1 */
   --muted: #d9d6be; /* 8.7:1 */
   --subtle: #b9b8a0; /* 6.4:1 */
-  --border: rgb(247 243 218 / 0.22);
+  --border: rgb(247 243 218 / 0.22); /* rows inside a box */
+  --border-strong: rgb(247 243 218 / 0.5); /* a box's outline */
+  --inset: rgb(5 30 16 / 0.92); /* a box's header and footer rows */
   --card: rgb(9 46 26 / 0.78); /* sheet fill, keeps text off the leaf light */
   --card-hover: rgb(12 58 33 / 0.9);
 

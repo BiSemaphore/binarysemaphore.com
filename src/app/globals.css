@@ -32,6 +32,8 @@
   --muted: #525252; /* secondary text (dark-gray) */
   --subtle: #6b6b6b; /* tertiary text; 5.3:1 on the canvas, AA for small text */
   --border: #e6e6e6; /* hairline */
+  --border-strong: #c9c9c6; /* a box's outline, an active control */
+  --inset: #efefec; /* a box's header and footer rows */
   --card: #ffffff; /* raised surface */
   --card-hover: #fafafa;
 
@@ -79,6 +81,8 @@
   --muted: #d1d1d1; /* light-grey */
   --subtle: #999999;
   --border: #272626; /* dark-border */
+  --border-strong: #444444;
+  --inset: #181818;
   --card: #111111;
   --card-hover: #161616;
 
@@ -108,6 +112,8 @@
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-inset: var(--inset);
   --color-card: var(--card);
   --color-card-hover: var(--card-hover);
   --color-accent: var(--accent);

@@ -154,7 +154,11 @@ When using it:
   `border-divide`, `bg-thread`, `text-warn`; `font-punch`, `font-brush`,
   `font-note`, `font-sheet`; the `field:` variant for shared components that
   must adapt. Build with `<Sheet>`, `<SheetHeading>`, `<HandNote>`,
-  `<InkFigure>`. Rules and rationale in `docs/brand.md`.
+  `<InkFigure>`. Dense pages use the GitHub-pattern kit in the same folder:
+  `<PageHead>`, `<BorderBox>` and its rows, `<Label>`, `<Counter>`, `<Tabs>`,
+  `<Breadcrumbs>`, `<Blankslate>`, `<Timeline>`, `<ButtonLink>`, with the
+  `border-border-strong` and `bg-inset` tokens. Rules and rationale in
+  `docs/brand.md`.
 - **UI work goes through the `ui-iterate` skill**: one item at a time, then
   `check.sh` (errors, copy, security) and `shoot.mjs` (screens, contrast,
   overflow, a11y) before the next item.
