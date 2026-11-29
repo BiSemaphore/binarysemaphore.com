@@ -157,6 +157,9 @@ export type FeatureItem = { label: string; body: string };
 
 export type Testimonial = { quote: string; name: string; role: string };
 
+/** A link in the global header. `external` opens a product on its own subdomain. */
+export type NavLinkItem = { href: string; label: string; external?: boolean };
+
 export type FooterColumn = {
   title: string;
   links: { label: string; href: string }[];
@@ -279,6 +282,8 @@ export type SiteConfig = {
   /** Handle without the @, used for labels. */
   instagramHandle: string;
   formspreeId: string;
+  /** The global header, in the order visitors come for things. */
+  nav: NavLinkItem[];
   about: string[];
   mentorship: Mentorship;
   /** Short "how we work" band: a lead line plus a couple of process notes. */

@@ -1,25 +1,29 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MenuIcon, CloseIcon, ArrowUpRightIcon } from "@/components/icons";
+import { usePathname } from "next/navigation";
+import { MenuIcon, CloseIcon } from "@/components/icons";
 import { NavLink } from "@/components/nav-link";
-import type { NavItem } from "@/components/header";
+import { isCurrent } from "@/components/header-nav";
+import { buttonClass } from "@/components/field/button";
+import type { NavLinkItem } from "@/lib/site";
 
 /**
- * Mobile-only nav: a hamburger that opens a full-width sheet under the header.
- * Mirrors the desktop company structure, with dropdown groups shown as labeled
- * sections. Closes on Escape, on navigation, and locks body scroll while open.
+ * The phone's header menu: a button that opens the same sections as a list
+ * of rows under the header, the current one marked with the thread. Closes on
+ * Escape and on navigation, and locks body scroll while open.
  */
 export function MobileMenu({
   items,
   authed = false,
   linkBase = "",
 }: {
-  items: NavItem[];
+  items: NavLinkItem[];
   authed?: boolean;
   linkBase?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -35,6 +39,7 @@ export function MobileMenu({
   }, [open]);
 
   const close = () => setOpen(false);
+  const row = "flex min-h-14 items-center border-b border-border px-1 text-lg font-semibold";
 
   return (
     <div className="md:hidden">
@@ -43,80 +48,45 @@ export function MobileMenu({
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-card-hover"
+        aria-controls="mobile-menu"
+        className="inline-flex size-11 items-center justify-center border border-border-strong text-foreground transition-colors hover:bg-inset"
       >
-        {open ? (
-          <CloseIcon className="h-[18px] w-[18px]" />
-        ) : (
-          <MenuIcon className="h-[18px] w-[18px]" />
-        )}
+        {open ? <CloseIcon className="size-[18px]" /> : <MenuIcon className="size-[18px]" />}
       </button>
 
       {open && (
-        <div className="fixed inset-x-0 top-16 z-40 h-[calc(100dvh-4rem)] overflow-y-auto bg-background">
-          <nav className="mx-auto w-full max-w-7xl px-6">
-            <ul className="flex flex-col py-4">
-              {items.map((item) =>
-                item.type === "dropdown" ? (
-                  <li key={item.label} className="border-b border-border py-3">
-                    <p className="pt-1 pb-1 font-mono text-xs uppercase tracking-[0.2em] text-subtle">
-                      {item.label}
-                    </p>
-                    <ul>
-                      {item.items.map((sub) => (
-                        <li key={sub.href}>
-                          <NavLink
-                            href={`${linkBase}${sub.href}`}
-                            onClick={close}
-                            className="block py-2.5 text-xl font-medium text-foreground"
-                          >
-                            {sub.label}
-                          </NavLink>
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ) : item.external ? (
+        <div id="mobile-menu" className="fixed inset-x-0 top-16 z-40 h-[calc(100dvh-4rem)] overflow-y-auto bg-background">
+          <nav aria-label="Main" className="px-4 sm:px-6">
+            <ul className="flex flex-col py-2">
+              {items.map((item) => {
+                const current = !linkBase && isCurrent(item.href, pathname);
+                return (
                   <li key={item.href}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      onClick={close}
-                      className="block border-b border-border py-4 text-2xl font-medium tracking-[-0.02em] text-foreground"
-                    >
-                      {item.label}
-                    </a>
+                    {item.external ? (
+                      <a href={item.href} target="_blank" rel="noreferrer noopener" onClick={close} className={`${row} text-foreground`}>
+                        {item.label}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      <NavLink
+                        href={`${linkBase}${item.href}`}
+                        onClick={close}
+                        aria-current={current ? "page" : undefined}
+                        className={`${row} ${current ? "border-l-2 border-l-thread pl-3 text-foreground" : "text-foreground"}`}
+                      >
+                        {item.label}
+                      </NavLink>
+                    )}
                   </li>
-                ) : (
-                  <li key={item.href}>
-                    <NavLink
-                      href={`${linkBase}${item.href}`}
-                      onClick={close}
-                      className="block border-b border-border py-4 text-2xl font-medium tracking-[-0.02em] text-foreground"
-                    >
-                      {item.label}
-                    </NavLink>
-                  </li>
-                ),
-              )}
-              <li>
-                <NavLink
-                  href={`${linkBase}${authed ? "/account" : "/login"}`}
-                  onClick={close}
-                  className="block border-b border-border py-4 text-2xl font-medium tracking-[-0.02em] text-foreground"
-                >
-                  {authed ? "Account" : "Sign in"}
-                </NavLink>
-              </li>
+                );
+              })}
             </ul>
             <NavLink
-              href={`${linkBase}/contact`}
+              href={`${linkBase}${authed ? "/account" : "/login"}`}
               onClick={close}
-              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-foreground px-5 py-3 text-base font-semibold text-background"
+              className={buttonClass("default", "mt-4 w-full")}
             >
-              Get in touch
-              <ArrowUpRightIcon className="h-4 w-4" />
+              {authed ? "Account" : "Sign in"}
             </NavLink>
           </nav>
         </div>

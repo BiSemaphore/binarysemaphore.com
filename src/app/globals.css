@@ -225,43 +225,6 @@ body {
   animation: page-fade-in 0.45s ease both;
 }
 
-/* Per-letter nav "roll" hover (see RollText). A clipped duplicate row sits
-   just below; on hover both rows roll up, staggered by per-letter delay. */
-.roll {
-  position: relative;
-  display: inline-flex;
-  overflow: hidden;
-  vertical-align: bottom;
-  line-height: 1.45;
-}
-.roll-row {
-  display: inline-flex;
-  white-space: pre;
-}
-.roll-row--clone {
-  position: absolute;
-  inset: 0;
-}
-.roll-letter {
-  display: inline-block;
-  transform: translateY(0);
-  transition:
-    transform 0.45s cubic-bezier(0.7, 0, 0.2, 1),
-    color 0.3s ease;
-}
-/* The incoming (clone) row is the accent color, so the word rolls in red. */
-.roll-row--clone .roll-letter {
-  transform: translateY(100%);
-  color: var(--accent);
-}
-.roll-link:hover .roll-row .roll-letter {
-  transform: translateY(-100%);
-  color: var(--accent);
-}
-.roll-link:hover .roll-row--clone .roll-letter {
-  transform: translateY(0);
-}
-
 /* Hero brand panel: a static binary-semaphore diagram (see SemaphorePanel).
    Colors come from currentColor (= --foreground) and --accent, so the panel
    inverts cleanly between light and dark themes. No motion. */

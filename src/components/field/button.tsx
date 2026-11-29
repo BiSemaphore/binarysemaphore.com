@@ -15,7 +15,7 @@ const VARIANT: Record<ButtonVariant, string> = {
 };
 
 export function buttonClass(variant: ButtonVariant = "default", className = "") {
-  return `inline-flex min-h-11 items-center justify-center gap-2 px-4 text-sm font-semibold transition-colors ${VARIANT[variant]} ${className}`;
+  return `inline-flex min-h-11 items-center justify-center gap-2 px-4 whitespace-nowrap text-sm font-semibold transition-colors ${VARIANT[variant]} ${className}`;
 }
 
 export function ButtonLink({

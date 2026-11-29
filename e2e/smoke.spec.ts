@@ -8,12 +8,11 @@ test("homepage loads with the brand heading", async ({ page }) => {
 test("primary nav links are present in the header", async ({ page }) => {
   await page.goto("/");
   const header = page.locator("header");
-  for (const href of ["/", "/projects", "/threads", "/engineers"]) {
+  for (const href of ["/", "/projects", "/threads", "/engineers", "/about"]) {
     await expect(header.locator(`a[href="${href}"]`).first()).toBeVisible();
   }
-  // Services lives in the Company dropdown, so it is in the header but hidden
-  // until the menu opens.
-  await expect(header.locator('a[href="/services"]').first()).toBeAttached();
+  // A platform, not a company: no contact button in the header.
+  await expect(header.locator('a[href="/contact"]')).toHaveCount(0);
 });
 
 test("key routes return 200", async ({ page }) => {

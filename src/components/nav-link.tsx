@@ -12,16 +12,18 @@ export function NavLink({
   children,
   onClick,
   "aria-label": ariaLabel,
+  "aria-current": ariaCurrent,
 }: {
   href: string;
   className?: string;
   children: ReactNode;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
   "aria-label"?: string;
+  "aria-current"?: "page";
 }) {
   const external = /^https?:\/\//.test(href);
   return external ? (
-    <a href={href} className={className} onClick={onClick} aria-label={ariaLabel}>
+    <a href={href} className={className} onClick={onClick} aria-label={ariaLabel} aria-current={ariaCurrent}>
       {children}
     </a>
   ) : (
@@ -30,6 +32,7 @@ export function NavLink({
       className={className}
       onClick={onClick}
       aria-label={ariaLabel}
+      aria-current={ariaCurrent}
     >
       {children}
     </Link>

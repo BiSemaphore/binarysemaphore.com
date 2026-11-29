@@ -39,6 +39,20 @@ export const site: SiteConfig = {
   mentorship,
   formspreeId: "", // TODO: e.g. "xrgkabcd" from https://formspree.io/f/xrgkabcd
 
+  // --- Header --------------------------------------------------------------
+  // The work first, then the writing and the people, then what we run, then
+  // who we are. No "Company" menu and no contact button: this is a platform,
+  // and the ask is to see the work (docs/brand.md). Contact lives in the
+  // footer and at the end of the home page.
+  nav: [
+    { href: "/projects", label: "Products" },
+    { href: "/threads", label: "Threads" },
+    { href: "/engineers", label: "Engineers" },
+    { href: "https://learn.binarysemaphore.com", label: "Learn", external: true },
+    { href: "https://resume.binarysemaphore.com", label: "Resume", external: true },
+    { href: "/about", label: "About" },
+  ],
+
   // --- Behind the work ---------------------------------------------------
   // Frames the people behind the site.
   about: [
