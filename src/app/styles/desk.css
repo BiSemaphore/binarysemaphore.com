@@ -270,3 +270,29 @@
     transition: none;
   }
 }
+
+/* A misprint (ref 106): a thin ink outline over a colour block printed a few
+   millimetres off register. Set --print to the block's colour. */
+.desk-misprint {
+  position: relative;
+  isolation: isolate;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-white);
+}
+.desk-misprint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--print, var(--sticky));
+  translate: 10px 10px;
+  transition: translate 0.3s ease;
+}
+.group:hover .desk-misprint::before {
+  translate: 4px 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk-misprint::before {
+    transition: none;
+  }
+}

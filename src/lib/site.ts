@@ -64,6 +64,31 @@ export const site: SiteConfig = {
     closing: { strip: "building something? bring the problem." },
   },
 
+  // --- Products ------------------------------------------------------------
+  productsPage: {
+    label: "the bench",
+    statement: "products,",
+    aside: "each one still being sharpened.",
+    lead: "Tools we build and maintain across applied AI, distributed systems, and developer tooling. Most are open source; all of them are in use.",
+    back: "products",
+    visit: "Visit",
+    github: "View on GitHub",
+    open: "Open",
+    overview: "what it is",
+    facts: "on file",
+    screenshots: "pictures",
+    howItWorks: "how it works",
+    capabilities: "what it does",
+    usage: "try it",
+    close: { repo: "the code is open. read it, fork it, file an issue.", live: "it is live. go and try it." },
+    asides: {
+      shots: "up close.",
+      how: ["step by step,", "in order."],
+      does: ["what it does,", "plainly."],
+      usage: ["a few commands,", "to start."],
+    },
+  },
+
   // --- Threads list --------------------------------------------------------
   threadsPage: {
     label: "the writing",
@@ -1103,6 +1128,7 @@ export const projects: Project[] = [
   },
   {
     name: "Ascent",
+    kind: "platform",
     tagline:
       "A cohort-based learning platform, built as a real distributed system.",
     description:
@@ -1289,6 +1315,7 @@ export const projects: Project[] = [
   },
   {
     name: "Booking.go",
+    kind: "saas",
     tagline:
       "Slot-based booking for small businesses, multi-tenant from the start.",
     description:

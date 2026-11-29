@@ -293,6 +293,26 @@ export type SiteConfig = {
     tools: { word: string; aside: string };
     closing: { strip: string };
   };
+  /** The products list (/projects) and a product page (/projects/<slug>). */
+  productsPage: {
+    label: string;
+    statement: string;
+    aside: string;
+    lead: string;
+    back: string;
+    visit: string;
+    github: string;
+    open: string;
+    overview: string;
+    facts: string;
+    screenshots: string;
+    howItWorks: string;
+    capabilities: string;
+    usage: string;
+    close: { repo: string; live: string };
+    /** The second voice of each section heading on a product page. */
+    asides: { shots: string; how: [string, string]; does: [string, string]; usage: [string, string] };
+  };
   /** The threads list (/threads). */
   threadsPage: {
     label: string;
