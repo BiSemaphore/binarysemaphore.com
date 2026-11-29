@@ -3,8 +3,8 @@ import { projects, site } from "@/lib/site";
 import { projectLink } from "@/lib/subdomains";
 import { DeskHeading } from "@/components/desk/heading";
 import { TONE_BG, tiltFor, type Tone } from "@/components/desk/tones";
+import { countWord } from "@/components/desk/words";
 
-const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 const TONES: Tone[] = ["paper", "white", "sticky"];
 
 /**
@@ -17,7 +17,7 @@ export function WorkPile() {
   const t = site.home.work;
   const featured = projects.filter((p) => p.featured).slice(0, 3);
   const rest = projects.filter((p) => !featured.includes(p));
-  const count = NUMBER_WORDS[featured.length] ?? String(featured.length);
+  const count = countWord(featured.length);
 
   return (
     <section id="projects" aria-labelledby="work-title" className="scroll-mt-20 px-4 py-16 sm:px-8 sm:py-20">

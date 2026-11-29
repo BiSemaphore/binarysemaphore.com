@@ -85,7 +85,10 @@ export function InkFigure({
     <svg
       aria-hidden
       viewBox={INK_BOX[pose]}
-      className={`overflow-visible ${className}`}
+      // Width follows the height through the viewBox's own proportions, so a
+      // figure never falls back to the 300px default width of an SVG.
+      style={{ aspectRatio: INK_BOX[pose].split(" ").slice(2).join(" / ") }}
+      className={`w-auto overflow-visible ${className}`}
       fill="none"
       stroke={color}
       strokeWidth={3}
