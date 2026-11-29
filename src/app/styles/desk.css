@@ -10,18 +10,18 @@
 :root:has(.desk) {
   color-scheme: light;
 
-  --background: #ede7d9; /* paper ground */
+  --background: #ffffff; /* white ground: the owner's call, never tint it */
   --foreground: #111111; /* 15.3:1 */
   --muted: #4a4a44; /* 7.2:1 */
   --subtle: #5c5b52; /* 5.6:1 */
   --border: rgb(17 17 17 / 0.14);
   --border-strong: rgb(17 17 17 / 0.4);
-  --card: #fbfbf8;
+  --card: #ffffff;
   --card-hover: #fffdf4;
-  --inset: #e4ddcc;
+  --inset: #f4f4f4;
 
-  --band: #e4ddcc;
-  --band-deep: #ede7d9;
+  --band: #f6f6f6;
+  --band-deep: #ffffff;
   --band-border: rgb(17 17 17 / 0.14);
 
   --accent: #111111; /* focus rings and plain links stay ink */

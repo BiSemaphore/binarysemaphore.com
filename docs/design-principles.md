@@ -42,12 +42,12 @@ pastel paper laid on it. At most one saturated accent per screen.
 - From: forest green as a place, not an accent (18, 21, 95); one bold ground
   per piece (93 red, 99 lime, 100 orange, 96 lilac); warm papers and pastels
   as objects, black for type (the Nov 6 colour study).
-- **The ground is paper** `#EDE7D9` on every page, with black ink `#111`
-  (15.3:1), muted `#4A4A44` (7.2:1) and subtle `#5C5B52` (5.6:1). The owner
-  chose it over the forest mock on 2026-11-30 ("this was best design").
-  Forest `#0B452C` stays a brand colour for social and video, not a web
-  ground.
-- Object papers: cream `#F2ECDE`, white `#FBFBF8`, sticky yellow `#F8F197`,
+- **The ground is white** `#FFFFFF` on every page, with black ink `#111`
+  (18.9:1), muted `#4A4A44` (8.9:1) and subtle `#5C5B52` (6.8:1). No tint and
+  no grain on the ground. The owner was explicit (2026-11-30): the site is
+  white and must stay white. Never change the ground colour without asking.
+  The pastel papers below are objects laid on it, never the ground.
+- Object papers: light grey `#F3F3F3`, white `#FFFFFF`, sticky yellow `#F8F197`,
   mist `#C3DAE0`, pear `#E1E5AC`, marigold `#F0B74C`, lavender `#B6B7D5`,
   mint `#CFE8C4`. Type on any paper is `#1E1E1E`.
 - Accent, one per screen: highlighter yellow `#F8EB44` behind a phrase, or
