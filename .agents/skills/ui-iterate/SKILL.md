@@ -23,7 +23,8 @@ session scratchpad, never the repo (`.gitignore` does not cover them).
 
 1. **Branch.** One feature branch, one PR (`git checkout -b feat/<name>` from
    an up to date `main`). Never commit to `main`.
-2. **Read the sources of truth**, in this order: `docs/brand.md`, the
+2. **Read the sources of truth**, in this order: `docs/brand.md`,
+   `docs/design-principles.md`, the
    `design-system` skill, and for anything in the field look the reference in
    `~/workspace/inode-studio` (see "Field look" below). For any Next.js API you
    touch, read its page under `node_modules/next/dist/docs/` first; this Next
@@ -122,10 +123,9 @@ Reference, read before building: `~/workspace/inode-studio/brand/references/stud
   corners. Never a rounded box, never a drop shadow, never a card grid.
 - Mint for section lines and proof, yellow marker for links and highlights.
   Red (`#E8483B`) for lines and strikes only, never text; red text is `#FF9B8A`.
-- At most three items per sheet. One brush or punch line per screen. Lists
-  of more go in a `<BorderBox>`, not a bigger sheet.
-- Page chrome (breadcrumbs, title, tabs) sits in `<PageHead>`, on flat green,
-  never straight on the leaf light.
+- At most three items per sheet. One brush or punch line per screen.
+- Lists are objects (a card pile, folder tabs, notes, typed cards), never
+  bordered rows on a showcase page (`docs/design-principles.md`).
 - Figures are small: scale contrast is the point. They are decoration
   (`aria-hidden`), never the only carrier of meaning.
 - No stamps, badges, gradient text, pop effects, or logos that do not carry

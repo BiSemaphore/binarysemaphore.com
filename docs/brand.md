@@ -61,17 +61,12 @@ Reference: `~/workspace/inode-studio/brand/references/studies/` (field-style,
 
 - **The field:** deep forest green lit through leaves: soft, out-of-focus sunlit
   patches drifting very slowly, fine grain over everything. Cream is the ink.
-- **Two densities.** A _sheet_ carries the one big idea on a screen: tiny
-  figures in a big empty field, lots of space, at most three items. A _box_
-  carries the many small things under it (a list of threads, a profile's
-  work): GitHub density, rows divided by a hairline, as many rows as the
-  content has. A page leads with at most one sheet and puts its lists in
-  boxes.
-- **Structure follows GitHub, the skin is ours.** Dense pages open the way a
-  GitHub repository does: breadcrumbs, a title, actions and tabs on a flat
-  green band, then boxes with header rows, labels, counters and empty states.
-  The patterns are GitHub's (Primer); the colours, type, squared corners and
-  the red thread are the field's. Never copy GitHub's own colours or marks.
+- **The design principles** in [`docs/design-principles.md`](./design-principles.md)
+  are the visual rules, derived from the owner's references: lists are
+  objects you could pick up, one strong ground with paper on top, three
+  voices of type, one hand mark per screen, tilt with one thing straight,
+  real material, one path for the eye, numbers inside sentences. Read it
+  before building any page.
 - **Notebook sheets:** content sits on sheets whose straight ruled edges run
   past each other at the corners. Never a rounded box, never a drop shadow.
   Mint for section lines and proof, yellow marker for links and highlights.

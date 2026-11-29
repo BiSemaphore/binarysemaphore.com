@@ -30,8 +30,11 @@ field"); the build loop and its checks are in the `ui-iterate` skill.
   `<SheetHeading>`, `<HandNote>` (note with a drawn arrow, in the flow),
   `<InkFigure pose>` (tiny cream figures), `<PunchScene>`, `<BrandMark>`.
   Classes: `field-marker` (yellow marker link), `field-strike`, `field-pen`.
-- **The dense kit** (GitHub's patterns, field skin), for lists and app-like
-  pages: `<PageHead>` (breadcrumbs, `h1`, actions and `<Tabs>` on a flat green
+- **Read `docs/design-principles.md` first.** It decides how a page looks
+  (objects on one ground, three voices of type). The kit below is for app
+  screens only, never a showcase page.
+- **The app-screen kit** (GitHub's patterns, field skin), for account, login
+  and the resume app: `<PageHead>` (breadcrumbs, `h1`, actions and `<Tabs>` on a flat green
   band), `<BorderBox>` with `<BorderBoxHeader>`, `<BorderBoxRow>`, `<BorderBoxFooter>`, `<Label tone>`
   and `<Counter>`, `<Tabs>` (current tab underlined with the thread),
   `<Breadcrumbs>`, `<Blankslate>` (empty state with a figure), `<Timeline>`
