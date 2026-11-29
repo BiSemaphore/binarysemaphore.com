@@ -131,9 +131,9 @@ export function Contact({ withForm = false }: { withForm?: boolean }) {
           />
 
           <div className="relative z-10">
-          <h2 className="text-balance text-4xl text-white sm:text-5xl lg:text-6xl">
+          <h1 className="text-balance text-4xl text-white sm:text-5xl lg:text-6xl">
             {site.closing.title}
-          </h2>
+          </h1>
           <p className="mx-auto mt-5 max-w-xl text-balance text-lg leading-8 text-white/85">
             {site.closing.body}
           </p>
