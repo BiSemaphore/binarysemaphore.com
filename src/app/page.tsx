@@ -2,29 +2,21 @@ import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { Footer } from "@/components/footer";
 import { FieldPage } from "@/components/field/field-page";
-import { StatsLine } from "@/components/field/stats-line";
-import { ServicesSheet } from "@/components/field/services-sheet";
 import { WorkSheet } from "@/components/field/work-sheet";
-import { StackSheet } from "@/components/field/stack-sheet";
-import { StepsSheet } from "@/components/field/steps-sheet";
-import { FaqSheet } from "@/components/field/faq-sheet";
+import { HomeBoard } from "@/components/field/home-board";
 import { Closing } from "@/components/field/closing";
 
-// The home page is the first page in the field look (styles/field.css): the
-// punch hero on flat green, notebook sheets over the leaf light, flat green
-// again for the close.
+// The home page in the field look (styles/field.css), laid out like a GitHub
+// repository: the punch hero on flat green, the work as the page's one sheet,
+// then a main column and a sidebar of boxes, and flat green again for the close.
 export default function Home() {
   return (
     <FieldPage>
       <Header />
       <main className="flex-1">
         <Hero />
-        <StatsLine />
         <WorkSheet />
-        <ServicesSheet />
-        <StackSheet />
-        <StepsSheet />
-        <FaqSheet />
+        <HomeBoard />
         <Closing />
       </main>
       <Footer />

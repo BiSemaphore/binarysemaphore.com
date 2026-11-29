@@ -173,11 +173,14 @@ export const site: SiteConfig = {
     { value: "3", label: "Products shipped" },
     { value: "100%", label: "Type-safe" },
   ],
+  statsTitle: "At a glance",
 
   // --- Tech stack --------------------------------------------------------
   techStack: {
     label: "Tech stack",
     title: "What we build with",
+    toolsLabel: "Tools",
+    conceptsLabel: "Ideas we lean on",
     lead: "We are not loyal to any one tool. We reach for what fits the problem and what we can keep reliable in production. A fairly complete map of what we work with:",
     tools: [
       // Languages

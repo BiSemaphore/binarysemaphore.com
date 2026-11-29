@@ -314,6 +314,8 @@ export type SiteConfig = {
   };
   /** Honest at-a-glance facts shown under the hero. */
   stats: { value: string; label: string }[];
+  /** Heading over the stats in the home sidebar. */
+  statsTitle: string;
   /** Tech stack: logo'd tools (marquee) plus concept items shown as text. */
   techStack: {
     label: string;
@@ -322,6 +324,9 @@ export type SiteConfig = {
     /** `slug` matches an SVG at /public/tech/<slug>.svg. */
     tools: { slug: string; name: string }[];
     concepts: string[];
+    /** Small headings over the two label lists in the home sidebar. */
+    toolsLabel: string;
+    conceptsLabel: string;
   };
   /** Frequently asked questions (honest Q&A accordion). */
   faq: {
