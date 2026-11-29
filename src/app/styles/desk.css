@@ -32,6 +32,11 @@
   --r-card: 0;
   --r-panel: 0;
   --r-blob: 0;
+  /* Tailwind's own radius scale, so shared components with rounded-lg/xl/2xl
+     land as paper too. Pills keep rounded-full. */
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
 }
 
 /* One look, so no theme switch. */

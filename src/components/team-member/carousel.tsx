@@ -85,7 +85,7 @@ export function Carousel({
 
       {scrollable ? (
         <div className="mt-5 flex items-center justify-between px-6 lg:px-10">
-          <div className="flex items-center gap-2" role="tablist" aria-label={`${label} pages`}>
+          <div className="flex items-center" role="tablist" aria-label={`${label} pages`}>
             {snaps.map((_, i) => (
               <button
                 key={i}
@@ -94,10 +94,16 @@ export function Carousel({
                 aria-selected={i === selected}
                 aria-label={`Page ${i + 1} of ${snaps.length}`}
                 onClick={() => embla?.scrollTo(i)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === selected ? "w-6 bg-foreground" : "w-2 bg-border hover:bg-subtle"
-                }`}
-              />
+                className="group/dot flex h-11 items-center px-1"
+              >
+                {/* The dot is drawn small; the button around it is a full tap target. */}
+                <span
+                  aria-hidden
+                  className={`block h-2 rounded-full transition-all duration-300 ${
+                    i === selected ? "w-6 bg-foreground" : "w-2 bg-border group-hover/dot:bg-subtle"
+                  }`}
+                />
+              </button>
             ))}
           </div>
           <div className="flex items-center gap-2">
@@ -106,7 +112,7 @@ export function Carousel({
               onClick={prev}
               disabled={!canPrev}
               aria-label="Previous"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-soft transition-colors hover:border-foreground/40 disabled:cursor-default disabled:opacity-30 disabled:hover:border-border"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-soft transition-colors hover:border-foreground/40 disabled:cursor-default disabled:opacity-30 disabled:hover:border-border"
             >
               <ArrowRightIcon className="h-4 w-4 rotate-180" />
             </button>
@@ -115,7 +121,7 @@ export function Carousel({
               onClick={next}
               disabled={!canNext}
               aria-label="Next"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-soft transition-colors hover:border-foreground/40 disabled:cursor-default disabled:opacity-30 disabled:hover:border-border"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-soft transition-colors hover:border-foreground/40 disabled:cursor-default disabled:opacity-30 disabled:hover:border-border"
             >
               <ArrowRightIcon className="h-4 w-4" />
             </button>

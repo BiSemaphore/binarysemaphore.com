@@ -64,6 +64,18 @@ export const site: SiteConfig = {
     closing: { strip: "building something? bring the problem." },
   },
 
+  // --- Engineers -----------------------------------------------------------
+  engineersPage: {
+    label: "the people",
+    statement: "engineers,",
+    aside: "one bench.",
+    lead: "The people behind the work, who build things and care about getting the fundamentals right.",
+    builds: "builds",
+    latest: "latest",
+    profile: "read the profile",
+    email: "Email",
+  },
+
   // --- Products ------------------------------------------------------------
   productsPage: {
     label: "the bench",

@@ -14,9 +14,11 @@ import {
 import { Header } from "@/components/header";
 import { JsonLd, personJsonLd } from "@/components/json-ld";
 import { Footer } from "@/components/footer";
+import { DeskPage } from "@/components/desk/desk-page";
+import { HandLoop } from "@/components/desk/hand-loop";
+import { buttonClass } from "@/components/field/button";
 import { Reveal } from "@/components/reveal";
 import {
-  ArrowUpRightIcon,
   GitHubIcon,
   LinkedInIcon,
   MailIcon,
@@ -65,8 +67,6 @@ const factCols = ["", "", "sm:grid-cols-2", "sm:grid-cols-3", "sm:grid-cols-4"];
 
 const chip =
   "rounded-full bg-background px-3 py-1.5 font-mono text-xs text-subtle ring-1 ring-inset ring-border";
-const pill =
-  "inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-card-hover";
 
 /** "github.com/shahid-io/beeline" from a URL, for a card's tray footer. */
 function repoLabel(href: string | undefined): string {
@@ -89,98 +89,74 @@ function initials(name: string): string {
 }
 
 function Hero({ member }: { member: TeamMember }) {
-  const firstName = member.name.split(/\s+/)[0];
+  const [firstName, ...restName] = member.name.split(/\s+/);
   const latest = latestEvent(member);
   return (
-    <header className="grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-16">
+    <header className="grid items-center gap-14 lg:grid-cols-[1fr_auto] lg:gap-20">
       <div>
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">
-          {site.wordmark} <span className="text-accent-strong">/</span> Engineers
-        </p>
-        <h1 className="mt-5 font-display text-5xl font-bold tracking-tight text-foreground sm:text-6xl">
-          {member.name}
+        <p className="font-label text-[0.8125rem] font-bold uppercase tracking-[0.14em]">{member.role}</p>
+        <h1 className="mt-4 font-aside text-[clamp(3.25rem,8vw,6rem)] font-light leading-[0.98] tracking-[-0.035em]">
+          <HandLoop>{firstName}</HandLoop> {restName.join(" ")}
         </h1>
-        <p className="mt-4 text-xl font-semibold text-accent-strong">
-          {member.role}
-        </p>
         {member.description ? (
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">
-            {member.description}
-          </p>
+          <p className="mt-6 max-w-[52ch] font-aside text-[clamp(1.25rem,2.2vw,1.5rem)] font-light italic leading-snug">{member.description}</p>
         ) : null}
 
         <div className="mt-8 flex flex-wrap gap-3">
           {member.email ? (
-            <a
-              href={`mailto:${member.email}`}
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-            >
+            <a href={`mailto:${member.email}`} className={buttonClass("primary", "text-ink")}>
               <MailIcon className="h-4 w-4" />
               Email {firstName}
             </a>
           ) : null}
           {member.linkedin ? (
-            <a href={member.linkedin} target="_blank" rel="noreferrer noopener" className={pill}>
+            <a href={member.linkedin} target="_blank" rel="noreferrer noopener" className={buttonClass("default")}>
               <LinkedInIcon className="h-4 w-4" />
               LinkedIn
-              <ArrowUpRightIcon className="h-3.5 w-3.5 text-subtle" />
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           ) : null}
           {member.github ? (
-            <a href={member.github} target="_blank" rel="noreferrer noopener" className={pill}>
+            <a href={member.github} target="_blank" rel="noreferrer noopener" className={buttonClass("default")}>
               <GitHubIcon className="h-4 w-4" />
               GitHub
-              <ArrowUpRightIcon className="h-3.5 w-3.5 text-subtle" />
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           ) : null}
         </div>
 
         {latest ? (
-          <a
-            href="#events"
-            className="group mt-6 inline-flex max-w-full items-center gap-2.5 text-sm text-muted transition-colors hover:text-foreground"
-          >
-            <span className="shrink-0 rounded-full bg-sun px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.15em] text-[#111111]">
-              Latest
-            </span>
-            <span className="min-w-0 truncate">
-              <span className="font-medium text-foreground">{latest.name}</span>
-              {", "}
-              {formatEventDate(latest)}
-            </span>
-            <span aria-hidden className="shrink-0 transition-transform motion-safe:group-hover:translate-y-0.5">
-              &darr;
+          <a href="#events" className="mt-8 inline-block max-w-full rotate-[-1.5deg]" style={{ filter: "drop-shadow(0 10px 10px rgb(40 30 10 / 0.25))" }}>
+            <span className="desk-curl block bg-sticky px-4 pt-3 pb-6 text-ink">
+              <span className="block font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">{site.engineersPage.latest}:</span>
+              <span className="mt-1 block font-typed text-sm">
+                {latest.name}, {formatEventDate(latest)} <span aria-hidden>&darr;</span>
+              </span>
             </span>
           </a>
         ) : null}
       </div>
 
-      <div className="relative mx-auto w-fit lg:mx-0">
-        <div
-          aria-hidden
-          className="absolute -inset-3 rotate-6 rounded-blob bg-blue/15 sm:-inset-4"
-        />
-        {member.avatar ? (
-          <Image
-            src={member.avatar}
-            alt={member.avatarAlt ?? member.name}
-            width={288}
-            height={288}
-            priority
-            className="relative h-56 w-56 rounded-blob object-cover shadow-soft sm:h-64 sm:w-64"
-          />
-        ) : (
-          <span
-            aria-hidden
-            className="relative flex h-56 w-56 items-center justify-center rounded-blob bg-accent font-display text-6xl font-bold text-white shadow-soft sm:h-64 sm:w-64"
-          >
-            {initials(member.name)}
-          </span>
-        )}
+      <div className="relative mx-auto w-fit rotate-2 lg:mx-0">
+        <span aria-hidden className="desk-tape -top-3 left-1/2 z-[1] -translate-x-1/2 -rotate-6" />
+        <div className="desk-object bg-paper-white p-3 pb-12">
+          {member.avatar ? (
+            <Image
+              src={member.avatar}
+              alt={member.avatarAlt ?? member.name}
+              width={288}
+              height={288}
+              priority
+              className="h-56 w-56 object-cover sm:h-64 sm:w-64"
+            />
+          ) : (
+            <span aria-hidden className="flex h-56 w-56 items-center justify-center bg-mist font-aside text-6xl text-ink sm:h-64 sm:w-64">
+              {initials(member.name)}
+            </span>
+          )}
+        </div>
         {member.focus ? (
-          <span
-            className="absolute -bottom-4 -left-6 -rotate-6 rounded-full bg-sun px-4 py-1.5 font-hand text-2xl leading-none text-[#111111] shadow-soft"
-          >
+          <span className="desk-object absolute -bottom-4 -left-8 -rotate-6 rounded-full bg-marker px-4 py-1.5 font-hand text-2xl leading-none text-ink">
             {member.focus.toLowerCase()}
           </span>
         ) : null}
@@ -356,7 +332,7 @@ export default async function TeamMemberPage({
   }
 
   return (
-    <>
+    <DeskPage>
       <JsonLd data={personJsonLd(member)} />
       <Header />
 
@@ -364,9 +340,9 @@ export default async function TeamMemberPage({
         <nav className="pt-10 pb-10 text-sm" aria-label="Breadcrumb">
           <Link
             href="/engineers"
-            className="inline-flex items-center gap-1.5 font-mono text-subtle transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center gap-2 font-typed text-muted transition-colors hover:text-ink"
           >
-            <span aria-hidden="true">&larr;</span> Engineers
+            <span aria-hidden="true">&larr;</span> engineers
           </Link>
         </nav>
 
@@ -375,12 +351,12 @@ export default async function TeamMemberPage({
         {facts.length >= 2 ? (
           <Reveal>
             <dl
-              className={`mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-panel border border-border bg-border shadow-soft ${factCols[facts.length] ?? "sm:grid-cols-4"}`}
+              className={`desk-object mt-16 grid grid-cols-2 gap-px bg-ink/20 ${factCols[facts.length] ?? "sm:grid-cols-4"}`}
             >
               {facts.map((fact) => (
-                <div key={fact.label} className="flex flex-col-reverse bg-card px-6 py-5">
-                  <dt className="mt-1 text-sm text-muted">{fact.label}</dt>
-                  <dd className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                <div key={fact.label} className="flex flex-col-reverse bg-paper-white px-6 py-5 text-ink">
+                  <dt className="mt-1 font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">{fact.label}</dt>
+                  <dd className="font-aside text-4xl font-light tracking-[-0.02em] sm:text-5xl">
                     {fact.value}
                   </dd>
                 </div>
@@ -410,28 +386,16 @@ export default async function TeamMemberPage({
             ))}
 
             <Reveal>
-              <section className="relative overflow-hidden rounded-blob border border-band-border bg-band p-8 text-white shadow-soft sm:p-10">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/60">
-                  {site.wordmark}
-                </p>
-                <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              <section className="bg-coral-mark px-6 py-10 text-ink sm:px-10">
+                <h2 className="desk-torn -rotate-1 bg-paper-white px-6 py-5 font-aside text-[clamp(1.5rem,3vw,2.25rem)] font-light italic leading-tight">
                   Need a hand with something?
                 </h2>
-                <p className="mt-3 max-w-2xl text-base leading-7 text-white/75">
-                  {site.services.lead}
-                </p>
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <Link
-                    href="/#contact"
-                    className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                  >
+                <p className="mt-6 max-w-2xl text-base leading-7">{site.services.lead}</p>
+                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                  <Link href="/#contact" className="inline-flex min-h-11 items-center font-label text-sm font-bold uppercase tracking-[0.2em] underline underline-offset-4">
                     Write to us
-                    <ArrowUpRightIcon className="h-3.5 w-3.5" />
                   </Link>
-                  <Link
-                    href="/#projects"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-                  >
+                  <Link href="/#projects" className="inline-flex min-h-11 items-center font-label text-sm font-bold uppercase tracking-[0.2em] underline underline-offset-4">
                     See what we have built
                   </Link>
                 </div>
@@ -441,9 +405,9 @@ export default async function TeamMemberPage({
             <div className="border-t border-border pt-8">
               <Link
                 href="/engineers"
-                className="inline-flex items-center gap-1.5 font-mono text-sm text-subtle transition-colors hover:text-foreground"
+                className="inline-flex min-h-11 items-center gap-2 font-typed text-sm text-muted transition-colors hover:text-ink"
               >
-                <span aria-hidden="true">&larr;</span> The other engineers
+                <span aria-hidden="true">&larr;</span> the other engineers
               </Link>
             </div>
           </div>
@@ -451,6 +415,6 @@ export default async function TeamMemberPage({
       </main>
 
       <Footer />
-    </>
+    </DeskPage>
   );
 }

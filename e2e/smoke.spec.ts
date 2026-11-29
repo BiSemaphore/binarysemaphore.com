@@ -36,9 +36,9 @@ test("the contact email is reachable on the contact page", async ({ page }) => {
   ).toHaveAttribute("href", /@binarysemaphore\.com$/);
 });
 
-test("an engineer row opens the profile", async ({ page }) => {
+test("an engineer card opens the profile", async ({ page }) => {
   await page.goto("/engineers");
-  await page.getByRole("link", { name: /Shahid Raza.*open profile/ }).click();
+  await page.getByRole("link", { name: "Shahid Raza", exact: true }).click();
   await expect(page).toHaveURL(/\/engineers\/shahid$/);
 });
 

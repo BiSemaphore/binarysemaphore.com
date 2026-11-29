@@ -293,6 +293,17 @@ export type SiteConfig = {
     tools: { word: string; aside: string };
     closing: { strip: string };
   };
+  /** The engineers list (/engineers) and a profile (/engineers/<slug>). */
+  engineersPage: {
+    label: string;
+    statement: string;
+    aside: string;
+    lead: string;
+    builds: string;
+    latest: string;
+    profile: string;
+    email: string;
+  };
   /** The products list (/projects) and a product page (/projects/<slug>). */
   productsPage: {
     label: string;
