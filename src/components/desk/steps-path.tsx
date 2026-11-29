@@ -32,9 +32,16 @@ export function StepsPath({ steps }: { steps: { title: string; body: string }[] 
   d += ` C ${lx + col * 0.45} ${ly}, ${lx + col * 0.45} ${ly ? 8 : LOW}, ${tx} ${ly ? 20 : LOW - 12}`;
 
   return (
-    <div className="relative mt-14">
+    <div className="desk-path-scope relative mt-14">
       <svg aria-hidden viewBox="0 0 1000 160" preserveAspectRatio="none" className="absolute inset-x-0 top-0 hidden h-40 w-full md:block">
-        <path d={d} fill="none" stroke="var(--coral-mark)" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        {/* A solid stroke in a mask reveals the dashed path as it draws
+            (desk-path-draw). One steps path per page, so the id is fixed. */}
+        <defs>
+          <mask id="desk-steps-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="160">
+            <path d={d} fill="none" stroke="white" strokeWidth="14" pathLength={1} className="desk-path-draw" />
+          </mask>
+        </defs>
+        <path d={d} mask="url(#desk-steps-mask)" fill="none" stroke="var(--coral-mark)" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       </svg>
       <ol className={`relative grid gap-10 border-l-[3px] border-dotted border-coral-mark pl-7 md:gap-0 md:border-0 md:pl-0 ${COLS[n] ?? "md:grid-cols-4"}`}>
         {steps.map((step, i) => (

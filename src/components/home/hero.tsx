@@ -39,7 +39,7 @@ export function Hero() {
           {pills.map((p, i) => {
             const spot = PILL_SPOTS[i % PILL_SPOTS.length];
             return (
-              <Pill key={p} aria-hidden tone={spot.tone} outline={spot.outline} style={spot.style} className="absolute text-sm max-sm:hidden md:text-base">
+              <Pill key={p} aria-hidden tone={spot.tone} outline={spot.outline} style={{ ...spot.style, "--i": i } as React.CSSProperties} className="desk-pill-in absolute text-sm max-sm:hidden md:text-base">
                 {p}
               </Pill>
             );

@@ -93,6 +93,15 @@ export function Footer({ linkBase = "" }: { linkBase?: string } = {}) {
           </ul>
         </div>
       </div>
+
+      {/* The oversized wordmark, edge to edge: the footer's signature. It
+          rises into place as the footer scrolls in (footer-mark in
+          globals.css), and sits still for reduced motion. */}
+      <div aria-hidden className="overflow-hidden px-2 pt-2 pb-3 sm:pb-5">
+        <div className="footer-mark whitespace-nowrap text-center font-display text-[12.5vw] font-semibold leading-[0.9] tracking-[-0.04em] text-foreground/[0.09]">
+          {site.wordmark}
+        </div>
+      </div>
     </footer>
   );
 }

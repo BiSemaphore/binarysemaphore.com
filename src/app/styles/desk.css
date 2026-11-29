@@ -141,3 +141,99 @@
     animation: none;
   }
 }
+
+/* ---- Motion: objects being set down ----------------------------------- */
+/* Principles: lines draw themselves, the highlighter sweeps left to right,
+   objects settle onto the desk. Scroll-driven where the browser supports it
+   (no JavaScript); everywhere else, and for reduced motion, things are simply
+   in place. Only translate, rotate, opacity and background-size move. */
+@media (prefers-reduced-motion: no-preference) {
+  /* The hero pills drop onto the headline one after another. */
+  .desk-pill-in {
+    animation: desk-pill-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    animation-delay: calc(0.5s + var(--i, 0) * 0.15s);
+  }
+
+  @supports (animation-timeline: view()) {
+    /* A card lands on the pile from below, turning into its tilt. */
+    .desk-settle {
+      animation: desk-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 35%;
+    }
+    /* A folder slides up out of the stack. */
+    .desk-slide {
+      animation: desk-slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    /* A note drops onto the desk. */
+    .desk-drop {
+      animation: desk-drop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    /* The highlighter sweeps in behind its phrase. */
+    .desk-hl {
+      background-repeat: no-repeat;
+      animation: desk-sweep linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 45%;
+    }
+    /* The dashed path draws itself through the steps. Its mask stroke is
+       timed to the section (view-timeline-name on the steps wrapper). */
+    .desk-path-scope {
+      view-timeline-name: --desk-path;
+    }
+    .desk-path-draw {
+      stroke-dasharray: 1;
+      animation: desk-path linear both;
+      animation-timeline: --desk-path;
+      animation-range: entry 30% cover 55%;
+    }
+  }
+}
+
+@keyframes desk-pill-in {
+  from {
+    opacity: 0;
+    translate: 0 -40px;
+    scale: 1.15;
+  }
+}
+@keyframes desk-settle {
+  from {
+    opacity: 0;
+    translate: 0 90px;
+    transform: rotate(var(--settle, 7deg));
+  }
+}
+@keyframes desk-slide {
+  from {
+    opacity: 0;
+    translate: 0 50px;
+  }
+}
+@keyframes desk-drop {
+  from {
+    opacity: 0;
+    translate: 0 -36px;
+    transform: rotate(-5deg);
+  }
+}
+@keyframes desk-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+@keyframes desk-path {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

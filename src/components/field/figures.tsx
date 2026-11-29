@@ -71,14 +71,23 @@ const INK_BOX: Record<InkPose, string> = {
 };
 
 /** A tiny cream line figure. Height is set by the caller through className. */
-export function InkFigure({ pose, className = "" }: { pose: InkPose; className?: string }) {
+export function InkFigure({
+  pose,
+  className = "",
+  color = "var(--cream)",
+}: {
+  pose: InkPose;
+  className?: string;
+  /** Stroke colour: cream on the field, ink on the desk. */
+  color?: string;
+}) {
   return (
     <svg
       aria-hidden
       viewBox={INK_BOX[pose]}
       className={`overflow-visible ${className}`}
       fill="none"
-      stroke="var(--cream)"
+      stroke={color}
       strokeWidth={3}
       strokeLinecap="round"
       strokeLinejoin="round"

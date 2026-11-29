@@ -17,7 +17,7 @@ export function FolderTabs({ items, more }: { items: FolderTab[]; more: string }
       {items.map((item, i) => (
         <li
           key={item.href}
-          className={`group relative -mt-4 px-6 pt-6 pb-10 text-ink first:mt-0 sm:px-8 ${TONE_BG[TONES[i % TONES.length]]} shadow-[0_-10px_20px_-14px_rgb(40_30_10/0.45)]`}
+          className={`desk-slide group relative -mt-4 px-6 pt-6 pb-10 text-ink first:mt-0 sm:px-8 ${TONE_BG[TONES[i % TONES.length]]} shadow-[0_-10px_20px_-14px_rgb(40_30_10/0.45)]`}
         >
           <span
             aria-hidden

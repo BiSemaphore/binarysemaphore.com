@@ -6,6 +6,7 @@ import { StepsPath } from "@/components/desk/steps-path";
 import { Note } from "@/components/desk/note";
 import { Pill } from "@/components/desk/pill";
 import { tiltFor, type Tone } from "@/components/desk/tones";
+import { InkFigure } from "@/components/field/figures";
 
 const wrap = "scroll-mt-20 px-4 py-16 sm:px-8 sm:py-20";
 
@@ -44,7 +45,10 @@ export function FaqNotes() {
   return (
     <section id="faq" aria-labelledby="faq-title" className={wrap}>
       <div className="mx-auto max-w-6xl">
-        <DeskHeading id="faq-title" label={t.label} statement={t.statement} aside={t.aside} />
+        <div className="flex items-end justify-between gap-6">
+          <DeskHeading id="faq-title" label={t.label} statement={t.statement} aside={t.aside} />
+          <InkFigure pose="think" color="var(--ink)" className="hidden h-24 shrink-0 md:block" />
+        </div>
         <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
           {site.faq.items.map((item, i) => (
             <li key={item.q}>
@@ -96,6 +100,7 @@ export function ToolsWord() {
             );
           })}
         </ul>
+        <InkFigure pose="point" color="var(--ink)" className="absolute right-[-4%] bottom-16 hidden h-24 -scale-x-100 lg:block" />
         <p className="mt-8 font-hand text-2xl text-muted md:mt-20">
           {t.aside} {site.techStack.concepts.slice(0, 4).join(", ")}.
         </p>

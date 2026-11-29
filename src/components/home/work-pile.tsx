@@ -32,8 +32,8 @@ export function WorkPile() {
             return (
               <li
                 key={project.name}
-                style={{ "--tilt": tiltFor(i, 1) } as React.CSSProperties}
-                className={`relative md:rotate-[var(--tilt)] ${i === 1 ? "md:z-[2] md:-mt-6" : "md:mt-4"} ${i === 0 ? "md:mr-[-1rem]" : ""} ${i === 2 ? "md:ml-[-0.5rem]" : ""}`}
+                style={{ "--tilt": tiltFor(i, 1), "--settle": ["9deg", "-7deg", "11deg"][i % 3] } as React.CSSProperties}
+                className={`desk-settle relative transition-[rotate] duration-300 md:rotate-[var(--tilt)] md:hover:rotate-0 ${i === 1 ? "md:z-[2] md:-mt-6" : "md:mt-4"} ${i === 0 ? "md:mr-[-1rem]" : ""} ${i === 2 ? "md:ml-[-0.5rem]" : ""}`}
               >
                 <article
                   className={`group relative flex min-h-[22rem] flex-col p-7 text-ink md:min-h-[25rem] ${TONE_BG[TONES[i % TONES.length]]} ${stamp ? "desk-stamp" : "desk-object"} transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none`}
