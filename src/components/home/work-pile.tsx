@@ -46,7 +46,7 @@ export function WorkPile() {
                     No. {String(i + 1).padStart(2, "0")}
                     {project.kind ? ` · ${project.kind}` : ""}
                   </p>
-                  <h3 className="mt-2 font-punch text-[2.5rem] font-black lowercase leading-none tracking-[-0.04em]">
+                  <h3 className="mt-2 font-aside text-[2.5rem] font-light lowercase leading-none tracking-[-0.02em]">
                     <Link href={href} {...ext} className="after:absolute after:inset-0 focus-visible:outline-none">
                       {project.name}
                       {internal ? null : <span className="sr-only"> (opens in a new tab)</span>}

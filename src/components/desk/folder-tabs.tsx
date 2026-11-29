@@ -28,7 +28,7 @@ export function FolderTabs({ items, more }: { items: FolderTab[]; more: string }
             {String(i + 1).padStart(2, "0")}
           </span>
           <div className="flex items-baseline justify-between gap-6">
-            <h3 className="font-punch text-[clamp(1.5rem,2.6vw,1.875rem)] font-black tracking-[-0.03em]">
+            <h3 className="font-aside text-[clamp(1.625rem,2.8vw,2.125rem)] font-light tracking-[-0.01em]">
               <Link href={item.href} className="after:absolute after:inset-0 focus-visible:outline-none">
                 {item.title}
               </Link>

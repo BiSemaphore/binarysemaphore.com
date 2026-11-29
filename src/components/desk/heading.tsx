@@ -1,7 +1,8 @@
 /**
- * A heading in two voices (principle 3): a small label that names the
- * section, a heavy lowercase statement, and a light italic aside. One aside
- * per screen may carry the highlighter (principle 4).
+ * A section heading in the quiet register (principle 3): a small label that
+ * names the section, then a light serif line whose second half turns italic.
+ * The heavy statement face is kept for the one punch line on a page. One
+ * aside per screen may carry the highlighter (principle 4).
  */
 export function DeskHeading({
   label,
@@ -27,13 +28,13 @@ export function DeskHeading({
       ) : null}
       <H
         id={id}
-        className="mt-2 font-punch text-[clamp(2.25rem,5.4vw,4rem)] font-black leading-[1.02] tracking-[-0.04em] text-balance text-foreground"
+        className="mt-2 font-aside text-[clamp(2.25rem,5.4vw,4rem)] font-light leading-[1.04] tracking-[-0.03em] text-balance text-foreground"
       >
         {statement}
         {aside ? (
           <>
             {" "}
-            <em className="font-aside font-light italic tracking-[-0.02em]">
+            <em className="italic">
               <span className={highlight ? "desk-hl text-ink" : ""}>{aside}</span>
             </em>
           </>

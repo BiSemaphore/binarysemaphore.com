@@ -81,7 +81,7 @@ export function ToolsWord() {
   return (
     <section id="stack" aria-labelledby="tools-title" className={`${wrap} text-center`}>
       <div className="relative mx-auto max-w-4xl md:min-h-[17rem]">
-        <h2 id="tools-title" className="font-punch text-[clamp(5rem,15vw,11.25rem)] font-black leading-[0.9] tracking-[-0.06em] md:pt-10">
+        <h2 id="tools-title" className="font-aside text-[clamp(5rem,15vw,11.25rem)] font-light italic leading-[0.9] tracking-[-0.04em] md:pt-10">
           {t.word}
         </h2>
         <ul className="mt-6 flex flex-wrap justify-center gap-2 md:mt-0">
