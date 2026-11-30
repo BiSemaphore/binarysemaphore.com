@@ -12,8 +12,9 @@ export function isCurrent(href: string, pathname: string | null) {
 
 /**
  * A link's text. A featured item carries a hand-drawn coral underline that is
- * always there (not only when it is the current page) and a small tag, so the
- * newest thing on the site is the first thing the eye finds in the bar.
+ * always there (not only when it is the current page), so the newest thing on
+ * the site is the first thing the eye finds in the bar. No badge: the brand
+ * keeps badges off the page (docs/brand.md, restraint).
  */
 export function NavLabel({ item }: { item: NavLinkItem }) {
   const text = item.short ? (
@@ -26,14 +27,13 @@ export function NavLabel({ item }: { item: NavLinkItem }) {
   );
   if (!item.featured) return text;
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <span className="relative text-foreground">
+    <span className="inline-flex items-center">
+      <span className="relative">
         {text}
         <svg aria-hidden viewBox="0 0 100 10" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-1.5 left-[-4%] h-2 w-[108%]">
           <path d="M2 6 C 20 2, 40 9, 60 5 S 90 3, 98 6" fill="none" stroke="var(--coral-mark)" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
       </span>
-      {item.badge ? <span className="rounded-full bg-marker px-1.5 py-px font-hand text-[0.8125rem] leading-tight text-ink">{item.badge}</span> : null}
     </span>
   );
 }
@@ -58,7 +58,7 @@ export function HeaderNav({ items, linkBase = "" }: { items: NavLinkItem[]; link
             <li key={item.href}>
               {item.external ? (
                 <a href={item.href} target="_blank" rel="noreferrer noopener" className={cls}>
-                  {item.label}
+                  <NavLabel item={item} />
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : (

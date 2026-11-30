@@ -131,7 +131,7 @@ export const site: SiteConfig = {
   nav: [
     // The study guide leads: it is the newest thing here and the one most
     // people come for.
-    { href: "/ai-stack", label: "AI stack engineering", short: "AI stack", featured: true, badge: "new" },
+    { href: "/ai-stack", label: "AI stack engineering", short: "AI stack", featured: true },
     { href: "/projects", label: "Products" },
     { href: "/threads", label: "Threads" },
     { href: "/engineers", label: "Engineers" },
@@ -386,6 +386,8 @@ export const site: SiteConfig = {
       line: "A free guide in seventeen chapters, with diagrams you can click through. Read it in order, at your own pace.",
       cta: "start reading",
       href: "/ai-stack",
+      /** The small drawing of the stack on the card, top to bottom. */
+      layers: ["your app", "agents", "the model", "your data"],
     },
   },
 
@@ -508,7 +510,7 @@ export const site: SiteConfig = {
       links: [
         { label: "Threads", href: "/threads" },
         { label: "What we work on", href: "/services" },
-        { label: "The AI engineering stack", href: "/ai-stack" },
+        { label: "AI, from the ground up", href: "/ai-stack" },
       ],
     },
     {

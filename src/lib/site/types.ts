@@ -166,8 +166,6 @@ export type NavLinkItem = {
   external?: boolean;
   /** Drawn with a hand underline so it stands out among the others. */
   featured?: boolean;
-  /** A small tag after the label, such as "new". */
-  badge?: string;
   /** A shorter label for when the header is tight. */
   short?: string;
 };
@@ -414,7 +412,7 @@ export type SiteConfig = {
     primary: CTA;
     secondary: CTA;
     /** The card under the hero that points at the guide. */
-    feature: { note: string; label: string; title: string; aside: string; line: string; cta: string; href: string };
+    feature: { note: string; label: string; title: string; aside: string; line: string; cta: string; href: string; layers: string[] };
   };
   /** Tech "built with" strip under the hero. */
   builtWith: string[];

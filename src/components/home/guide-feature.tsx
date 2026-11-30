@@ -18,7 +18,7 @@ export function GuideFeature() {
           <path d="M38 26 L 46 32 L 50 22" fill="none" stroke="var(--coral-mark)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </p>
-      <Link href={f.href} className="group relative mt-2 block -rotate-1 transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
+      <Link href={f.href} className="group relative mt-2 block -rotate-1 transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink motion-reduce:transition-none motion-reduce:hover:-rotate-1 motion-reduce:hover:translate-y-0">
         <span aria-hidden className="desk-tape -top-3 left-1/2 z-[1] -translate-x-1/2 rotate-2" />
         <span className="desk-object flex items-center gap-6 bg-mist px-6 py-6 text-ink sm:px-8">
           <span className="min-w-0 flex-1">
@@ -27,12 +27,16 @@ export function GuideFeature() {
               {f.title} <em className="italic">{f.aside}</em>
             </span>
             <span className="mt-3 block font-typed text-sm leading-relaxed">{f.line}</span>
-            <span className="mt-4 inline-flex min-h-11 items-center bg-marker px-4 font-label text-sm font-bold uppercase tracking-[0.14em] transition-transform group-hover:translate-x-1">
-              {f.cta} &rarr;
+            {/* A secondary link, not a second yellow button: the hero keeps one
+                primary call to action. */}
+            <span className="mt-4 inline-flex min-h-11 items-center gap-2 font-label text-sm font-bold uppercase tracking-[0.14em] underline decoration-2 underline-offset-4">
+              {f.cta}
+              <span aria-hidden className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">
+                &rarr;
+              </span>
             </span>
           </span>
-          {/* The stack it teaches, drawn: layers of paper, the model in the
-              middle, a coral line running through them all. */}
+          {/* The stack it teaches, drawn as layers of paper. */}
           <svg aria-hidden viewBox="0 0 120 140" className="hidden h-36 w-32 shrink-0 sm:block">
             <g fill="var(--paper-white)" stroke="var(--ink)" strokeWidth="2" strokeLinejoin="round">
               <path d="M14 104 L 106 100 L 108 124 L 12 128 Z" />
@@ -41,12 +45,12 @@ export function GuideFeature() {
               <path d="M24 18 L 96 17 L 97 38 L 23 40 Z" fill="var(--lavender)" />
             </g>
             <g fontFamily="var(--font-hand)" fontSize="14" fill="var(--ink)" textAnchor="middle">
-              <text x="60" y="33">your app</text>
-              <text x="60" y="61">agents</text>
-              <text x="60" y="89">the model</text>
-              <text x="60" y="118">your data</text>
+              {f.layers.map((l, i) => (
+                <text key={l} x="60" y={33 + i * 28.5}>
+                  {l}
+                </text>
+              ))}
             </g>
-            <path d="M112 12 C 118 50, 104 90, 114 132" fill="none" stroke="var(--coral-mark)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="5 5" />
           </svg>
         </span>
       </Link>
