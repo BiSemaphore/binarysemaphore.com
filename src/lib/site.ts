@@ -1,3 +1,4 @@
+import { aiStack } from "@/lib/ai-stack";
 /**
  * Single source of truth for site copy, links, the team and the projects.
  *
@@ -131,7 +132,7 @@ export const site: SiteConfig = {
   nav: [
     // The study guide leads: it is the newest thing here and the one most
     // people come for.
-    { href: "/ai-stack", label: "AI stack engineering", short: "AI stack", featured: true },
+    { href: "/ai-stack", label: aiStack.copy.guide.label, short: "AI stack", featured: true },
     { href: "/projects", label: "Products" },
     { href: "/threads", label: "Threads" },
     { href: "/engineers", label: "Engineers" },
@@ -380,9 +381,9 @@ export const site: SiteConfig = {
     /** The card under the hero that points at the AI stack guide. */
     feature: {
       note: "new on the bench",
-      label: "AI stack engineering",
-      title: "AI,",
-      aside: "from the ground up.",
+      label: aiStack.copy.guide.label,
+      title: aiStack.copy.guide.title,
+      aside: aiStack.copy.guide.aside,
       line: "A free guide in seventeen chapters, with diagrams you can click through. Read it in order, at your own pace.",
       cta: "start reading",
       href: "/ai-stack",
@@ -510,7 +511,7 @@ export const site: SiteConfig = {
       links: [
         { label: "Threads", href: "/threads" },
         { label: "What we work on", href: "/services" },
-        { label: "AI, from the ground up", href: "/ai-stack" },
+        { label: aiStack.copy.guide.crumbHome, href: "/ai-stack" },
       ],
     },
     {

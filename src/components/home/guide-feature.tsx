@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 export function GuideFeature() {
   const f = site.hero.feature;
   return (
-    <div className="mx-auto mt-14 max-w-2xl px-2 text-left sm:mt-16">
+    <div className="mx-auto max-w-2xl px-2 text-left">
       <p aria-hidden className="ml-6 -rotate-2 font-hand text-2xl leading-none">
         {f.note}
         <svg viewBox="0 0 60 40" className="ml-1 inline-block h-7 w-10 align-top">

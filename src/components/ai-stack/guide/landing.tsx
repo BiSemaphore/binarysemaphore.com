@@ -290,10 +290,13 @@ const DECK_TONES = ["bg-paper-white", "bg-sticky", "bg-mist", "bg-sage", "bg-lav
 export function QuestionsPanel() {
   const qs = aiStack.questions;
   const [n, setN] = useState(0);
-  const [leaving, setLeaving] = useState<{ key: number; at: number } | null>(null);
+  // Cards still in flight; each removes itself when its flight ends, so a
+  // quick second draw does not cut the first one short.
+  const [flying, setFlying] = useState<{ key: number; at: number }[]>([]);
   const at = (k: number) => k % qs.length;
   const draw = () => {
-    setLeaving({ key: n, at: at(n) });
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm) setFlying((f) => [...f, { key: n, at: at(n) }]);
     setN(n + 1);
   };
   const card = "desk-object absolute inset-0 flex items-center justify-center p-6 text-center text-ink";
@@ -308,26 +311,29 @@ export function QuestionsPanel() {
         >
           {c.askNext}
         </button>
-        <p className="mt-2 font-typed text-xs" aria-live="polite">
+        <p aria-hidden className="mt-2 font-typed text-xs">
           {at(n) + 1} / {qs.length}
         </p>
+        {/* One region that stays on the page, so a screen reader announces
+            each new question (a region created already full is not read). */}
+        <p aria-live="polite" className="sr-only">
+          {`${at(n) + 1} of ${qs.length}: ${qs[at(n)]}`}
+        </p>
       </div>
-      <div className="relative mx-auto h-56 w-[calc(100%-1.5rem)] max-w-md">
+      <div className="relative mx-auto h-56 w-[calc(100%-1.5rem)] max-w-md" aria-hidden>
         {/* The two cards underneath, already showing their colour. */}
-        <div aria-hidden className={`${card} translate-x-4 translate-y-4 rotate-[4deg] ${DECK_TONES[at(n + 2) % DECK_TONES.length]}`} />
-        <div aria-hidden className={`${card} translate-x-2 translate-y-2 rotate-2 ${DECK_TONES[at(n + 1) % DECK_TONES.length]}`} />
+        <div className={`${card} translate-x-4 translate-y-4 rotate-[4deg] ${DECK_TONES[at(n + 2) % DECK_TONES.length]}`} />
+        <div className={`${card} translate-x-2 translate-y-2 rotate-2 ${DECK_TONES[at(n + 1) % DECK_TONES.length]}`} />
         {/* The card on top; a new key each draw replays its rise. */}
         <div key={n} className={`${card} deck-rise ${DECK_TONES[at(n) % DECK_TONES.length]}`}>
-          <p aria-live="polite" className="font-aside text-[1.625rem] font-light italic leading-snug">
-            {qs[at(n)]}
-          </p>
+          <p className="font-aside text-[1.625rem] font-light italic leading-snug">{qs[at(n)]}</p>
         </div>
-        {/* The card just drawn, flying off the pile, then gone. */}
-        {leaving ? (
-          <div key={`out-${leaving.key}`} aria-hidden onAnimationEnd={() => setLeaving(null)} className={`${card} deck-fly ${DECK_TONES[leaving.at % DECK_TONES.length]}`}>
-            <p className="font-aside text-[1.625rem] font-light italic leading-snug">{qs[leaving.at]}</p>
+        {/* Cards just drawn, flying off the pile, then gone. */}
+        {flying.map((f) => (
+          <div key={`out-${f.key}`} onAnimationEnd={() => setFlying((all) => all.filter((x) => x.key !== f.key))} className={`${card} deck-fly ${DECK_TONES[f.at % DECK_TONES.length]}`}>
+            <p className="font-aside text-[1.625rem] font-light italic leading-snug">{qs[f.at]}</p>
           </div>
-        ) : null}
+        ))}
       </div>
     </div>
   );
