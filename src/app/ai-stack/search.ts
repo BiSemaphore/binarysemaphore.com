@@ -19,11 +19,20 @@ function plain(mdx: string) {
     .trim();
 }
 
-/** A word as a whole word (plurals allowed), even next to symbols like c++. */
+/**
+ * A query word as it appears in prose, even next to symbols like c++. Short
+ * words must match whole (plurals allowed), so "ai" does not count inside
+ * "said"; longer words also match their forms, so "embed" finds "embedding"
+ * and "train" finds "training", close to what Postgres's stemming matched.
+ */
 function wordRe(w: string, flags = "g") {
   const e = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?<![\\w])${e}(?:s|es)?(?![\\w])`, flags);
+  return new RegExp(w.length >= 4 ? `(?<![\\w])${e}\\w*` : `(?<![\\w])${e}(?:s|es)?(?![\\w])`, flags);
 }
+
+/** Words the english search configuration ignores; scoring them would rank
+ *  the longest chapter first. */
+const STOP = new Set(["a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does", "for", "from", "how", "i", "in", "is", "it", "my", "of", "on", "or", "the", "this", "to", "was", "what", "when", "where", "which", "who", "why", "with", "you", "your"]);
 
 /** The sentence around the first word of the query found in the text. */
 function snippet(text: string, words: string[]) {
@@ -71,7 +80,7 @@ export async function searchBook(query: string): Promise<Hit[]> {
     .toLowerCase()
     .replace(/["-]/g, " ")
     .split(/\s+/)
-    .filter((w) => w.length >= 2 && w !== "or");
+    .filter((w) => w.length >= 2 && !STOP.has(w));
 
   // Only chapters the guide serves: a row with any other slug would link to a
   // page that does not exist.

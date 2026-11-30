@@ -21,11 +21,16 @@ export function Term({ t, children }: { t: string; children: React.ReactNode }) 
     const close = (e: Event) => {
       if (e instanceof KeyboardEvent ? e.key === "Escape" : !ref.current?.contains(e.target as Node)) setOpen(false);
     };
+    // A resize or a rotation would leave the note where the old screen had
+    // room for it, so it closes instead.
+    const onResize = () => setOpen(false);
     document.addEventListener("pointerdown", close);
     document.addEventListener("keydown", close);
+    window.addEventListener("resize", onResize);
     return () => {
       document.removeEventListener("pointerdown", close);
       document.removeEventListener("keydown", close);
+      window.removeEventListener("resize", onResize);
     };
   }, [open]);
   if (!def) return <>{children}</>;
@@ -36,15 +41,17 @@ export function Term({ t, children }: { t: string; children: React.ReactNode }) 
         aria-expanded={open}
         aria-controls={id}
         onClick={(e) => {
-          // The first line box: a term that wraps has a bounding box starting
-          // at the second line's left edge, but the note hangs off the first.
+          if (open) return setOpen(false);
+          // Measured when it opens. The first line box: a term that wraps has
+          // a bounding box starting at the second line's left edge, but the
+          // note hangs off the first.
           const r = e.currentTarget.getClientRects()[0] ?? e.currentTarget.getBoundingClientRect();
           const gutter = 16;
           const width = Math.min(256, window.innerWidth - gutter * 2);
           // Start at the word, then pull back left just enough to fit.
           const left = Math.max(gutter - r.left, Math.min(0, window.innerWidth - gutter - r.left - width));
           setPlace({ left, width });
-          setOpen(!open);
+          setOpen(true);
         }}
         className="cursor-help border-b-2 border-dotted border-ink/60 text-inherit hover:bg-marker/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >

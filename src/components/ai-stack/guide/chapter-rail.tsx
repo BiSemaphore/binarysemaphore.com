@@ -7,8 +7,8 @@ const g = aiStack.copy.guide;
 export const PLACE_KEY = "ai-stack:place";
 const readKey = (slug: string) => `ai-stack:read:${slug}`;
 
-/** How long a reader has to stay in a section before leaving it counts as
- *  having read it. Long enough that a jump or a fling past does not count. */
+/** How long a section has to be on screen, in total, before it counts as
+ *  read. Long enough that a jump or a fling past does not count. */
 const DWELL_MS = 4000;
 
 export type Place = { chapter: string; n: number; title: string; section?: string; sectionTitle?: string };
@@ -67,10 +67,10 @@ export function ReadingBar() {
  * It also remembers the section, so the landing page can offer to continue
  * there.
  *
- * A section counts as read only when the reader stayed in it for a few
- * seconds and then moved on to the very next one. Following a link to a later
- * section, or a "continue reading" link that lands mid-chapter, passes the
- * earlier sections without reading them, so it ticks nothing.
+ * A section counts as read once a real part of it has been on screen for a
+ * few seconds in total. Following a link to a later section, or a "continue
+ * reading" link that lands mid-chapter, passes the earlier sections without
+ * reading them, so it ticks nothing.
  *
  * It reads the sections from the rendered article (the h2s rehype-slug gave
  * ids), so it needs nothing from the server and works for any chapter.
@@ -84,20 +84,12 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
     const article = document.querySelector<HTMLElement>("article.thread");
     if (!article) return;
     const hs = Array.from(article.querySelectorAll<HTMLElement>("h2[id]"));
-    // A chapter with no sections has nothing to tick or list.
-    if (!hs.length) return;
     // Not a layout effect: this list is beside the text, never above it.
     const first = requestAnimationFrame(() => {
       setHeads(hs.map((h) => ({ id: h.id, text: h.textContent ?? "" })));
       setRead(load(readKey(slug)));
     });
 
-    let raf = 0;
-    let cur = -1;
-    let since = Date.now();
-    // The last section has no next one to scroll into, and a reader who stops
-    // at the end sends no more scroll events, so a timer checks it instead.
-    let lastTimer: ReturnType<typeof setTimeout> | undefined;
     const markRead = (id: string) =>
       setRead((prev) => {
         if (prev.includes(id)) return prev;
@@ -106,6 +98,11 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
         return next;
       });
 
+    // Which section the reader is in: the last heading above the line, or
+    // the last section once the end of the article is on screen (short last
+    // sections never reach the line). Also where "continue reading" points,
+    // saved even for a chapter with no sections at all.
+    let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
@@ -113,41 +110,42 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
         hs.forEach((h, i) => {
           if (h.getBoundingClientRect().top < line()) now = i;
         });
-        // Short last sections never reach the line, so being at the end of
-        // the article means being in the last one.
-        const atEnd = article.getBoundingClientRect().bottom < window.innerHeight;
-        if (atEnd) now = hs.length - 1;
-        const dwelled = Date.now() - since >= DWELL_MS;
-        if (now !== cur) {
-          // Moving on after reading this one: to the next section, or straight
-          // to the end when the sections after it are too short to cross the
-          // line. A jump backwards or over sections unread ticks nothing.
-          if (cur >= 0 && dwelled && (now === cur + 1 || (atEnd && now > cur))) markRead(hs[cur].id);
-          cur = now;
-          since = Date.now();
-          setCurrent(now);
-          clearTimeout(lastTimer);
-          if (now === hs.length - 1) {
-            const last = now;
-            lastTimer = setTimeout(() => {
-              // Still there, with the end of the article on screen: read.
-              if (cur === last && article.getBoundingClientRect().bottom < window.innerHeight) markRead(hs[last].id);
-            }, DWELL_MS);
-          }
-        } else if (now === hs.length - 1 && dwelled && article.getBoundingClientRect().bottom < window.innerHeight) {
-          // Reaching the end after staying in the last section is reading it.
-          markRead(hs[now].id);
-        }
+        if (hs.length && article.getBoundingClientRect().bottom < window.innerHeight) now = hs.length - 1;
+        setCurrent(now);
         const place: Place = { chapter: slug, n, title, section: now >= 0 ? hs[now].id : undefined, sectionTitle: now >= 0 ? (hs[now].textContent ?? undefined) : undefined };
         save(PLACE_KEY, place);
       });
     };
+
+    // Whether each section has been read: it builds up time while a real part
+    // of it is on screen, and counts once that reaches DWELL_MS. A jump or a
+    // fling past adds almost nothing; scrolling back does not reset what was
+    // built up; short sections seen together all build up together.
+    const seen = new Map<number, number>();
+    const TICK = 500;
+    const tick = () => {
+      if (document.visibilityState !== "visible") return;
+      const top = 64; // under the sticky header
+      const view = window.innerHeight - top;
+      const end = article.getBoundingClientRect().bottom;
+      hs.forEach((h, i) => {
+        const a = h.getBoundingClientRect().top;
+        const b = hs[i + 1] ? hs[i + 1].getBoundingClientRect().top : end;
+        const visible = Math.min(b, window.innerHeight) - Math.max(a, top);
+        if (visible <= 0 || visible < Math.min((b - a) * 0.6, view * 0.4)) return;
+        const t = (seen.get(i) ?? 0) + TICK;
+        seen.set(i, t);
+        if (t >= DWELL_MS) markRead(h.id);
+      });
+    };
+    const timer = hs.length ? setInterval(tick, TICK) : undefined;
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(first);
       cancelAnimationFrame(raf);
-      clearTimeout(lastTimer);
+      clearInterval(timer);
       window.removeEventListener("scroll", onScroll);
     };
   }, [slug, n, title]);
