@@ -531,6 +531,13 @@ body {
   }
 }
 
+/* Code shows what you type: JetBrains Mono would draw SQL's <=> or a JS => as
+   a single arrow glyph. */
+.thread pre,
+.thread pre code {
+  font-variant-ligatures: none;
+}
+
 /* Display maths in a chapter (KaTeX) scrolls inside its own line rather than
    widening the page. */
 .thread .katex-display {

@@ -19,13 +19,19 @@ function plain(mdx: string) {
     .trim();
 }
 
+/** A word as a whole word (plurals allowed), even next to symbols like c++. */
+function wordRe(w: string, flags = "g") {
+  const e = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?<![\\w])${e}(?:s|es)?(?![\\w])`, flags);
+}
+
 /** The sentence around the first word of the query found in the text. */
 function snippet(text: string, words: string[]) {
   const lower = text.toLowerCase();
   let at = -1;
   let term = words[0] ?? "";
   for (const w of words) {
-    const i = lower.indexOf(w);
+    const i = lower.search(wordRe(w, ""));
     if (i >= 0 && (at < 0 || i < at)) {
       at = i;
       term = w;
@@ -75,8 +81,7 @@ export async function searchBook(query: string): Promise<Hit[]> {
   // ts_rank: a word in the title counts most, then the summary, then how
   // often it appears in the prose a reader sees. Whole words (plurals
   // allowed), so "ai" does not count inside "said" but "model" finds "models".
-  const escape = (w: string) => w.replace(/[.*+?^\${}()|[\]\\]/g, "\\$&");
-  const count = (text: string, w: string) => (text.match(new RegExp(`\\b${escape(w)}(?:s|es)?\\b`, "g")) ?? []).length;
+  const count = (text: string, w: string) => (text.match(wordRe(w)) ?? []).length;
   const rows = data
     .filter((row) => known.has(row.slug))
     .map((row) => {

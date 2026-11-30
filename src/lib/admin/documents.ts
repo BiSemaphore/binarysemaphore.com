@@ -72,7 +72,7 @@ export async function getDocument(id: string): Promise<DocumentRow | null> {
 export function documentPlace(doc: Pick<DocumentRow, "collection" | "scope" | "slug">): {
   path: string;
   live: string;
-  list: "threads" | "topics" | "chapters";
+  list: "threads" | "topics" | "chapters" | "";
 } {
   if (doc.collection === "thread") {
     const path = `/threads/${doc.slug}`;
@@ -81,6 +81,11 @@ export function documentPlace(doc: Pick<DocumentRow, "collection" | "scope" | "s
   if (doc.collection === "chapter") {
     const path = `/${doc.scope}?chapter=${doc.slug}`;
     return { path, live: `https://binarysemaphore.com${path}`, list: "chapters" };
+  }
+  if (doc.collection === "notebook_section") {
+    // Synced from the learnings repo, read-only here, listed on no admin page.
+    const path = `/notebooks/${doc.scope}/${doc.slug}`;
+    return { path, live: `https://learn.binarysemaphore.com${path}`, list: "" };
   }
   const path = `/topics/${doc.scope}/${doc.slug}`;
   return { path, live: `https://learn.binarysemaphore.com${path}`, list: "topics" };

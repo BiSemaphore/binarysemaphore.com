@@ -84,6 +84,8 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
     const article = document.querySelector<HTMLElement>("article.thread");
     if (!article) return;
     const hs = Array.from(article.querySelectorAll<HTMLElement>("h2[id]"));
+    // A chapter with no sections has nothing to tick or list.
+    if (!hs.length) return;
     // Not a layout effect: this list is beside the text, never above it.
     const first = requestAnimationFrame(() => {
       setHeads(hs.map((h) => ({ id: h.id, text: h.textContent ?? "" })));
@@ -111,13 +113,16 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
         hs.forEach((h, i) => {
           if (h.getBoundingClientRect().top < line()) now = i;
         });
-        // A short last section never reaches the line, so being at the end
-        // of the article means being in it.
-        if (article.getBoundingClientRect().bottom < window.innerHeight) now = hs.length - 1;
+        // Short last sections never reach the line, so being at the end of
+        // the article means being in the last one.
+        const atEnd = article.getBoundingClientRect().bottom < window.innerHeight;
+        if (atEnd) now = hs.length - 1;
         const dwelled = Date.now() - since >= DWELL_MS;
         if (now !== cur) {
-          // Moving on to the next section after reading this one.
-          if (cur >= 0 && now === cur + 1 && dwelled) markRead(hs[cur].id);
+          // Moving on after reading this one: to the next section, or straight
+          // to the end when the sections after it are too short to cross the
+          // line. A jump backwards or over sections unread ticks nothing.
+          if (cur >= 0 && dwelled && (now === cur + 1 || (atEnd && now > cur))) markRead(hs[cur].id);
           cur = now;
           since = Date.now();
           setCurrent(now);

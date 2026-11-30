@@ -36,7 +36,9 @@ export function Term({ t, children }: { t: string; children: React.ReactNode }) 
         aria-expanded={open}
         aria-controls={id}
         onClick={(e) => {
-          const r = e.currentTarget.getBoundingClientRect();
+          // The first line box: a term that wraps has a bounding box starting
+          // at the second line's left edge, but the note hangs off the first.
+          const r = e.currentTarget.getClientRects()[0] ?? e.currentTarget.getBoundingClientRect();
           const gutter = 16;
           const width = Math.min(256, window.innerWidth - gutter * 2);
           // Start at the word, then pull back left just enough to fit.
