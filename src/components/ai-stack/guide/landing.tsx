@@ -279,29 +279,61 @@ export function StackPanel() {
   );
 }
 
-/** The eight questions to ask of any technology, as a deck to draw from. */
+const DECK_TONES = ["bg-paper-white", "bg-sticky", "bg-mist", "bg-sage", "bg-lavender", "bg-pear", "bg-paper-white", "bg-sticky"];
+
+/**
+ * The eight questions to ask of any technology, as a deck you draw from.
+ * Drawing is a real motion: the top card flies off the pile with a tilt and
+ * the next one rises into its place, so the button visibly does something.
+ * With reduced motion the cards simply swap.
+ */
 export function QuestionsPanel() {
-  const [i, setI] = useState(0);
   const qs = aiStack.questions;
+  const [n, setN] = useState(0);
+  // Cards still in flight; each removes itself when its flight ends, so a
+  // quick second draw does not cut the first one short.
+  const [flying, setFlying] = useState<{ key: number; at: number }[]>([]);
+  const at = (k: number) => k % qs.length;
+  const draw = () => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm) setFlying((f) => [...f, { key: n, at: at(n) }]);
+    setN(n + 1);
+  };
+  const card = "desk-object absolute inset-0 flex items-center justify-center p-6 text-center text-ink";
   return (
-    <div className="grid items-center gap-8 md:grid-cols-2">
+    <div className="grid items-center gap-8 overflow-x-clip py-2 md:grid-cols-2">
       <div>
         <p className="font-typed text-sm leading-relaxed">{g.questionsIntro}</p>
-        <button type="button" onClick={() => setI((i + 1) % qs.length)} className="mt-5 inline-flex min-h-11 items-center bg-marker px-5 font-label text-sm font-bold uppercase tracking-[0.14em] text-ink">
+        <button
+          type="button"
+          onClick={draw}
+          className="mt-5 inline-flex min-h-11 items-center bg-marker px-5 font-label text-sm font-bold uppercase tracking-[0.14em] text-ink transition-transform active:translate-y-0.5 active:scale-95 motion-reduce:transition-none"
+        >
           {c.askNext}
         </button>
-        <p className="mt-2 font-typed text-xs">
-          {i + 1} / {qs.length}
+        <p aria-hidden className="mt-2 font-typed text-xs">
+          {at(n) + 1} / {qs.length}
+        </p>
+        {/* One region that stays on the page, so a screen reader announces
+            each new question (a region created already full is not read). */}
+        <p aria-live="polite" className="sr-only">
+          {`${at(n) + 1} of ${qs.length}: ${qs[at(n)]}`}
         </p>
       </div>
-      <div className="relative mx-auto h-52 w-[calc(100%-1.5rem)] max-w-md">
-        <div aria-hidden className="desk-object absolute inset-0 translate-x-4 translate-y-4 rotate-[4deg] bg-mist" />
-        <div aria-hidden className="desk-object absolute inset-0 translate-x-2 translate-y-2 rotate-2 bg-sticky" />
-        <div className="desk-object absolute inset-0 flex items-center justify-center bg-paper-white p-6 text-center text-ink">
-          <p aria-live="polite" className="font-aside text-[1.625rem] font-light italic leading-snug">
-            {qs[i]}
-          </p>
+      <div className="relative mx-auto h-56 w-[calc(100%-1.5rem)] max-w-md" aria-hidden>
+        {/* The two cards underneath, already showing their colour. */}
+        <div className={`${card} translate-x-4 translate-y-4 rotate-[4deg] ${DECK_TONES[at(n + 2) % DECK_TONES.length]}`} />
+        <div className={`${card} translate-x-2 translate-y-2 rotate-2 ${DECK_TONES[at(n + 1) % DECK_TONES.length]}`} />
+        {/* The card on top; a new key each draw replays its rise. */}
+        <div key={n} className={`${card} deck-rise ${DECK_TONES[at(n) % DECK_TONES.length]}`}>
+          <p className="font-aside text-[1.625rem] font-light italic leading-snug">{qs[at(n)]}</p>
         </div>
+        {/* Cards just drawn, flying off the pile, then gone. */}
+        {flying.map((f) => (
+          <div key={`out-${f.key}`} onAnimationEnd={() => setFlying((all) => all.filter((x) => x.key !== f.key))} className={`${card} deck-fly ${DECK_TONES[f.at % DECK_TONES.length]}`}>
+            <p className="font-aside text-[1.625rem] font-light italic leading-snug">{qs[f.at]}</p>
+          </div>
+        ))}
       </div>
     </div>
   );

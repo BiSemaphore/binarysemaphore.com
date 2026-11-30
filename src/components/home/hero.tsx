@@ -68,6 +68,7 @@ export function Hero() {
           {secondary.label}
         </Link>
       </div>
+
     </section>
   );
 }

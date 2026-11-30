@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { MenuIcon, CloseIcon } from "@/components/icons";
 import { NavLink } from "@/components/nav-link";
-import { isCurrent } from "@/components/header-nav";
+import { isCurrent, NavLabel } from "@/components/header-nav";
 import { buttonClass } from "@/components/field/button";
 import type { NavLinkItem } from "@/lib/site";
 
@@ -74,7 +74,7 @@ export function MobileMenu({
                         aria-current={current ? "page" : undefined}
                         className={`${row} ${current ? "border-l-2 border-l-thread pl-3 text-foreground" : "text-foreground"}`}
                       >
-                        {item.label}
+                        <NavLabel item={{ ...item, short: undefined }} />
                       </NavLink>
                     )}
                   </li>

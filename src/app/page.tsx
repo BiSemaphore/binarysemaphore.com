@@ -1,7 +1,9 @@
 import { Header } from "@/components/header";
+import { site } from "@/lib/site";
 import { Footer } from "@/components/footer";
 import { DeskPage } from "@/components/desk/desk-page";
 import { Hero } from "@/components/home/hero";
+import { GuideFeature } from "@/components/home/guide-feature";
 import { WorkPile } from "@/components/home/work-pile";
 import { AreasTabs, ClosingStrip, FaqNotes, StepsSection, ToolsWord } from "@/components/home/sections";
 
@@ -15,6 +17,11 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
+        {/* Its own section under the hero, so the hero keeps one call to
+            action and the guide still sits on the first scroll. */}
+        <section aria-label={site.hero.feature.label} className="px-4 pb-10">
+          <GuideFeature />
+        </section>
         <WorkPile />
         <AreasTabs />
         <StepsSection />

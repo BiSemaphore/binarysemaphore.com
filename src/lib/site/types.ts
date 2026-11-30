@@ -160,7 +160,15 @@ export type FeatureItem = { label: string; body: string };
 export type Testimonial = { quote: string; name: string; role: string };
 
 /** A link in the global header. `external` opens a product on its own subdomain. */
-export type NavLinkItem = { href: string; label: string; external?: boolean };
+export type NavLinkItem = {
+  href: string;
+  label: string;
+  external?: boolean;
+  /** Drawn with a hand underline so it stands out among the others. */
+  featured?: boolean;
+  /** A shorter label for when the header is tight. */
+  short?: string;
+};
 
 export type FooterColumn = {
   title: string;
@@ -403,6 +411,8 @@ export type SiteConfig = {
     subhead: string;
     primary: CTA;
     secondary: CTA;
+    /** The card under the hero that points at the guide. */
+    feature: { note: string; label: string; title: string; aside: string; line: string; cta: string; href: string; layers: string[] };
   };
   /** Tech "built with" strip under the hero. */
   builtWith: string[];
