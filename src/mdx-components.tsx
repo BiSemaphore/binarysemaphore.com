@@ -10,6 +10,8 @@ import {
   Bold,
 } from "@/components/annotate";
 import { CronDiagram } from "@/components/cron-diagram";
+import { Diagram } from "@/components/ai-stack/diagrams";
+import { Term } from "@/components/ai-stack/term";
 import { Pre } from "@/components/code-block";
 import { notebookComponents } from "@/components/learn/mdx";
 
@@ -115,6 +117,10 @@ const components: MDXComponents = {
   Bold,
   // Cron expression breakdown.
   CronDiagram,
+  // The AI stack chapters: a drawn diagram by name, and a word with its
+  // plain meaning one tap away.
+  Diagram,
+  Term,
   // Code blocks, with a copy-to-clipboard button.
   pre: Pre,
 };

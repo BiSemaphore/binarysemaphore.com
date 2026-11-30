@@ -82,7 +82,7 @@ export function Checklist() {
                 <li key={it.text} className="flex items-start justify-between gap-3">
                   <Tick label={it.text} on={ticked.has(it.text)} onChange={() => toggle(it.text)} />
                   <a
-                    href={`/ai-stack?chapter=${aiStack.chapters[it.chapters[0] - 1].slug}#book`}
+                    href={`/ai-stack?chapter=${aiStack.chapters[it.chapters[0] - 1].slug}`}
                     className="mt-1.5 inline-flex min-h-11 shrink-0 items-start font-typed text-xs text-muted underline-offset-4 hover:underline"
                   >
                     ch {it.chapters.join(", ")}

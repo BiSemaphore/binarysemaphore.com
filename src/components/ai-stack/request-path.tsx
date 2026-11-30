@@ -14,7 +14,7 @@ const c = aiStack.copy;
  * buttons or the arrow keys, and the card says what happens there and which
  * chapter teaches it. It is the stack drawn in time instead of in layers.
  */
-export function RequestPath() {
+export function RequestPath({ bare = false }: { bare?: boolean }) {
   const stages = aiStack.request;
   const [i, setI] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -34,15 +34,7 @@ export function RequestPath() {
   const s = stages[i];
   const layer = aiStack.layers.find((l) => l.id === s.layer)!;
 
-  return (
-    <section aria-labelledby="request-title" className="px-4 py-16 sm:px-8 sm:py-20">
-      <div className="mx-auto max-w-6xl">
-        <p className="font-label text-[0.8125rem] font-bold uppercase tracking-[0.14em]">{c.requestLabel}</p>
-        <h2 id="request-title" className="mt-2 font-aside text-[clamp(2rem,4.8vw,3.5rem)] font-light leading-[1.05] tracking-[-0.03em] text-balance">
-          {c.requestTitle[0]} <em className="italic">{c.requestTitle[1]}</em>
-        </h2>
-        <p className="mt-4 font-hand text-2xl text-muted">{c.requestHint}</p>
-
+  const body = (
         <div className="mt-10 grid gap-8 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-12">
           <div className="relative">
             <span aria-hidden className="absolute top-5 bottom-5 left-[1.3125rem] border-l-[3px] border-dashed border-coral-mark" />
@@ -90,7 +82,7 @@ export function RequestPath() {
                   const ch = aiStack.chapters[n - 1];
                   return (
                     <li key={n}>
-                      <a href={`/ai-stack?chapter=${ch.slug}#book`} className="inline-flex min-h-11 items-center font-typed text-sm underline underline-offset-4">
+                      <a href={`/ai-stack?chapter=${ch.slug}`} className="inline-flex min-h-11 items-center font-typed text-sm underline underline-offset-4">
                         ch {n}. {ch.title}
                       </a>
                     </li>
@@ -108,6 +100,18 @@ export function RequestPath() {
             </div>
           </div>
         </div>
+  );
+  if (bare) return body;
+  return (
+    <section aria-labelledby="request-title" className="px-4 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <p className="font-label text-[0.8125rem] font-bold uppercase tracking-[0.14em]">{c.requestLabel}</p>
+        <h2 id="request-title" className="mt-2 font-aside text-[clamp(2rem,4.8vw,3.5rem)] font-light leading-[1.05] tracking-[-0.03em] text-balance">
+          {c.requestTitle[0]} <em className="italic">{c.requestTitle[1]}</em>
+        </h2>
+        <p className="mt-4 font-hand text-2xl text-muted">{c.requestHint}</p>
+
+        {body}
       </div>
     </section>
   );
