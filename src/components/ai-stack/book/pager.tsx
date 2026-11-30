@@ -65,9 +65,10 @@ function measureGeo(area: HTMLElement): Geo {
   const H = area.clientHeight;
   const spread = W >= 1024 && H >= 480;
   const outerX = spread ? 32 : 10;
-  const outerY = spread ? 20 : 10;
+  const short = H < 640;
+  const outerY = spread && !short ? 18 : 8;
   const padX = spread ? 52 : 22;
-  const padY = spread ? 44 : 26;
+  const padY = short ? 34 : spread ? 44 : 36;
   const paperH = H - outerY * 2;
   const maxPaper = 640;
   const paperW = spread ? Math.min(maxPaper, Math.floor((W - outerX * 2) / 2)) : W - outerX * 2;
@@ -165,7 +166,9 @@ export function Pager({
     let offset = 0;
     for (const seg of Array.from(strip.children) as HTMLElement[]) {
       if (seg.dataset.leaf !== undefined) {
-        const span = g.spread ? Number(seg.dataset.span || 1) : 1;
+        // A spread is two pages wide on every screen: on a phone its left
+        // half is one page and its right half the next.
+        const span = Number(seg.dataset.span || 1);
         const lead = g.spread && span === 2 && offset % 2 === 1 ? 1 : 0;
         seg.style.width = `${span * g.textW + (span - 1) * C + C}px`;
         seg.style.height = `${g.paperH}px`;
@@ -175,6 +178,20 @@ export function Pager({
         seg.style.padding = `${g.padY}px ${g.padX}px`;
         seg.dataset.page = String(offset + lead);
         offset += lead + span;
+        // Fit a designed page to this screen: measure its natural height and,
+        // if it is taller than the page, scale it down evenly (never below
+        // 70%, past which it scrolls inside itself instead).
+        const inner = seg.firstElementChild as HTMLElement | null;
+        if (inner) {
+          inner.style.zoom = "1";
+          inner.style.height = "auto";
+          // The page's own scroll height, not just the inner box's: tilted
+          // and lifted objects can reach past the box they sit in.
+          const natural = Math.max(inner.scrollHeight, seg.scrollHeight - g.padY * 2);
+          const z = natural > g.textH ? Math.max(0.7, g.textH / natural) : 1;
+          inner.style.zoom = String(z);
+          inner.style.height = `${g.textH / z}px`;
+        }
       } else {
         seg.style.height = `${g.textH}px`;
         seg.style.columnWidth = `${g.textW}px`;
@@ -212,8 +229,20 @@ export function Pager({
     measure();
     const ro = new ResizeObserver(() => measure());
     if (areaRef.current) ro.observe(areaRef.current);
-    document.fonts?.ready.then(() => measure());
-    return () => ro.disconnect();
+    // Fonts change the height of everything. Some faces load only when first
+    // used, after the page is ready, so re-measure whenever any finishes.
+    const onFonts = () => measure();
+    document.fonts?.ready.then(onFonts);
+    document.fonts?.addEventListener("loadingdone", onFonts);
+    // And once more after the page settles: the first pass can run before
+    // every face and stylesheet has laid out, which shows up as a designed
+    // page that fits on a second look but not on the first.
+    const late = [setTimeout(measure, 250), setTimeout(measure, 1200)];
+    return () => {
+      late.forEach(clearTimeout);
+      ro.disconnect();
+      document.fonts?.removeEventListener("loadingdone", onFonts);
+    };
   }, [measure, scale]);
 
   // Changing the text size re-paginates; keep the reader at the same point
@@ -303,24 +332,6 @@ export function Pager({
   return (
     <BookContext.Provider value={{ headings, goTo: (n) => setPage(clamp(n)) }}>
     <div className="flex h-full min-h-0 flex-col">
-      <div className={`${bar} h-12 border-b border-ink/10`}>
-        <button type="button" onClick={() => dialogRef.current?.showModal()} className={`${tool} gap-2 px-2`}>
-          <svg aria-hidden viewBox="0 0 20 20" className="size-4">
-            <path d="M3 5h14M3 10h14M3 15h9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-          {b.contents}
-        </button>
-        <p className="min-w-0 flex-1 truncate text-center font-typed text-xs text-muted">{label}</p>
-        <div className="flex items-center" role="group" aria-label={b.textSize}>
-          <button type="button" onClick={() => changeScale(scale - 1)} disabled={scale === 0} className={tool} aria-label={b.smaller}>
-            A<span aria-hidden className="text-[0.6rem]">-</span>
-          </button>
-          <button type="button" onClick={() => changeScale(scale + 1)} disabled={scale === SCALES.length - 1} className={`${tool} text-sm`} aria-label={b.larger}>
-            A<span aria-hidden>+</span>
-          </button>
-        </div>
-      </div>
-
       <div ref={areaRef} onPointerDown={onPointerDown} onPointerUp={onPointerUp} className="relative min-h-0 flex-1 touch-pan-y overflow-hidden">
         {geo
           ? Array.from({ length: perView }, (_, i) => (
@@ -330,6 +341,9 @@ export function Pager({
                 className="desk-object absolute bg-paper-white"
                 style={{ left: geo.left + i * geo.paperW, top: geo.top, width: geo.paperW, height: geo.paperH }}
               >
+                <span className={`absolute top-3 max-w-[70%] truncate font-typed text-[0.6875rem] text-muted ${i === 0 && geo.spread ? "left-5" : "right-5"}`}>
+                  {i === 0 && geo.spread ? aiStack.copy.statement.replace(/,$/, "") : label}
+                </span>
                 {page + i < total ? (
                   <span className={`absolute bottom-3 font-typed text-[0.6875rem] text-muted ${i === 0 && geo.spread ? "left-5" : "right-5"}`}>{page + i + 1}</span>
                 ) : null}
@@ -365,7 +379,8 @@ export function Pager({
                 goToElement(el);
               }
             }}
-            className="book-strip absolute flex items-start text-ink"
+            data-spread={geo?.spread ? "" : undefined}
+            className="book-strip group/book absolute flex items-start text-ink"
             style={
               {
                 left: geo?.padX ?? 0,
@@ -373,6 +388,7 @@ export function Pager({
                 columnGap: geo ? geo.padX * 2 : 0,
                 translate: `${-page * pitch}px 0`,
                 "--book-scale": SCALES[scale],
+                "--gutter": `${geo ? geo.padX * 2 : 0}px`,
               } as React.CSSProperties
             }
           >
@@ -382,6 +398,13 @@ export function Pager({
       </div>
 
       <div className={`${bar} h-14 border-t border-ink/10`}>
+        <button type="button" onClick={() => dialogRef.current?.showModal()} className={`${tool} gap-2 px-2`}>
+          <svg aria-hidden viewBox="0 0 20 20" className="size-4">
+            <path d="M3 5h14M3 10h14M3 15h9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+          <span className="hidden md:inline">{b.contents}</span>
+          <span className="sr-only md:hidden">{b.contents}</span>
+        </button>
         <button type="button" onClick={prev} disabled={page === 0 && !prevHref} className={`${tool} px-2`}>
           <span aria-hidden>&larr;</span>
           <span className="ml-2 hidden sm:inline">{b.prev}</span>
@@ -408,6 +431,14 @@ export function Pager({
           <span className="sr-only sm:hidden">{b.next}</span>
           <span aria-hidden>&rarr;</span>
         </button>
+        <div className="flex items-center" role="group" aria-label={b.textSize}>
+          <button type="button" onClick={() => changeScale(scale - 1)} disabled={scale === 0} className={tool} aria-label={b.smaller}>
+            A<span aria-hidden className="text-[0.6rem]">-</span>
+          </button>
+          <button type="button" onClick={() => changeScale(scale + 1)} disabled={scale === SCALES.length - 1} className={`${tool} text-sm`} aria-label={b.larger}>
+            A<span aria-hidden>+</span>
+          </button>
+        </div>
       </div>
 
       <dialog
@@ -464,7 +495,7 @@ export function Pager({
 export function Leaf({ span = 1, className = "", label, children }: { span?: 1 | 2; className?: string; label?: string; children: React.ReactNode }) {
   return (
     <section data-leaf="" data-span={span} aria-label={label} className={`book-leaf ${className}`}>
-      {children}
+      <div className="flex flex-col [&>*]:shrink-0">{children}</div>
     </section>
   );
 }

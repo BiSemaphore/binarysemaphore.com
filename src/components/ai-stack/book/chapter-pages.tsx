@@ -3,7 +3,7 @@ import { aiStack, type Chapter } from "@/lib/ai-stack";
 import type { ChapterBody } from "@/lib/chapters";
 import { MdxBody } from "@/lib/mdx/runtime";
 import { TONE_BG } from "@/components/desk/tones";
-import { LAYER_TONE } from "@/components/ai-stack/request-path";
+import { LAYER_TONE } from "@/components/ai-stack/layer-tone";
 import { Tex } from "@/components/ai-stack/tex";
 import { CheckYourself, DoneToggle } from "@/components/ai-stack/ticks";
 import { Flow, Leaf } from "@/components/ai-stack/book/pager";
