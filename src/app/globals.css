@@ -24,6 +24,7 @@
 @import "./styles/resume.css";
 @import "./styles/field.css";
 @import "./styles/desk.css";
+@import "./styles/book.css";
 
 /* ---- Design tokens --------------------------------------------------- */
 /* Adoxin-inspired: clean neutral-white canvas, near-black ink, a single deep

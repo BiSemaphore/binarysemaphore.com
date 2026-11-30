@@ -9,7 +9,9 @@ import { InkFigure } from "@/components/field/figures";
 import { Roadmap } from "@/components/ai-stack/roadmap";
 import { MathsTrack } from "@/components/ai-stack/maths-track";
 import { Checklist } from "@/components/ai-stack/ticks";
-import { ChapterReader } from "@/components/ai-stack/reader";
+import { Pager } from "@/components/ai-stack/book/pager";
+import { ChapterPages, chapterHref } from "@/components/ai-stack/book/chapter-pages";
+import { Contents } from "@/components/ai-stack/book/contents";
 import { aiStack, totalHours } from "@/lib/ai-stack";
 import { getChapter, getWrittenChapters } from "@/lib/chapters";
 // The chapters and the maths track typeset formulas with KaTeX on the server;
@@ -59,6 +61,20 @@ function Heading({ id, label, title }: { id: string; label: string; title: strin
   );
 }
 
+// The book fills the screen under the header and never scrolls the page:
+// turning pages is the only movement. There is no footer on this route for
+// that reason; its links live on the book's last page.
+function BookShell({ children }: { children: React.ReactNode }) {
+  return (
+    <DeskPage>
+      <div className="flex h-dvh flex-col overflow-hidden">
+        <Header />
+        <main className="min-h-0 flex-1">{children}</main>
+      </div>
+    </DeskPage>
+  );
+}
+
 // The AI engineering study track as one page (docs/design-principles.md):
 // the stack, the weeks and the chapters are interactive (components/ai-stack);
 // the projects, the day, and the traps to avoid are objects on the desk.
@@ -67,12 +83,21 @@ export default async function AiStackPage({ searchParams }: { searchParams: Sear
   if (chapter === null) notFound();
   if (chapter) {
     const [body, written] = await Promise.all([getChapter(chapter.slug), getWrittenChapters()]);
+    const prev = aiStack.chapters[chapter.n - 2];
+    const next = aiStack.chapters[chapter.n];
     return (
-      <DeskPage>
-        <Header />
-        <ChapterReader chapter={chapter} body={body} written={written} />
-        <Footer />
-      </DeskPage>
+      <BookShell>
+        <Pager
+          key={chapter.slug}
+          section={chapter.slug}
+          label={`${c.reader.chapter} ${chapter.n} · ${body?.title ?? chapter.title}`}
+          prevHref={prev ? `${chapterHref(prev)}&page=end` : "/ai-stack?page=end"}
+          nextHref={next ? chapterHref(next) : null}
+          contents={<Contents current={chapter.slug} written={written} />}
+        >
+          <ChapterPages chapter={chapter} body={body} />
+        </Pager>
+      </BookShell>
     );
   }
 
