@@ -1,11 +1,11 @@
 /**
- * The AI engineering stack: our 12-week study track, as data for the single
- * interactive page at /ai-stack. Condensed from the public notes in
- * github.com/shahid-io/copper-lantern (INDEX, MATHS and README); the full
- * notes stay there and the page links to them.
+ * The AI engineering stack: the structure of the guide at /ai-stack (parts,
+ * chapters, maths notes, the checklist, the glossary) as data. The chapters'
+ * prose lives in Postgres (src/lib/chapters.ts); this file is what surrounds
+ * it, and is configuration rather than content, which is why it lives in git.
  *
- * Configuration rather than content: it changes when the track changes, not
- * from the admin, which is why it lives in git next to the site copy.
+ * There are no weeks, hours or schedules here, on purpose: the guide is read
+ * in order at the reader's own pace (owner, 2026-11-30).
  */
 
 export type LayerId = "foundations" | "model" | "intelligence" | "agents" | "application" | "engineering";
@@ -19,9 +19,6 @@ export type Chapter = {
   book: 1 | 2 | 3;
   title: string;
   layer: LayerId;
-  weeks: number[];
-  hours: number;
-  depth: string;
   what: string;
   why: string;
   inside: string[];
@@ -29,10 +26,10 @@ export type Chapter = {
   maths: number[];
 };
 
-export type MathsWeek = {
+export type MathsNote = {
   n: number;
   title: string;
-  /** One formula that carries the week, in TeX, typeset on the server. */
+  /** The one formula the note is about, in TeX, typeset on the server. */
   formula: string;
   why: string;
   practice: string;
@@ -43,68 +40,22 @@ export type CheckGroup = { title: string; items: { text: string; chapters: numbe
 
 export type Stage = { name: string; layer: LayerId; what: string; chapters: number[] };
 
-export type Week = { n: number; focus: string; chapters: number[]; deliverable?: string };
-
 export const aiStack = {
   repo: "https://github.com/shahid-io/copper-lantern",
   copy: {
-    label: "a study track",
-    statement: "the AI engineering stack,",
-    aside: "in twelve weeks.",
-    lead: "AI engineering is not calling a model API. It is designing, building, deploying, securing, evaluating and maintaining software that has a model inside it. This is the track we are working through, laid out so you can follow it too.",
-    goal: "By the end: design and build an AI application on your own, explain its architecture, wire in models and data, add agents, measure its quality, secure it and put it in production.",
-    stackLabel: "the stack",
-    stackTitle: ["five layers,", "and the engineering around them."],
-    stackHint: "Pick a layer to see the chapters that build it.",
-    stackAll: "all layers",
-    weeksLabel: "the plan",
-    weeksTitle: ["twelve weeks,", "one at a time."],
-    weeksHint: "Pick a week, or use the arrow keys.",
-    chaptersLabel: "the chapters",
-    chaptersTitle: ["seventeen chapters,", "in three books."],
-    progressLabel: "your progress",
-    progressNote: "Saved in this browser only.",
-    projectsLabel: "the projects",
-    projectsTitle: ["three projects,", "one codebase that grows."],
-    dayLabel: "a day",
-    dayTitle: ["three hours forty-five,", "mostly coding."],
-    askLabel: "ask of every technology",
-    askTitle: ["eight questions,", "every time."],
-    askNext: "draw the next card",
-    avoidLabel: "avoid at first",
-    avoidTitle: ["six traps,", "struck out early."],
     edge: "Do not drop backend strengths to become an AI engineer; combine them. Node.js, TypeScript, SQL, Postgres, Redis, APIs and system design are the foundation. Python, models, retrieval, agents and production engineering go on top.",
-    repoCta: "read the full notes on GitHub",
-    inside: "inside",
-    build: "build",
-    maths: "maths",
-    week: "week",
-    hours: "h",
-    done: "done",
-    deliverable: "deliverable",
+    askNext: "draw the next card",
+    checkLabel: "what you can explain",
+    checkTitle: ["twenty-eight things", "you can explain."],
+    checkHint: "Tick one when you could explain it out loud, without notes. Saved in this browser only.",
+    checkCount: "can explain",
     reset: "clear progress",
-    read: "read the chapter",
-    reader: {
-      back: "the whole track",
-      contents: "contents",
-      book: "book",
-      chapter: "chapter",
-      weeks: "weeks",
-      soon: "being written",
-      why: "why it matters",
-      build: "build this",
-      maths: "the maths underneath",
-      mathsWeek: "maths week",
-      check: "check yourself",
-      checkHint: "Tick what you could explain to someone else, out loud, without notes.",
-      done: "I have worked through this chapter",
-      prev: "previous",
-      next: "next",
-      unwritten: "This chapter is being written. Until it is, here is what it covers, and the full topic list is in the notes.",
-      notes: "the topic list on GitHub",
-      updated: "last revised",
-      minutes: "min read",
-    },
+    done: "done",
+    requestLabel: "one request",
+    requestTitle: ["what happens", "between a question and an answer."],
+    requestHint: "Step through it, or pick any stage.",
+    requestPrev: "back a step",
+    requestNext: "next step",
     guide: {
       label: "a field guide",
       title: "the AI engineering stack,",
@@ -149,31 +100,12 @@ export const aiStack = {
       of: "of",
       endLabel: "you reached the end of the chapter",
       backToMap: "back to all chapters",
+      backHint: "see where this fits",
+      stackIntro: "An AI application is built in layers. Each chapter teaches one of them; the engineering on the right runs through all of them.",
+      questionsIntro: "Whatever you meet in these chapters, a new database, a model, a framework, ask it these. Draw a card.",
+      mathsIntro: "Work each one by hand with tiny numbers first, then in NumPy, then check it against a library. Each note says which chapters lean on it.",
       nextChapter: "next chapter",
       unwritten: "This chapter is being written. Here is what it will cover; until then, the full topic list is in our notes.",
-    },
-    book: {
-      label: "the book",
-      title: ["read it here,", "a page at a time."],
-      subtitle: "the book.",
-      contents: "contents",
-      inThis: "in this chapter",
-      textSize: "text size",
-      smaller: "smaller text",
-      larger: "larger text",
-      prev: "previous",
-      next: "next",
-      page: "page",
-      pages: "pages",
-      and: "and",
-      of: "of",
-      close: "close the contents",
-      cover: "the cover",
-      front: "cover and contents",
-      continue: "continue where you left off",
-      open: "open the book",
-      begin: "begin chapter one",
-      keys: "Turn pages with the arrows beside the book, the left and right arrow keys, or a swipe. Your page and your ticks are kept in this browser.",
     },
     search: {
       label: "search the book",
@@ -181,21 +113,16 @@ export const aiStack = {
       searching: "searching",
       none: "Nothing in the written chapters yet. Try another word.",
     },
-    requestLabel: "one request",
-    requestTitle: ["what happens", "between a question and an answer."],
-    requestHint: "Step through it, or pick any stage.",
-    requestPrev: "back a step",
-    requestNext: "next step",
-    mathsLabel: "the maths track",
-    mathsTitle: ["twelve formulas,", "one a week."],
-    mathsHint: "Forty-five minutes a day: by hand on paper first, then in NumPy, then checked against a library.",
-    mathsPractice: "practice",
-    mathsResource: "read",
-    mathsUsedIn: "used in",
-    checkLabel: "after twelve weeks",
-    checkTitle: ["twenty-eight things", "you can explain."],
-    checkHint: "Tick one when you could explain it out loud, without notes. Saved in this browser only.",
-    checkCount: "can explain",
+    reader: {
+      chapter: "chapter",
+      why: "why it matters",
+      build: "build this",
+      maths: "the maths underneath",
+      check: "check yourself",
+      checkHint: "Tick what you could explain to someone else, out loud, without notes.",
+      done: "I have finished this chapter",
+      notes: "the topic list on GitHub",
+    },
   },
   layers: [
     { id: "application", name: "Application layer", line: "UI, APIs, streaming, workflows, human in the loop" },
@@ -206,13 +133,13 @@ export const aiStack = {
     { id: "engineering", name: "Engineering around it", line: "guardrails, routing, caching, evals, observability, deployment" },
   ] satisfies Layer[],
   books: [
-    { n: 1, title: "Foundation and retrieval", month: "month 1", deliverable: "a document knowledge assistant with citations" },
-    { n: 2, title: "Advanced AI applications", month: "month 2", deliverable: "a tool-using agent with memory, retrieval and human approval" },
-    { n: 3, title: "Production AI engineering", month: "month 3", deliverable: "a deployed AI product with monitoring, evals and security" },
+    { n: 1, title: "Foundation and retrieval" },
+    { n: 2, title: "Advanced AI applications" },
+    { n: 3, title: "Production AI engineering" },
   ],
   chapters: [
     {
-      n: 1, slug: "python-and-ml", book: 1, title: "Python and ML fundamentals", layer: "foundations", weeks: [1], hours: 8, depth: "strong",
+      n: 1, slug: "python-and-ml", book: 1, title: "Python and ML fundamentals", layer: "foundations",
       what: "The language of the AI ecosystem and the maths behind models.",
       why: "Almost every AI library, example and model tool is Python first, and the basic maths makes every later chapter easier.",
       inside: ["async, type hints, Pydantic, virtual environments", "NumPy, Pandas, Jupyter", "supervised and unsupervised learning, neural networks"],
@@ -220,7 +147,7 @@ export const aiStack = {
       maths: [1],
     },
     {
-      n: 2, slug: "foundation-models", book: 1, title: "Foundation models", layer: "model", weeks: [1], hours: 8, depth: "strong",
+      n: 2, slug: "foundation-models", book: 1, title: "Foundation models", layer: "model",
       what: "What a language model is and how it produces text.",
       why: "You can explain why models hallucinate and why context windows matter, and choose a model as an engineering decision.",
       inside: ["transformers, attention, next-token prediction", "tokens, tokenization, embeddings", "base vs instruct, reasoning and multimodal models", "open-weight vs proprietary, and their limits"],
@@ -228,7 +155,7 @@ export const aiStack = {
       maths: [3, 5, 12],
     },
     {
-      n: 3, slug: "compute-and-inference", book: 1, title: "Compute and inference", layer: "model", weeks: [1], hours: 4, depth: "fundamentals",
+      n: 3, slug: "compute-and-inference", book: 1, title: "Compute and inference", layer: "model",
       what: "The hardware and the process that run a model.",
       why: "Compute decides the cost, speed and scale of every AI feature. You need to reason about it, not program GPUs.",
       inside: ["CPU vs GPU vs TPU, VRAM vs RAM", "prefill vs decode, tokens per second, time to first token", "batching, quantization, KV cache", "serving and distributed inference"],
@@ -236,7 +163,7 @@ export const aiStack = {
       maths: [12],
     },
     {
-      n: 4, slug: "prompts-and-model-apis", book: 1, title: "Prompt engineering and LLM APIs", layer: "intelligence", weeks: [2], hours: 20, depth: "strong",
+      n: 4, slug: "prompts-and-model-apis", book: 1, title: "Prompt engineering and LLM APIs", layer: "intelligence",
       what: "Controlling a model through instructions, context, examples and output schemas.",
       why: "Turns sometimes-good answers into reliable, machine-readable output a backend can trust.",
       inside: ["system, developer and user prompts", "few-shot, chain-of-thought, chaining", "templates, versioning, evaluation", "structured outputs and function calling"],
@@ -244,7 +171,7 @@ export const aiStack = {
       maths: [6],
     },
     {
-      n: 5, slug: "data-and-retrieval", book: 1, title: "Data engineering and retrieval", layer: "intelligence", weeks: [3, 4], hours: 40, depth: "very strong",
+      n: 5, slug: "data-and-retrieval", book: 1, title: "Data engineering and retrieval", layer: "intelligence",
       what: "Connecting a model to private, live knowledge it was never trained on.",
       why: "The heart of most real AI products, and the place where SQL and Postgres skills pay off most.",
       inside: ["parsing, cleaning, chunking, metadata", "embeddings and similarity measures", "vector, keyword and hybrid search, reranking", "permission-aware retrieval and tenant isolation"],
@@ -252,7 +179,7 @@ export const aiStack = {
       maths: [2, 3, 4],
     },
     {
-      n: 6, slug: "memory", book: 2, title: "Memory", layer: "intelligence", weeks: [5], hours: 20, depth: "strong",
+      n: 6, slug: "memory", book: 2, title: "Memory", layer: "intelligence",
       what: "Keeping what matters about a user and a conversation across sessions.",
       why: "Makes an assistant feel continuous, and draws the line between memory (about the user) and retrieval (about the world).",
       inside: ["short-term, long-term and working memory", "extraction, consolidation, expiry, deletion", "session state and persistence", "isolation between users, privacy and consent"],
@@ -260,7 +187,7 @@ export const aiStack = {
       maths: [5],
     },
     {
-      n: 7, slug: "agents-and-tools", book: 2, title: "Agents and tools", layer: "agents", weeks: [6], hours: 20, depth: "very strong",
+      n: 7, slug: "agents-and-tools", book: 2, title: "Agents and tools", layer: "agents",
       what: "Systems that plan, call tools, observe the result and loop until the goal is done.",
       why: "Moves AI from writing text to doing work against APIs, databases, browsers and code.",
       inside: ["planning, decomposition, termination", "tool schemas, selection, errors, permissions", "ReAct, plan-and-execute, supervisors", "graphs, checkpoints, retries, MCP"],
@@ -268,7 +195,7 @@ export const aiStack = {
       maths: [5],
     },
     {
-      n: 8, slug: "guardrails-and-security", book: 2, title: "Guardrails and AI security", layer: "engineering", weeks: [7], hours: 8, depth: "strong",
+      n: 8, slug: "guardrails-and-security", book: 2, title: "Guardrails and AI security", layer: "engineering",
       what: "Protecting an AI app from hostile input, leaks, unsafe output and runaway agents.",
       why: "The model cannot protect itself. This is what makes an AI feature safe to ship.",
       inside: ["direct and indirect prompt injection", "output validation, PII redaction, moderation", "least privilege and sandboxing for agents", "data poisoning and tenant isolation"],
@@ -276,7 +203,7 @@ export const aiStack = {
       maths: [9],
     },
     {
-      n: 9, slug: "routing-and-caching", book: 2, title: "Model routing and caching", layer: "engineering", weeks: [7], hours: 6, depth: "working knowledge",
+      n: 9, slug: "routing-and-caching", book: 2, title: "Model routing and caching", layer: "engineering",
       what: "Sending each request to the right model, and not paying twice for the same answer.",
       why: "Cuts cost and latency sharply, using the Redis and performance skills a backend engineer already has.",
       inside: ["rule, complexity and semantic routing", "fallback, cascading and failover", "exact, semantic and prompt caches", "streaming, batching, backoff"],
@@ -284,7 +211,7 @@ export const aiStack = {
       maths: [6, 10],
     },
     {
-      n: 10, slug: "multimodal", book: 2, title: "Multimodal AI", layer: "application", weeks: [7], hours: 6, depth: "working knowledge",
+      n: 10, slug: "multimodal", book: 2, title: "Multimodal AI", layer: "application",
       what: "Apps that read and produce images, audio and video, not only text.",
       why: "Many real products start from a photo, a scan, a call or a video.",
       inside: ["vision language models, OCR", "speech to text, text to speech, voice agents", "video understanding", "multimodal embeddings and retrieval"],
@@ -292,7 +219,7 @@ export const aiStack = {
       maths: [2],
     },
     {
-      n: 11, slug: "fine-tuning", book: 2, title: "Fine-tuning and model adaptation", layer: "intelligence", weeks: [8], hours: 20, depth: "fundamentals and one exercise",
+      n: 11, slug: "fine-tuning", book: 2, title: "Fine-tuning and model adaptation", layer: "intelligence",
       what: "Changing a model's weights to fit a task, a format or a domain.",
       why: "You learn when prompting and retrieval are not enough, and when fine-tuning is the wrong tool.",
       inside: ["supervised fine-tuning, dataset preparation", "loss, overfitting, forgetting", "LoRA, QLoRA, adapters", "preference tuning, distillation"],
@@ -300,7 +227,7 @@ export const aiStack = {
       maths: [7, 8, 11],
     },
     {
-      n: 12, slug: "evals-and-testing", book: 3, title: "Evals and testing", layer: "engineering", weeks: [9], hours: 20, depth: "strong",
+      n: 12, slug: "evals-and-testing", book: 3, title: "Evals and testing", layer: "engineering",
       what: "Measuring quality when the same input can give different outputs.",
       why: "The most overlooked skill: change a prompt, a model or the code, and prove nothing got worse.",
       inside: ["golden datasets and evaluation pipelines", "faithfulness and citation accuracy for retrieval", "task completion and tool choice for agents", "injection and leakage tests"],
@@ -308,7 +235,7 @@ export const aiStack = {
       maths: [9, 11],
     },
     {
-      n: 13, slug: "observability-and-tracing", book: 3, title: "Observability and tracing", layer: "engineering", weeks: [10], hours: 20, depth: "strong",
+      n: 13, slug: "observability-and-tracing", book: 3, title: "Observability and tracing", layer: "engineering",
       what: "Seeing inside an AI request in production: prompts, retrieval, model calls, tools, cost.",
       why: "Ordinary monitoring cannot tell you why an answer was wrong or expensive. This can.",
       inside: ["structured logs per model, tool and prompt version", "traces and spans across the pipeline", "latency, time to first token, cost per request", "alerts, budgets, incidents"],
@@ -316,7 +243,7 @@ export const aiStack = {
       maths: [10],
     },
     {
-      n: 14, slug: "deployment-and-llmops", book: 3, title: "Deployment and LLMOps", layer: "engineering", weeks: [11], hours: 12, depth: "strong",
+      n: 14, slug: "deployment-and-llmops", book: 3, title: "Deployment and LLMOps", layer: "engineering",
       what: "Taking an AI app from a laptop to thousands of users, and keeping it running.",
       why: "A demo is not a product. This is how the work becomes something people use.",
       inside: ["containers, proxies, gateways", "cloud, GPUs, serverless, Kubernetes basics", "CI/CD, environments, secrets", "versioning, canary releases, recovery"],
@@ -324,7 +251,7 @@ export const aiStack = {
       maths: [12],
     },
     {
-      n: 15, slug: "architecture-and-system-design", book: 3, title: "AI architecture and system design", layer: "engineering", weeks: [11], hours: 8, depth: "very strong",
+      n: 15, slug: "architecture-and-system-design", book: 3, title: "AI architecture and system design", layer: "engineering",
       what: "Designing AI systems that scale, recover from failure and stay affordable.",
       why: "Where backend experience becomes the edge: draw the system and defend every box.",
       inside: ["monoliths, services, events and queues", "scaling, circuit breakers, idempotency, backpressure", "multi-tenancy and consistency", "provider abstraction, capacity and cost"],
@@ -332,7 +259,7 @@ export const aiStack = {
       maths: [10],
     },
     {
-      n: 16, slug: "application-layer", book: 3, title: "Application layer", layer: "application", weeks: [12], hours: 16, depth: "very strong",
+      n: 16, slug: "application-layer", book: 3, title: "Application layer", layer: "application",
       what: "The product people actually touch, tying every layer together.",
       why: "AI engineering is still software engineering; the frontend, backend and database carry the whole stack.",
       inside: ["chat UI, streaming, uploads, approval screens", "auth, multi-tenancy, background jobs", "Postgres, pgvector, Redis, agent state", "human in the loop, usage limits, feedback"],
@@ -340,7 +267,7 @@ export const aiStack = {
       maths: [],
     },
     {
-      n: 17, slug: "governance-and-privacy", book: 3, title: "Governance, privacy and compliance", layer: "engineering", weeks: [12], hours: 4, depth: "awareness",
+      n: 17, slug: "governance-and-privacy", book: 3, title: "Governance, privacy and compliance", layer: "engineering",
       what: "Making AI systems responsible, transparent and lawful.",
       why: "Larger clients ask about this first; designing for it from day one beats retrofitting.",
       inside: ["bias, fairness, human oversight", "consent, retention, deletion, residency", "GDPR and India's DPDP Act", "audit trails, documentation, data lineage"],
@@ -348,20 +275,6 @@ export const aiStack = {
       maths: [],
     },
   ] satisfies Chapter[],
-  weeks: [
-    { n: 1, focus: "Python and ML basics, foundation models, compute and inference", chapters: [1, 2, 3] },
-    { n: 2, focus: "Prompt engineering, model APIs, structured outputs, function calling", chapters: [4] },
-    { n: 3, focus: "Embeddings, vector databases, chunking, retrieval", chapters: [5] },
-    { n: 4, focus: "The full retrieval pipeline, hybrid search, reranking, permissions", chapters: [5], deliverable: "Project 1, a document knowledge assistant with citations" },
-    { n: 5, focus: "Memory, sessions, user state", chapters: [6] },
-    { n: 6, focus: "Agents, tool calling, orchestration graphs, MCP", chapters: [7] },
-    { n: 7, focus: "Guardrails and security, routing and caching, multimodal", chapters: [8, 9, 10] },
-    { n: 8, focus: "Fine-tuning fundamentals, LoRA, evaluating a tuned model", chapters: [11], deliverable: "Project 2, a tool-using agent with memory, retrieval and human approval" },
-    { n: 9, focus: "Evals for retrieval, agents and regressions", chapters: [12] },
-    { n: 10, focus: "Observability, tracing, latency and cost", chapters: [13] },
-    { n: 11, focus: "Containers, cloud, CI/CD, architecture and system design", chapters: [14, 15] },
-    { n: 12, focus: "The final application, governance and privacy, documentation", chapters: [16, 17], deliverable: "Project 3, a deployed AI product with monitoring, evals and security" },
-  ] satisfies Week[],
   maths: [
     {
       n: 1, title: "Notation, functions, exponentials and logs",
@@ -447,7 +360,7 @@ export const aiStack = {
       practice: "Write a calculator that prints a model's parameters, weight memory and KV cache per thousand tokens.",
       resource: "3Blue1Brown, Neural networks, chapter 6",
     },
-  ] satisfies MathsWeek[],
+  ] satisfies MathsNote[],
   checklist: [
     {
       title: "AI fundamentals",
@@ -531,16 +444,9 @@ export const aiStack = {
     { name: "Traced and measured", layer: "engineering", what: "Every step above leaves a span with its latency, tokens and cost, and a sample of answers is scored by the evals.", chapters: [12, 13] },
   ] satisfies Stage[],
   projects: [
-    { n: 1, name: "Knowledge assistant", month: "month 1", what: "Upload documents, parse, chunk, embed into pgvector, answer with citations and per-document permissions." },
-    { n: 2, name: "Research and workflow agent", month: "month 2", what: "Project 1 plus an orchestration graph, tools, web search, MCP, memory and human approval." },
-    { n: 3, name: "Production AI product", month: "month 3", what: "Project 2 plus a web front end, an API, Redis, routing, guardrails, evals, tracing, containers and CI/CD." },
-  ],
-  day: [
-    { what: "Learn concepts", minutes: 60 },
-    { what: "Code and experiment", minutes: 90 },
-    { what: "Maths, by hand first, then in NumPy", minutes: 45 },
-    { what: "Notes and revision", minutes: 20 },
-    { what: "Architecture review and debugging", minutes: 10 },
+    { n: 1, name: "Knowledge assistant", what: "Upload documents, parse, chunk, embed into pgvector, answer with citations and per-document permissions." },
+    { n: 2, name: "Research and workflow agent", what: "Project 1 plus an orchestration graph, tools, web search, MCP, memory and human approval." },
+    { n: 3, name: "Production AI product", what: "Project 2 plus a web front end, an API, Redis, routing, guardrails, evals, tracing, containers and CI/CD." },
   ],
   questions: [
     "What problem does it solve?",
@@ -562,4 +468,3 @@ export const aiStack = {
   ],
 };
 
-export const totalHours = aiStack.chapters.reduce((sum, c) => sum + c.hours, 0);

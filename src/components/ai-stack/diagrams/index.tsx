@@ -4,6 +4,10 @@ import { RagPipeline } from "@/components/ai-stack/diagrams/rag-pipeline";
 import { EmbeddingSpace } from "@/components/ai-stack/diagrams/embedding-space";
 import { Chunking } from "@/components/ai-stack/diagrams/chunking";
 import { HybridSearch } from "@/components/ai-stack/diagrams/hybrid-search";
+import { GradientDescent } from "@/components/ai-stack/diagrams/gradient-descent";
+import { NextToken } from "@/components/ai-stack/diagrams/next-token";
+import { KvCache } from "@/components/ai-stack/diagrams/kv-cache";
+import { PromptAnatomy } from "@/components/ai-stack/diagrams/prompt-anatomy";
 
 /**
  * Diagrams by name, for chapter MDX: <Diagram name="embedding-space" />.
@@ -16,6 +20,10 @@ export const DIAGRAMS = {
   "embedding-space": EmbeddingSpace,
   chunking: Chunking,
   "hybrid-search": HybridSearch,
+  "gradient-descent": GradientDescent,
+  "next-token": NextToken,
+  "kv-cache": KvCache,
+  "prompt-anatomy": PromptAnatomy,
 } as const;
 
 export function Diagram({ name }: { name: string }) {

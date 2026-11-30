@@ -8,9 +8,9 @@ import { aiStack } from "@/lib/ai-stack";
 const s = aiStack.copy.search;
 
 /**
- * Search the written chapters, at the top of the contents drawer. A result
- * opens its chapter on the page where the words first appear, with every
- * match marked (see `find` in the pager).
+ * Search the written chapters, above the chapter list. Postgres does the
+ * matching (see src/app/ai-stack/search.ts); a result shows the sentence it
+ * matched in and opens its chapter.
  */
 export function BookSearch() {
   const [q, setQ] = useState("");
@@ -36,7 +36,7 @@ export function BookSearch() {
   }, [q]);
 
   return (
-    <div className="mb-8">
+    <div className="max-w-xl">
       <label htmlFor={id} className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.16em]">
         {s.label}
       </label>
@@ -57,7 +57,7 @@ export function BookSearch() {
               const ch = aiStack.chapters.find((c) => c.slug === h.slug);
               return (
                 <li key={h.slug}>
-                  <Link href={`/ai-stack?chapter=${h.slug}&find=${encodeURIComponent(h.term)}`} className="block bg-paper px-3 py-2 text-ink hover:bg-sticky">
+                  <Link href={`/ai-stack?chapter=${h.slug}`} className="block bg-paper px-3 py-2 text-ink hover:bg-sticky">
                     <span className="block font-label text-[0.625rem] font-bold uppercase tracking-[0.16em]">
                       {aiStack.copy.reader.chapter} {ch?.n}
                     </span>

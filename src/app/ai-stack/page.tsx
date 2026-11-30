@@ -8,6 +8,7 @@ import { Checklist } from "@/components/ai-stack/ticks";
 import { ChapterView } from "@/components/ai-stack/guide/chapter-view";
 import { ChapterMap, QuestionsPanel, Shelf, StackPanel, StartButtons, WhereYouAre } from "@/components/ai-stack/guide/landing";
 import { MathsPanel, TrapsPanel } from "@/components/ai-stack/guide/panels";
+import { BookSearch } from "@/components/ai-stack/guide/search";
 import { aiStack } from "@/lib/ai-stack";
 import { getChapter, getWrittenChapters } from "@/lib/chapters";
 // Chapters and the maths notes typeset formulas with KaTeX on the server;
@@ -117,6 +118,9 @@ export default async function AiStackPage({ searchParams }: { searchParams: Sear
         <section id="chapters" aria-labelledby="chapters-title" className="scroll-mt-20 px-4 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <Heading id="chapters-title" label={g.mapLabel} title={g.mapTitle} hint={g.mapHint} />
+            <div className="mt-8">
+              <BookSearch />
+            </div>
             <div className="mt-12">
               <ChapterMap written={written} />
             </div>

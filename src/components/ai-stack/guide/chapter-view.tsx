@@ -120,7 +120,7 @@ export function ChapterView({ chapter, body }: { chapter: Chapter; body: Chapter
                     {chapter.maths.map((m) => {
                       const x = aiStack.maths[m - 1];
                       return (
-                        <li key={m} className="desk-object bg-paper-white p-5 text-ink">
+                        <li key={m} className="desk-object min-w-0 bg-paper-white p-5 text-ink">
                           <Label className="text-[0.6875rem]">
                             {g.mathsNote} {m}
                           </Label>
@@ -160,7 +160,7 @@ export function ChapterView({ chapter, body }: { chapter: Chapter; body: Chapter
                 ) : null}
                 <Link href="/ai-stack#chapters" className="desk-object group bg-paper-white p-5 text-ink">
                   <Label className="text-[0.6875rem]">&larr; {g.backToMap}</Label>
-                  <span className="mt-1 block font-typed text-sm">see where this fits</span>
+                  <span className="mt-1 block font-typed text-sm">{g.backHint}</span>
                 </Link>
               </div>
             </section>

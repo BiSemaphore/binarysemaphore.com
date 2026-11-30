@@ -10,7 +10,7 @@ const g = c.guide;
 export function MathsPanel() {
   return (
     <div>
-      <p className="max-w-[60ch] font-typed text-sm leading-relaxed">Work each one by hand with tiny numbers first, then in NumPy, then check it against a library. Each note says which chapters lean on it.</p>
+      <p className="max-w-[60ch] font-typed text-sm leading-relaxed">{g.mathsIntro}</p>
       <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {aiStack.maths.map((m, i) => {
           const used = aiStack.chapters.filter((ch) => (ch.maths as number[]).includes(m.n));

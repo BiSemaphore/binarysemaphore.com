@@ -239,7 +239,7 @@ export function StackPanel() {
   return (
     <div className="grid gap-8 md:grid-cols-2">
       <div>
-        <p className="font-typed text-sm leading-relaxed">An AI application is built in layers. Each chapter teaches one of them; the engineering on the right runs through all of them.</p>
+        <p className="font-typed text-sm leading-relaxed">{g.stackIntro}</p>
         <div className="mt-5 grid grid-cols-[minmax(0,1fr)_8rem] gap-3">
           <ul className="space-y-2">
             {stack.map((l) => (
@@ -286,7 +286,7 @@ export function QuestionsPanel() {
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div>
-        <p className="font-typed text-sm leading-relaxed">Whatever you meet in these chapters, a new database, a model, a framework, ask it these. Draw a card.</p>
+        <p className="font-typed text-sm leading-relaxed">{g.questionsIntro}</p>
         <button type="button" onClick={() => setI((i + 1) % qs.length)} className="mt-5 inline-flex min-h-11 items-center bg-marker px-5 font-label text-sm font-bold uppercase tracking-[0.14em] text-ink">
           {c.askNext}
         </button>

@@ -42,6 +42,17 @@ Run `lint` and `typecheck` before committing; CI runs both.
   a one-way sync and the files were deleted. A body is compiled at request time by
   `src/lib/mdx/runtime.tsx`, whose plugin list must stay in step with the one in
   `next.config.ts` (Turbopack takes plugin names, the runtime takes functions).
+- `/ai-stack` is a guide in parts, chapters and sections, read at the reader's
+  own pace: **no weeks, hours or schedules anywhere** (owner's rule; a test
+  enforces it). Its structure (parts, chapters, maths notes, checklist,
+  glossary) is `src/lib/ai-stack.ts`; each chapter's prose is a `documents`
+  row (collection `chapter`, scope `ai-stack`) read by `src/lib/chapters.ts`
+  and edited at Chapters in the admin. A chapter body may use
+  `<Diagram name="..." />` (the registry in
+  `src/components/ai-stack/diagrams/index.tsx`: every diagram explains the
+  mechanism with real values, never decoration) and `<Term t="...">` (plain
+  meanings from the glossary). Maths (`$...$`) is typeset by KaTeX for
+  chapters only (`MdxBody math`), so a dollar sign in a thread stays a dollar.
 - `src/lib/learn.ts` — reads the study notebook catalog from Postgres, serving
   `learn.binarysemaphore.com` (`src/app/learn/`). The `notebooks` table is the
   catalog; this file holds the types, the three editions and the lecture series,

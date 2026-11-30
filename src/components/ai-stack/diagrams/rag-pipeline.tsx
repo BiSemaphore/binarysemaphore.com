@@ -38,10 +38,10 @@ export function RagPipeline() {
       title="the shape of a retrieval system"
       controls={
         <>
-          <button type="button" onClick={() => setAt(Math.max(0, at - 1))} disabled={at === 0} className="inline-flex min-h-11 items-center border-2 border-ink px-3 font-label text-xs font-bold uppercase tracking-[0.14em] disabled:border-dashed disabled:text-ink/50">
+          <button type="button" onClick={() => setAt(Math.max(0, at - 1))} disabled={at === 0} className="inline-flex min-h-11 items-center border-2 border-ink px-3 font-label text-xs font-bold uppercase tracking-[0.14em] disabled:border-dashed disabled:text-ink/75">
             back
           </button>
-          <button type="button" onClick={() => setAt(Math.min(STEPS.length - 1, at + 1))} disabled={at === STEPS.length - 1} className="inline-flex min-h-11 items-center bg-marker px-3 font-label text-xs font-bold uppercase tracking-[0.14em] disabled:bg-transparent disabled:text-ink/50">
+          <button type="button" onClick={() => setAt(Math.min(STEPS.length - 1, at + 1))} disabled={at === STEPS.length - 1} className="inline-flex min-h-11 items-center bg-marker px-3 font-label text-xs font-bold uppercase tracking-[0.14em] disabled:bg-transparent disabled:text-ink/75">
             next step
           </button>
           <span className="self-center font-typed text-xs">
