@@ -6,7 +6,7 @@
 -- 20260906120300_content.sql gives: one editor, one revision history, one
 -- publish workflow.
 --
--- The order, the weeks and the hours of each chapter are configuration and stay
+-- The order, number and part of each chapter are configuration and stay
 -- in src/lib/ai-stack.ts. A row here holds only what is written.
 --
 -- Its own file because Postgres will not let a transaction use an enum value it

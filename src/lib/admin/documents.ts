@@ -3,6 +3,8 @@ import { compile } from "@mdx-js/mdx";
 import { remarkPluginsFor } from "@/lib/mdx/runtime";
 import { announceThread } from "@/lib/discord";
 import { isSituationalSlug } from "@/lib/learn/topics";
+import { aiStack } from "@/lib/ai-stack";
+import { BOOK_SCOPE } from "@/lib/chapters";
 import { createClient } from "@/utils/supabase/server";
 
 /**
@@ -70,7 +72,7 @@ export async function getDocument(id: string): Promise<DocumentRow | null> {
 export function documentPlace(doc: Pick<DocumentRow, "collection" | "scope" | "slug">): {
   path: string;
   live: string;
-  list: "threads" | "topics" | "chapters";
+  list: "threads" | "topics" | "chapters" | "";
 } {
   if (doc.collection === "thread") {
     const path = `/threads/${doc.slug}`;
@@ -79,6 +81,11 @@ export function documentPlace(doc: Pick<DocumentRow, "collection" | "scope" | "s
   if (doc.collection === "chapter") {
     const path = `/${doc.scope}?chapter=${doc.slug}`;
     return { path, live: `https://binarysemaphore.com${path}`, list: "chapters" };
+  }
+  if (doc.collection === "notebook_section") {
+    // Synced from the learnings repo, read-only here, listed on no admin page.
+    const path = `/notebooks/${doc.scope}/${doc.slug}`;
+    return { path, live: `https://learn.binarysemaphore.com${path}`, list: "" };
   }
   const path = `/topics/${doc.scope}/${doc.slug}`;
   return { path, live: `https://learn.binarysemaphore.com${path}`, list: "topics" };
@@ -218,7 +225,7 @@ export type CreateResult = { ok: true; id: string } | { ok: false; error: string
  * `published_has_a_body` would refuse it anyway.
  */
 export async function createDocument(fields: {
-  collection: "thread" | "channel";
+  collection: "thread" | "channel" | "chapter";
   scope: string | null;
   slug: string;
   title: string;
@@ -247,13 +254,19 @@ export async function createDocument(fields: {
     }
   }
 
+  // A chapter only exists as a place in the guide's config: its slug must be
+  // one the page serves, and its scope is always the book.
+  if (fields.collection === "chapter" && !aiStack.chapters.some((ch) => ch.slug === slug)) {
+    return { ok: false, error: "That chapter is not in the guide. Chapters come from src/lib/ai-stack.ts." };
+  }
+
   const db = await createClient();
 
   const { data, error } = await db
     .from("documents")
     .insert({
       collection: fields.collection,
-      scope: fields.collection === "channel" ? fields.scope : null,
+      scope: fields.collection === "channel" ? fields.scope : fields.collection === "chapter" ? BOOK_SCOPE : null,
       slug,
       title,
       status: "draft",
@@ -273,6 +286,9 @@ export async function createDocument(fields: {
           : error.message,
     };
   }
+
+  // A chapter has no satellite: everything around it is configuration.
+  if (fields.collection === "chapter") return { ok: true, id: data.id };
 
   // The satellite has to follow the document: a trigger asserts it agrees with
   // documents.scope, so it cannot be written first.
