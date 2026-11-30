@@ -538,6 +538,13 @@ body {
   font-variant-ligatures: none;
 }
 
+/* A wide table scrolls inside itself instead of widening the page. */
+.thread table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 /* Display maths in a chapter (KaTeX) scrolls inside its own line rather than
    widening the page. */
 .thread .katex-display {

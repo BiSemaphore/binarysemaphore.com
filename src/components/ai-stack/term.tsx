@@ -21,9 +21,13 @@ export function Term({ t, children }: { t: string; children: React.ReactNode }) 
     const close = (e: Event) => {
       if (e instanceof KeyboardEvent ? e.key === "Escape" : !ref.current?.contains(e.target as Node)) setOpen(false);
     };
-    // A resize or a rotation would leave the note where the old screen had
-    // room for it, so it closes instead.
-    const onResize = () => setOpen(false);
+    // A rotation or a window resize would leave the note where the old screen
+    // had room for it, so it closes. Only a width change counts: phones fire
+    // resize when the address bar hides during a scroll.
+    const width = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth !== width) setOpen(false);
+    };
     document.addEventListener("pointerdown", close);
     document.addEventListener("keydown", close);
     window.addEventListener("resize", onResize);

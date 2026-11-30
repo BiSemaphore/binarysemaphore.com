@@ -110,7 +110,9 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
         hs.forEach((h, i) => {
           if (h.getBoundingClientRect().top < line()) now = i;
         });
-        if (hs.length && article.getBoundingClientRect().bottom < window.innerHeight) now = hs.length - 1;
+        // (Only after the reader has scrolled: a short chapter that fits on
+        // the screen when it opens is at its start, not its end.)
+        if (hs.length && window.scrollY > 0 && article.getBoundingClientRect().bottom < window.innerHeight) now = hs.length - 1;
         setCurrent(now);
         const place: Place = { chapter: slug, n, title, section: now >= 0 ? hs[now].id : undefined, sectionTitle: now >= 0 ? (hs[now].textContent ?? undefined) : undefined };
         save(PLACE_KEY, place);

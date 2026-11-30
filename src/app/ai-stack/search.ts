@@ -26,13 +26,18 @@ function plain(mdx: string) {
  * and "train" finds "training", close to what Postgres's stemming matched.
  */
 function wordRe(w: string, flags = "g") {
+  // Match from the stem for longer words: "queries" counts "query", and
+  // "training" counts "trained".
+  if (w.length >= 5) w = w.replace(/(ies|ing|ed|es|s)$/, "");
   const e = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp(w.length >= 4 ? `(?<![\\w])${e}\\w*` : `(?<![\\w])${e}(?:s|es)?(?![\\w])`, flags);
 }
 
 /** Words the english search configuration ignores; scoring them would rank
  *  the longest chapter first. */
-const STOP = new Set(["a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does", "for", "from", "how", "i", "in", "is", "it", "my", "of", "on", "or", "the", "this", "to", "was", "what", "when", "where", "which", "who", "why", "with", "you", "your"]);
+const STOP = new Set(
+  "a about above after again all am an and any are as at be been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers him his how i if in into is it its just me more most my no nor not now of off on once only or other our ours out over own same she should so some such than that the their them then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours".split(" "),
+);
 
 /** The sentence around the first word of the query found in the text. */
 function snippet(text: string, words: string[]) {
@@ -76,10 +81,13 @@ export async function searchBook(query: string): Promise<Hit[]> {
 
   if (error || !data) return [];
 
+  // Words as a reader typed them, minus punctuation ("attention?" is
+  // "attention"), keeping + and # so c++ and c# survive.
   const words = q
     .toLowerCase()
     .replace(/["-]/g, " ")
     .split(/\s+/)
+    .map((w) => w.replace(/[^\w+#]/g, ""))
     .filter((w) => w.length >= 2 && !STOP.has(w));
 
   // Only chapters the guide serves: a row with any other slug would link to a
