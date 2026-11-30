@@ -7,11 +7,11 @@ import { CHECK_KEY, DONE_KEY, useTicks } from "@/components/ai-stack/store";
 const c = aiStack.copy;
 
 /** The drawn box every tick on the page uses: ink square, coral check. */
-function Box({ on, compact = false }: { on: boolean; compact?: boolean }) {
+function Box({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden
-      className={`mt-0.5 flex shrink-0 ${compact ? "size-6 group-data-[spread]/book:size-5" : "size-6"} items-center justify-center border-2 border-ink bg-paper-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink`}
+      className="mt-0.5 flex size-6 shrink-0 items-center justify-center border-2 border-ink bg-paper-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink"
     >
       {on ? (
         <svg viewBox="0 0 20 20" className="size-full">
@@ -22,13 +22,13 @@ function Box({ on, compact = false }: { on: boolean; compact?: boolean }) {
   );
 }
 
-function Tick({ label, on, onChange, compact = false }: { label: string; on: boolean; onChange: () => void; compact?: boolean }) {
+function Tick({ label, on, onChange }: { label: string; on: boolean; onChange: () => void }) {
   const id = useId();
   return (
-    <label htmlFor={id} className={`flex cursor-pointer items-start gap-3 ${compact ? "min-h-11 py-1 group-data-[spread]/book:min-h-[1.625rem] group-data-[spread]/book:py-0" : "min-h-11 py-1.5"}`}>
+    <label htmlFor={id} className="flex min-h-11 cursor-pointer items-start gap-3 py-1.5">
       <input id={id} type="checkbox" checked={on} onChange={onChange} className="peer sr-only" />
-      <Box on={on} compact={compact} />
-      <span className={`font-typed leading-relaxed ${compact ? "text-[0.8125rem]" : "text-[0.9375rem]"} ${on ? "line-through decoration-coral-mark decoration-2" : ""}`}>{label}</span>
+      <Box on={on} />
+      <span className={`font-typed text-[0.9375rem] leading-relaxed ${on ? "line-through decoration-coral-mark decoration-2" : ""}`}>{label}</span>
     </label>
   );
 }

@@ -2,6 +2,7 @@
 
 import { createPublicClient } from "@/utils/supabase/public";
 import { BOOK_SCOPE } from "@/lib/chapters";
+import { aiStack } from "@/lib/ai-stack";
 
 export type Hit = { slug: string; title: string; snippet: string; term: string };
 
@@ -50,7 +51,7 @@ export async function searchBook(query: string): Promise<Hit[]> {
 
   const { data, error } = await createPublicClient()
     .from("documents")
-    .select("slug, title, body_mdx")
+    .select("slug, title, summary, body_mdx")
     .eq("collection", "chapter")
     .eq("scope", BOOK_SCOPE)
     .textSearch("search", q, { type: "websearch", config: "english" })
@@ -64,5 +65,19 @@ export async function searchBook(query: string): Promise<Hit[]> {
     .split(/\s+/)
     .filter((w) => w.length >= 2);
 
-  return data.map((row) => ({ slug: row.slug, title: row.title, ...snippet(plain(row.body_mdx ?? ""), words) }));
+  // Only chapters the guide serves: a row with any other slug would link to a
+  // page that does not exist.
+  const known = new Set(aiStack.chapters.map((ch) => ch.slug));
+
+  // Ranked here rather than by Postgres, which would need an RPC for
+  // ts_rank: a word in the title counts most, then the summary, then how
+  // often it appears in the text. Eight chapters at most, so this is cheap.
+  const count = (text: string, w: string) => text.split(w).length - 1;
+  const rank = (row: { title: string; summary: string | null; body_mdx: string | null }) =>
+    words.reduce((s, w) => s + 10 * count(row.title.toLowerCase(), w) + 4 * count((row.summary ?? "").toLowerCase(), w) + count((row.body_mdx ?? "").toLowerCase(), w), 0);
+
+  return data
+    .filter((row) => known.has(row.slug))
+    .sort((a, b) => rank(b) - rank(a))
+    .map((row) => ({ slug: row.slug, title: row.title, ...snippet(plain(row.body_mdx ?? ""), words) }));
 }

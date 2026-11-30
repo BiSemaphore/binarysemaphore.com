@@ -17,8 +17,9 @@ export async function createAction(
 ): Promise<CreateState> {
   const collection = String(formData.get("collection") ?? "") as
     | "thread"
-    | "channel";
-  if (collection !== "thread" && collection !== "channel") {
+    | "channel"
+    | "chapter";
+  if (collection !== "thread" && collection !== "channel" && collection !== "chapter") {
     return { ok: false, error: "Unknown kind." };
   }
 

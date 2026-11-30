@@ -184,7 +184,7 @@ export default async function AdminOverview() {
                     {d.title}
                   </span>
                   <span className="mt-0.5 block truncate font-mono text-xs text-subtle">
-                    {d.collection === "channel"
+                    {d.collection === "channel" || d.collection === "notebook_section"
                       ? `${d.scope}/${d.slug}`
                       : documentPlace(d).path}
                   </span>

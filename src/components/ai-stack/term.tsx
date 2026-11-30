@@ -11,6 +11,8 @@ import { aiStack } from "@/lib/ai-stack";
 export function Term({ t, children }: { t: string; children: React.ReactNode }) {
   const def = aiStack.glossary[t as keyof typeof aiStack.glossary];
   const [open, setOpen] = useState(false);
+  // Open towards the side with room, so the note never runs off the screen.
+  const [right, setRight] = useState(false);
   const id = useId();
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -32,13 +34,16 @@ export function Term({ t, children }: { t: string; children: React.ReactNode }) 
         type="button"
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => setOpen(!open)}
+        onClick={(e) => {
+          setRight(e.currentTarget.getBoundingClientRect().left > window.innerWidth / 2);
+          setOpen(!open);
+        }}
         className="cursor-help border-b-2 border-dotted border-ink/60 text-inherit hover:bg-marker/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         {children}
       </button>
       {open ? (
-        <span id={id} role="note" className="desk-object absolute top-full left-0 z-20 mt-2 block w-64 bg-sticky px-4 py-3 font-typed text-xs leading-relaxed text-ink not-italic">
+        <span id={id} role="note" className={`desk-object absolute top-full ${right ? "right-0" : "left-0"} z-20 mt-2 block w-64 max-w-[calc(100vw-2rem)] bg-sticky px-4 py-3 font-typed text-xs leading-relaxed text-ink not-italic`}>
           <span className="block font-label text-[0.625rem] font-bold uppercase tracking-[0.14em]">{t}</span>
           {def}
         </span>

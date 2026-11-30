@@ -4,6 +4,7 @@ import { listDocuments } from "@/lib/admin/documents";
 import { adminBase } from "@/lib/admin/paths";
 import { aiStack } from "@/lib/ai-stack";
 import { PageHead, StatusChip, When } from "@/components/admin/ui";
+import { StartChapter } from "@/components/admin/start-chapter";
 
 export const metadata: Metadata = { title: "Chapters" };
 
@@ -11,13 +12,14 @@ export const metadata: Metadata = { title: "Chapters" };
  * The /ai-stack book, in its own order.
  *
  * The list is the seventeen chapters from `src/lib/ai-stack.ts`, not the rows:
- * the book's order, numbers and weeks are configuration, and a row only holds
+ * the guide's order, numbers and parts are configuration, and a row only holds
  * what is written. A chapter with no row shows as not started, so the page
  * answers "what is left to write", which is the question it gets opened for.
  *
- * There is no "new chapter" form. A chapter starts as a row inserted with its
- * slug from the config; one typed into a form here would have no place in the
- * book and would never be shown.
+ * A chapter that is not started gets a "start" button, which creates its row
+ * (a draft, with the slug and title from the config) and opens the editor.
+ * There is no free-form "new chapter": one typed into a form would have no
+ * place in the guide and would never be shown.
  */
 export default async function AdminChapters() {
   const [rows, base] = await Promise.all([listDocuments("chapter"), adminBase()]);
@@ -59,11 +61,7 @@ export default async function AdminChapters() {
                       {row ? <When iso={row.updated_at} /> : null}
                     </span>
                     <span className="justify-self-end">
-                      {row ? (
-                        <StatusChip status={row.status} />
-                      ) : (
-                        <span className="text-xs text-subtle">not started</span>
-                      )}
+                      {row ? <StatusChip status={row.status} /> : <StartChapter slug={ch.slug} title={ch.title} />}
                     </span>
                   </>
                 );

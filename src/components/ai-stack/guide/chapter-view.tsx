@@ -6,7 +6,7 @@ import { TONE_BG } from "@/components/desk/tones";
 import { LAYER_TONE } from "@/components/ai-stack/layer-tone";
 import { Tex } from "@/components/ai-stack/tex";
 import { CheckYourself, DoneToggle } from "@/components/ai-stack/ticks";
-import { ChapterRail } from "@/components/ai-stack/guide/chapter-rail";
+import { ChapterRail, ReadingBar } from "@/components/ai-stack/guide/chapter-rail";
 
 const c = aiStack.copy;
 const g = c.guide;
@@ -34,6 +34,7 @@ export function ChapterView({ chapter, body }: { chapter: Chapter; body: Chapter
 
   return (
     <main className="flex-1 px-4 pb-24 sm:px-8">
+      {body ? <ReadingBar /> : null}
       <div className="mx-auto max-w-6xl">
         <nav aria-label="Breadcrumb" className="pt-8">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-typed text-xs text-muted">
