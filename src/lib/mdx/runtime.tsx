@@ -104,8 +104,8 @@ function MdxFailed() {
 /**
  * One formula from typed config, typeset by the same KaTeX pass a chapter
  * uses. Going through MDX rather than `katex.renderToString` keeps raw HTML
- * out of the tree: the formula arrives as React elements, with no
- * `dangerouslySetInnerHTML`. A formula is tiny, so the compile is cheap.
+ * out of the tree: the formula arrives as React elements, never as a string
+ * set on a node. A formula is tiny, so the compile is cheap.
  */
 export function MathFormula({ tex, display = false }: { tex: string; display?: boolean }) {
   const source = display ? `$$\n${tex}\n$$` : `$${tex}$`;
