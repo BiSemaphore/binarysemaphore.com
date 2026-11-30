@@ -12,7 +12,8 @@ import { SectionList } from "@/components/ai-stack/book/section-list";
 const c = aiStack.copy;
 const r = c.reader;
 
-export const chapterHref = (ch: Chapter) => `/ai-stack?chapter=${ch.slug}`;
+/** A chapter in the book on /ai-stack; the #book keeps the book in view. */
+export const chapterHref = (ch: Chapter, page?: "end") => `/ai-stack?chapter=${ch.slug}${page ? `&page=${page}` : ""}#book`;
 
 function Label({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <p className={`font-label text-xs font-bold uppercase tracking-[0.16em] ${className}`}>{children}</p>;
@@ -39,7 +40,7 @@ export function ChapterPages({ chapter, body }: { chapter: Chapter; body: Chapte
           <p aria-hidden className="mt-8 font-aside text-[clamp(4rem,10vh,7rem)] font-light leading-none text-ink/25">
             {String(chapter.n).padStart(2, "0")}
           </p>
-          <h1 className="mt-2 font-aside text-[clamp(2.25rem,5vh,3.25rem)] font-light leading-[1.05] tracking-[-0.03em] text-balance">{body?.title ?? chapter.title}</h1>
+          <h2 className="mt-2 font-aside text-[clamp(2.25rem,5vh,3.25rem)] font-light leading-[1.05] tracking-[-0.03em] text-balance">{body?.title ?? chapter.title}</h2>
           <p className="mt-4 font-aside text-[1.25rem] font-light italic leading-snug text-muted">{body?.summary || chapter.what}</p>
           <p className="mt-4 font-typed text-xs text-muted">
             {chapter.weeks.length > 1 ? r.weeks : c.week} {chapter.weeks.join(" and ")} · {chapter.hours}
@@ -84,13 +85,13 @@ export function ChapterPages({ chapter, body }: { chapter: Chapter; body: Chapte
       <Leaf label={r.build}>
         <div style={{ filter: "drop-shadow(0 10px 8px rgb(40 30 10 / 0.25))" }}>
           <div className="desk-curl rotate-1 bg-marker px-6 pt-5 pb-10 text-ink">
-            <h2 className="font-label text-xs font-bold uppercase tracking-[0.16em]">{r.build}</h2>
+            <h3 className="font-label text-xs font-bold uppercase tracking-[0.16em]">{r.build}</h3>
             <p className="mt-2 font-typed text-[0.9375rem] leading-relaxed">{chapter.build}</p>
           </div>
         </div>
         {chapter.maths.length ? (
           <>
-            <h2 className="mt-8 font-aside text-[1.75rem] font-light tracking-[-0.02em]">{r.maths}</h2>
+            <h3 className="mt-8 font-aside text-[1.75rem] font-light tracking-[-0.02em]">{r.maths}</h3>
             <ul className="mt-3 space-y-3">
               {chapter.maths.map((n) => {
                 const m = aiStack.maths[n - 1];
@@ -112,7 +113,7 @@ export function ChapterPages({ chapter, body }: { chapter: Chapter; body: Chapte
       </Leaf>
 
       <Leaf label={r.check}>
-        <h2 className="font-aside text-[1.75rem] font-light tracking-[-0.02em]">{r.check}</h2>
+        <h3 className="font-aside text-[1.75rem] font-light tracking-[-0.02em]">{r.check}</h3>
         <p className="mt-1 font-hand text-xl text-muted">{r.checkHint}</p>
         <div className="mt-4">
           {checks.length ? <CheckYourself items={checks.map((i) => i.text)} /> : null}

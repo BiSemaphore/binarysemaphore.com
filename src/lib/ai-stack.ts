@@ -106,6 +106,9 @@ export const aiStack = {
       minutes: "min read",
     },
     book: {
+      label: "the book",
+      title: ["read it here,", "a page at a time."],
+      subtitle: "the book.",
       contents: "contents",
       inThis: "in this chapter",
       textSize: "text size",
@@ -119,11 +122,11 @@ export const aiStack = {
       of: "of",
       close: "close the contents",
       cover: "the cover",
-      front: "the track",
+      front: "cover and contents",
       continue: "continue where you left off",
       open: "open the book",
       begin: "begin chapter one",
-      keys: "Turn pages with the arrow keys, the buttons below, or a swipe. Your page and your ticks are kept in this browser.",
+      keys: "Turn pages with the arrows beside the book, the left and right arrow keys, or a swipe. Your page and your ticks are kept in this browser.",
     },
     search: {
       label: "search the book",

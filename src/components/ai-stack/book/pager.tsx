@@ -85,7 +85,18 @@ function markFinds(root: HTMLElement, term: string): Element | null {
   }
   const css = globalThis.CSS as unknown as { highlights?: Map<string, unknown> };
   const H = (globalThis as unknown as { Highlight?: new (...r: Range[]) => unknown }).Highlight;
-  if (css?.highlights && H) css.highlights.set("book-find", new H(...ranges));
+  if (css?.highlights && H) {
+    css.highlights.set("book-find", new H(...ranges));
+    // The paint for those ranges. Installed from here because the CSS
+    // pipeline does not parse ::highlight() yet, though every current
+    // browser does; a constructed sheet is not an inline script.
+    if (!document.adoptedStyleSheets.some((x) => (x as CSSStyleSheet & { bookFind?: true }).bookFind)) {
+      const sheet = new CSSStyleSheet() as CSSStyleSheet & { bookFind?: true };
+      sheet.replaceSync("::highlight(book-find){background-color:var(--marker);color:var(--ink)}");
+      sheet.bookFind = true;
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    }
+  }
   return first;
 }
 
@@ -100,7 +111,9 @@ function measureGeo(area: HTMLElement): Geo {
   const padY = short ? 34 : spread ? 44 : 36;
   const paperH = H - outerY * 2;
   const maxPaper = 640;
-  const paperW = spread ? Math.min(maxPaper, Math.floor((W - outerX * 2) / 2)) : W - outerX * 2;
+  // Room either side of a spread for the previous and next buttons.
+  const sideRoom = spread ? 80 : 0;
+  const paperW = spread ? Math.min(maxPaper, Math.floor((W - outerX * 2 - sideRoom * 2) / 2)) : W - outerX * 2;
   const pages = spread ? 2 : 1;
   return {
     spread,
@@ -315,11 +328,11 @@ export function Pager({
 
   const next = useCallback(() => {
     if (page + perView < total) setPage(clamp(page + perView));
-    else if (nextHref) router.push(nextHref);
+    else if (nextHref) router.push(nextHref, { scroll: false });
   }, [page, perView, total, nextHref, router, clamp]);
   const prev = useCallback(() => {
     if (page > 0) setPage(clamp(page - perView));
-    else if (prevHref) router.push(prevHref);
+    else if (prevHref) router.push(prevHref, { scroll: false });
   }, [page, perView, prevHref, router, clamp]);
 
   const goToElement = useCallback(
@@ -332,29 +345,30 @@ export function Pager({
     [geo, pitch, clamp],
   );
 
-  // Arrow keys and Page Up / Down turn the page, unless something focused
-  // already used the key (a tablist, a slider) or the reader is typing.
+  // The left and right arrow keys turn the page while the book is on screen,
+  // unless something focused already used the key (a tablist, a slider) or
+  // the reader is typing. Every other key keeps scrolling the page.
+  const inView = useRef(false);
+  useEffect(() => {
+    const area = areaRef.current;
+    if (!area) return;
+    const io = new IntersectionObserver(([e]) => (inView.current = e.intersectionRatio >= 0.5), { threshold: [0, 0.5, 1] });
+    io.observe(area);
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (!inView.current || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const t = e.target as HTMLElement;
-      if (t.closest("input, textarea, select, [contenteditable], dialog[open]")) return;
-      const map: Record<string, () => void> = {
-        ArrowRight: next,
-        PageDown: next,
-        ArrowLeft: prev,
-        PageUp: prev,
-        Home: () => setPage(0),
-        End: () => setPage(clamp(total - 1)),
-      };
-      if (map[e.key]) {
+      if (t.closest("input, textarea, select, [contenteditable], dialog[open], [role=tablist]")) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
-        map[e.key]();
+        (e.key === "ArrowRight" ? next : prev)();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [next, prev, total, clamp]);
+  }, [next, prev]);
 
   // Swipe on a touch screen. Vertical moves are left alone, so a page that
   // scrolls on a small phone still can.
@@ -376,18 +390,19 @@ export function Pager({
   const first = page + 1;
   const lastShown = Math.min(total, page + perView);
   const pageLabel = lastShown > first ? `${b.pages} ${first} ${b.and} ${lastShown} ${b.of} ${total}` : `${b.page} ${first} ${b.of} ${total}`;
-  const bar = "flex shrink-0 items-center gap-2 px-3 sm:gap-4 sm:px-6";
+  const side =
+    "absolute z-[2] flex size-12 items-center justify-center rounded-full border-2 border-ink bg-paper-white font-typed text-lg text-ink transition-colors hover:bg-marker disabled:cursor-not-allowed disabled:border-dashed disabled:text-muted disabled:hover:bg-paper-white";
   const tool = "inline-flex min-h-11 min-w-11 items-center justify-center font-label text-xs font-bold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-sticky disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent";
 
   return (
     <BookContext.Provider value={{ headings, goTo: (n) => setPage(clamp(n)) }}>
-    <div className="flex h-full min-h-0 flex-col">
+    <div>
       {/* Without JavaScript nothing measures the pages, so show the book as
           one long column instead of an empty desk. */}
       <noscript>
         <style>{".book-strip{opacity:1!important;position:static!important;flex-direction:column}.book-strip>*{width:auto!important;height:auto!important}"}</style>
       </noscript>
-      <div ref={areaRef} onPointerDown={onPointerDown} onPointerUp={onPointerUp} className="relative min-h-0 flex-1 touch-pan-y overflow-hidden">
+      <div ref={areaRef} onPointerDown={onPointerDown} onPointerUp={onPointerUp} className="relative h-[clamp(28rem,calc(100dvh-9rem),56rem)] touch-pan-y overflow-hidden">
         {geo
           ? Array.from({ length: perView }, (_, i) => (
               <div
@@ -411,6 +426,30 @@ export function Pager({
             className="pointer-events-none absolute z-[1] w-10 -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgb(40_30_10/0.09)_50%,transparent)]"
             style={{ left: geo.left + geo.paperW, top: geo.top, height: geo.paperH }}
           />
+        ) : null}
+        {geo?.spread ? (
+          <>
+            <button
+              type="button"
+              onClick={prev}
+              disabled={page === 0 && !prevHref}
+              aria-label={b.prev}
+              className={side}
+              style={{ left: geo.left - 64, top: geo.top + geo.paperH / 2 - 24 }}
+            >
+              <span aria-hidden>&larr;</span>
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              disabled={page + perView >= total && !nextHref}
+              aria-label={b.next}
+              className={side}
+              style={{ left: geo.left + geo.paperW * perView + 16, top: geo.top + geo.paperH / 2 - 24 }}
+            >
+              <span aria-hidden>&rarr;</span>
+            </button>
+          </>
         ) : null}
         <div
           ref={viewRef}
@@ -452,7 +491,10 @@ export function Pager({
         </div>
       </div>
 
-      <div className={`${bar} h-14 border-t border-ink/10`}>
+      {/* One bar under the book, centred on it: contents, where you are,
+          the text size. Previous and next sit beside the pages on a wide
+          screen and here, beside the page count, on a narrow one. */}
+      <div className="mx-auto mt-2 flex max-w-3xl items-center justify-center gap-1 sm:gap-3">
         <button type="button" onClick={() => dialogRef.current?.showModal()} className={`${tool} gap-2 px-2`}>
           <svg aria-hidden viewBox="0 0 20 20" className="size-4">
             <path d="M3 5h14M3 10h14M3 15h9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -460,12 +502,12 @@ export function Pager({
           <span className="hidden md:inline">{b.contents}</span>
           <span className="sr-only md:hidden">{b.contents}</span>
         </button>
-        <button type="button" onClick={prev} disabled={page === 0 && !prevHref} className={`${tool} px-2`}>
-          <span aria-hidden>&larr;</span>
-          <span className="ml-2 hidden sm:inline">{b.prev}</span>
-          <span className="sr-only sm:hidden">{b.prev}</span>
-        </button>
-        <label className="flex min-w-0 flex-1 items-center gap-3">
+        {geo?.spread ? null : (
+          <button type="button" onClick={prev} disabled={page === 0 && !prevHref} className={tool} aria-label={b.prev}>
+            <span aria-hidden>&larr;</span>
+          </button>
+        )}
+        <label className="flex min-w-0 flex-1 items-center gap-3 sm:max-w-xs">
           <span className="sr-only">{b.page}</span>
           <input
             type="range"
@@ -478,14 +520,14 @@ export function Pager({
             className="book-range min-w-0 flex-1 accent-[var(--ink)]"
           />
         </label>
-        <p id={live} aria-live="polite" className="hidden shrink-0 font-typed text-xs text-muted sm:block">
-          {pageLabel}
+        <p id={live} aria-live="polite" className="shrink-0 font-typed text-xs text-muted">
+          {pageLabel.replace(`${b.pages} `, "").replace(`${b.page} `, "")}
         </p>
-        <button type="button" onClick={next} disabled={page + perView >= total && !nextHref} className={`${tool} px-2`}>
-          <span className="mr-2 hidden sm:inline">{b.next}</span>
-          <span className="sr-only sm:hidden">{b.next}</span>
-          <span aria-hidden>&rarr;</span>
-        </button>
+        {geo?.spread ? null : (
+          <button type="button" onClick={next} disabled={page + perView >= total && !nextHref} className={tool} aria-label={b.next}>
+            <span aria-hidden>&rarr;</span>
+          </button>
+        )}
         <div className="flex items-center" role="group" aria-label={b.textSize}>
           <button type="button" onClick={() => changeScale(scale - 1)} disabled={scale === 0} className={tool} aria-label={b.smaller}>
             A<span aria-hidden className="text-[0.6rem]">-</span>

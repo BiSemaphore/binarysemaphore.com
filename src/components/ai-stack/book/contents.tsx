@@ -13,7 +13,7 @@ export function Contents({ current, written }: { current: string; written: Set<s
   return (
     <div className="space-y-6">
       <Link
-        href="/ai-stack?page=1"
+        href="/ai-stack#book"
         aria-current={current === "front" ? "page" : undefined}
         className={`flex min-h-9 items-center border-l-2 pl-3 font-typed text-[0.8125rem] ${current === "front" ? "border-coral-mark" : "border-transparent hover:border-ink/40"}`}
       >

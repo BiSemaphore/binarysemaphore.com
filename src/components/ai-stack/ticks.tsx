@@ -53,48 +53,47 @@ export function DoneToggle({ n }: { n: number }) {
   return <Tick label={c.reader.done} on={ticked.has(String(n))} onChange={() => toggle(String(n))} />;
 }
 
-/** All 28 on one spread of the book: two groups on the left page under the
- *  title and the count, three on the right. */
-export function ChecklistSpread() {
+/** All 28, grouped, with a count. The overview's version of CheckYourself. */
+export function Checklist() {
   const { ticked, toggle, clear } = useTicks(CHECK_KEY);
   const all = aiStack.checklist.flatMap((g) => g.items.map((i) => i.text));
   const n = all.filter((t) => ticked.has(t)).length;
-  const group = (g: (typeof aiStack.checklist)[number]) => (
-    <section key={g.title} className="mt-4 first:mt-0">
-      <h3 className="border-b border-ink/20 pb-1 font-aside text-lg font-light">{g.title}</h3>
-      <ul className="mt-1">
-        {g.items.map((it) => (
-          <li key={it.text}>
-            <Tick compact label={it.text} on={ticked.has(it.text)} onChange={() => toggle(it.text)} />
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
   return (
-    <div className="grid h-full grid-cols-2 gap-x-[var(--gutter)]">
-      <div>
-        <p className="font-label text-xs font-bold uppercase tracking-[0.16em]">{c.checkLabel}</p>
-        <h2 className="mt-2 font-aside text-[clamp(1.875rem,4.4vh,2.75rem)] font-light leading-[1.05] tracking-[-0.03em]">
-          {c.checkTitle[0]} <em className="italic">{c.checkTitle[1]}</em>
-        </h2>
-        <p className="mt-1 font-hand text-lg text-muted">{c.checkHint}</p>
-        <div className="mt-2 flex items-center gap-4">
-          <p className="font-typed text-sm" aria-live="polite">
-            {n} / {all.length} {c.checkCount}
-          </p>
-          <div aria-hidden className="h-3 w-32 border-2 border-ink bg-paper-white">
-            <div className="h-full bg-marker transition-[width] duration-500" style={{ width: `${(n / all.length) * 100}%` }} />
-          </div>
-          {n ? (
-            <button type="button" onClick={clear} className="inline-flex min-h-11 items-center font-typed text-xs underline underline-offset-4">
-              {c.reset}
-            </button>
-          ) : null}
+    <div>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <p className="font-typed text-sm" aria-live="polite">
+          {n} / {all.length} {c.checkCount}
+        </p>
+        <div aria-hidden className="h-4 w-48 border-2 border-ink bg-paper-white">
+          <div className="h-full bg-marker transition-[width] duration-500" style={{ width: `${(n / all.length) * 100}%` }} />
         </div>
-        <div className="mt-4">{aiStack.checklist.slice(0, 2).map(group)}</div>
+        {n ? (
+          <button type="button" onClick={clear} className="inline-flex min-h-11 items-center font-typed text-xs underline underline-offset-4">
+            {c.reset}
+          </button>
+        ) : null}
       </div>
-      <div>{aiStack.checklist.slice(2).map(group)}</div>
+      <div className="mt-8 columns-1 gap-8 md:columns-2">
+        {aiStack.checklist.map((g, i) => (
+          <section key={g.title} className={`desk-object mb-8 break-inside-avoid p-6 text-ink ${["bg-paper-white", "bg-mist", "bg-sage", "bg-lavender", "bg-pear"][i]}`}>
+            <h3 className="font-aside text-2xl font-light">{g.title}</h3>
+            <ul className="mt-3">
+              {g.items.map((it) => (
+                <li key={it.text} className="flex items-start justify-between gap-3">
+                  <Tick label={it.text} on={ticked.has(it.text)} onChange={() => toggle(it.text)} />
+                  <a
+                    href={`/ai-stack?chapter=${aiStack.chapters[it.chapters[0] - 1].slug}#book`}
+                    className="mt-1.5 inline-flex min-h-11 shrink-0 items-start font-typed text-xs text-muted underline-offset-4 hover:underline"
+                  >
+                    ch {it.chapters.join(", ")}
+                    <span className="sr-only">: {aiStack.chapters[it.chapters[0] - 1].title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

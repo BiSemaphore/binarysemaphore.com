@@ -104,9 +104,3 @@
   overflow-y: hidden;
   padding-block: 0.35em;
 }
-
-/* Words from a search, marked by the pager with the Custom Highlight API. */
-::highlight(book-find) {
-  background-color: var(--marker);
-  color: var(--ink);
-}

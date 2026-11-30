@@ -13,7 +13,7 @@ export function SectionList() {
   if (!headings.length) return null;
   return (
     <nav aria-label={aiStack.copy.book.inThis}>
-      <h2 className="font-aside text-[1.75rem] font-light tracking-[-0.02em]">{aiStack.copy.book.inThis}</h2>
+      <h3 className="font-aside text-[1.75rem] font-light tracking-[-0.02em]">{aiStack.copy.book.inThis}</h3>
       <ol className="mt-4 border-l-2 border-coral-mark">
         {headings.map((h) => (
           <li key={h.id}>
