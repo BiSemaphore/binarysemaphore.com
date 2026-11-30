@@ -24,7 +24,6 @@
 @import "./styles/resume.css";
 @import "./styles/field.css";
 @import "./styles/desk.css";
-@import "./styles/book.css";
 
 /* ---- Design tokens --------------------------------------------------- */
 /* Adoxin-inspired: clean neutral-white canvas, near-black ink, a single deep
@@ -226,6 +225,29 @@ body {
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.06;
+  }
+}
+
+/* Every control shows the hand. Tailwind v4's preflight puts buttons back on
+   the browser's arrow (v3 gave them a pointer), so without this every button,
+   tab and fold-out on the site looked like plain text to the mouse. In base,
+   so a component can still choose another cursor. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  summary,
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  label:has(input[type="checkbox"]:not(:disabled)),
+  label:has(input[type="radio"]:not(:disabled)) {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
   }
 }
 
@@ -507,4 +529,27 @@ body {
     width: 100%;
     opacity: 0.5;
   }
+}
+
+/* Code shows what you type: JetBrains Mono would draw SQL's <=> or a JS => as
+   a single arrow glyph. */
+.thread pre,
+.thread pre code {
+  font-variant-ligatures: none;
+}
+
+/* A wide table scrolls inside itself instead of widening the page. */
+.thread table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Display maths in a chapter (KaTeX) scrolls inside its own line rather than
+   widening the page. */
+.thread .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.35em;
 }

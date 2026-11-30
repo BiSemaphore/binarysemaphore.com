@@ -97,6 +97,8 @@ export const aiStack = {
       before: "before this",
       inThis: "in this chapter",
       sectionOf: "section",
+      sections: "sections",
+      readCount: "read",
       of: "of",
       endLabel: "you reached the end of the chapter",
       backToMap: "back to all chapters",

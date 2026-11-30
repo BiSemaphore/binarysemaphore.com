@@ -5,7 +5,7 @@ import { createPublicClient } from "@/utils/supabase/public";
  *
  * A chapter is a row in `documents` (collection `chapter`, scope `ai-stack`)
  * holding only what is written: a title, a one-line summary and an MDX body.
- * Its number, book, weeks and hours are configuration in `src/lib/ai-stack.ts`,
+ * Its number, part and order are configuration in `src/lib/ai-stack.ts`,
  * which is why the reader can list all seventeen while only some are written.
  *
  * Drafts are invisible for the same reason they are for threads: the select
