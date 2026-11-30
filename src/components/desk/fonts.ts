@@ -6,9 +6,12 @@ import { Barlow_Semi_Condensed, Courier_Prime, Inter, Newsreader } from "next/fo
 
 // Statement: the punch line is the largest text on the page, so it is the one
 // face worth preloading.
+// The variable face (every weight in one file), the same request the field
+// look makes. Asking Google for static 800 and 900 instead got font URLs
+// with several query parameters, which Turbopack's font loader rejects
+// ("next/font/google queries have exactly one entry"), failing the build.
 const statement = Inter({
   variable: "--font-inter-punch",
-  weight: ["800", "900"],
   subsets: ["latin"],
   display: "swap",
 });
