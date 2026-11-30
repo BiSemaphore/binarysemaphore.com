@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDocument } from "@/lib/admin/documents";
+import { documentPlace, getDocument } from "@/lib/admin/documents";
 import { adminBase } from "@/lib/admin/paths";
 import { Editor } from "@/components/admin/editor";
 import { Revisions } from "@/components/admin/revisions";
 import { StatusChip, When } from "@/components/admin/ui";
+// A chapter's preview typesets maths; the stylesheet is what lays it out.
+import "katex/dist/katex.min.css";
 
 export const metadata: Metadata = { title: "Edit", robots: { index: false } };
 
@@ -28,15 +30,7 @@ export default async function EditDocument({
   const [doc, base] = await Promise.all([getDocument(id), adminBase()]);
   if (!doc) notFound();
 
-  const path =
-    doc.collection === "thread"
-      ? `/threads/${doc.slug}`
-      : `/topics/${doc.scope}/${doc.slug}`;
-
-  const live =
-    doc.collection === "thread"
-      ? `https://binarysemaphore.com${path}`
-      : `https://learn.binarysemaphore.com${path}`;
+  const { path, live, list } = documentPlace(doc);
 
   return (
     <Editor
@@ -52,7 +46,7 @@ export default async function EditDocument({
       }}
       back={
         <Link
-          href={doc.collection === "thread" ? `${base}/threads` : `${base}/topics`}
+          href={`${base}/${list}`}
           className="rounded font-mono text-xs text-subtle transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
         >
           ←

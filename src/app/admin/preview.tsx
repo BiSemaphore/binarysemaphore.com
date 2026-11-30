@@ -2,10 +2,11 @@
 
 import type { ReactNode } from "react";
 import { compile } from "@mdx-js/mdx";
-import remarkGfm from "remark-gfm";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import rehypeSlug from "rehype-slug";
 import rehypePretty from "rehype-pretty-code";
+import rehypeKatex from "rehype-katex";
+import { remarkPluginsFor } from "@/lib/mdx/runtime";
 import { previewComponents } from "@/components/admin/preview-components";
 import { isAdmin } from "@/lib/admin/auth";
 
@@ -52,7 +53,11 @@ export type Preview =
  */
 const MAX_PREVIEW_BYTES = 150_000;
 
-export async function previewMdx(source: string): Promise<Preview> {
+export async function previewMdx(
+  source: string,
+  /** A chapter's body has maths in it; see `mathOptions` in the runtime. */
+  math = false,
+): Promise<Preview> {
   if (!(await isAdmin())) return { ok: false, error: "Not an admin." };
   if (!source.trim()) return { ok: true, node: null };
 
@@ -64,7 +69,7 @@ export async function previewMdx(source: string): Promise<Preview> {
   }
 
   try {
-    await compile(source, { remarkPlugins: [remarkGfm] });
+    await compile(source, { remarkPlugins: remarkPluginsFor(math) });
   } catch (error) {
     return {
       ok: false,
@@ -82,9 +87,10 @@ export async function previewMdx(source: string): Promise<Preview> {
         components={previewComponents}
         options={{
           mdxOptions: {
-            remarkPlugins: [remarkGfm],
+            remarkPlugins: remarkPluginsFor(math),
             rehypePlugins: [
               rehypeSlug,
+              ...(math ? [rehypeKatex] : []),
               [
                 rehypePretty,
                 {

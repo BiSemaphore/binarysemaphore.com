@@ -27,7 +27,7 @@ export function PreviewPane({
   collection,
 }: {
   source: string;
-  collection: "thread" | "channel" | "notebook_section";
+  collection: "thread" | "channel" | "notebook_section" | "chapter";
 }) {
   const [result, setResult] = useState<Preview | null>(null);
   const [pending, startTransition] = useTransition();
@@ -48,13 +48,13 @@ export function PreviewPane({
     const timer = setTimeout(() => {
       const ticket = ++latest.current;
       startTransition(async () => {
-        const next = await previewMdx(source);
+        const next = await previewMdx(source, collection === "chapter");
         if (ticket === latest.current) setResult(next);
       });
     }, 600);
 
     return () => clearTimeout(timer);
-  }, [source]);
+  }, [source, collection]);
 
   return (
     <div className="min-w-0">
@@ -85,7 +85,9 @@ export function PreviewPane({
       */}
       <div
         className={`mt-1.5 max-w-none rounded-xl border border-border bg-card px-5 py-4 ${
-          collection === "thread" ? "thread" : "thread topic-prose"
+          collection === "thread" || collection === "chapter"
+            ? "thread"
+            : "thread topic-prose"
         }`}
       >
         {result?.ok ? result.node : null}

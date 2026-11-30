@@ -1,0 +1,14 @@
+-- Chapters: the fourth kind of document.
+--
+-- /ai-stack is a book (17 chapters in three parts), and its chapters are prose
+-- like a thread or a channel: a slug, a title, a body of MDX and a publish
+-- state. So they are rows in `documents`, not a new table, for the reason
+-- 20260906120300_content.sql gives: one editor, one revision history, one
+-- publish workflow.
+--
+-- The order, the weeks and the hours of each chapter are configuration and stay
+-- in src/lib/ai-stack.ts. A row here holds only what is written.
+--
+-- Its own file because Postgres will not let a transaction use an enum value it
+-- added; the constraint that names 'chapter' is in the next migration.
+alter type public.doc_collection add value if not exists 'chapter';

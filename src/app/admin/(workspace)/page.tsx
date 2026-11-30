@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/server";
 import { adminBase } from "@/lib/admin/paths";
+import { documentPlace, type DocumentRow } from "@/lib/admin/documents";
 import { PageHead, StatusChip, When } from "@/components/admin/ui";
 
 export const metadata: Metadata = { title: "Overview" };
 
 type Recent = {
   id: string;
-  collection: string;
+  collection: DocumentRow["collection"];
   scope: string | null;
   slug: string;
   title: string;
@@ -183,9 +184,9 @@ export default async function AdminOverview() {
                     {d.title}
                   </span>
                   <span className="mt-0.5 block truncate font-mono text-xs text-subtle">
-                    {d.collection === "thread"
-                      ? `/threads/${d.slug}`
-                      : `${d.scope}/${d.slug}`}
+                    {d.collection === "channel"
+                      ? `${d.scope}/${d.slug}`
+                      : documentPlace(d).path}
                   </span>
                 </span>
 

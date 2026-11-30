@@ -1,50 +1,12 @@
 "use client";
 
-import { useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useId, useMemo, useRef, useState } from "react";
+import { DONE_KEY, useTicks } from "@/components/ai-stack/store";
 import { aiStack, totalHours, type Chapter, type LayerId } from "@/lib/ai-stack";
-import { TONE_BG, type Tone } from "@/components/desk/tones";
+import { TONE_BG } from "@/components/desk/tones";
+import { LAYER_TONE, RequestPath } from "@/components/ai-stack/request-path";
 
 const c = aiStack.copy;
-const STORE = "ai-stack:done";
-
-// Progress is a per-viewer convenience kept in browser storage, read through
-// useSyncExternalStore so the server render (nothing done) and the client
-// agree. When storage is blocked (a private window) it lives in memory.
-const listeners = new Set<() => void>();
-let memory = "[]";
-function readDone() {
-  try {
-    return window.localStorage.getItem(STORE) ?? "[]";
-  } catch {
-    return memory;
-  }
-}
-function writeDone(ns: number[]) {
-  memory = JSON.stringify(ns);
-  try {
-    if (ns.length) window.localStorage.setItem(STORE, memory);
-    else window.localStorage.removeItem(STORE);
-  } catch {}
-  listeners.forEach((l) => l());
-}
-function subscribe(cb: () => void) {
-  listeners.add(cb);
-  window.addEventListener("storage", cb);
-  return () => {
-    listeners.delete(cb);
-    window.removeEventListener("storage", cb);
-  };
-}
-
-// Each layer is cut from its own paper, the same everywhere on the page.
-const LAYER_TONE: Record<LayerId, Tone> = {
-  application: "mist",
-  agents: "lavender",
-  intelligence: "sage",
-  model: "pear",
-  foundations: "paper",
-  engineering: "sticky",
-};
 
 function Heading({ id, label, title }: { id: string; label: string; title: [string, string] | string[] }) {
   return (
@@ -67,10 +29,9 @@ function Heading({ id, label, title }: { id: string; label: string; title: [stri
 export function Roadmap() {
   const [layer, setLayer] = useState<LayerId | null>(null);
   const [week, setWeek] = useState(1);
-  const raw = useSyncExternalStore(subscribe, readDone, () => "[]");
-  const done = useMemo(() => new Set(JSON.parse(raw) as number[]), [raw]);
-  const toggle = (n: number) => writeDone(done.has(n) ? [...done].filter((x) => x !== n) : [...done, n]);
-  const reset = () => writeDone([]);
+  const { ticked, toggle: tick, clear: reset } = useTicks(DONE_KEY);
+  const done = useMemo(() => new Set([...ticked].map(Number)), [ticked]);
+  const toggle = (n: number) => tick(String(n));
 
   const weekData = aiStack.weeks[week - 1];
   const doneHours = aiStack.chapters.filter((ch) => done.has(ch.n)).reduce((s, ch) => s + ch.hours, 0);
@@ -78,6 +39,7 @@ export function Roadmap() {
   return (
     <>
       <StackSection layer={layer} setLayer={setLayer} />
+      <RequestPath />
       <WeeksSection week={week} setWeek={setWeek} weekData={weekData} />
       <section aria-labelledby="chapters-title" className="px-4 py-16 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-6xl">
@@ -250,7 +212,7 @@ function WeeksSection({ week, setWeek, weekData }: { week: number; setWeek: (n: 
             </ul>
             <p className="mt-6 border-t border-dashed border-ink/40 pt-4 font-typed text-sm">
               <span className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">{c.maths}: </span>
-              {aiStack.maths[week - 1]}
+              {aiStack.maths[week - 1].title}
             </p>
           </div>
           {weekData.deliverable ? (
@@ -301,9 +263,13 @@ function ChapterCard({ chapter, dim, inWeek, done, onToggle }: { chapter: Chapte
             {chapter.maths.length ? (
               <p>
                 <span className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">{c.maths}: </span>
-                {chapter.maths.map((m) => aiStack.maths[m - 1]).join("; ")}
+                {chapter.maths.map((m) => aiStack.maths[m - 1].title).join("; ")}
               </p>
             ) : null}
+            <a href={`?chapter=${chapter.slug}`} className="inline-flex min-h-11 items-center bg-marker px-4 font-label text-xs font-bold uppercase tracking-[0.14em] text-ink">
+              {c.read}
+              <span className="sr-only">: {chapter.title}</span>
+            </a>
           </div>
         </details>
         <label htmlFor={box} className="absolute top-2 right-2 flex size-11 cursor-pointer items-center justify-center">

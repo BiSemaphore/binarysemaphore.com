@@ -24,6 +24,7 @@ export default async function WorkspaceLayout({
     { href: `${base}/`, label: "Overview" },
     { href: `${base}/threads`, label: "Threads" },
     { href: `${base}/topics`, label: "Topics" },
+    { href: `${base}/chapters`, label: "Chapters" },
     { href: `${base}/inbox`, label: "Inbox" },
   ];
 

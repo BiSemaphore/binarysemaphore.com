@@ -38,4 +38,23 @@ describe("the AI engineering stack data", () => {
   it("never mentions where the list first came from", () => {
     expect(JSON.stringify(aiStack).toLowerCase()).not.toContain("reel");
   });
+
+  it("gives every chapter a unique slug the database will accept", () => {
+    const slugs = aiStack.chapters.map((c) => c.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+  });
+
+  it("keeps the 28-point checklist, every item pointing at real chapters", () => {
+    const items = aiStack.checklist.flatMap((g) => g.items);
+    expect(items).toHaveLength(28);
+    for (const i of items) {
+      expect(i.chapters.length).toBeGreaterThan(0);
+      for (const n of i.chapters) expect(aiStack.chapters[n - 1]).toBeDefined();
+    }
+  });
+
+  it("writes no em or en dashes", () => {
+    expect(JSON.stringify(aiStack)).not.toMatch(/[\u2013\u2014]/);
+  });
 });

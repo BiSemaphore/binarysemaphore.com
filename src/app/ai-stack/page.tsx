@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { DeskPage } from "@/components/desk/desk-page";
@@ -6,13 +7,42 @@ import { HandLoop } from "@/components/desk/hand-loop";
 import { countWord } from "@/components/desk/words";
 import { InkFigure } from "@/components/field/figures";
 import { Roadmap } from "@/components/ai-stack/roadmap";
+import { MathsTrack } from "@/components/ai-stack/maths-track";
+import { Checklist } from "@/components/ai-stack/ticks";
+import { ChapterReader } from "@/components/ai-stack/reader";
 import { aiStack, totalHours } from "@/lib/ai-stack";
+import { getChapter, getWrittenChapters } from "@/lib/chapters";
+// The chapters and the maths track typeset formulas with KaTeX on the server;
+// this is the stylesheet that lays them out. Only this route loads it.
+import "katex/dist/katex.min.css";
 
-export const metadata: Metadata = {
-  title: "The AI engineering stack",
-  description: "A 12-week study track for AI engineering: 17 chapters, 3 projects and a maths track, laid out as one interactive page.",
-  alternates: { canonical: "/ai-stack" },
-};
+type Search = Promise<{ chapter?: string | string[] }>;
+
+function chapterFor(param: string | string[] | undefined) {
+  const slug = Array.isArray(param) ? param[0] : param;
+  if (slug === undefined) return undefined;
+  return aiStack.chapters.find((ch) => ch.slug === slug) ?? null;
+}
+
+// One route, two views: the track at /ai-stack, and one chapter of the book
+// at /ai-stack?chapter=slug. Kept as one page on purpose (the track and its
+// chapters are one thing to the reader), with each chapter its own canonical
+// URL so it can be found and linked on its own.
+export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
+  const chapter = chapterFor((await searchParams).chapter);
+  if (!chapter) {
+    return {
+      title: "The AI engineering stack",
+      description: "A 12-week study track for AI engineering: 17 chapters, 3 projects and a maths track, laid out as one interactive page.",
+      alternates: { canonical: "/ai-stack" },
+    };
+  }
+  return {
+    title: `${chapter.title} · The AI engineering stack`,
+    description: `${chapter.what} ${chapter.why}`,
+    alternates: { canonical: `/ai-stack?chapter=${chapter.slug}` },
+  };
+}
 
 const c = aiStack.copy;
 const wrap = "px-4 py-16 sm:px-8 sm:py-20";
@@ -32,7 +62,20 @@ function Heading({ id, label, title }: { id: string; label: string; title: strin
 // The AI engineering study track as one page (docs/design-principles.md):
 // the stack, the weeks and the chapters are interactive (components/ai-stack);
 // the projects, the day, and the traps to avoid are objects on the desk.
-export default function AiStackPage() {
+export default async function AiStackPage({ searchParams }: { searchParams: Search }) {
+  const chapter = chapterFor((await searchParams).chapter);
+  if (chapter === null) notFound();
+  if (chapter) {
+    const [body, written] = await Promise.all([getChapter(chapter.slug), getWrittenChapters()]);
+    return (
+      <DeskPage>
+        <Header />
+        <ChapterReader chapter={chapter} body={body} written={written} />
+        <Footer />
+      </DeskPage>
+    );
+  }
+
   const dayTotal = aiStack.day.reduce((s, d) => s + d.minutes, 0);
   return (
     <DeskPage>
@@ -56,6 +99,18 @@ export default function AiStackPage() {
         </section>
 
         <Roadmap />
+
+        <MathsTrack />
+
+        <section aria-labelledby="check-title" className={wrap}>
+          <div className="mx-auto max-w-6xl">
+            <Heading id="check-title" label={c.checkLabel} title={c.checkTitle} />
+            <p className="mt-4 font-hand text-2xl text-muted">{c.checkHint}</p>
+            <div className="mt-8">
+              <Checklist />
+            </div>
+          </div>
+        </section>
 
         <section aria-labelledby="projects-title" className={wrap}>
           <div className="mx-auto max-w-6xl">

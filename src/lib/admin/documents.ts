@@ -1,5 +1,6 @@
 import "server-only";
 import { compile } from "@mdx-js/mdx";
+import { remarkPluginsFor } from "@/lib/mdx/runtime";
 import { announceThread } from "@/lib/discord";
 import { isSituationalSlug } from "@/lib/learn/topics";
 import { createClient } from "@/utils/supabase/server";
@@ -16,7 +17,7 @@ import { createClient } from "@/utils/supabase/server";
 
 export type DocumentRow = {
   id: string;
-  collection: "thread" | "channel" | "notebook_section";
+  collection: "thread" | "channel" | "notebook_section" | "chapter";
   scope: string | null;
   slug: string;
   title: string;
@@ -59,6 +60,28 @@ export async function getDocument(id: string): Promise<DocumentRow | null> {
     .eq("id", id)
     .maybeSingle();
   return (data as DocumentRow | null) ?? null;
+}
+
+/**
+ * Where a document is read, and which admin list it belongs to. One place, so
+ * a new collection is added once instead of as a third branch of every
+ * ternary that used to assume "a thread, or else a channel".
+ */
+export function documentPlace(doc: Pick<DocumentRow, "collection" | "scope" | "slug">): {
+  path: string;
+  live: string;
+  list: "threads" | "topics" | "chapters";
+} {
+  if (doc.collection === "thread") {
+    const path = `/threads/${doc.slug}`;
+    return { path, live: `https://binarysemaphore.com${path}`, list: "threads" };
+  }
+  if (doc.collection === "chapter") {
+    const path = `/${doc.scope}?chapter=${doc.slug}`;
+    return { path, live: `https://binarysemaphore.com${path}`, list: "chapters" };
+  }
+  const path = `/topics/${doc.scope}/${doc.slug}`;
+  return { path, live: `https://learn.binarysemaphore.com${path}`, list: "topics" };
 }
 
 export type SaveResult = { ok: true } | { ok: false; error: string };
@@ -104,15 +127,6 @@ export async function saveDocument(
     return { ok: false, error: "A published page needs a body." };
   }
 
-  if (body) {
-    try {
-      await compile(body);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      return { ok: false, error: `The MDX does not compile: ${message}` };
-    }
-  }
-
   const db = await createClient();
 
   // published_at is set on the FIRST publish only. Stamping it on every save
@@ -123,6 +137,19 @@ export async function saveDocument(
     .select("published_at, collection, slug")
     .eq("id", id)
     .maybeSingle();
+
+  // Compiled with the plugins the page will use: a chapter's `$\frac{a}{b}$`
+  // is maths to remark-math and an unclosed JSX expression without it.
+  if (body) {
+    try {
+      await compile(body, {
+        remarkPlugins: remarkPluginsFor(current?.collection === "chapter"),
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      return { ok: false, error: `The MDX does not compile: ${message}` };
+    }
+  }
 
   const firstPublish =
     fields.status === "published" && !current?.published_at;
