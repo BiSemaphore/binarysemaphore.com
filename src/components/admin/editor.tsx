@@ -48,7 +48,7 @@ export function Editor({
   initial: Initial;
   /** The version this editor loaded, so a concurrent save can be detected. */
   updatedAt: string;
-  collection: "thread" | "channel" | "notebook_section";
+  collection: "thread" | "channel" | "notebook_section" | "chapter";
   /** Server-rendered and handed in, so switching tabs costs no query. */
   revisions: React.ReactNode;
   /** Slug, timestamps and the live link. Facts, not controls. */

@@ -1,0 +1,106 @@
+/* The AI stack book (src/components/ai-stack/book): /ai-stack read as pages
+   on one screen instead of one long scroll.
+
+   The pager lays a chapter out in CSS columns exactly one page wide and
+   slides the strip sideways, the way e-readers paginate. The geometry (page
+   width, height, gap) is measured in JavaScript and handed over as custom
+   properties; this file holds only what does not depend on the screen. */
+
+.book-strip {
+  transition: translate 420ms cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+.book-strip:not([data-ready]) {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-strip {
+    transition: none;
+  }
+}
+
+/* A page that is not a column of prose: the cover, the contents, a figure.
+   It paints over the whole sheet it sits on, so it can carry its own paper. */
+.book-leaf {
+  position: relative;
+  flex: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The prose. Sizes are set here rather than by the thread's own classes, so
+   the reader's text size control can scale everything at once and the
+   pages re-measure. */
+.book-flow {
+  --book-scale: 1;
+  flex: none;
+  column-fill: auto;
+  orphans: 3;
+  widows: 3;
+}
+.book-flow .thread p,
+.book-flow .thread li {
+  font-size: calc(1rem * var(--book-scale));
+  line-height: 1.7;
+  margin-block: 0.85em;
+}
+.book-flow .thread li {
+  margin-block: 0.35em;
+}
+.book-flow .thread h2 {
+  font-size: calc(1.875rem * var(--book-scale));
+  line-height: 1.1;
+  margin-block: 1.4em 0.5em;
+}
+.book-flow .thread h3 {
+  font-size: calc(1.375rem * var(--book-scale));
+  margin-block: 1.2em 0.4em;
+}
+.book-flow .thread > :first-child,
+.book-flow .thread h2:first-child {
+  margin-top: 0;
+}
+.book-flow .thread h2,
+.book-flow .thread h3,
+.book-flow .thread h4 {
+  break-after: avoid;
+  break-inside: avoid;
+}
+/* Browsers do not honour break-after inside columns, so a heading could sit
+   alone at the foot of a page. Padding the heading's own box (and pulling the
+   next block back up over it) makes the heading too tall to fit unless a few
+   lines fit after it, so it moves to the next page with its text. */
+.book-flow .thread h2 {
+  padding-bottom: 6em;
+  margin-bottom: calc(0.5em - 6em);
+}
+.book-flow .thread h3 {
+  padding-bottom: 5em;
+  margin-bottom: calc(0.4em - 5em);
+}
+.book-flow .thread pre,
+.book-flow .thread table,
+.book-flow .thread figure,
+.book-flow .thread blockquote,
+.book-flow .thread .katex-display,
+.book-flow .thread [data-rehype-pretty-code-figure] {
+  break-inside: avoid;
+}
+.book-flow .thread pre {
+  font-size: calc(0.8125rem * var(--book-scale));
+  /* JetBrains Mono draws SQL's <=> as an arrow; code shows what you type. */
+  font-variant-ligatures: none;
+}
+.book-flow .thread table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  font-size: calc(0.875rem * var(--book-scale));
+}
+
+/* Display maths scrolls inside its own line rather than widening the page. */
+.thread .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.35em;
+}

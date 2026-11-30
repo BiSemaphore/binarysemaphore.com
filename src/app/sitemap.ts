@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { projects, site, team } from "@/lib/site";
 import { getAllThreads } from "@/lib/threads";
+import { aiStack } from "@/lib/ai-stack";
+import { getWrittenChapters } from "@/lib/chapters";
 
 const BASE = "https://binarysemaphore.com";
 
@@ -17,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixed: MetadataRoute.Sitemap = [
     { url: BASE, changeFrequency: "weekly", priority: 1 },
     { url: `${BASE}/threads`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/ai-stack`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/projects`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/services`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/about`, changeFrequency: "monthly", priority: 0.6 },
@@ -56,5 +59,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...fixed, ...products, ...services, ...people, ...threads];
+  // Only written chapters: one still being written is a stub, not a page to
+  // send a search engine to.
+  const written = await getWrittenChapters();
+  const chapters = aiStack.chapters
+    .filter((ch) => written.has(ch.slug))
+    .map((ch) => ({
+      url: `${BASE}/ai-stack?chapter=${ch.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    }));
+
+  return [...fixed, ...products, ...services, ...people, ...threads, ...chapters];
 }
