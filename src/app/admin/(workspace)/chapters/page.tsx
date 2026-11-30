@@ -9,7 +9,7 @@ import { StartChapter } from "@/components/admin/start-chapter";
 export const metadata: Metadata = { title: "Chapters" };
 
 /**
- * The /ai-stack book, in its own order.
+ * The /ai-stack guide, in its own order.
  *
  * The list is the seventeen chapters from `src/lib/ai-stack.ts`, not the rows:
  * the guide's order, numbers and parts are configuration, and a row only holds
@@ -29,7 +29,7 @@ export default async function AdminChapters() {
   return (
     <div className="max-w-4xl">
       <PageHead title="Chapters">
-        {written} of {aiStack.chapters.length} chapters of the AI stack book are
+        {written} of {aiStack.chapters.length} chapters of the AI stack guide are
         published. Read at /ai-stack?chapter=slug; one written here is live on
         the next request.
       </PageHead>
@@ -37,7 +37,7 @@ export default async function AdminChapters() {
       {aiStack.books.map((book) => (
         <section key={book.n} className="mt-8">
           <h2 className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-muted">
-            Book {book.n} · {book.title}
+            Part {book.n} · {book.title}
           </h2>
           <ul className="mt-3 divide-y divide-border border-y border-border">
             {aiStack.chapters

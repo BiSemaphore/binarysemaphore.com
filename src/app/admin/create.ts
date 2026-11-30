@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createDocument, type CreateResult } from "@/lib/admin/documents";
+import { adminBase } from "@/lib/admin/paths";
 
 export type CreateState = CreateResult | { ok: null };
 
@@ -31,5 +32,7 @@ export async function createAction(
   });
 
   if (!result.ok) return result;
-  redirect(`/admin/documents/${result.id}`);
+  // adminBase, never a hard-coded /admin: on root.binarysemaphore.com the
+  // proxy already maps / to /admin, and /admin/... would land on a 404.
+  redirect(`${await adminBase()}/documents/${result.id}`);
 }

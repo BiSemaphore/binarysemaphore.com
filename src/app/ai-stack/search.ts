@@ -55,7 +55,9 @@ export async function searchBook(query: string): Promise<Hit[]> {
     .eq("collection", "chapter")
     .eq("scope", BOOK_SCOPE)
     .textSearch("search", q, { type: "websearch", config: "english" })
-    .limit(8);
+    // Every match, not the first eight: the ranking below decides which
+    // eight to show, and there are only ever a handful of chapters.
+    .limit(50);
 
   if (error || !data) return [];
 
@@ -63,7 +65,7 @@ export async function searchBook(query: string): Promise<Hit[]> {
     .toLowerCase()
     .replace(/["-]/g, " ")
     .split(/\s+/)
-    .filter((w) => w.length >= 2);
+    .filter((w) => w.length >= 2 && w !== "or");
 
   // Only chapters the guide serves: a row with any other slug would link to a
   // page that does not exist.
@@ -71,13 +73,21 @@ export async function searchBook(query: string): Promise<Hit[]> {
 
   // Ranked here rather than by Postgres, which would need an RPC for
   // ts_rank: a word in the title counts most, then the summary, then how
-  // often it appears in the text. Eight chapters at most, so this is cheap.
-  const count = (text: string, w: string) => text.split(w).length - 1;
-  const rank = (row: { title: string; summary: string | null; body_mdx: string | null }) =>
-    words.reduce((s, w) => s + 10 * count(row.title.toLowerCase(), w) + 4 * count((row.summary ?? "").toLowerCase(), w) + count((row.body_mdx ?? "").toLowerCase(), w), 0);
-
-  return data
+  // often it appears in the prose a reader sees. Whole words (plurals
+  // allowed), so "ai" does not count inside "said" but "model" finds "models".
+  const escape = (w: string) => w.replace(/[.*+?^\${}()|[\]\\]/g, "\\$&");
+  const count = (text: string, w: string) => (text.match(new RegExp(`\\b${escape(w)}(?:s|es)?\\b`, "g")) ?? []).length;
+  const rows = data
     .filter((row) => known.has(row.slug))
-    .sort((a, b) => rank(b) - rank(a))
-    .map((row) => ({ slug: row.slug, title: row.title, ...snippet(plain(row.body_mdx ?? ""), words) }));
+    .map((row) => {
+      const body = plain(row.body_mdx ?? "");
+      const lower = { title: row.title.toLowerCase(), summary: (row.summary ?? "").toLowerCase(), body: body.toLowerCase() };
+      const score = words.reduce((s, w) => s + 10 * count(lower.title, w) + 4 * count(lower.summary, w) + count(lower.body, w), 0);
+      return { row, body, score };
+    });
+
+  return rows
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 8)
+    .map(({ row, body }) => ({ slug: row.slug, title: row.title, ...snippet(body, words) }));
 }

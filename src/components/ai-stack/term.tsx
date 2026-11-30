@@ -11,8 +11,9 @@ import { aiStack } from "@/lib/ai-stack";
 export function Term({ t, children }: { t: string; children: React.ReactNode }) {
   const def = aiStack.glossary[t as keyof typeof aiStack.glossary];
   const [open, setOpen] = useState(false);
-  // Open towards the side with room, so the note never runs off the screen.
-  const [right, setRight] = useState(false);
+  // Where the note sits relative to the word, so it never runs off either
+  // edge of the screen: measured when it opens.
+  const [place, setPlace] = useState({ left: 0, width: 256 });
   const id = useId();
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -35,7 +36,12 @@ export function Term({ t, children }: { t: string; children: React.ReactNode }) 
         aria-expanded={open}
         aria-controls={id}
         onClick={(e) => {
-          setRight(e.currentTarget.getBoundingClientRect().left > window.innerWidth / 2);
+          const r = e.currentTarget.getBoundingClientRect();
+          const gutter = 16;
+          const width = Math.min(256, window.innerWidth - gutter * 2);
+          // Start at the word, then pull back left just enough to fit.
+          const left = Math.max(gutter - r.left, Math.min(0, window.innerWidth - gutter - r.left - width));
+          setPlace({ left, width });
           setOpen(!open);
         }}
         className="cursor-help border-b-2 border-dotted border-ink/60 text-inherit hover:bg-marker/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
@@ -43,7 +49,8 @@ export function Term({ t, children }: { t: string; children: React.ReactNode }) 
         {children}
       </button>
       {open ? (
-        <span id={id} role="note" className={`desk-object absolute top-full ${right ? "right-0" : "left-0"} z-20 mt-2 block w-64 max-w-[calc(100vw-2rem)] bg-sticky px-4 py-3 font-typed text-xs leading-relaxed text-ink not-italic`}>
+        <span id={id} role="note" style={{ left: place.left, width: place.width }}
+          className={`desk-object absolute top-full z-20 mt-2 block bg-sticky px-4 py-3 font-typed text-xs leading-relaxed text-ink not-italic`}>
           <span className="block font-label text-[0.625rem] font-bold uppercase tracking-[0.14em]">{t}</span>
           {def}
         </span>

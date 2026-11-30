@@ -93,6 +93,9 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
     let raf = 0;
     let cur = -1;
     let since = Date.now();
+    // The last section has no next one to scroll into, and a reader who stops
+    // at the end sends no more scroll events, so a timer checks it instead.
+    let lastTimer: ReturnType<typeof setTimeout> | undefined;
     const markRead = (id: string) =>
       setRead((prev) => {
         if (prev.includes(id)) return prev;
@@ -108,6 +111,9 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
         hs.forEach((h, i) => {
           if (h.getBoundingClientRect().top < line()) now = i;
         });
+        // A short last section never reaches the line, so being at the end
+        // of the article means being in it.
+        if (article.getBoundingClientRect().bottom < window.innerHeight) now = hs.length - 1;
         const dwelled = Date.now() - since >= DWELL_MS;
         if (now !== cur) {
           // Moving on to the next section after reading this one.
@@ -115,9 +121,16 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
           cur = now;
           since = Date.now();
           setCurrent(now);
+          clearTimeout(lastTimer);
+          if (now === hs.length - 1) {
+            const last = now;
+            lastTimer = setTimeout(() => {
+              // Still there, with the end of the article on screen: read.
+              if (cur === last && article.getBoundingClientRect().bottom < window.innerHeight) markRead(hs[last].id);
+            }, DWELL_MS);
+          }
         } else if (now === hs.length - 1 && dwelled && article.getBoundingClientRect().bottom < window.innerHeight) {
-          // The last section has no next one: reaching the end after
-          // staying in it is reading it.
+          // Reaching the end after staying in the last section is reading it.
           markRead(hs[now].id);
         }
         const place: Place = { chapter: slug, n, title, section: now >= 0 ? hs[now].id : undefined, sectionTitle: now >= 0 ? (hs[now].textContent ?? undefined) : undefined };
@@ -129,6 +142,7 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
     return () => {
       cancelAnimationFrame(first);
       cancelAnimationFrame(raf);
+      clearTimeout(lastTimer);
       window.removeEventListener("scroll", onScroll);
     };
   }, [slug, n, title]);
