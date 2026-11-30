@@ -1,4 +1,5 @@
 import { createPublicClient } from "@/utils/supabase/public";
+import { sectionsOf, type Section } from "@/lib/chapter-sections";
 
 /**
  * The chapters of /ai-stack, read from Postgres.
@@ -58,4 +59,20 @@ export async function getChapter(slug: string): Promise<ChapterBody | null> {
     readingMinutes: data.reading_minutes,
     updatedAt: data.updated_at,
   };
+}
+
+/**
+ * The table of contents: every written chapter's sections, by slug. Reads the
+ * bodies (the headings live in them), which is a few hundred KB at most for
+ * the whole guide; nothing here is cached, as for every other read.
+ */
+export async function getContents(): Promise<Record<string, Section[]>> {
+  const { data, error } = await createPublicClient()
+    .from("documents")
+    .select("slug, body_mdx")
+    .eq("collection", "chapter")
+    .eq("scope", BOOK_SCOPE);
+
+  if (error) throw new Error(`Could not read the contents: ${error.message}`);
+  return Object.fromEntries((data ?? []).filter((r) => r.body_mdx).map((r) => [r.slug as string, sectionsOf(r.body_mdx as string)]));
 }

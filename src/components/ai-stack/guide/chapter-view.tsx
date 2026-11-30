@@ -7,6 +7,7 @@ import { LAYER_TONE } from "@/components/ai-stack/layer-tone";
 import { Tex } from "@/components/ai-stack/tex";
 import { CheckYourself, DoneToggle } from "@/components/ai-stack/ticks";
 import { ChapterRail, ReadingBar } from "@/components/ai-stack/guide/chapter-rail";
+import { sectionsOf } from "@/lib/chapter-sections";
 
 const c = aiStack.copy;
 const g = c.guide;
@@ -31,6 +32,7 @@ export function ChapterView({ chapter, body }: { chapter: Chapter; body: Chapter
   const next = aiStack.chapters[chapter.n];
   const checks = aiStack.checklist.flatMap((x) => x.items).filter((i) => i.chapters.includes(chapter.n));
   const title = body?.title ?? chapter.title;
+  const sections = body ? sectionsOf(body.body) : [];
 
   return (
     <main className="flex-1 px-4 pb-24 sm:px-8">
@@ -82,8 +84,30 @@ export function ChapterView({ chapter, body }: { chapter: Chapter; body: Chapter
           </aside>
 
           <div className="min-w-0 max-w-3xl">
+            {/* The contents, for screens too narrow for the rail beside the
+                text: folded until opened, numbered like the headings. */}
+            {sections.length ? (
+              <details className="desk-object mb-10 bg-paper-white text-ink lg:hidden">
+                <summary className="flex min-h-11 cursor-pointer items-center justify-between px-4 font-label text-xs font-bold uppercase tracking-[0.16em]">
+                  {g.inThis} · {sections.length} {g.sections}
+                </summary>
+                <ol className="border-t border-dashed border-ink/40 px-4 py-2">
+                  {sections.map((sec, i) => (
+                    <li key={sec.id}>
+                      <a href={`#${sec.id}`} className="flex min-h-10 items-baseline gap-3 py-1 font-typed text-[0.8125rem] leading-snug hover:bg-sticky">
+                        <span className="w-9 shrink-0 tabular-nums text-ink/70">
+                          {chapter.n}.{i + 1}
+                        </span>
+                        <span>{sec.text}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            ) : null}
+
             {body ? (
-              <article className="thread">
+              <article className="thread chapter-numbered" style={{ "--ch": `"${chapter.n}."` } as React.CSSProperties}>
                 <MdxBody source={body.body} math />
               </article>
             ) : (

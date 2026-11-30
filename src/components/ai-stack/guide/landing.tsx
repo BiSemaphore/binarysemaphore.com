@@ -7,6 +7,7 @@ import { TONE_BG } from "@/components/desk/tones";
 import { LAYER_TONE } from "@/components/ai-stack/layer-tone";
 import { CHECK_KEY, DONE_KEY, useTicks } from "@/components/ai-stack/store";
 import { PLACE_KEY, type Place } from "@/components/ai-stack/guide/chapter-rail";
+import type { Section } from "@/lib/chapter-sections";
 
 const c = aiStack.copy;
 const g = c.guide;
@@ -114,12 +115,48 @@ export function WhereYouAre() {
  * ticked, the one you are reading marked, the ones not written yet dashed.
  * Each part ends with what you can build by then.
  */
-export function ChapterMap({ written }: { written: string[] }) {
+// Which sections of each chapter this browser has read, kept by the chapter
+// rail under ai-stack:read:<slug>. Read as one snapshot so the contents and
+// the rail agree.
+function readAll() {
+  try {
+    return JSON.stringify(aiStack.chapters.map((ch) => window.localStorage.getItem(`ai-stack:read:${ch.slug}`) ?? "[]"));
+  } catch {
+    return "";
+  }
+}
+function useReadSections() {
+  const raw = useSyncExternalStore(noop, readAll, () => "");
+  return useMemo(() => {
+    const out: Record<string, Set<string>> = {};
+    try {
+      const lists: string[] = raw ? JSON.parse(raw) : [];
+      aiStack.chapters.forEach((ch, i) => (out[ch.slug] = new Set(lists[i] ? JSON.parse(lists[i]) : [])));
+    } catch {}
+    return out;
+  }, [raw]);
+}
+
+/**
+ * The table of contents and the path in one: parts, then numbered chapters
+ * (finished ticked, the one you are reading marked, unwritten ones dashed),
+ * and under each written chapter its numbered sections, each a link straight
+ * to that section with its read mark. Sections fold away per chapter, with
+ * one switch to open them all; the chapter you are reading starts open.
+ */
+export function ChapterMap({ contents }: { contents: Record<string, Section[]> }) {
   const place = usePlace();
   const done = useTicks(DONE_KEY).ticked;
-  const ready = new Set(written);
+  const readSections = useReadSections();
+  const ready = new Set(Object.keys(contents));
+  const [openAll, setOpenAll] = useState<boolean | null>(null);
   return (
     <div className="space-y-14">
+      <div className="flex justify-end">
+        <button type="button" onClick={() => setOpenAll(!openAll)} aria-pressed={Boolean(openAll)} className="inline-flex min-h-11 items-center gap-2 border-2 border-ink px-4 font-label text-xs font-bold uppercase tracking-[0.14em] text-ink hover:bg-sticky">
+          {openAll ? g.collapseAll : g.expandAll}
+        </button>
+      </div>
       {aiStack.books.map((part, pi) => (
         <section key={part.n} aria-labelledby={`part-${part.n}`} className="grid gap-6 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10">
           <div>
@@ -169,6 +206,46 @@ export function ChapterMap({ written }: { written: string[] }) {
                         </span>
                         <span className="hidden shrink-0 self-center font-label text-xs font-bold uppercase tracking-[0.14em] sm:block">{isReady ? `${g.read} →` : g.preview}</span>
                       </Link>
+                      {isReady && contents[ch.slug].length ? (
+                        <details
+                          key={`${ch.slug}-${openAll}`}
+                          open={openAll ?? place?.chapter === ch.slug}
+                          className="group/sec ml-[3.75rem] pb-2"
+                        >
+                          <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-2 font-typed text-xs underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+                            <span aria-hidden className="inline-block transition-transform group-open/sec:rotate-90 motion-reduce:transition-none">&rsaquo;</span>
+                            {contents[ch.slug].length} {g.sections}
+                            {readSections[ch.slug]?.size ? ` · ${[...readSections[ch.slug]].filter((id) => contents[ch.slug].some((x) => x.id === id)).length} ${g.readCount}` : ""}
+                          </summary>
+                          <ol className="mt-1 border-l-2 border-ink/15 pl-3">
+                            {contents[ch.slug].map((sec, si) => {
+                              const isRead = readSections[ch.slug]?.has(sec.id);
+                              const isHere = place?.chapter === ch.slug && place.section === sec.id;
+                              return (
+                                <li key={sec.id}>
+                                  <Link
+                                    href={href(ch.slug, sec.id)}
+                                    className={`flex min-h-9 items-baseline gap-3 py-1 pr-2 font-typed text-[0.8125rem] leading-snug ${isHere ? "bg-marker" : "hover:bg-paper"}`}
+                                  >
+                                    <span className="w-9 shrink-0 tabular-nums text-ink/70">
+                                      {ch.n}.{si + 1}
+                                    </span>
+                                    <span className="min-w-0">{sec.text}</span>
+                                    <span aria-hidden className="mx-1 min-w-4 flex-1 translate-y-[-0.25em] border-b border-dotted border-ink/25" />
+                                    {isRead ? (
+                                      <svg viewBox="0 0 20 20" className="size-4 shrink-0" role="img" aria-label={g.readCount}>
+                                        <path d="M4 10.5 L8.5 15 L16 5" fill="none" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                                      </svg>
+                                    ) : (
+                                      <span aria-hidden className="size-4 shrink-0" />
+                                    )}
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ol>
+                        </details>
+                      ) : null}
                     </li>
                   );
                 })}

@@ -538,6 +538,21 @@ body {
   font-variant-ligatures: none;
 }
 
+/* A chapter's sections carry their numbers, 5.1, 5.2, the same as the
+   contents and the rail. --ch is the chapter number, set on the article. */
+.chapter-numbered {
+  counter-reset: section;
+}
+.chapter-numbered > h2 {
+  counter-increment: section;
+}
+.chapter-numbered > h2::before {
+  content: var(--ch) counter(section) "  ";
+  margin-right: 0.35em;
+  color: color-mix(in srgb, currentColor 60%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
 /* A wide table scrolls inside itself instead of widening the page. */
 .thread table {
   display: block;
