@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { aiStack } from "@/lib/ai-stack";
+import { BookSearch } from "@/components/ai-stack/book/search";
 
 const b = aiStack.copy.book;
 
@@ -58,6 +59,34 @@ function subscribeScale(cb: () => void) {
 function writeScale(n: number) {
   store(SCALE_KEY, String(n));
   scaleListeners.forEach((l) => l());
+}
+
+/**
+ * Mark every occurrence of a searched word in the book and return the first
+ * one, for the pager to turn to. Uses the CSS Custom Highlight API, which
+ * paints ranges without touching the DOM, so the prose and its layout stay
+ * exactly as they were; where the API is missing the page still turns.
+ */
+function markFinds(root: HTMLElement, term: string): Element | null {
+  const needle = term.toLowerCase();
+  if (needle.length < 2) return null;
+  const walker = document.createTreeWalker(root.querySelector(".book-flow") ?? root, NodeFilter.SHOW_TEXT);
+  const ranges: Range[] = [];
+  let first: Element | null = null;
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const text = node.textContent?.toLowerCase() ?? "";
+    for (let i = text.indexOf(needle); i >= 0; i = text.indexOf(needle, i + needle.length)) {
+      const r = document.createRange();
+      r.setStart(node, i);
+      r.setEnd(node, i + needle.length);
+      ranges.push(r);
+      first ??= node.parentElement;
+    }
+  }
+  const css = globalThis.CSS as unknown as { highlights?: Map<string, unknown> };
+  const H = (globalThis as unknown as { Highlight?: new (...r: Range[]) => unknown }).Highlight;
+  if (css?.highlights && H) css.highlights.set("book-find", new H(...ranges));
+  return first;
 }
 
 function measureGeo(area: HTMLElement): Geo {
@@ -142,10 +171,13 @@ export function Pager({
     [total, perView],
   );
 
-  // Where to open: ?page=N (1-based, "end" for the last), else where this
-  // section was left, else the start.
+  // Where to open: ?find=words (from a search), ?page=N (1-based, "end" for
+  // the last), else where this section was left, else the start.
+  const find = useRef<string | null>(null);
   useLayoutEffect(() => {
-    const p = new URLSearchParams(window.location.search).get("page");
+    const params = new URLSearchParams(window.location.search);
+    find.current = params.get("find");
+    const p = params.get("page");
     if (p === "end") wanted.current = "end";
     else if (p && Number(p) > 0) wanted.current = Number(p) - 1;
     else {
@@ -223,6 +255,15 @@ export function Pager({
       return c - (c % per);
     });
     strip.dataset.ready = "";
+    if (find.current) {
+      const hit = markFinds(strip, find.current);
+      if (hit) {
+        const x = hit.getBoundingClientRect().left - strip.getBoundingClientRect().left + g.padX;
+        const per = g.spread ? 2 : 1;
+        const n = Math.max(0, Math.min(count - 1, Math.floor(x / P)));
+        setPage(n - (n % per));
+      }
+    }
   }, []);
 
   useLayoutEffect(() => {
@@ -237,7 +278,15 @@ export function Pager({
     // And once more after the page settles: the first pass can run before
     // every face and stylesheet has laid out, which shows up as a designed
     // page that fits on a second look but not on the first.
-    const late = [setTimeout(measure, 250), setTimeout(measure, 1200)];
+    const late = [
+      setTimeout(measure, 250),
+      setTimeout(() => {
+        measure();
+        // A search opens the book at its first hit once; after the page has
+        // settled, resizing keeps the reader's own page instead.
+        find.current = null;
+      }, 1200),
+    ];
     return () => {
       late.forEach(clearTimeout);
       ro.disconnect();
@@ -258,6 +307,7 @@ export function Pager({
     if (!geo) return;
     store(PLACE_KEY, JSON.stringify({ section, page, label, at: Date.now() }));
     const url = new URL(window.location.href);
+    url.searchParams.delete("find");
     if (page > 0) url.searchParams.set("page", String(page + 1));
     else url.searchParams.delete("page");
     window.history.replaceState(window.history.state, "", url);
@@ -332,6 +382,11 @@ export function Pager({
   return (
     <BookContext.Provider value={{ headings, goTo: (n) => setPage(clamp(n)) }}>
     <div className="flex h-full min-h-0 flex-col">
+      {/* Without JavaScript nothing measures the pages, so show the book as
+          one long column instead of an empty desk. */}
+      <noscript>
+        <style>{".book-strip{opacity:1!important;position:static!important;flex-direction:column}.book-strip>*{width:auto!important;height:auto!important}"}</style>
+      </noscript>
       <div ref={areaRef} onPointerDown={onPointerDown} onPointerUp={onPointerUp} className="relative min-h-0 flex-1 touch-pan-y overflow-hidden">
         {geo
           ? Array.from({ length: perView }, (_, i) => (
@@ -459,6 +514,7 @@ export function Pager({
             </button>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
+            <BookSearch />
             {headings.length ? (
               <nav aria-label={b.inThis} className="mb-8">
                 <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.16em]">{b.inThis}</p>

@@ -125,6 +125,12 @@ export const aiStack = {
       begin: "begin chapter one",
       keys: "Turn pages with the arrow keys, the buttons below, or a swipe. Your page and your ticks are kept in this browser.",
     },
+    search: {
+      label: "search the book",
+      placeholder: "chunking, KV cache, structured outputs",
+      searching: "searching",
+      none: "Nothing in the written chapters yet. Try another word.",
+    },
     requestLabel: "one request",
     requestTitle: ["what happens", "between a question and an answer."],
     requestHint: "Step through it, or pick any stage.",
