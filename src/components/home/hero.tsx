@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { Pill } from "@/components/desk/pill";
+import { GuideFeature } from "@/components/home/guide-feature";
 
 // Where each pill sits over the punch line, and its tilt (refs 97, 98).
 const PILL_SPOTS: { tone: "sage" | "marker"; outline?: boolean; style: React.CSSProperties }[] = [
@@ -68,6 +69,8 @@ export function Hero() {
           {secondary.label}
         </Link>
       </div>
+
+      <GuideFeature />
     </section>
   );
 }

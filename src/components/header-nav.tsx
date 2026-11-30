@@ -11,6 +11,34 @@ export function isCurrent(href: string, pathname: string | null) {
 }
 
 /**
+ * A link's text. A featured item carries a hand-drawn coral underline that is
+ * always there (not only when it is the current page) and a small tag, so the
+ * newest thing on the site is the first thing the eye finds in the bar.
+ */
+export function NavLabel({ item }: { item: NavLinkItem }) {
+  const text = item.short ? (
+    <>
+      <span className="hidden xl:inline">{item.label}</span>
+      <span className="xl:hidden">{item.short}</span>
+    </>
+  ) : (
+    item.label
+  );
+  if (!item.featured) return text;
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <span className="relative text-foreground">
+        {text}
+        <svg aria-hidden viewBox="0 0 100 10" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-1.5 left-[-4%] h-2 w-[108%]">
+          <path d="M2 6 C 20 2, 40 9, 60 5 S 90 3, 98 6" fill="none" stroke="var(--coral-mark)" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+      </span>
+      {item.badge ? <span className="rounded-full bg-marker px-1.5 py-px font-hand text-[0.8125rem] leading-tight text-ink">{item.badge}</span> : null}
+    </span>
+  );
+}
+
+/**
  * The header's links, left beside the wordmark as on GitHub. The section you
  * are in is underlined with the red thread and announced with aria-current.
  * The only client code in the header: it needs the pathname to know where you
@@ -39,7 +67,7 @@ export function HeaderNav({ items, linkBase = "" }: { items: NavLinkItem[]; link
                   className={cls}
                   aria-current={current ? "page" : undefined}
                 >
-                  {item.label}
+                  <NavLabel item={item} />
                 </NavLink>
               )}
             </li>

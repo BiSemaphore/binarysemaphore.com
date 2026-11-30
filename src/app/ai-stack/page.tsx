@@ -32,13 +32,13 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   const chapter = chapterFor((await searchParams).chapter);
   if (!chapter) {
     return {
-      title: "The AI engineering stack",
+      title: "AI, from the ground up · AI stack engineering",
       description: "A field guide to building software with a model inside it: seventeen chapters in three parts, with diagrams you can click through. Read at your own pace.",
       alternates: { canonical: "/ai-stack" },
     };
   }
   return {
-    title: `${chapter.title} · The AI engineering stack`,
+    title: `${chapter.title} · AI, from the ground up`,
     description: `${chapter.what} ${chapter.why}`,
     alternates: { canonical: `/ai-stack?chapter=${chapter.slug}` },
   };

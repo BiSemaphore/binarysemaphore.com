@@ -129,6 +129,9 @@ export const site: SiteConfig = {
   // and the ask is to see the work (docs/brand.md). Contact lives in the
   // footer and at the end of the home page.
   nav: [
+    // The study guide leads: it is the newest thing here and the one most
+    // people come for.
+    { href: "/ai-stack", label: "AI stack engineering", short: "AI stack", featured: true, badge: "new" },
     { href: "/projects", label: "Products" },
     { href: "/threads", label: "Threads" },
     { href: "/engineers", label: "Engineers" },
@@ -374,6 +377,16 @@ export const site: SiteConfig = {
       "We build on the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",
     primary: { label: "See our work", href: "/#projects" },
     secondary: { label: "Read the threads", href: "/threads" },
+    /** The card under the hero that points at the AI stack guide. */
+    feature: {
+      note: "new on the bench",
+      label: "AI stack engineering",
+      title: "AI,",
+      aside: "from the ground up.",
+      line: "A free guide in seventeen chapters, with diagrams you can click through. Read it in order, at your own pace.",
+      cta: "start reading",
+      href: "/ai-stack",
+    },
   },
 
   builtWith: [
