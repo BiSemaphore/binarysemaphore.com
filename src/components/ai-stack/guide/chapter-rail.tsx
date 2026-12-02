@@ -176,6 +176,9 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
                   ) : null}
                 </span>
                 <span>
+                  <span className="tabular-nums text-ink/70">
+                    {n}.{i + 1}
+                  </span>{" "}
                   {h.text}
                   {isRead ? <span className="sr-only"> (read)</span> : null}
                 </span>
