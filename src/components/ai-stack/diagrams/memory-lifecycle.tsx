@@ -32,11 +32,11 @@ const USERS: User[] = [
     name: "Ravi",
     said: ["I live in Pune.", "Actually, I moved to Bengaluru last month.", "Explain things step by step please."],
     kept: [
-      { kind: "semantic", text: "lives in Bengaluru (was Pune)" },
+      { kind: "semantic", text: "lives in Bengaluru" },
       { kind: "procedural", text: "wants step-by-step answers" },
     ],
     next: "Any good weekend trips near me?",
-    used: ["lives in Bengaluru (was Pune)", "wants step-by-step answers"],
+    used: ["lives in Bengaluru", "wants step-by-step answers"],
   },
 ];
 
@@ -70,7 +70,7 @@ export function MemoryLifecycle() {
               {x.name}
             </Choice>
           ))}
-          <span className="mx-1 self-center font-typed text-xs">·</span>
+          <span aria-hidden className="mx-1 self-center font-typed text-xs">·</span>
           {STAGES.map((s, i) => (
             <Choice key={s.label} on={i === at} onClick={() => setAt(i)}>
               {i + 1}. {s.label}
@@ -80,17 +80,19 @@ export function MemoryLifecycle() {
       }
       caption="Two users, one assistant. Asha's memories never reach Ravi's prompt, and Ravi's move to Bengaluru replaces Pune instead of sitting next to it."
     >
-      <ol className="grid gap-3 sm:grid-cols-4" aria-live="polite">
-        <li className={`p-3 ${at === 0 ? "outline-2 outline outline-ink" : ""} bg-paper`}>
-          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">1. said</p>
+      {/* All four stages side by side from sm up; on a phone, only the one
+          picked, so the button visibly changes what is shown. */}
+      <ol className="grid gap-3 sm:grid-cols-4">
+        <li className={`p-3 ${at === 0 ? "outline-2 outline outline-ink" : "max-sm:hidden"} bg-paper`}>
+          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">1. {STAGES[0].label}</p>
           <ul className="mt-2 space-y-1.5 font-typed text-xs leading-snug">
             {user.said.map((s) => (
               <li key={s}>&ldquo;{s}&rdquo;</li>
             ))}
           </ul>
         </li>
-        <li className={`p-3 ${at === 1 ? "outline-2 outline outline-ink" : ""} bg-paper`}>
-          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">2. extracted</p>
+        <li className={`p-3 ${at === 1 ? "outline-2 outline outline-ink" : "max-sm:hidden"} bg-paper`}>
+          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">2. {STAGES[1].label}</p>
           <ul className="mt-2 space-y-1.5">
             {user.kept.map((k) => (
               <li key={k.text} className={`px-2 py-1 font-typed text-xs leading-snug ${TONE[k.kind]}`}>
@@ -100,26 +102,29 @@ export function MemoryLifecycle() {
             ))}
           </ul>
         </li>
-        <li className={`p-3 ${at === 2 ? "outline-2 outline outline-ink" : ""} bg-paper`}>
-          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">3. stored</p>
+        <li className={`p-3 ${at === 2 ? "outline-2 outline outline-ink" : "max-sm:hidden"} bg-paper`}>
+          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">3. {STAGES[2].label}</p>
           <div className="mt-2 overflow-x-auto">
             <table className="w-full font-typed text-[0.6875rem] leading-snug">
               <tbody>
                 {USERS.flatMap((x, i) =>
                   x.kept.map((k) => (
-                    <tr key={x.id + k.text} className={i === u ? "" : "opacity-30"}>
+                    <tr key={x.id + k.text} className={i === u ? "" : "text-ink/75 line-through decoration-ink/40"}>
                       <td className="pr-2 align-top whitespace-nowrap">{x.id}</td>
-                      <td className="align-top">{k.text}</td>
+                      <td className="align-top">
+                        {k.text}
+                        {i === u ? null : <span className="sr-only"> (not visible to {user.name})</span>}
+                      </td>
                     </tr>
                   )),
                 )}
               </tbody>
             </table>
           </div>
-          <p className="mt-2 font-typed text-[0.625rem]">greyed rows: invisible to {user.name}</p>
+          <p className="mt-2 font-typed text-[0.625rem]">struck-out rows: invisible to {user.name}</p>
         </li>
-        <li className={`p-3 ${at === 3 ? "outline-2 outline outline-ink" : ""} bg-paper`}>
-          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">4. next session</p>
+        <li className={`p-3 ${at === 3 ? "outline-2 outline outline-ink" : "max-sm:hidden"} bg-paper`}>
+          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">4. {STAGES[3].label}</p>
           <p className="mt-2 font-typed text-xs leading-snug">&ldquo;{user.next}&rdquo;</p>
           <p className="mt-2 font-typed text-[0.6875rem] leading-snug">prompt gets:</p>
           <ul className="mt-1 space-y-1">
@@ -131,7 +136,7 @@ export function MemoryLifecycle() {
           </ul>
         </li>
       </ol>
-      <p className="mt-4 bg-sticky px-4 py-3 font-typed text-sm leading-relaxed">
+      <p aria-live="polite" className="mt-4 bg-sticky px-4 py-3 font-typed text-sm leading-relaxed">
         <strong className="font-bold">
           {at + 1}. {STAGES[at].label}:
         </strong>{" "}
