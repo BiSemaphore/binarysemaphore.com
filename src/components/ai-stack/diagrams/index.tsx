@@ -8,6 +8,7 @@ import { GradientDescent } from "@/components/ai-stack/diagrams/gradient-descent
 import { NextToken } from "@/components/ai-stack/diagrams/next-token";
 import { KvCache } from "@/components/ai-stack/diagrams/kv-cache";
 import { PromptAnatomy } from "@/components/ai-stack/diagrams/prompt-anatomy";
+import { MemoryLifecycle } from "@/components/ai-stack/diagrams/memory-lifecycle";
 
 /**
  * Diagrams by name, for chapter MDX: <Diagram name="embedding-space" />.
@@ -24,6 +25,7 @@ export const DIAGRAMS = {
   "next-token": NextToken,
   "kv-cache": KvCache,
   "prompt-anatomy": PromptAnatomy,
+  "memory-lifecycle": MemoryLifecycle,
 } as const;
 
 export function Diagram({ name }: { name: string }) {
