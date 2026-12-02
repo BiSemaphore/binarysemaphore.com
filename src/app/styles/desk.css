@@ -45,6 +45,13 @@
 }
 
 /* Fine paper grain over everything. */
+/* The hand voice inside the desk, where Mynerve is loaded. The theme token
+   is resolved at the root, before the desk's font variable exists, so SVG
+   labels reading var(--font-hand) would fall back to Caveat without this. */
+.desk {
+  --font-hand: var(--font-mynerve), "Comic Sans MS", ui-rounded, cursive;
+}
+
 .desk-grain {
   position: fixed;
   inset: 0;

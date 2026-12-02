@@ -185,7 +185,11 @@
     var(--font-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-doodle:
     var(--font-shantell), ui-rounded, "Segoe UI", system-ui, sans-serif;
-  --font-hand: var(--font-caveat), "Comic Sans MS", ui-rounded, cursive;
+  /* The hand voice: Mynerve, neat upright handwriting, on pages that load
+     it (the desk pages, components/desk/fonts.ts); Caveat everywhere else. */
+  --font-hand:
+    var(--font-mynerve, var(--font-caveat)), "Comic Sans MS", ui-rounded,
+    cursive;
   /* Field faces, loaded only by field pages (components/field/fonts.ts):
      brush capitals, small-caps hand notes, the punch line, sheet headings. */
   --font-brush: var(--font-mansalva), var(--font-caveat), cursive;

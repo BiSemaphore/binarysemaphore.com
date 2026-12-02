@@ -58,7 +58,7 @@ export function EmbeddingSpace() {
       caption="A toy in two dimensions. Real embeddings have hundreds, but closeness works the same way: the smaller the angle between two vectors, the closer their meaning, and the cosine of that angle is the similarity score."
     >
       <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_16rem]">
-        <svg viewBox="0 0 380 350" role="img" aria-label={`Seven sentences as vectors on an arc. The question "${query.text}" is closest to: ${ranked.slice(0, 3).map((d) => d.text).join(", ")}.`}>
+        <svg viewBox="-44 0 424 350" role="img" aria-label={`Seven sentences as vectors on an arc. The question "${query.text}" is closest to: ${ranked.slice(0, 3).map((d) => d.text).join(", ")}.`}>
           <defs>
             <ArrowHead id="emb-a" />
             <ArrowHead id="emb-c" color={CORAL} />
