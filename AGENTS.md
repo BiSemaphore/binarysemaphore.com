@@ -154,7 +154,7 @@ When using it:
 
 - Palette tokens drive Tailwind utilities: `bg-coral`, `text-accent-strong`, etc. Candy panels: `coral`, `blue`, `violet`, `sun`.
 - Radii: `rounded-card` / `rounded-panel` / `rounded-blob`. Shadow: `shadow-soft`.
-- Font utilities: `font-display` (Bricolage Grotesque), `font-sans` (Inter), `font-mono` (JetBrains Mono), `font-doodle` (Shantell Sans), `font-hand` (Caveat).
+- Font utilities: `font-display` (Bricolage Grotesque), `font-sans` (Inter), `font-mono` (JetBrains Mono), `font-doodle` (Shantell Sans), `font-hand` (Mynerve on desk pages, self-hosted in `components/desk/fonts/`; Caveat elsewhere and as the fallback).
 - Motion: scroll-reveal via `<Reveal>` (IntersectionObserver), gated behind `prefers-reduced-motion`.
 - **The field look** (`src/app/styles/field.css`, `src/components/field/`): a
   page opts in by wrapping itself in `<FieldPage>`; the home page is the first.

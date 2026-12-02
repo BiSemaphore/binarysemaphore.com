@@ -75,7 +75,7 @@ Reference: `~/workspace/inode-studio/brand/references/studies/` (field-style,
   red.
 - **Type:** a small setup line plus one huge lowercase punch line with a full
   stop (Inter 900) for a hero; cream brush capitals (Mansalva) for the one line
-  that matters; Bricolage Grotesque 800 for sheet headings; Caveat for written
+  that matters; Bricolage Grotesque 800 for sheet headings; Mynerve (neat, upright handwriting) for written
   leads; Patrick Hand SC for small-caps hand notes beside drawn arrows;
   JetBrains Mono for code and stacks.
 - **Legibility is measured, not judged:** every text colour is 4.5:1 or more on

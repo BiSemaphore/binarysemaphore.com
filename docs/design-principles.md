@@ -61,14 +61,14 @@ One heavy statement per page at most; everything else is quiet. Bold text everyw
 objects is typed. Labels are condensed caps. Handwriting only beside a drawn
 mark.
 
-| Voice     | Face                                               | Used for                                                                                                                     |
-| --------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Statement | Inter 900, lowercase, tight, ends with a full stop | the one punch line on a page (the home hero), and nothing else                                                               |
-| Serif     | Newsreader 300, the second half italic             | every section heading ("the problems _we keep coming back to._"), titles on cards, tabs and thread rows, the torn-strip line |
-| Typed     | Courier Prime                                      | text on cards and notes, thread excerpts, dates                                                                              |
-| Label     | Barlow Semi Condensed 700, caps, +0.14em           | section labels, "No. 02 · cli", note titles, "read more"                                                                     |
-| Hand      | Caveat                                             | short asides next to an arrow or loop, the "see inode" link mark                                                             |
-| Code      | JetBrains Mono                                     | code and stacks inside threads                                                                                               |
+| Voice     | Face                                                    | Used for                                                                                                                     |
+| --------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Statement | Inter 900, lowercase, tight, ends with a full stop      | the one punch line on a page (the home hero), and nothing else                                                               |
+| Serif     | Newsreader 300, the second half italic                  | every section heading ("the problems _we keep coming back to._"), titles on cards, tabs and thread rows, the torn-strip line |
+| Typed     | Courier Prime                                           | text on cards and notes, thread excerpts, dates                                                                              |
+| Label     | Barlow Semi Condensed 700, caps, +0.14em                | section labels, "No. 02 · cli", note titles, "read more"                                                                     |
+| Hand      | Mynerve (neat upright handwriting; Caveat off the desk) | short asides next to an arrow or loop, the "see inode" link mark                                                             |
+| Code      | JetBrains Mono                                          | code and stacks inside threads                                                                                               |
 
 - From: heavy grotesque against italic serif (97, 98, 100, 67), typewriter
   cards (108, 109), form-style condensed labels (110), the Nov 6 type study.

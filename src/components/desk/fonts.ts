@@ -2,8 +2,9 @@ import { Barlow_Semi_Condensed, Courier_Prime, Inter, Newsreader } from "next/fo
 import localFont from "next/font/local";
 
 // The desk voices (docs/design-principles.md, principle 3). Loaded here, not in
-// the root layout, so only a page that renders <DeskPage> fetches them. Caveat
-// (the hand voice) and JetBrains Mono already load globally.
+// the root layout, so only a page that renders <DeskPage> fetches them. The
+// hand voice on desk pages is Mynerve (below); Caveat still loads globally as
+// the hand voice elsewhere and the fallback, and JetBrains Mono for code.
 
 // Statement: the punch line is the largest text on the page, so it is the one
 // face worth preloading.
