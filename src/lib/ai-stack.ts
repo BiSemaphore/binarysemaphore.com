@@ -432,6 +432,7 @@ export const aiStack = {
     bm25: "A classic way to score documents by the words they share with a search, giving rare words more weight.",
     reranker: "A slower, more careful model that reorders a short list of search results so the best come first.",
     "row-level security": "A database rule that decides, row by row, who is allowed to read or change it.",
+    "context window": "The most text a model can take in at once, counted in tokens: the prompt and the answer together.",
   },
   request: [
     { name: "The question arrives", layer: "application", what: "An authenticated request reaches the API, is checked against the user's usage limit, and opens a stream so the answer can arrive as it is written.", chapters: [16] },
