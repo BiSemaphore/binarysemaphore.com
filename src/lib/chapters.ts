@@ -74,5 +74,7 @@ export async function getContents(): Promise<Record<string, Section[]>> {
     .eq("scope", BOOK_SCOPE);
 
   if (error) throw new Error(`Could not read the contents: ${error.message}`);
-  return Object.fromEntries((data ?? []).filter((r) => r.body_mdx).map((r) => [r.slug as string, sectionsOf(r.body_mdx as string)]));
+  const rows = (data ?? []).filter((r) => r.body_mdx);
+  const lists = await Promise.all(rows.map((r) => sectionsOf(r.body_mdx as string)));
+  return Object.fromEntries(rows.map((r, i) => [r.slug as string, lists[i]]));
 }

@@ -129,10 +129,18 @@ function useReadSections() {
   const raw = useSyncExternalStore(noop, readAll, () => "");
   return useMemo(() => {
     const out: Record<string, Set<string>> = {};
+    let lists: unknown[] = [];
     try {
-      const lists: string[] = raw ? JSON.parse(raw) : [];
-      aiStack.chapters.forEach((ch, i) => (out[ch.slug] = new Set(lists[i] ? JSON.parse(lists[i]) : [])));
+      lists = raw ? JSON.parse(raw) : [];
     } catch {}
+    // Each chapter on its own: one bad stored value costs only its own marks.
+    aiStack.chapters.forEach((ch, i) => {
+      let ids: unknown = [];
+      try {
+        ids = typeof lists[i] === "string" ? JSON.parse(lists[i] as string) : [];
+      } catch {}
+      out[ch.slug] = new Set(Array.isArray(ids) ? ids.map(String) : []);
+    });
     return out;
   }, [raw]);
 }
@@ -153,7 +161,7 @@ export function ChapterMap({ contents }: { contents: Record<string, Section[]> }
   return (
     <div className="space-y-14">
       <div className="flex justify-end">
-        <button type="button" onClick={() => setOpenAll(!openAll)} aria-pressed={Boolean(openAll)} className="inline-flex min-h-11 items-center gap-2 border-2 border-ink px-4 font-label text-xs font-bold uppercase tracking-[0.14em] text-ink hover:bg-sticky">
+        <button type="button" onClick={() => setOpenAll(!openAll)} className="inline-flex min-h-11 items-center gap-2 border-2 border-ink px-4 font-label text-xs font-bold uppercase tracking-[0.14em] text-ink hover:bg-sticky">
           {openAll ? g.collapseAll : g.expandAll}
         </button>
       </div>
@@ -215,7 +223,10 @@ export function ChapterMap({ contents }: { contents: Record<string, Section[]> }
                           <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-2 font-typed text-xs underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
                             <span aria-hidden className="inline-block transition-transform group-open/sec:rotate-90 motion-reduce:transition-none">&rsaquo;</span>
                             {contents[ch.slug].length} {g.sections}
-                            {readSections[ch.slug]?.size ? ` · ${[...readSections[ch.slug]].filter((id) => contents[ch.slug].some((x) => x.id === id)).length} ${g.readCount}` : ""}
+                            {(() => {
+                              const n = contents[ch.slug].filter((x) => readSections[ch.slug]?.has(x.id)).length;
+                              return n ? ` · ${n} ${g.readCount}` : "";
+                            })()}
                           </summary>
                           <ol className="mt-1 border-l-2 border-ink/15 pl-3">
                             {contents[ch.slug].map((sec, si) => {

@@ -26,13 +26,13 @@ function Label({ children, className = "" }: { children: React.ReactNode; classN
  * to build, what to check, and where to go next. No clocks anywhere: everyone
  * reads at their own pace.
  */
-export function ChapterView({ chapter, body }: { chapter: Chapter; body: ChapterBody | null }) {
+export async function ChapterView({ chapter, body }: { chapter: Chapter; body: ChapterBody | null }) {
   const part = aiStack.books[chapter.book - 1];
   const prev = aiStack.chapters[chapter.n - 2];
   const next = aiStack.chapters[chapter.n];
   const checks = aiStack.checklist.flatMap((x) => x.items).filter((i) => i.chapters.includes(chapter.n));
   const title = body?.title ?? chapter.title;
-  const sections = body ? sectionsOf(body.body) : [];
+  const sections = body ? await sectionsOf(body.body) : [];
 
   return (
     <main className="flex-1 px-4 pb-24 sm:px-8">

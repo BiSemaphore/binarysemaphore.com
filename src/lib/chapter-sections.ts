@@ -1,45 +1,50 @@
+import { createProcessor } from "@mdx-js/mdx";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeSlug from "rehype-slug";
+
 /**
- * The sections of a chapter, read from its MDX: every `## heading` outside a
- * code block, with the id the rendered page gives it.
+ * The sections of a chapter, read from its MDX: every heading the page shows
+ * as a section (a `#` or `##`, both rendered as h2), with the id the page
+ * gives it.
  *
- * The id has to match what rehype-slug (github-slugger) puts on the h2, or a
- * link from the contents lands nowhere: lowercase, drop everything that is
- * not a letter, number, space, hyphen or underscore, turn each space into a
- * hyphen, and number repeats (-1, -2). tests/lib/chapter-sections.test.ts
- * pins it against real headings.
+ * Not reimplemented: the body goes through the same parser and the same
+ * rehype-slug the page uses, and the ids are read off the resulting tree. So
+ * repeats, underscores, code fences of any kind, components inside headings
+ * and every other edge case match the page by construction, which a copy of
+ * the slug rules could not promise. tests/lib/chapter-sections.test.ts pins it.
  */
 export type Section = { id: string; text: string };
 
-/** The text a reader sees in a heading: no MDX tags, no markdown marks. */
-function plainHeading(raw: string) {
-  return raw
-    .replace(/<[^>]+>/g, "")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/[*_`]/g, "")
-    .trim();
+type Node = { type: string; tagName?: string; value?: string; properties?: { id?: string }; children?: Node[] };
+
+/** The visible text of a heading, components and marks included. */
+function textOf(node: Node): string {
+  if (node.type === "text") return node.value ?? "";
+  return (node.children ?? []).map(textOf).join("");
 }
 
-export function slugify(text: string) {
-  return text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s_-]/gu, "")
-    .replace(/\s/g, "-");
-}
-
-export function sectionsOf(mdx: string): Section[] {
+export async function sectionsOf(mdx: string): Promise<Section[]> {
   const out: Section[] = [];
-  const seen = new Map<string, number>();
-  let fenced = false;
-  for (const line of mdx.split("\n")) {
-    if (/^\s*```/.test(line)) fenced = !fenced;
-    if (fenced) continue;
-    const m = /^##\s+(.+?)\s*#*\s*$/.exec(line);
-    if (!m) continue;
-    const text = plainHeading(m[1]);
-    const base = slugify(text);
-    const n = seen.get(base) ?? 0;
-    seen.set(base, n + 1);
-    out.push({ id: n ? `${base}-${n}` : base, text });
+  // Runs after rehype-slug, so every heading already carries its page id.
+  const collect = () => (tree: Node) => {
+    const walk = (node: Node) => {
+      if (node.type === "element" && (node.tagName === "h1" || node.tagName === "h2") && node.properties?.id) {
+        out.push({ id: node.properties.id, text: textOf(node).replace(/\s+/g, " ").trim() });
+      }
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
+  const processor = createProcessor({ remarkPlugins: [remarkGfm, remarkMath], rehypePlugins: [rehypeSlug, collect] });
+  try {
+    // run() is typed for the final estree, but walks the whole chain from the
+    // parsed markdown, which is what the collector needs.
+    await processor.run(processor.parse(mdx) as never);
+  } catch {
+    // A body that does not compile shows no contents rather than breaking
+    // the page; the page itself reports the compile error.
+    return [];
   }
   return out;
 }
