@@ -13,8 +13,10 @@ hook with `--no-verify`** — fix the underlying issue instead.
 - **pre-commit** -> `lint-staged`: ESLint `--fix` on staged `*.{ts,tsx}`, and
   Prettier `--write` on staged `*.{json,css,md}`. Staged files only.
 - **commit-msg** -> `commitlint`: the message must follow Conventional Commits.
-- **pre-push** -> `npm run typecheck && npm run test` (unit). Push is blocked if
-  either fails.
+- **pre-push** -> `npm run lint && npm run typecheck && npm run test && npm run build`:
+  the quality job's checks plus the production build the smoke job and both
+  deploys run, so a push that would fail CI fails here first (about 30 seconds
+  in all). Push is blocked if any fails.
 
 The `prepare` script wires the hooks up automatically after `npm install`.
 

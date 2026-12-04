@@ -1,39 +1,39 @@
 import type { Metadata } from "next";
 import { ProgressBar } from "@/components/progress-bar";
-import {
-  Inter_Tight,
-  JetBrains_Mono,
-  Ubuntu_Mono,
-  Plus_Jakarta_Sans,
-  Shantell_Sans,
-  Caveat,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { JsonLd, organizationJsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
 import "./globals.css";
 
+// Every face is hosted with the site (src/fonts/, latin subset, licences beside
+// each file) rather than fetched from Google at build time: those fetches kept
+// failing Vercel builds ("next/font/google queries have exactly one entry").
+// tests/fonts.test.ts keeps next/font/google out.
+
 // Display / headlines — Inter Tight, matching the reference site's huge,
-// tightly-tracked hero and section titles.
-const inter = Inter_Tight({
+// tightly-tracked hero and section titles. One variable file, every weight.
+const inter = localFont({
+  src: "../fonts/intertight/intertight-latin-var.woff2",
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
   display: "swap",
 });
 
 // Code, labels, and metadata.
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
+  src: "../fonts/jetbrainsmono/jetbrainsmono-latin-var.woff2",
   variable: "--font-mono",
-  subsets: ["latin"],
+  weight: "100 800",
   display: "swap",
 });
 
 // Body / UI / nav — Plus Jakarta Sans: an open, geometric-humanist face
 // standing in for Google Sans (which isn't freely licensable).
-const bricolage = Plus_Jakarta_Sans({
+const bricolage = localFont({
+  src: "../fonts/plusjakartasans/plusjakartasans-latin-var.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
+  weight: "200 800",
   display: "swap",
 });
 
@@ -41,11 +41,14 @@ const bricolage = Plus_Jakarta_Sans({
 // shell already speaks in `#channel` names and mono labels, and the reading pane
 // was the one part still in a UI sans. Only 400/700 exist, which is why the MDX
 // map leans on size and colour rather than weight for hierarchy.
-const ubuntuMono = Ubuntu_Mono({
+const ubuntuMono = localFont({
+  src: [
+    { path: "../fonts/ubuntumono/ubuntumono-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/ubuntumono/ubuntumono-latin-400-italic.woff2", weight: "400", style: "italic" },
+    { path: "../fonts/ubuntumono/ubuntumono-latin-700.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/ubuntumono/ubuntumono-latin-700-italic.woff2", weight: "700", style: "italic" },
+  ],
   variable: "--font-ubuntu-mono",
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
   display: "swap",
   // Four files used on one surface. Fetched when that surface renders, not
   // preloaded on every page: with all nine fonts preloaded, mobile LCP on a
@@ -54,17 +57,19 @@ const ubuntuMono = Ubuntu_Mono({
 });
 
 // Doodle accent — a marker variable font for the occasional hand-drawn moment.
-const shantellSans = Shantell_Sans({
+const shantellSans = localFont({
+  src: "../fonts/shantellsans/shantellsans-latin-var.woff2",
   variable: "--font-shantell",
-  subsets: ["latin"],
+  weight: "300 800",
   display: "swap",
   preload: false,
 });
 
 // Handwritten — for annotations, asides, and doodle accents.
-const caveat = Caveat({
+const caveat = localFont({
+  src: "../fonts/caveat/caveat-latin-var.woff2",
   variable: "--font-caveat",
-  subsets: ["latin"],
+  weight: "400 700",
   display: "swap",
   preload: false,
 });

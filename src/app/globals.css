@@ -451,7 +451,7 @@ body {
 }
 
 /* The figures are drawn with box-drawing characters (U+2500..U+257F). Our
-   JetBrains Mono is loaded with subsets: ["latin"], which does NOT include that
+   JetBrains Mono is hosted as its latin subset only, which does NOT include that
    range, so every line and corner falls back to whatever system font has it, at
    a different advance width, and the drawing comes apart.
 

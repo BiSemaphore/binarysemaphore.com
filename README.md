@@ -158,7 +158,8 @@ Work on a feature branch and open a pull request; `main` is updated only by
 merging a reviewed PR. Husky hooks enforce quality locally: `pre-commit` runs
 lint-staged (ESLint + Prettier on staged files), `commit-msg` checks the message
 against [Conventional Commits](https://www.conventionalcommits.org)
-(`feat:`, `fix:`, `chore:`, ...), and `pre-push` runs typecheck and unit tests.
+(`feat:`, `fix:`, `chore:`, ...), and `pre-push` runs
+lint, typecheck, unit tests and a production build, the same checks CI runs.
 
 ### Releasing
 

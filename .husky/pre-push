@@ -1,1 +1,4 @@
-npm run typecheck && npm run test
+# The same checks CI runs, so a push that would fail there fails here first:
+# lint, typecheck and tests (the quality job), then a production build (what
+# the smoke job and both deploys run). The build takes about 15 seconds.
+npm run lint && npm run typecheck && npm run test && npm run build
