@@ -322,6 +322,13 @@
   border-radius: 0;
   box-shadow: 0 14px 22px -14px rgb(40 30 10 / 0.5);
 }
+/* A fence with no language is not highlighted, so it has no data-theme and
+   would keep the page's ink: black on black. Give it the dark theme's own
+   text colour (github-dark-dimmed, #adbac7: 9.4:1 on #111). */
+.desk .thread pre:not([data-figure]),
+.desk .thread pre:not([data-figure]) code:not([data-theme]) {
+  color: #adbac7;
+}
 .desk .thread pre:not([data-figure]) code[data-theme],
 .desk .thread pre:not([data-figure]) code[data-theme] span {
   color: var(--shiki-dark);
