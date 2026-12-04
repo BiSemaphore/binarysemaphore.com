@@ -1,9 +1,9 @@
 import localFont from "next/font/local";
 
 // The field faces load here, not in the root layout, so only a page that
-// renders <FieldPage> fetches or preloads them. Hosted in src/fonts/, never
-// fetched from Google at build time (see the note in app/layout.tsx). Every other route keeps the
-// font budget it had (see the LCP note in app/layout.tsx).
+// renders <FieldPage> fetches or preloads them. Every other route keeps the
+// font budget it had (see the LCP note in app/layout.tsx). The files are hosted
+// in src/fonts/, never fetched from Google at build time (see the same file).
 
 // The punch line ("we build.") is the largest text on the home page, so this
 // is the one face worth preloading.

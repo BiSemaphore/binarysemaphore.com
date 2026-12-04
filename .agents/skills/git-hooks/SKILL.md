@@ -15,8 +15,10 @@ hook with `--no-verify`** — fix the underlying issue instead.
 - **commit-msg** -> `commitlint`: the message must follow Conventional Commits.
 - **pre-push** -> `npm run lint && npm run typecheck && npm run test && npm run build`:
   the quality job's checks plus the production build the smoke job and both
-  deploys run, so a push that would fail CI fails here first (about 30 seconds
-  in all). Push is blocked if any fails.
+  deploys run, so a push that would fail CI fails here first (about 25 seconds
+  in all). Push is blocked if any fails. It checks the working tree, so commit
+  or stash work in progress before pushing. A push that only deletes refs
+  skips it.
 
 The `prepare` script wires the hooks up automatically after `npm install`.
 

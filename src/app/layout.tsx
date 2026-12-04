@@ -10,6 +10,18 @@ import "./globals.css";
 // each file) rather than fetched from Google at build time: those fetches kept
 // failing Vercel builds ("next/font/google queries have exactly one entry").
 // tests/fonts.test.ts keeps next/font/google out.
+//
+// Only the latin subset is hosted. next/font/local cannot give each file its
+// own unicode-range, so covering more scripts would mean one bigger file per
+// face, paid by every visitor on the preloaded faces. Measured in December
+// 2026: published content and the repo use no latin-ext letters at all, and
+// Greek only a handful of times (theta, lambda, eta, mostly in notebooks),
+// which draw in a system face. Arrows, box drawing and shapes were never in a
+// Google subset. If a script starts to matter, build one file per face that
+// covers it (pyftsubset) rather than adding a second family.
+//
+// next/font/local names each family after its const, so the consts must be
+// unique across every loader the site can render together.
 
 // Display / headlines — Inter Tight, matching the reference site's huge,
 // tightly-tracked hero and section titles. One variable file, every weight.
@@ -30,7 +42,7 @@ const jetbrainsMono = localFont({
 
 // Body / UI / nav — Plus Jakarta Sans: an open, geometric-humanist face
 // standing in for Google Sans (which isn't freely licensable).
-const bricolage = localFont({
+const jakarta = localFont({
   src: "../fonts/plusjakartasans/plusjakartasans-latin-var.woff2",
   variable: "--font-inter",
   weight: "200 800",
@@ -136,7 +148,7 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable} ${bricolage.variable} ${shantellSans.variable} ${caveat.variable} ${ubuntuMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${jakarta.variable} ${shantellSans.variable} ${caveat.variable} ${ubuntuMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
