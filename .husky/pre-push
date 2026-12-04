@@ -1,1 +1,16 @@
-npm run typecheck && npm run test
+# The same checks CI runs, so a push that would fail there fails here first:
+# lint, typecheck and tests (the quality job), then a production build (what
+# the smoke job and both deploys run). About 25 seconds in all.
+#
+# They check the working tree, not only the commits being pushed, so commit or
+# stash work in progress first: an uncommitted fix can let a broken commit by.
+
+# A push that only deletes remote branches or tags sends nothing to check.
+zero=0000000000000000000000000000000000000000
+updates=0
+while read -r _local_ref local_sha _remote_ref _remote_sha; do
+  [ "$local_sha" != "$zero" ] && updates=1
+done
+[ "$updates" = 0 ] && exit 0
+
+npm run lint && npm run typecheck && npm run test && npm run build
