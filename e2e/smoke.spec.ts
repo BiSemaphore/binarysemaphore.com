@@ -47,3 +47,24 @@ test("an engineer profile links back to the engineers page, not the home page", 
   await page.locator('main a[href="/engineers"]').first().click();
   await expect(page).toHaveURL(/\/engineers$/);
 });
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("the tab bar reaches the main places, and More holds the rest", async ({ page }) => {
+    await page.goto("/threads");
+    const bar = page.locator("nav.tab-bar");
+    await expect(bar).toBeVisible();
+    for (const href of ["/", "/ai-stack", "/projects", "/threads"]) {
+      await expect(bar.locator(`a[href="${href}"]`)).toBeVisible();
+    }
+    await expect(bar.locator('a[aria-current="page"]')).toHaveAttribute("href", "/threads");
+
+    await bar.getByRole("button", { name: "More" }).click();
+    const sheet = page.getByRole("dialog", { name: "Everything else" });
+    await expect(sheet).toBeVisible();
+    await expect(sheet.getByRole("link", { name: "Engineers" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+  });
+});

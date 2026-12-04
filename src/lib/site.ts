@@ -132,7 +132,7 @@ export const site: SiteConfig = {
   nav: [
     // The study guide leads: it is the newest thing here and the one most
     // people come for.
-    { href: "/ai-stack", label: aiStack.copy.guide.label, short: "AI stack", featured: true },
+    { href: "/ai-stack", label: aiStack.copy.guide.label, short: "AI stack" },
     { href: "/projects", label: "Products" },
     { href: "/threads", label: "Threads" },
     { href: "/engineers", label: "Engineers" },
@@ -140,6 +140,26 @@ export const site: SiteConfig = {
     { href: "https://resume.binarysemaphore.com", label: "Resume", external: true },
     { href: "/about", label: "About" },
   ],
+
+  // --- Phone app shell ------------------------------------------------------
+  // Four places a thumb can reach from any page; everything else in `nav` is
+  // under More. The guide sits next to home because it is what most people
+  // come for.
+  tabs: {
+    items: [
+      { href: "/", label: "Home", icon: "home" },
+      { href: "/ai-stack", label: "Guide", icon: "guide" },
+      { href: "/projects", label: "Products", icon: "products" },
+      { href: "/threads", label: "Threads", icon: "threads" },
+    ],
+    more: {
+      label: "More",
+      title: "Everything else",
+      close: "Close",
+      account: "Account",
+      signIn: "Sign in",
+    },
+  },
 
   // --- Behind the work ---------------------------------------------------
   // Frames the people behind the site.

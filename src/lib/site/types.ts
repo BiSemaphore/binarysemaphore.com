@@ -160,12 +160,17 @@ export type FeatureItem = { label: string; body: string };
 export type Testimonial = { quote: string; name: string; role: string };
 
 /** A link in the global header. `external` opens a product on its own subdomain. */
+/** One tab in the phone's bottom bar. `icon` names a glyph in tab-bar.tsx. */
+export type TabItem = {
+  href: string;
+  label: string;
+  icon: "home" | "guide" | "products" | "threads";
+};
+
 export type NavLinkItem = {
   href: string;
   label: string;
   external?: boolean;
-  /** Drawn with a hand underline so it stands out among the others. */
-  featured?: boolean;
   /** A shorter label for when the header is tight. */
   short?: string;
 };
@@ -351,6 +356,15 @@ export type SiteConfig = {
   };
   /** The global header, in the order visitors come for things. */
   nav: NavLinkItem[];
+  /**
+   * The phone's app shell: four places in a floating bar at the bottom, and a
+   * More sheet for the rest of `nav`. Below the md breakpoint this replaces
+   * the header menu.
+   */
+  tabs: {
+    items: TabItem[];
+    more: { label: string; title: string; close: string; account: string; signIn: string };
+  };
   about: string[];
   mentorship: Mentorship;
   /** Short "how we work" band: a lead line plus a couple of process notes. */

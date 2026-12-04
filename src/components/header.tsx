@@ -1,16 +1,17 @@
 import { site } from "@/lib/site";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Wordmark } from "@/components/wordmark";
-import { MobileMenu } from "@/components/mobile-menu";
+import { TabBar } from "@/components/tab-bar";
+import { UserIcon } from "@/components/icons";
 import { NavLink } from "@/components/nav-link";
 import { HeaderNav } from "@/components/header-nav";
-import { buttonClass } from "@/components/field/button";
 import { getCurrentUser } from "@/utils/supabase/auth";
 
 /**
  * The global header, laid out the way GitHub's is: the mark and the sections
  * on the left, the account on the right, one solid bar with a hairline under
- * it. There is no contact button here on purpose; the ask on this site is to
+ * it. Below md the sections move to the floating tab bar at the bottom
+ * (TabBar), so the phone's header is only the mark and the account. There is no contact button here on purpose; the ask on this site is to
  * see the work (docs/brand.md), and contact lives in the footer.
  */
 export async function Header({ linkBase = "" }: { linkBase?: string } = {}) {
@@ -26,18 +27,30 @@ export async function Header({ linkBase = "" }: { linkBase?: string } = {}) {
         </div>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
-          {/* The phone reaches the account from the menu instead. A wrapper does
-              the hiding, since the button's own inline-flex would outrank
-              `hidden` in the stylesheet. */}
+          {/* Wrappers do the hiding, since each control's own inline-flex
+              would outrank `hidden` in the stylesheet. The phone finds the
+              theme toggle in the tab bar's More sheet. */}
           <div className="hidden md:block">
-            <NavLink href={`${linkBase}${user ? "/account" : "/login"}`} className={buttonClass("default")}>
-              {user ? "Account" : "Sign in"}
+            <ThemeToggle />
+          </div>
+          <div className="hidden md:block">
+            <NavLink
+              href={`${linkBase}${user ? "/account" : "/login"}`}
+              className="inline-flex h-10 items-center whitespace-nowrap rounded-full border border-border-strong px-5 text-sm font-semibold text-foreground transition-colors hover:bg-inset"
+            >
+              {user ? site.tabs.more.account : site.tabs.more.signIn}
             </NavLink>
           </div>
-          <MobileMenu items={site.nav} authed={Boolean(user)} linkBase={linkBase} />
+          <NavLink
+            href={`${linkBase}${user ? "/account" : "/login"}`}
+            aria-label={user ? site.tabs.more.account : site.tabs.more.signIn}
+            className="inline-flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-inset md:hidden"
+          >
+            <UserIcon className="size-5" />
+          </NavLink>
         </div>
       </div>
+      <TabBar authed={Boolean(user)} linkBase={linkBase} />
     </header>
   );
 }
