@@ -18,6 +18,14 @@ describe("section figures", () => {
     expect(text).not.toMatch(/\b(\d+|twelve|twenty)[- ]weeks?\b|\bweek \d|\bhours? a day|\bmonth \d/);
   });
 
+  it("keep an overlap's centre short enough for the lens", () => {
+    for (const f of Object.values(SECTION_FIGURES)) {
+      if (f.kind !== "overlap") continue;
+      expect(f.centre.length).toBeLessThanOrEqual(24);
+      for (const w of f.centre.split(" ")) expect(w.length).toBeLessThanOrEqual(11);
+    }
+  });
+
   it("give every figure a caption that explains it", () => {
     for (const f of Object.values(SECTION_FIGURES)) expect(f.note.length).toBeGreaterThan(40);
   });

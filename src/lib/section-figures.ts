@@ -12,9 +12,9 @@ import type { Moment, Side } from "@/components/ai-stack/diagrams/figure-kinds";
 export type FigureSpec =
   | { kind: "tree"; title: string; root: Node; note: string }
   | { kind: "quadrant"; title: string; cols: [string, string]; rows: [string, string]; cells: [Cell, Cell, Cell, Cell]; note: string }
-  | { kind: "path"; title: string; moments: Moment[]; note: string }
+  | { kind: "path"; title: string; moments: [Moment, ...Moment[]]; note: string }
   | { kind: "compare"; title: string; left: Side; right: Side; note: string }
-  | { kind: "overlap"; title: string; sets: string[]; centre: string; note: string };
+  | { kind: "overlap"; title: string; sets: [string, string] | [string, string, string]; centre: string; note: string };
 
 export const SECTION_FIGURES: Record<string, FigureSpec> = {
   // ---- Chapter 7: agents and tools ---------------------------------------
@@ -125,5 +125,100 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     left: { label: "the mistake", mark: "stop", lines: ["forty overlapping tools", "no step or token budget", "crashing on a tool error", "acting without asking"] },
     right: { label: "instead", mark: "go", lines: ["ten clear tools", "hard caps in code", "the error handed back", "approval for outside effects"] },
     note: "Almost every agent failure in production is one of these four, and each fix is ordinary engineering rather than a better prompt.",
+  },
+
+  // ---- Chapter 8: guardrails and security --------------------------------
+  "ch8-why": {
+    kind: "compare",
+    title: "What you send, and what the model sees",
+    left: { label: "what you meant", lines: ["your instructions", "the user's message", "a page retrieval found", "a tool's result"] },
+    right: { label: "what it sees", mark: "stop", lines: ["one stream of tokens", "no label it can trust", "instructions anywhere in it"] },
+    note: "Nothing marks which words came from you. That is why a firm system prompt lowers the odds of misuse but never removes them, and the protection has to live in code.",
+  },
+  "ch8-injection": {
+    kind: "compare",
+    title: "Direct and indirect injection",
+    left: { label: "direct", lines: ["typed by the user", "reaches what they could reach", "annoying, rarely a breach"] },
+    right: { label: "indirect", mark: "stop", lines: ["hidden in a page, file or email", "the victim is not the attacker", "aims to get data out"] },
+    note: "Indirect injection is the dangerous one: anything your system reads on someone's behalf can carry instructions, and the person who suffers did nothing wrong.",
+  },
+  "ch8-depth": {
+    kind: "path",
+    title: "Five layers, outside in",
+    moments: [
+      { label: "input checks", detail: "length, hidden characters" },
+      { label: "prompt markers", detail: "documents marked as data" },
+      { label: "least capability", detail: "no tool, no misuse", mark: "go" },
+      { label: "approval", detail: "a person sees the call", mark: "go" },
+      { label: "output checks", detail: "schema, links, PII" },
+    ],
+    note: "Each layer catches what the others miss. The two in green hold even when the model is fooled, because they do not depend on the model at all.",
+  },
+  "ch8-output": {
+    kind: "tree",
+    title: "What to do with each kind of output",
+    root: {
+      text: "model output",
+      children: [
+        { text: "JSON", children: [{ text: "validate it" }] },
+        { text: "markdown", children: [{ text: "own images only" }] },
+        { text: "a tool call", chip: "go", children: [{ text: "check, then run" }] },
+        { text: "SQL or shell", chip: "stop", children: [{ text: "never run it" }] },
+      ],
+    },
+    note: "Treat output like input from the internet. A rendered image URL can carry data out, and text pasted into a query or a shell is an injection waiting to happen.",
+  },
+  "ch8-pii": {
+    kind: "path",
+    title: "Where personal data gets masked",
+    moments: [
+      { label: "a message arrives", detail: "with a card number" },
+      { label: "redact", detail: "[CARD_1] before anything", mark: "key" },
+      { label: "the model call" },
+      { label: "logs and traces", detail: "already masked" },
+      { label: "check the answer", detail: "before it is shown", mark: "go" },
+    ],
+    note: "Mask at the edges, on the way in and on the way out. Cleaning sensitive data out of logs and memories later is far harder than never writing it.",
+  },
+  "ch8-secrets": {
+    kind: "compare",
+    title: "Where secrets may live",
+    left: { label: "never here", mark: "stop", lines: ["the system prompt", "the browser or app bundle", "a log line", "the repository"] },
+    right: { label: "here", mark: "go", lines: ["a server secrets store", "inside the tool's code", "one set per environment"] },
+    note: "Anything in a prompt can come back out, and anything shipped to a browser will be read. The model asks for a tool; the tool's code holds the key.",
+  },
+  "ch8-poisoning": {
+    kind: "overlap",
+    title: "One rule across every store",
+    sets: ["retrieval", "memory", "cache"],
+    centre: "tenant id, enforced",
+    note: "Documents, memories and cached answers all hold customer data. Each row carries a tenant id that the database itself enforces, or one customer's content eventually reaches another.",
+  },
+  "ch8-build": {
+    kind: "path",
+    title: "Attack your own app, in this order",
+    moments: [
+      { label: "cross-user leak" },
+      { label: "injected document" },
+      { label: "data in an image URL" },
+      { label: "exposed keys" },
+      { label: "a card number" },
+      { label: "repeatable tests", mark: "go" },
+    ],
+    note: "Fix each hole as you find it, then turn every attack into a test that runs after each change, so a fixed hole stays fixed.",
+  },
+  "ch8-maths": {
+    kind: "compare",
+    title: "What a clean result can claim",
+    left: { label: "0 of 50 attacks", lines: ["true rate could be 6%", "not proof of safety"] },
+    right: { label: "0 of 300 attacks", mark: "go", lines: ["true rate likely below 1%", "still only for these attacks"] },
+    note: "The rule of three: with no failures in n tries, the true rate could still be about 3 in n. Security claims need large attack sets, and they only cover the attacks you tried.",
+  },
+  "ch8-wrong": {
+    kind: "compare",
+    title: "The usual mistakes, and the fix",
+    left: { label: "the mistake", mark: "stop", lines: ["trusting the system prompt", "an admin key behind an agent", "rendering model markdown", "a cache with no tenant"] },
+    right: { label: "instead", mark: "go", lines: ["controls in code", "scoped, per-user keys", "own-domain images only", "tenant id, enforced"] },
+    note: "Each of these turns one injected sentence into a real incident, and each fix is a permission or a check, not a cleverer prompt.",
   },
 };

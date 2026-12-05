@@ -29,8 +29,9 @@ export type Moment = { label: string; detail?: string; mark?: keyof typeof MARK 
  * line, labels alternating above and below so they never collide; on a
  * phone it is a vertical line with the moments down it.
  */
-export function PathFigure({ title, moments, note }: { title: string; moments: Moment[]; note: string }) {
+export function PathFigure({ title, moments, note }: { title: string; moments: [Moment, ...Moment[]]; note: string }) {
   const n = moments.length;
+  if (!n) return null;
   // The wave, through the middle of each column.
   const pts = moments.map((_, i) => [((i + 0.5) / n) * 1000, i % 2 ? 62 : 38] as const);
   const d = pts.reduce((acc, [x, y], i) => {
@@ -42,10 +43,21 @@ export function PathFigure({ title, moments, note }: { title: string; moments: M
 
   return (
     <Frame title={title} note={note}>
+      {/* The moments in order for a screen reader, at every width; the
+          drawn versions below are hidden from it. */}
+      <ol className="sr-only">
+        {moments.map((m, i) => (
+          <li key={i}>
+            {m.label}
+            {m.detail ? `: ${m.detail}` : ""}
+          </li>
+        ))}
+      </ol>
+
       {/* Phone: a vertical line with the moments down it. */}
-      <ol className="relative ml-1.5 border-l border-ink/50 sm:hidden">
-        {moments.map((m) => (
-          <li key={m.label} className="relative pb-4 pl-5 last:pb-0">
+      <ol aria-hidden className="relative ml-1.5 border-l border-ink/50 sm:hidden">
+        {moments.map((m, i) => (
+          <li key={i} className="relative pb-4 pl-5 last:pb-0">
             <span aria-hidden className="absolute top-1.5 -left-[5px] size-[9px] rounded-full border border-ink bg-paper-white" />
             <span className={`inline-block font-mono text-[0.875rem] leading-snug ${m.mark ? `${MARK[m.mark]} rounded-[0.375rem] px-1.5` : ""}`}>{m.label}</span>
             {m.detail ? <span className="mt-0.5 block text-sm leading-snug text-muted">{m.detail}</span> : null}
@@ -54,10 +66,10 @@ export function PathFigure({ title, moments, note }: { title: string; moments: M
       </ol>
 
       {/* From sm: the moments along one waving line. */}
-      <div className="hidden sm:block">
+      <div aria-hidden className="hidden sm:block">
         <div className="grid" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
           {moments.map((m, i) => (
-            <div key={m.label} className={`flex min-h-16 flex-col items-center justify-end px-1 pb-2 text-center ${i % 2 ? "invisible" : ""}`}>
+            <div key={i} className={`flex min-h-16 flex-col items-center justify-end px-1 pb-2 text-center ${i % 2 ? "invisible" : ""}`}>
               <Label m={m} />
             </div>
           ))}
@@ -66,15 +78,15 @@ export function PathFigure({ title, moments, note }: { title: string; moments: M
           <path d={d} fill="none" stroke="var(--ink)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
         </svg>
         <div className="relative -mt-14 grid h-14" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
-          {moments.map((m, i) => (
-            <div key={m.label} className="relative">
+          {moments.map((_, i) => (
+            <div key={i} className="relative">
               <span aria-hidden className="absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink bg-paper-white" style={{ top: `${i % 2 ? 62 : 38}%` }} />
             </div>
           ))}
         </div>
         <div className="grid" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
           {moments.map((m, i) => (
-            <div key={m.label} className={`flex min-h-16 flex-col items-center px-1 pt-2 text-center ${i % 2 ? "" : "invisible"}`}>
+            <div key={i} className={`flex min-h-16 flex-col items-center px-1 pt-2 text-center ${i % 2 ? "" : "invisible"}`}>
               <Label m={m} />
             </div>
           ))}
@@ -101,8 +113,8 @@ export function CompareFigure({ title, left, right, note }: { title: string; lef
     <div className="min-w-0">
       <p className={`inline-block font-hand text-base uppercase tracking-[0.1em] ${s.mark ? `${MARK[s.mark]} rounded-[0.375rem] px-2` : ""}`}>{s.label}</p>
       <ul className="mt-3 space-y-2">
-        {s.lines.map((l) => (
-          <li key={l} className="flex gap-2.5 font-mono text-[0.8125rem] leading-snug sm:text-[0.875rem]">
+        {s.lines.map((l, i) => (
+          <li key={i} className="flex gap-2.5 font-mono text-[0.8125rem] leading-snug sm:text-[0.875rem]">
             <span aria-hidden className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-ink" />
             {l}
           </li>
@@ -122,8 +134,18 @@ export function CompareFigure({ title, left, right, note }: { title: string; lef
 }
 
 /** Two or three ideas as overlapping outlined circles with a soft wash. */
-export function OverlapFigure({ title, sets, centre, note }: { title: string; sets: string[]; centre: string; note: string }) {
+export function OverlapFigure({ title, sets, centre, note }: { title: string; sets: [string, string] | [string, string, string]; centre: string; note: string }) {
   const three = sets.length === 3;
+  // The centre sits in the small lens where the circles meet, so it wraps to
+  // two short lines, split at the space nearest the middle.
+  const words = centre.split(" ");
+  let cut = 1;
+  for (let k = 1, best = Infinity; k < words.length; k++) {
+    const diff = Math.abs(words.slice(0, k).join(" ").length - words.slice(k).join(" ").length);
+    if (diff < best) [best, cut] = [diff, k];
+  }
+  const lines = words.length > 1 && centre.length > 10 ? [words.slice(0, cut).join(" "), words.slice(cut).join(" ")] : [centre];
+  const wide = Math.max(...lines.map((l) => l.length));
   const circles = three
     ? [
         { cx: 150, cy: 120, fill: "var(--sage)" },
@@ -136,9 +158,9 @@ export function OverlapFigure({ title, sets, centre, note }: { title: string; se
       ];
   const labels = three
     ? [
-        { x: 105, y: 95 },
-        { x: 295, y: 95 },
-        { x: 200, y: 265 },
+        { x: 128, y: 92 },
+        { x: 272, y: 92 },
+        { x: 200, y: 262 },
       ]
     : [
         { x: 110, y: 140 },
@@ -155,13 +177,17 @@ export function OverlapFigure({ title, sets, centre, note }: { title: string; se
           </g>
         ))}
         {sets.map((s, i) => (
-          <text key={s} x={labels[i].x} y={labels[i].y} textAnchor="middle" className="fill-ink font-hand text-[15px] uppercase tracking-[0.08em]">
+          <text key={i} x={labels[i].x} y={labels[i].y} textAnchor="middle" className="fill-ink font-hand text-[15px] uppercase tracking-[0.08em]">
             {s}
           </text>
         ))}
-        <rect x={200 - centre.length * 4.2 - 8} y={cy - 13} width={centre.length * 8.4 + 16} height="26" rx="6" fill="var(--coral-mark)" opacity="0.35" />
-        <text x="200" y={cy + 5} textAnchor="middle" className="fill-ink font-mono text-[13px]">
-          {centre}
+        <rect x={200 - wide * 3.75 - 7} y={cy - lines.length * 9 - 4} width={wide * 7.5 + 14} height={lines.length * 18 + 8} rx="6" fill="var(--coral-mark)" opacity="0.35" />
+        <text textAnchor="middle" className="fill-ink font-mono text-[12.5px]">
+          {lines.map((l, i) => (
+            <tspan key={i} x="200" y={cy + 4 + (i - (lines.length - 1) / 2) * 18}>
+              {l}
+            </tspan>
+          ))}
         </text>
       </svg>
     </Frame>

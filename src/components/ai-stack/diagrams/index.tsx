@@ -66,10 +66,13 @@ export const DIAGRAMS = {
 
 /** A hand-drawn diagram by name, or else a section figure from its data. */
 export function Diagram({ name }: { name: string }) {
-  const D = DIAGRAMS[name as keyof typeof DIAGRAMS];
-  if (D) return <D />;
+  // Own keys only: a name like "constructor" must not reach Object.prototype.
+  if (Object.hasOwn(DIAGRAMS, name)) {
+    const D = DIAGRAMS[name as keyof typeof DIAGRAMS];
+    return <D />;
+  }
+  if (!Object.hasOwn(SECTION_FIGURES, name)) return null;
   const f = SECTION_FIGURES[name];
-  if (!f) return null;
   switch (f.kind) {
     case "tree":
       return <Tree title={f.title} root={f.root} note={f.note} />;
