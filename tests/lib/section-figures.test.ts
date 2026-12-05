@@ -22,6 +22,8 @@ describe("section figures", () => {
     for (const f of Object.values(SECTION_FIGURES)) {
       if (f.kind !== "overlap") continue;
       expect(f.centre.length).toBeLessThanOrEqual(24);
+      // A set's label sits inside its own circle.
+      for (const set of f.sets) expect(set.length).toBeLessThanOrEqual(f.sets.length === 3 ? 10 : 12);
       for (const w of f.centre.split(" ")) expect(w.length).toBeLessThanOrEqual(11);
     }
   });
