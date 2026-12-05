@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { NavLink } from "@/components/nav-link";
 import { isCurrent } from "@/components/header-nav";
@@ -50,6 +50,10 @@ const slotLink = (on: boolean) =>
 export function TabBar({ authed = false, linkBase = "" }: { authed?: boolean; linkBase?: string }) {
   const pathname = usePathname();
   const sheet = useRef<HTMLDialogElement>(null);
+  // Where the last press began: a drag from the panel that ends on the
+  // backdrop (selecting text) must not close the sheet.
+  const pressedBackdrop = useRef(false);
+  const [open, setOpen] = useState(false);
   const tabHrefs = new Set(site.tabs.items.map((t) => t.href));
   const rest = site.nav.filter((item) => !tabHrefs.has(item.href));
   const moreIsCurrent = !linkBase && rest.some((item) => !item.external && isCurrent(item.href, pathname));
@@ -97,8 +101,13 @@ export function TabBar({ authed = false, linkBase = "" }: { authed?: boolean; li
           <li>
             <button
               type="button"
-              onClick={() => sheet.current?.showModal()}
+              onClick={() => {
+                sheet.current?.showModal();
+                setOpen(true);
+              }}
               aria-haspopup="dialog"
+              aria-expanded={open}
+              aria-controls="more-sheet"
               aria-label={more.label}
               className={slotLink(moreIsCurrent)}
             >
@@ -112,10 +121,16 @@ export function TabBar({ authed = false, linkBase = "" }: { authed?: boolean; li
 
       <dialog
         ref={sheet}
+        id="more-sheet"
         aria-labelledby="more-sheet-title"
+        onClose={() => setOpen(false)}
+        onPointerDown={(e) => {
+          pressedBackdrop.current = e.target === e.currentTarget;
+        }}
         onClick={(e) => {
-          // A tap on the backdrop lands on the dialog itself, outside the panel.
-          if (e.target === e.currentTarget) close();
+          // A tap on the backdrop lands on the dialog itself, outside the
+          // panel; it closes only if the press began there too.
+          if (e.target === e.currentTarget && pressedBackdrop.current) close();
         }}
         className="more-sheet md:hidden"
       >

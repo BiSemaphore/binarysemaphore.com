@@ -410,7 +410,7 @@ export const site: SiteConfig = {
       products: {
         title: "Products",
         unit: "tools",
-        line: "inode, notchify and resume, all open source.",
+        line: "All open source, built in public on GitHub.",
         href: "/projects",
       },
       threads: {

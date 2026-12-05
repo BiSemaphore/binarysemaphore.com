@@ -44,12 +44,12 @@ export function Hero() {
             </p>
             {/* Three lines on wide screens, each kept whole; on a phone the
                 sans line balances so no word is left alone. */}
-            <h1 className="mt-5 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.02] text-foreground">
+            <h1 className="mt-5 text-[clamp(2.5rem,4.6vw,4.25rem)] leading-[1.02] text-foreground">
               <span className="sr-only">{site.wordmark}: </span>
-              <span className="block text-balance font-punch font-extrabold tracking-[-0.045em] lg:whitespace-nowrap">{lead}</span>
+              <span className="block text-balance font-punch font-extrabold tracking-[-0.045em] lg:whitespace-nowrap">{lead}</span>{" "}
               {areas.map((a) => (
                 <span key={a} className="block font-aside font-light italic tracking-[-0.025em] lg:whitespace-nowrap">
-                  {a}
+                  {a}{" "}
                 </span>
               ))}
             </h1>
@@ -83,9 +83,9 @@ export function Hero() {
                   href={t.href}
                   className={`group flex h-full items-center gap-5 rounded-app p-5 text-ink transition-transform hover:-translate-y-1 motion-reduce:transition-none sm:min-h-[15.5rem] sm:flex-col sm:items-stretch sm:gap-0 sm:p-6 ${t.tone}`}
                 >
-                  <span className="flex w-16 shrink-0 items-baseline font-punch text-[2.75rem] font-extrabold leading-none tracking-[-0.05em] sm:order-2 sm:mt-auto sm:w-auto sm:text-[4.25rem]">
+                  <span className="flex w-16 shrink-0 flex-col items-start font-punch sm:flex-row sm:items-baseline text-[2.75rem] font-extrabold leading-none tracking-[-0.05em] sm:order-2 sm:mt-auto sm:w-auto sm:text-[4.25rem]">
                     {t.big}
-                    {t.unit ? <span className="ml-2 hidden font-sans text-base font-medium tracking-normal sm:inline">{t.unit}</span> : null}
+                    {t.unit ? <span className="mt-1 font-sans text-xs font-medium tracking-normal sm:mt-0 sm:ml-2 sm:text-base">{t.unit}</span> : null}
                   </span>
                   <span className="min-w-0 flex-1 sm:order-1 sm:flex sm:flex-none sm:items-start sm:justify-between">
                     <span className="block text-[1.0625rem] font-semibold leading-tight">{t.title}</span>
