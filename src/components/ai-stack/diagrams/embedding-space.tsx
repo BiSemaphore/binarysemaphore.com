@@ -74,7 +74,7 @@ export function EmbeddingSpace() {
                 <g key={d.n}>
                   <line x1={O.x} y1={O.y} x2={p.x} y2={p.y} stroke={INK} strokeWidth={on ? 1.8 : 1} opacity={on ? 1 : 0.35} />
                   <circle filter="url(#field-dry)" cx={p.x} cy={p.y} r={13} fill={on ? MARKER : "var(--paper-white)"} stroke={INK} strokeWidth={2} />
-                  <text x={p.x} y={p.y + 5} textAnchor="middle" fontFamily="var(--font-typed)" fontSize="13" fill={INK}>
+                  <text x={p.x} y={p.y + 5} textAnchor="middle" fontFamily="var(--font-sans)" fontSize="13" fill={INK}>
                     {d.n}
                   </text>
                 </g>
@@ -89,25 +89,25 @@ export function EmbeddingSpace() {
           <text x={qp.x - 14} y={qp.y + 26} textAnchor="end" fontFamily="var(--font-hand)" fontSize="19" fill={INK}>
             your question
           </text>
-          <text x={O.x + R + 18} y={O.y + 22} fontFamily="var(--font-typed)" fontSize="11" fill={INK} textAnchor="end">
+          <text x={O.x + R + 18} y={O.y + 22} fontFamily="var(--font-sans)" fontSize="11" fill={INK} textAnchor="end">
             dimension 1
           </text>
-          <text x={O.x + 8} y={O.y - R - 22} fontFamily="var(--font-typed)" fontSize="11" fill={INK}>
+          <text x={O.x + 8} y={O.y - R - 22} fontFamily="var(--font-sans)" fontSize="11" fill={INK}>
             dimension 2
           </text>
         </svg>
         <div>
-          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">similarity to the question</p>
+          <p className="font-sans text-[0.6875rem] font-bold">similarity to the question</p>
           <ol className="mt-2 space-y-1.5" aria-live="polite">
             {ranked.map((d) => (
-              <li key={d.n} className={`flex items-baseline gap-2 px-2 py-1 font-typed text-xs leading-snug ${top.has(d.n) ? "bg-marker" : ""}`}>
+              <li key={d.n} className={`flex items-baseline gap-2 px-2 py-1 font-sans text-xs leading-snug ${top.has(d.n) ? "bg-marker" : ""}`}>
                 <span className="w-4 shrink-0 tabular-nums">{d.n}</span>
                 <span className="flex-1">{d.text}</span>
                 <span className="shrink-0 tabular-nums">{d.cos.toFixed(3)}</span>
               </li>
             ))}
           </ol>
-          <p className="mt-3 font-typed text-xs leading-relaxed">
+          <p className="mt-3 font-sans text-xs leading-relaxed">
             Closest: <strong className="font-bold">{best.text}</strong>, cos {Math.abs(best.deg - query.deg)}° = {best.cos.toFixed(3)}.
           </p>
         </div>

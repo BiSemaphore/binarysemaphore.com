@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { aiStack } from "@/lib/ai-stack";
-import { CheckIcon } from "@/components/icons";
+import { CheckIcon, CopyIcon } from "@/components/icons";
 import { Listbox } from "@/components/listbox";
 import { ROOT_DOMAIN } from "@/lib/subdomains";
 
@@ -106,23 +106,24 @@ export function AskAi({ n, slug, chapter, what, sections }: { n: number; slug: s
       </p>
       {/* The prompt as text at its full height, never a box that hides
           half of it on a phone. */}
-      <div role="group" aria-labelledby={promptId} className="mt-2 rounded-app bg-inset p-5 sm:p-6">
+      <div role="group" aria-labelledby={promptId} className="relative mt-2 rounded-app bg-inset p-5 pr-16 sm:p-6 sm:pr-16">
+        {/* Copy is a small icon in the corner: the prompt is the point, the
+            copy is how you take it away. */}
+        <button
+          type="button"
+          onClick={copy}
+          aria-label={state === "copied" ? a.copied : a.copy}
+          title={state === "copied" ? a.copied : a.copy}
+          className="absolute top-3 right-3 inline-flex size-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-paper-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          {state === "copied" ? <CheckIcon className="size-5" /> : <CopyIcon className="size-5" />}
+        </button>
         <p ref={area} className="whitespace-pre-wrap break-words font-mono text-[0.8125rem] leading-relaxed text-foreground">
           {prompt}
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-ink/10 pt-4">
-          <button
-            type="button"
-            onClick={copy}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-transform active:scale-95 motion-reduce:transition-none"
-          >
-            {state === "copied" ? <CheckIcon className="size-4" /> : null}
-            {state === "copied" ? a.copied : a.copy}
-          </button>
-          <p aria-live="polite" className="text-sm text-muted">
-            {state === "failed" ? a.copyFailed : state === "copied" ? a.copied : ""}
-          </p>
-        </div>
+        <p aria-live="polite" className={state === "idle" ? "sr-only" : "mt-3 text-sm text-muted"}>
+          {state === "failed" ? a.copyFailed : state === "copied" ? a.copied : ""}
+        </p>
       </div>
     </div>
   );

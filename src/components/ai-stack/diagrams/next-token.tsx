@@ -56,13 +56,13 @@ export function NextToken() {
       }
       caption="The scores are made up for the picture; the softmax is real. Low temperature almost always picks the top token; high temperature spreads the chances out, which is where variety (and odd answers) come from."
     >
-      <p className="font-typed text-sm">
+      <p className="font-sans text-sm">
         <span className="bg-paper px-2 py-1">{CONTEXT}</span>
         <span className="mx-2 font-hand text-xl">next token?</span>
       </p>
       <ol className="mt-4 space-y-2" aria-live="polite">
         {CANDIDATES.map((c, i) => (
-          <li key={c.token} className="grid grid-cols-[6.5rem_minmax(0,1fr)_3.5rem] items-center gap-3 font-typed text-xs">
+          <li key={c.token} className="grid grid-cols-[6.5rem_minmax(0,1fr)_3.5rem] items-center gap-3 font-sans text-xs">
             <span>
               &quot;{c.token}&quot; <span className="text-ink/80">({c.logit})</span>
             </span>
@@ -74,10 +74,10 @@ export function NextToken() {
         ))}
       </ol>
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={draw} className="inline-flex min-h-11 items-center bg-marker px-4 font-label text-xs font-bold uppercase tracking-[0.14em] text-ink">
+        <button type="button" onClick={draw} className="inline-flex min-h-11 items-center bg-marker px-4 font-sans text-xs font-bold text-ink">
           sample a token
         </button>
-        <p className="font-typed text-xs" aria-live="polite">
+        <p className="font-sans text-xs" aria-live="polite">
           {drawn.length ? `drawn so far: ${drawn.join(", ")}` : "Draw a few at each temperature and compare."}
         </p>
       </div>

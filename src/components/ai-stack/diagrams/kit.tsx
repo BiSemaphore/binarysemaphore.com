@@ -1,8 +1,8 @@
 /**
- * The drawing kit for the AI stack's diagrams: whiteboard sketches in ink on
- * white paper, one accent (coral for the line that matters, yellow marker for
- * what is selected), short labels in the typed voice. The pen filter from
- * <FieldDefs> gives the strokes a drawn edge.
+ * The drawing kit for the AI stack's diagrams, in the home page's language
+ * (.agents/skills/app-feel): ink on a soft rounded panel, one accent (coral
+ * for the line that matters, yellow marker for what is selected), short sans
+ * labels and mono for values.
  *
  * A diagram explains the mechanism the text describes, with real values: it
  * is never decoration. Every one is a <figure> with a caption, and every
@@ -15,23 +15,24 @@ export const MARKER = "var(--marker)";
 
 export function Figure({ title, caption, children, controls }: { title: string; caption?: string; children: React.ReactNode; controls?: React.ReactNode }) {
   return (
-    <figure className="not-prose desk-object my-10 bg-paper-white px-4 py-5 text-ink sm:px-6">
-      <p className="font-label text-xs font-bold uppercase tracking-[0.16em]">{title}</p>
+    <figure className="not-prose my-10 rounded-app border border-border bg-paper-white px-4 py-5 text-ink sm:px-6 sm:py-6">
+      <p className="text-sm font-semibold">{title.charAt(0).toUpperCase() + title.slice(1)}</p>
       {controls ? <div className="mt-3 flex flex-wrap gap-2">{controls}</div> : null}
       <div className="mt-4">{children}</div>
-      {caption ? <figcaption className="mt-4 border-t border-dashed border-ink/30 pt-3 font-typed text-xs leading-relaxed text-ink/80">{caption}</figcaption> : null}
+      {caption ? <figcaption className="mt-4 border-t border-border pt-3 text-sm leading-relaxed text-muted">{caption}</figcaption> : null}
     </figure>
   );
 }
 
-/** A choice inside a diagram: a labelled button, pressed when it is shown. */
+/** A choice inside a diagram: a labelled button, pressed when it is shown
+ *  (an ink ring, never a filled block). */
 export function Choice({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={`inline-flex min-h-11 items-center border-2 border-ink px-3 font-typed text-xs transition-colors ${on ? "bg-ink text-paper-white" : "bg-paper-white text-ink hover:bg-sticky"}`}
+      className={`inline-flex min-h-11 items-center rounded-[0.875rem] px-3.5 text-sm transition-colors ${on ? "bg-paper-white font-semibold text-ink ring-2 ring-ink" : "bg-inset text-ink hover:bg-border"}`}
     >
       {children}
     </button>

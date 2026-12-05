@@ -37,7 +37,7 @@ export function KvCache() {
 
   const row = (label: string, opts: React.ReactNode) => (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="w-20 font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">{label}</span>
+      <span className="w-20 font-sans text-[0.6875rem] font-bold">{label}</span>
       {opts}
     </div>
   );
@@ -59,11 +59,11 @@ export function KvCache() {
         <div className="absolute inset-y-0 bg-marker" style={{ left: `${(weights / scale) * 100}%`, width: `${(kv / scale) * 100}%` }} />
         {GPUS.map((g) => (
           <div key={g} className="absolute -top-6 bottom-0 border-l-2 border-dashed border-coral-mark" style={{ left: `${(g / scale) * 100}%` }}>
-            <span className="absolute -top-0.5 right-1 font-typed text-[0.6875rem] whitespace-nowrap">{g} GB</span>
+            <span className="absolute -top-0.5 right-1 font-sans text-[0.6875rem] whitespace-nowrap">{g} GB</span>
           </div>
         ))}
       </div>
-      <dl className="mt-4 grid grid-cols-3 gap-3 font-typed text-xs" aria-live="polite">
+      <dl className="mt-4 grid grid-cols-3 gap-3 font-sans text-xs" aria-live="polite">
         <div className="bg-mist px-3 py-2">
           <dt>weights</dt>
           <dd className="font-aside text-xl font-light">{weights.toFixed(1)} GB</dd>
