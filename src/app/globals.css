@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 /* Class-based dark mode (toggle adds `.dark` on <html>) instead of the
-   Tailwind v4 default of prefers-color-scheme. */
-@custom-variant dark (&:where(.dark, .dark *));
+   Tailwind v4 default of prefers-color-scheme.
+
+   Never inside a desk page. Desk pages are always light (styles/desk.css
+   forces the light tokens and hides the toggle), but a reader who once chose
+   dark still has `.dark` on <html>, and every `dark:` utility under it fired:
+   the wordmark swapped to its light-text logo on the white header and
+   vanished. The :where keeps the exclusion at zero specificity. */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.desk, .desk *)));
 
 /* Inside a field page (styles/field.css): `field:hidden`, `field:block`, ... */
 @custom-variant field (&:where(.field, .field *));
