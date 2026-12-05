@@ -24,6 +24,12 @@ export async function createAction(
     return { ok: false, error: "Unknown kind." };
   }
 
+  // The subject picker is a listbox submitting through a hidden input, so the
+  // browser's own required check no longer applies; check it here.
+  if (collection === "channel" && !formData.get("scope")) {
+    return { ok: false, error: "Pick a subject first." };
+  }
+
   const result = await createDocument({
     collection,
     scope: (formData.get("scope") as string) || null,

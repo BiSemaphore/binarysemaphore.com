@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Select } from "@/components/select";
+import { Listbox } from "@/components/listbox";
 import Link from "next/link";
 import { saveResume } from "@/app/resume/editor/[id]/actions";
 import {
@@ -154,18 +154,14 @@ export function Editor({
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
           <SaveIndicator status={status} />
-          <Select
+          <Listbox
+            label="Template"
+            size="compact"
             value={templateId}
-            onChange={(e) => setTemplateId(e.target.value as TemplateId)}
-            aria-label="Template"
-            className="h-8 rounded-lg pl-2 font-mono text-xs"
-          >
-            {TEMPLATES.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.label}
-              </option>
-            ))}
-          </Select>
+            onChange={(v) => setTemplateId(v as TemplateId)}
+            options={TEMPLATES.map((t) => ({ value: t.id, label: t.label }))}
+            className="w-44"
+          />
 
           <div className="relative">
             <button

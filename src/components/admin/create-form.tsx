@@ -1,9 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { createAction, type CreateState } from "@/app/admin/create";
-import { INPUT, BUTTON, CONTROL_H } from "@/components/admin/ui";
-import { Select } from "@/components/select";
+import { INPUT, BUTTON } from "@/components/admin/ui";
+import { Listbox } from "@/components/listbox";
 
 const initial: CreateState = { ok: null };
 
@@ -25,6 +25,7 @@ export function CreateForm({
   subjects?: { slug: string; name: string }[];
 }) {
   const [state, action, pending] = useActionState(createAction, initial);
+  const [scope, setScope] = useState("");
 
   return (
     <form
@@ -35,16 +36,16 @@ export function CreateForm({
 
       <div className="flex flex-wrap items-center gap-2">
         {collection === "channel" ? (
-          <Select name="scope" required defaultValue="" className={CONTROL_H}>
-            <option value="" disabled>
-              subject
-            </option>
-            {subjects?.map((s) => (
-              <option key={s.slug} value={s.slug}>
-                {s.name}
-              </option>
-            ))}
-          </Select>
+          <Listbox
+            name="scope"
+            label="Subject"
+            placeholder="subject"
+            size="compact"
+            value={scope}
+            onChange={setScope}
+            options={(subjects ?? []).map((s) => ({ value: s.slug, label: s.name }))}
+            className="w-56"
+          />
         ) : null}
 
         <input

@@ -23,14 +23,33 @@ export function Listbox({
   onChange,
   options,
   labelledBy,
+  label,
+  name,
+  placeholder,
+  size = "default",
   className = "",
+  buttonClassName,
+  renderValue,
+  disabled = false,
 }: {
   value: string;
   onChange: (value: string) => void;
   options: ListboxOption[];
-  /** The id of the visible label. */
-  labelledBy: string;
+  /** The id of a visible label; or give `label` when there is none on screen. */
+  labelledBy?: string;
+  label?: string;
+  /** Submits the value with a form, as a hidden input. */
+  name?: string;
+  /** Shown while no option is picked (value not among the options). */
+  placeholder?: string;
+  /** "compact" for dense toolbars. */
+  size?: "default" | "compact";
   className?: string;
+  /** Replaces the trigger's look (its classes and what it shows), for a
+   *  control that has its own design, like the admin's status pill. */
+  buttonClassName?: string;
+  renderValue?: (option: ListboxOption | undefined) => React.ReactNode;
+  disabled?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -38,7 +57,9 @@ export function Listbox({
   const list = useRef<HTMLUListElement>(null);
   const base = useId();
   const optionId = (i: number) => `${base}-o${i}`;
-  const selected = Math.max(0, options.findIndex((o) => o.value === value));
+  const found = options.findIndex((o) => o.value === value);
+  const selected = Math.max(0, found);
+  const shown = found < 0 && placeholder ? placeholder : options[selected]?.label;
 
   const show = (at = selected) => {
     setActive(at);
@@ -110,6 +131,7 @@ export function Listbox({
 
   return (
     <div ref={root} className={`relative ${className}`}>
+      {name ? <input type="hidden" name={name} value={value} /> : null}
       <button
         type="button"
         role="combobox"
@@ -117,21 +139,33 @@ export function Listbox({
         aria-expanded={open}
         aria-controls={`${base}-list`}
         aria-labelledby={labelledBy}
+        aria-label={labelledBy ? undefined : label}
         aria-activedescendant={open ? optionId(active) : undefined}
+        disabled={disabled}
         onClick={() => (open ? setOpen(false) : show())}
         onKeyDown={onKey}
-        className="flex min-h-14 w-full items-center gap-3 rounded-full bg-inset pr-5 pl-5 text-left text-[1rem] text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className={
+          buttonClassName ??
+          `flex w-full items-center gap-3 bg-inset text-left text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-60 ${size === "compact" ? "min-h-9 rounded-[0.625rem] px-3 font-mono text-xs" : "min-h-14 rounded-full px-5 text-[1rem]"}`
+        }
       >
-        <span className="min-w-0 flex-1 truncate">{options[selected]?.label}</span>
-        <ChevronDownIcon aria-hidden className={`size-4 shrink-0 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
+        {renderValue ? (
+          renderValue(found < 0 ? undefined : options[found])
+        ) : (
+          <>
+            <span className={`min-w-0 flex-1 truncate ${found < 0 && placeholder ? "text-subtle" : ""}`}>{shown}</span>
+            <ChevronDownIcon aria-hidden className={`size-4 shrink-0 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
+          </>
+        )}
       </button>
       <ul
         ref={list}
         id={`${base}-list`}
         role="listbox"
         aria-labelledby={labelledBy}
+        aria-label={labelledBy ? undefined : label}
         hidden={!open}
-        className="absolute inset-x-0 top-full z-30 mt-2 max-h-80 overflow-y-auto rounded-[1.25rem] border border-border bg-paper-white p-1.5 shadow-soft"
+        className={`absolute top-full left-0 z-30 mt-2 max-h-80 w-max min-w-full max-w-[min(20rem,calc(100vw-2rem))] overflow-y-auto border border-border bg-paper-white shadow-soft ${size === "compact" ? "rounded-[0.875rem] p-1" : "rounded-[1.25rem] p-1.5"}`}
       >
         {options.map((o, i) => {
           const isSelected = i === selected;
@@ -146,7 +180,7 @@ export function Listbox({
               // mouse down) so the keys still work after a mouse pick.
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => pick(i)}
-              className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-[0.875rem] px-4 py-2 text-[0.9375rem] leading-snug text-foreground ${i === active ? "bg-inset" : ""} ${isSelected ? "font-semibold" : ""}`}
+              className={`flex cursor-pointer items-center gap-3 leading-snug text-foreground ${size === "compact" ? "min-h-9 rounded-[0.625rem] px-3 py-1.5 font-mono text-xs" : "min-h-11 rounded-[0.875rem] px-4 py-2 text-[0.9375rem]"} ${i === active ? "bg-inset" : ""} ${isSelected ? "font-semibold" : ""}`}
             >
               <span className="min-w-0 flex-1">{o.label}</span>
               {isSelected ? <CheckIcon aria-hidden className="size-4 shrink-0" /> : null}
