@@ -19,7 +19,11 @@ const CHIP = { go: "bg-sage", stop: "bg-coral-mark/30" } as const;
 // of the last. On a phone it is an indented outline with a thin rule, the
 // same words and chips, so nothing is cut off.
 const ROW = "sm:min-h-16";
-const HALF = "2rem";
+const ROW_REM = 4;
+
+// A subtree is as tall as its leaves, one row each, so a child's words sit
+// half that height down; the brace ends there, not at a fixed inset.
+const leaves = (n: Node): number => (n.children?.length ? n.children.reduce((t, k) => t + leaves(k), 0) : 1);
 
 function Words({ node }: { node: Node }) {
   return (
@@ -29,12 +33,16 @@ function Words({ node }: { node: Node }) {
   );
 }
 
-function Brace({ many }: { many: boolean }) {
+function Brace({ many, top = 0, bottom = 0, total = 0 }: { many: boolean; top?: number; bottom?: number; total?: number }) {
   if (!many) return <span aria-hidden className="mx-3 hidden h-px w-6 shrink-0 self-center bg-ink sm:block" />;
+  // The point of the brace sits level with the parent's words, which are
+  // centred on the whole subtree, as a share of the brace's own height.
+  const span = total - top - bottom;
+  const tip = span > 0 ? Math.round(((total / 2 - top) / span) * 100) : 50;
   return (
     <span aria-hidden className="relative mx-2 hidden w-5 shrink-0 self-stretch sm:block">
-      <svg viewBox="0 0 20 100" preserveAspectRatio="none" className="absolute inset-x-0 h-auto w-full" style={{ top: HALF, bottom: HALF, height: `calc(100% - 2 * ${HALF})` }}>
-        <path d="M19 0 C 9 0, 11 50, 1 50 C 11 50, 9 100, 19 100" fill="none" stroke="var(--ink)" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
+      <svg viewBox="0 0 20 100" preserveAspectRatio="none" className="absolute inset-x-0 h-auto w-full" style={{ top: `${top}rem`, height: `calc(100% - ${top + bottom}rem)` }}>
+        <path d={`M19 0 C 9 0, 11 ${tip}, 1 ${tip} C 11 ${tip}, 9 100, 19 100`} fill="none" stroke="var(--ink)" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
       </svg>
     </span>
   );
@@ -49,7 +57,7 @@ function Branch({ node }: { node: Node }) {
       </div>
       {kids.length ? (
         <>
-          <Brace many={kids.length > 1} />
+          <Brace many={kids.length > 1} top={(leaves(kids[0]) * ROW_REM) / 2} bottom={(leaves(kids[kids.length - 1]) * ROW_REM) / 2} total={leaves(node) * ROW_REM} />
           <div className="ml-2 flex min-w-0 flex-col border-l border-ink/40 pl-4 sm:ml-0 sm:justify-center sm:border-0 sm:pl-0">
             {kids.map((k) => (
               <Branch key={k.text} node={k} />
