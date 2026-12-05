@@ -14,6 +14,12 @@ import { InjectionPath } from "@/components/ai-stack/diagrams/injection-path";
 import { RouterCache } from "@/components/ai-stack/diagrams/router-cache";
 import { ImageTokens } from "@/components/ai-stack/diagrams/image-tokens";
 import { LoraParams } from "@/components/ai-stack/diagrams/lora-params";
+import { EvalCompare } from "@/components/ai-stack/diagrams/eval-compare";
+import { TraceWaterfall } from "@/components/ai-stack/diagrams/trace-waterfall";
+import { CanaryRollout } from "@/components/ai-stack/diagrams/canary-rollout";
+import { QueueCapacity } from "@/components/ai-stack/diagrams/queue-capacity";
+import { StreamEvents } from "@/components/ai-stack/diagrams/stream-events";
+import { DataMap } from "@/components/ai-stack/diagrams/data-map";
 
 /**
  * Diagrams by name, for chapter MDX: <Diagram name="embedding-space" />.
@@ -36,6 +42,12 @@ export const DIAGRAMS = {
   "router-cache": RouterCache,
   "image-tokens": ImageTokens,
   "lora-params": LoraParams,
+  "eval-compare": EvalCompare,
+  "trace-waterfall": TraceWaterfall,
+  "canary-rollout": CanaryRollout,
+  "queue-capacity": QueueCapacity,
+  "stream-events": StreamEvents,
+  "data-map": DataMap,
 } as const;
 
 export function Diagram({ name }: { name: string }) {
