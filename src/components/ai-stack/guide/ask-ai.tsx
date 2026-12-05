@@ -20,6 +20,7 @@ export function AskAi({ n, chapter, what, sections }: { n: number; chapter: stri
   const [kind, setKind] = useState(a.kinds[0].id);
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const area = useRef<HTMLParagraphElement>(null);
+  const timer = useRef<number | undefined>(undefined);
   const topicId = useId();
   const promptId = useId();
 
@@ -29,16 +30,19 @@ export function AskAi({ n, chapter, what, sections }: { n: number; chapter: stri
   const prompt = `${fill(a.context, { n: String(n), chapter, what })}\n\n${fill(ask.prompt, { topic: subject })}`;
 
   const copy = async () => {
+    window.clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText(prompt);
       setState("copied");
+      // "Copied" settles back; a second press restarts the wait.
+      timer.current = window.setTimeout(() => setState("idle"), 2500);
     } catch {
       // No clipboard (an old browser, or permission refused): select the
-      // text so a long press or Ctrl+C still works.
+      // text so a long press or Ctrl+C still works, and keep the hint until
+      // the reader changes something.
       if (area.current) window.getSelection()?.selectAllChildren(area.current);
       setState("failed");
     }
-    window.setTimeout(() => setState("idle"), 2500);
   };
 
   return (
@@ -56,7 +60,7 @@ export function AskAi({ n, chapter, what, sections }: { n: number; chapter: stri
           setTopic(v);
           setState("idle");
         }}
-        options={[{ value: "", label: a.wholeChapter }, ...sections.map((s, i) => ({ value: s.id, label: `${n}.${i + 1} ${s.text}` }))]}
+        options={[{ value: "", label: a.wholeChapter }, ...sections.map((s, i) => ({ value: s.id, label: `${n}.${i + 1} ${s.text}`, typeahead: s.text }))]}
         className="mt-2 max-w-xl"
       />
 
@@ -113,7 +117,7 @@ export function AskAi({ n, chapter, what, sections }: { n: number; chapter: stri
             {state === "copied" ? a.copied : a.copy}
           </button>
           <p aria-live="polite" className="text-sm text-muted">
-            {state === "failed" ? a.copyFailed : ""}
+            {state === "failed" ? a.copyFailed : state === "copied" ? a.copied : ""}
           </p>
         </div>
       </div>

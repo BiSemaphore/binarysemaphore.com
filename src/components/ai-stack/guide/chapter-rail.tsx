@@ -187,7 +187,7 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
           );
         })}
       </ol>
-      <a href="#ask" className="mt-5 flex min-h-11 items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-foreground underline-offset-4 hover:underline">
+      <a href="#ask-ai" className="mt-5 flex min-h-11 items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-foreground underline-offset-4 hover:underline">
         {aiStack.copy.ask.title}
       </a>
     </nav>

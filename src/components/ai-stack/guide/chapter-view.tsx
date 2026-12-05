@@ -57,6 +57,10 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
             <li>
               {g.part} {ROMAN[part.n - 1]}, {part.title}
             </li>
+            <li aria-hidden>/</li>
+            <li aria-current="page" className="text-foreground">
+              {g.chapterCap} {chapter.n}
+            </li>
           </ol>
         </nav>
 
@@ -184,7 +188,7 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
                 </div>
               </div>
 
-              <div id="ask" className="mt-14 scroll-mt-24">
+              <div id="ask-ai" className="mt-14 scroll-mt-24">
                 <AskAi n={chapter.n} chapter={title} what={chapter.what} sections={sections} />
               </div>
 

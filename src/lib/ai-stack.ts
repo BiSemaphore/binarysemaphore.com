@@ -91,6 +91,7 @@ export const aiStack = {
       mathsNote: "maths note",
       usedIn: "used in",
       chapter: "chapter",
+      chapterCap: "Chapter",
       crumbHome: "AI, from the ground up",
       before: "Before this",
       inThis: "In this chapter",

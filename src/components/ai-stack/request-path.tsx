@@ -1,11 +1,21 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { aiStack } from "@/lib/ai-stack";
 import { TONE_BG } from "@/components/desk/tones";
 import { LAYER_TONE } from "@/components/ai-stack/layer-tone";
 
 const c = aiStack.copy;
+
+// The stops are a column from md up and a row below it; the tablist says
+// which, so a screen reader names the right arrow keys.
+const WIDE = "(min-width: 48rem)";
+const watchWide = (cb: () => void) => {
+  const m = window.matchMedia(WIDE);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
+const useWide = () => useSyncExternalStore(watchWide, () => window.matchMedia(WIDE).matches, () => true);
 
 /**
  * One request, from question to answer, as numbered stops on one line. Each
@@ -30,6 +40,7 @@ export function RequestPath() {
       go(map[e.key], true);
     }
   };
+  const wide = useWide();
   const s = stages[i];
   const layer = aiStack.layers.find((l) => l.id === s.layer)!;
   const step = "inline-flex min-h-12 items-center rounded-full px-6 text-[0.9375rem] font-semibold transition-opacity disabled:cursor-not-allowed disabled:opacity-40";
@@ -40,7 +51,7 @@ export function RequestPath() {
           right above the card they change; from md, a column with names. */}
       <div className="relative -mx-4 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:mx-0 md:overflow-visible md:p-0">
         <span aria-hidden className="absolute top-6 bottom-6 left-[1.4375rem] hidden border-l-2 border-ink/15 md:block" />
-        <div role="tablist" aria-label={c.requestLabel} onKeyDown={onKey} className="relative flex gap-2 md:flex-col md:gap-1">
+        <div role="tablist" aria-orientation={wide ? "vertical" : "horizontal"} aria-label={c.requestLabel} onKeyDown={onKey} className="relative flex gap-2 md:flex-col md:gap-1">
           {stages.map((st, k) => {
             const on = k === i;
             return (
@@ -83,7 +94,7 @@ export function RequestPath() {
               return (
                 <li key={n}>
                   <a href={`/ai-stack?chapter=${ch.slug}`} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
-                    {c.guide.chapter} {n}, {ch.title}
+                    {c.guide.chapterCap} {n}, {ch.title}
                   </a>
                 </li>
               );

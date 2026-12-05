@@ -55,7 +55,7 @@ export function StartButtons() {
           <span className="flex flex-col">
             <span>{g.continue}</span>
             <span className="text-xs font-normal opacity-80">
-              {g.chapter} {place.n}, {place.title}
+              {g.chapterCap} {place.n}, {place.title}
             </span>
           </span>
           <ArrowRightIcon className="size-4 shrink-0" />
@@ -102,7 +102,7 @@ export function WhereYouAre() {
       <p className="mt-5 text-[0.9375rem] leading-relaxed">
         {place ? (
           <>
-            {g.chapter} {place.n}, <span className="font-semibold">{place.title}</span>
+            {g.chapterCap} {place.n}, <span className="font-semibold">{place.title}</span>
             {place.sectionTitle ? <span className="block text-sm text-ink/80">{place.sectionTitle}</span> : null}
           </>
         ) : (
@@ -178,7 +178,6 @@ export function ChapterMap({ contents, search }: { contents: Record<string, Sect
         <button
           type="button"
           onClick={() => setOpenAll(!openAll)}
-          aria-pressed={Boolean(openAll)}
           className="inline-flex min-h-11 items-center gap-2 self-start rounded-full text-[0.9375rem] font-semibold text-foreground sm:min-h-14 sm:self-auto sm:px-5 sm:hover:bg-inset"
         >
           <PlusIcon className={`size-4 transition-transform motion-reduce:transition-none ${openAll ? "rotate-45" : ""}`} />

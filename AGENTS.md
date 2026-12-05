@@ -79,7 +79,7 @@ Run `lint` and `typecheck` before committing; CI runs both.
 ### Where a component goes
 
 - `src/components/*.tsx` — shared primitives used by more than one area
-  (`tooltip`, `photo`, `reveal`, `icons`, `annotate`, `doodle`).
+  (`tooltip`, `photo`, `reveal`, `icons`, `annotate`, `doodle`, `listbox`, which replaces every native select).
 - `src/components/<area>/` — anything only one area uses (`learn/`, `resume/`,
   `auth/`). Nest further only when a subtree earns it, as `learn/topics/` does.
 

@@ -3,7 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { CheckIcon, ChevronDownIcon } from "@/components/icons";
 
-export type ListboxOption = { value: string; label: string };
+/** `typeahead` is what a typed letter matches, when the label starts with
+ *  something else (a section number, say). */
+export type ListboxOption = { value: string; label: string; typeahead?: string };
 
 /**
  * A select of our own: a button that opens our list, never the operating
@@ -100,7 +102,7 @@ export function Listbox({
           const k = e.key.toLowerCase();
           for (let s = 1; s <= options.length; s++) {
             const i = (from + s) % options.length;
-            if (options[i].label.toLowerCase().startsWith(k)) return move(i);
+            if ((options[i].typeahead ?? options[i].label).toLowerCase().startsWith(k)) return move(i);
           }
         }
     }
