@@ -46,7 +46,7 @@ export function PromptAnatomy() {
           : "Stable parts first, changing parts last, room left for the answer. The token counts are typical, not fixed."
       }
     >
-      <p className="font-typed text-xs" aria-live="polite">
+      <p className="font-sans text-xs" aria-live="polite">
         {used.toLocaleString("en")} of {WINDOW.toLocaleString("en")} tokens, plus {ANSWER.toLocaleString("en")} kept for the answer
         {over ? <span className="ml-2 bg-coral-mark px-1.5 py-0.5 text-ink">over the window</span> : null}
       </p>
@@ -57,14 +57,14 @@ export function PromptAnatomy() {
             type="button"
             aria-pressed={x.id === pick}
             onClick={() => setPick(x.id)}
-            className={`h-full overflow-hidden border-r border-ink/40 px-1 text-left font-typed text-[0.625rem] leading-tight ${x.tone} ${x.id === pick ? "outline-2 -outline-offset-2 outline outline-ink" : ""}`}
+            className={`h-full overflow-hidden border-r border-ink/40 px-1 text-left font-sans text-[0.625rem] leading-tight ${x.tone} ${x.id === pick ? "outline-2 -outline-offset-2 outline outline-ink" : ""}`}
             style={{ width: `${(Math.min(x.tokens, WINDOW) / Math.max(WINDOW, used + ANSWER)) * 100}%` }}
           >
             <span className="sr-only">{x.label}, </span>
             {x.tokens > 500 ? x.label : ""}
           </button>
         ))}
-        <span className="flex h-full items-center justify-center bg-paper px-1 font-typed text-[0.625rem]" style={{ width: `${(ANSWER / Math.max(WINDOW, used + ANSWER)) * 100}%` }}>
+        <span className="flex h-full items-center justify-center bg-paper px-1 font-sans text-[0.625rem]" style={{ width: `${(ANSWER / Math.max(WINDOW, used + ANSWER)) * 100}%` }}>
           answer
         </span>
         {over ? <span aria-hidden className="absolute -top-2 bottom-[-0.5rem] border-l-[3px] border-coral-mark" style={{ left: `${(WINDOW / (used + ANSWER)) * 100}%` }} /> : null}
@@ -72,7 +72,7 @@ export function PromptAnatomy() {
       <ul className="mt-4 grid gap-2 sm:grid-cols-5">
         {ps.map((x) => (
           <li key={x.id}>
-            <button type="button" aria-pressed={x.id === pick} onClick={() => setPick(x.id)} className={`flex min-h-11 w-full flex-col items-start px-2 py-1.5 text-left font-typed text-[0.6875rem] leading-snug ${x.tone} ${x.id === pick ? "outline-2 outline outline-ink" : ""}`}>
+            <button type="button" aria-pressed={x.id === pick} onClick={() => setPick(x.id)} className={`flex min-h-11 w-full flex-col items-start px-2 py-1.5 text-left font-sans text-[0.6875rem] leading-snug ${x.tone} ${x.id === pick ? "ring-2 ring-ink" : ""}`}>
               <span>{x.label}</span>
               <span className="tabular-nums">{x.tokens.toLocaleString("en")} tokens</span>
             </button>
@@ -80,10 +80,10 @@ export function PromptAnatomy() {
         ))}
       </ul>
       <div aria-live="polite" className="mt-4 bg-paper px-4 py-3">
-        <p className="font-label text-xs font-bold uppercase tracking-[0.14em]">
+        <p className="font-sans text-xs font-bold">
           {p.label} · job: {p.job}
         </p>
-        <p className="mt-1 font-typed text-sm leading-relaxed">{p.text}</p>
+        <p className="mt-1 font-sans text-sm leading-relaxed">{p.text}</p>
       </div>
     </Figure>
   );

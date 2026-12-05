@@ -72,7 +72,7 @@ export function Chunking() {
       ))}
       caption={STRATEGIES[k].note}
     >
-      <p className="font-typed text-[0.9375rem] leading-[2.4]" aria-label={`${count} chunks, ${cuts} cut mid-sentence`}>
+      <p className="font-sans text-[0.9375rem] leading-[2.4]" aria-label={`${count} chunks, ${cuts} cut mid-sentence`}>
         {WORDS.map((w, i) => {
           const cs = chunks[i];
           const next = chunks[i + 1];
@@ -87,7 +87,7 @@ export function Chunking() {
           );
         })}
       </p>
-      <p className="mt-3 font-typed text-xs" aria-live="polite">
+      <p className="mt-3 font-sans text-xs" aria-live="polite">
         {count} chunks · {cuts === 0 ? "no sentence cut" : `${cuts} cut${cuts === 1 ? "" : "s"} in the middle of a sentence`}
       </p>
     </Figure>

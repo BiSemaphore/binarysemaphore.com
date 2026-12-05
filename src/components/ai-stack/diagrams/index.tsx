@@ -9,6 +9,11 @@ import { NextToken } from "@/components/ai-stack/diagrams/next-token";
 import { KvCache } from "@/components/ai-stack/diagrams/kv-cache";
 import { PromptAnatomy } from "@/components/ai-stack/diagrams/prompt-anatomy";
 import { MemoryLifecycle } from "@/components/ai-stack/diagrams/memory-lifecycle";
+import { AgentLoop } from "@/components/ai-stack/diagrams/agent-loop";
+import { InjectionPath } from "@/components/ai-stack/diagrams/injection-path";
+import { RouterCache } from "@/components/ai-stack/diagrams/router-cache";
+import { ImageTokens } from "@/components/ai-stack/diagrams/image-tokens";
+import { LoraParams } from "@/components/ai-stack/diagrams/lora-params";
 
 /**
  * Diagrams by name, for chapter MDX: <Diagram name="embedding-space" />.
@@ -26,6 +31,11 @@ export const DIAGRAMS = {
   "kv-cache": KvCache,
   "prompt-anatomy": PromptAnatomy,
   "memory-lifecycle": MemoryLifecycle,
+  "agent-loop": AgentLoop,
+  "injection-path": InjectionPath,
+  "router-cache": RouterCache,
+  "image-tokens": ImageTokens,
+  "lora-params": LoraParams,
 } as const;
 
 export function Diagram({ name }: { name: string }) {

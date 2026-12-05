@@ -70,7 +70,7 @@ export function MemoryLifecycle() {
               {x.name}
             </Choice>
           ))}
-          <span aria-hidden className="mx-1 self-center font-typed text-xs">·</span>
+          <span aria-hidden className="mx-1 self-center font-sans text-xs">·</span>
           {STAGES.map((s, i) => (
             <Choice key={s.label} on={i === at} onClick={() => setAt(i)}>
               {i + 1}. {s.label}
@@ -83,29 +83,29 @@ export function MemoryLifecycle() {
       {/* All four stages side by side from sm up; on a phone, only the one
           picked, so the button visibly changes what is shown. */}
       <ol className="grid gap-3 sm:grid-cols-4">
-        <li className={`p-3 ${at === 0 ? "outline-2 outline outline-ink" : "max-sm:hidden"} bg-paper`}>
-          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">1. {STAGES[0].label}</p>
-          <ul className="mt-2 space-y-1.5 font-typed text-xs leading-snug">
+        <li className={`p-3 ${at === 0 ? "ring-2 ring-ink" : "max-sm:hidden"} bg-paper`}>
+          <p className="font-sans text-[0.6875rem] font-bold">1. {STAGES[0].label}</p>
+          <ul className="mt-2 space-y-1.5 font-sans text-xs leading-snug">
             {user.said.map((s) => (
               <li key={s}>&ldquo;{s}&rdquo;</li>
             ))}
           </ul>
         </li>
-        <li className={`p-3 ${at === 1 ? "outline-2 outline outline-ink" : "max-sm:hidden"} bg-paper`}>
-          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">2. {STAGES[1].label}</p>
+        <li className={`p-3 ${at === 1 ? "ring-2 ring-ink" : "max-sm:hidden"} bg-paper`}>
+          <p className="font-sans text-[0.6875rem] font-bold">2. {STAGES[1].label}</p>
           <ul className="mt-2 space-y-1.5">
             {user.kept.map((k) => (
-              <li key={k.text} className={`px-2 py-1 font-typed text-xs leading-snug ${TONE[k.kind]}`}>
-                <span className="block text-[0.625rem] uppercase tracking-[0.1em]">{k.kind}</span>
+              <li key={k.text} className={`px-2 py-1 font-sans text-xs leading-snug ${TONE[k.kind]}`}>
+                <span className="block text-[0.625rem]">{k.kind}</span>
                 {k.text}
               </li>
             ))}
           </ul>
         </li>
-        <li className={`p-3 ${at === 2 ? "outline-2 outline outline-ink" : "max-sm:hidden"} bg-paper`}>
-          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">3. {STAGES[2].label}</p>
+        <li className={`p-3 ${at === 2 ? "ring-2 ring-ink" : "max-sm:hidden"} bg-paper`}>
+          <p className="font-sans text-[0.6875rem] font-bold">3. {STAGES[2].label}</p>
           <div className="mt-2 overflow-x-auto">
-            <table className="w-full font-typed text-[0.6875rem] leading-snug">
+            <table className="w-full font-sans text-[0.6875rem] leading-snug">
               <tbody>
                 {USERS.flatMap((x, i) =>
                   x.kept.map((k) => (
@@ -121,22 +121,22 @@ export function MemoryLifecycle() {
               </tbody>
             </table>
           </div>
-          <p className="mt-2 font-typed text-[0.625rem]">struck-out rows: invisible to {user.name}</p>
+          <p className="mt-2 font-sans text-[0.625rem]">struck-out rows: invisible to {user.name}</p>
         </li>
-        <li className={`p-3 ${at === 3 ? "outline-2 outline outline-ink" : "max-sm:hidden"} bg-paper`}>
-          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">4. {STAGES[3].label}</p>
-          <p className="mt-2 font-typed text-xs leading-snug">&ldquo;{user.next}&rdquo;</p>
-          <p className="mt-2 font-typed text-[0.6875rem] leading-snug">prompt gets:</p>
+        <li className={`p-3 ${at === 3 ? "ring-2 ring-ink" : "max-sm:hidden"} bg-paper`}>
+          <p className="font-sans text-[0.6875rem] font-bold">4. {STAGES[3].label}</p>
+          <p className="mt-2 font-sans text-xs leading-snug">&ldquo;{user.next}&rdquo;</p>
+          <p className="mt-2 font-sans text-[0.6875rem] leading-snug">prompt gets:</p>
           <ul className="mt-1 space-y-1">
             {user.used.map((x) => (
-              <li key={x} className="bg-marker px-2 py-0.5 font-typed text-[0.6875rem]">
+              <li key={x} className="bg-marker px-2 py-0.5 font-sans text-[0.6875rem]">
                 {x}
               </li>
             ))}
           </ul>
         </li>
       </ol>
-      <p aria-live="polite" className="mt-4 bg-sticky px-4 py-3 font-typed text-sm leading-relaxed">
+      <p aria-live="polite" className="mt-4 bg-sticky px-4 py-3 font-sans text-sm leading-relaxed">
         <strong className="font-bold">
           {at + 1}. {STAGES[at].label}:
         </strong>{" "}

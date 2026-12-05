@@ -58,22 +58,22 @@ export function GradientDescent() {
           {shown.map((t, i) => (
             <circle key={i} cx={X(t)} cy={Y(loss(t))} r={i === 0 ? 7 : 5} fill={i === 0 ? "var(--paper-white)" : MARKER} stroke={INK} strokeWidth={2} />
           ))}
-          <text x={X(3)} y={290} textAnchor="middle" fontFamily="var(--font-typed)" fontSize="12" fill={INK}>
+          <text x={X(3)} y={290} textAnchor="middle" fontFamily="var(--font-sans)" fontSize="12" fill={INK}>
             θ = 3, the bottom
           </text>
           <text x={X(START) + 12} y={Y(loss(START)) + 4} fontFamily="var(--font-hand)" fontSize="19" fill={INK}>
             start
           </text>
-          <text x={500} y={262} textAnchor="end" fontFamily="var(--font-typed)" fontSize="11" fill={INK}>
+          <text x={500} y={262} textAnchor="end" fontFamily="var(--font-sans)" fontSize="11" fill={INK}>
             θ (the parameter)
           </text>
-          <text x={48} y={26} fontFamily="var(--font-typed)" fontSize="11" fill={INK}>
+          <text x={48} y={26} fontFamily="var(--font-sans)" fontSize="11" fill={INK}>
             loss
           </text>
         </svg>
         <div>
-          <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">the steps</p>
-          <ol className="mt-2 font-typed text-xs tabular-nums" aria-live="polite">
+          <p className="font-sans text-[0.6875rem] font-bold">the steps</p>
+          <ol className="mt-2 font-sans text-xs tabular-nums" aria-live="polite">
             {path.map((t, i) => (
               <li key={i} className={`flex justify-between gap-3 px-2 py-0.5 ${i === STEPS ? "bg-marker" : ""}`}>
                 <span>step {i}</span>

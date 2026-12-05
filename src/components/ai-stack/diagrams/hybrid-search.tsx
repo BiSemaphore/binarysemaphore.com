@@ -53,11 +53,11 @@ export function HybridSearch() {
     return (
       <g key={`${x}-${id}`} className="cursor-pointer" onClick={() => setPick(id)}>
         <rect x={x} y={y} width={W} height={36} rx={5} fill={on ? MARKER : "var(--paper-white)"} stroke={INK} strokeWidth={on ? 2.5 : 1.5} filter="url(#field-dry)" />
-        <text x={x + 10} y={y + 23} fontFamily="var(--font-typed)" fontSize="13" fill={INK}>
+        <text x={x + 10} y={y + 23} fontFamily="var(--font-sans)" fontSize="13" fill={INK}>
           {rank}. <tspan fontWeight="700">{id}</tspan> {score === undefined ? TITLES[id] : TITLES[id].slice(0, 12)}
         </text>
         {score === undefined ? null : (
-          <text x={x + W - 8} y={y + 23} textAnchor="end" fontFamily="var(--font-typed)" fontSize="12" fill={INK}>
+          <text x={x + W - 8} y={y + 23} textAnchor="end" fontFamily="var(--font-sans)" fontSize="12" fill={INK}>
             {score.toFixed(4)}
           </text>
         )}
@@ -99,7 +99,7 @@ export function HybridSearch() {
           {merged.map((m, i) => card(M, yOf(i), m.id, i + 1, m.score))}
         </svg>
       </div>
-      <p aria-live="polite" className="mt-3 bg-sticky px-4 py-3 font-typed text-sm leading-relaxed">
+      <p aria-live="polite" className="mt-3 bg-sticky px-4 py-3 font-sans text-sm leading-relaxed">
         <strong className="font-bold">
           {p.id}, {TITLES[p.id]}
         </strong>

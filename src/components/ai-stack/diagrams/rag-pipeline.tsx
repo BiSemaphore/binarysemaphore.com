@@ -38,13 +38,13 @@ export function RagPipeline() {
       title="the shape of a retrieval system"
       controls={
         <>
-          <button type="button" onClick={() => setAt(Math.max(0, at - 1))} disabled={at === 0} className="inline-flex min-h-11 items-center border-2 border-ink px-3 font-label text-xs font-bold uppercase tracking-[0.14em] disabled:border-dashed disabled:text-ink/75">
+          <button type="button" onClick={() => setAt(Math.max(0, at - 1))} disabled={at === 0} className="inline-flex min-h-11 items-center border-2 border-ink px-3 font-sans text-xs font-bold disabled:border-dashed disabled:text-ink/75">
             back
           </button>
-          <button type="button" onClick={() => setAt(Math.min(STEPS.length - 1, at + 1))} disabled={at === STEPS.length - 1} className="inline-flex min-h-11 items-center bg-marker px-3 font-label text-xs font-bold uppercase tracking-[0.14em] disabled:bg-transparent disabled:text-ink/75">
+          <button type="button" onClick={() => setAt(Math.min(STEPS.length - 1, at + 1))} disabled={at === STEPS.length - 1} className="inline-flex min-h-11 items-center bg-marker px-3 font-sans text-xs font-bold disabled:bg-transparent disabled:text-ink/75">
             next step
           </button>
-          <span className="self-center font-typed text-xs">
+          <span className="self-center font-sans text-xs">
             step {at + 1} of {STEPS.length}
           </span>
         </>
@@ -80,7 +80,7 @@ export function RagPipeline() {
                     filter="url(#field-dry)"
                     onClick={() => setAt(st.i)}
                   />
-                  <text x={x(k) + W / 2} y={y[l] + 34} textAnchor="middle" fontFamily="var(--font-typed)" fontSize="15" fill={INK} pointerEvents="none">
+                  <text x={x(k) + W / 2} y={y[l] + 34} textAnchor="middle" fontFamily="var(--font-sans)" fontSize="15" fill={INK} pointerEvents="none">
                     {st.label}
                   </text>
                   {k < arr.length - 1 ? <line x1={x(k) + W + 3} y1={y[l] + 28} x2={x(k + 1) - 4} y2={y[l] + 28} stroke={INK} strokeWidth={2} markerEnd="url(#rag-a)" /> : null}
@@ -96,10 +96,10 @@ export function RagPipeline() {
         </svg>
       </div>
       <div aria-live="polite" className="mt-4 bg-sticky px-4 py-3">
-        <p className="font-label text-xs font-bold uppercase tracking-[0.14em]">
+        <p className="font-sans text-xs font-bold">
           {s.lane === 0 ? "indexing" : "answering"} · {s.label}
         </p>
-        <p className="mt-1 font-typed text-sm leading-relaxed">{s.text}</p>
+        <p className="mt-1 font-sans text-sm leading-relaxed">{s.text}</p>
       </div>
     </Figure>
   );
