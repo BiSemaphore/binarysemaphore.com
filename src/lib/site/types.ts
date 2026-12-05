@@ -48,7 +48,7 @@ export type Project = {
   featured?: boolean;
   /** A short hand-written margin note beside the project on field pages. */
   note?: string;
-  /** When set, the card links to /projects/<slug> and a detail page is built. */
+  /** When set, the card links to /products/<slug> and a detail page is built. */
   slug?: string;
   /** When set, the product is served at <subdomain>.binarysemaphore.com. */
   subdomain?: string;
@@ -326,12 +326,20 @@ export type SiteConfig = {
     profile: string;
     email: string;
   };
-  /** The products list (/projects) and a product page (/projects/<slug>). */
+  /** The products list (/products) and a product page (/products/<slug>). */
   productsPage: {
     label: string;
     statement: string;
     aside: string;
     lead: string;
+    /** The last card on the list, pointing at everything else on GitHub. */
+    moreLabel: string;
+    moreTitle: string;
+    moreLine: string;
+    /** Screen-reader text after a link that opens a new tab. */
+    newTab: string;
+    /** The one-line install command shown under a product's statements. */
+    install: Partial<Record<string, string>>;
     back: string;
     visit: string;
     github: string;
@@ -342,7 +350,8 @@ export type SiteConfig = {
     howItWorks: string;
     capabilities: string;
     usage: string;
-    close: { repo: string; live: string };
+    /** The closing block: a statement and its aside, for open code or a live product. */
+    close: { repo: [string, string]; live: [string, string] };
     /** The second voice of each section heading on a product page. */
     asides: { shots: string; how: [string, string]; does: [string, string]; usage: [string, string] };
   };

@@ -6,7 +6,7 @@ import { productSubdomainUrl } from "@/lib/subdomains";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { DeskPage } from "@/components/desk/desk-page";
-import { ProductDetail } from "@/components/projects/product-detail";
+import { ProductDetail } from "@/components/products/product-detail";
 
 type Params = { slug: string };
 
@@ -43,7 +43,7 @@ export async function generateMetadata({
     },
     // Products with a subdomain are canonical there; otherwise the path is.
     alternates: {
-      canonical: productSubdomainUrl(slug) ?? `/projects/${slug}`,
+      canonical: productSubdomainUrl(slug) ?? `/products/${slug}`,
     },
   };
 }

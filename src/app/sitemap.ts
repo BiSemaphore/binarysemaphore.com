@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: BASE, changeFrequency: "weekly", priority: 1 },
     { url: `${BASE}/threads`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/ai-stack`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/projects`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/products`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/services`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/about`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/team`, changeFrequency: "monthly", priority: 0.6 },
@@ -30,12 +30,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // Same rule as the project page itself: no detail, no page. A product with
-  // a subdomain is listed at the subdomain, because /projects/<slug> redirects
+  // a subdomain is listed at the subdomain, because /products/<slug> redirects
   // there in production and a sitemap must not list redirects.
   const products = projects
     .filter((p) => p.slug && p.detail)
     .map((p) => ({
-      url: p.subdomain ? `https://${p.subdomain}.binarysemaphore.com` : `${BASE}/projects/${p.slug}`,
+      url: p.subdomain ? `https://${p.subdomain}.binarysemaphore.com` : `${BASE}/products/${p.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     }));

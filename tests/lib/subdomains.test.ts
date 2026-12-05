@@ -112,7 +112,7 @@ describe("projectLink", () => {
     expect(
       projectLink({ slug: "resume", href: "https://resume.binarysemaphore.com" }),
     ).toEqual({
-      href: "/projects/resume",
+      href: "/products/resume",
       internal: true,
       host: "resume.binarysemaphore.com",
     });

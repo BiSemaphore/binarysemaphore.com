@@ -218,7 +218,7 @@ export const mentorship: Mentorship = {
       "What it cannot do is know whether it is right. That part is still yours, and it is the part a viva asks about.",
     proof: {
       body: "We are not teaching this from a blog post. We built inode, a knowledge base in Go with a real retrieval pipeline, pgvector, on-device models, and an MCP server that editors query directly. The notebooks come out of building it.",
-      href: "https://binarysemaphore.com/projects/inode",
+      href: "https://binarysemaphore.com/products/inode",
       label: "See inode",
     },
   },

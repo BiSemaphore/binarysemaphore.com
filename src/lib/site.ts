@@ -86,26 +86,31 @@ export const site: SiteConfig = {
 
   // --- Products ------------------------------------------------------------
   productsPage: {
-    label: "the bench",
+    label: "The bench",
     statement: "products,",
     aside: "each one still being sharpened.",
     lead: "Tools we build and maintain across applied AI, distributed systems, and developer tooling. Most are open source; all of them are in use.",
-    back: "products",
+    moreLabel: "On GitHub",
+    moreTitle: "Everything else we build",
+    moreLine: "Smaller tools and experiments, and the source of the products that are open.",
+    newTab: " (opens in a new tab)",
+    install: { inode: "go install github.com/shahid-io/inode@latest" },
+    back: "All products",
     visit: "Visit",
     github: "View on GitHub",
     open: "Open",
-    overview: "what it is",
-    facts: "on file",
-    screenshots: "pictures",
-    howItWorks: "how it works",
-    capabilities: "what it does",
-    usage: "try it",
-    close: { repo: "the code is open. read it, fork it, file an issue.", live: "it is live. go and try it." },
+    overview: "What it is",
+    facts: "On file",
+    screenshots: "Pictures",
+    howItWorks: "How it works",
+    capabilities: "What it does",
+    usage: "Try it",
+    close: { repo: ["The code is open.", "Read it, fork it, file an issue."], live: ["It is live.", "Go and try it."] },
     asides: {
       shots: "up close.",
-      how: ["step by step,", "in order."],
-      does: ["what it does,", "plainly."],
-      usage: ["a few commands,", "to start."],
+      how: ["Step by step,", "in order."],
+      does: ["What it does,", "plainly."],
+      usage: ["A few commands,", "to start."],
     },
   },
 
@@ -140,7 +145,7 @@ export const site: SiteConfig = {
     // The study guide leads: it is the newest thing here and the one most
     // people come for.
     { href: "/ai-stack", label: aiStack.copy.guide.label, short: "AI stack" },
-    { href: "/projects", label: "Products" },
+    { href: "/products", label: "Products" },
     { href: "/threads", label: "Threads" },
     { href: "/engineers", label: "Engineers" },
     { href: "https://learn.binarysemaphore.com", label: "Learn", external: true },
@@ -156,7 +161,7 @@ export const site: SiteConfig = {
     items: [
       { href: "/", label: "Home", icon: "home" },
       { href: "/ai-stack", label: "Guide", icon: "guide" },
-      { href: "/projects", label: "Products", icon: "products" },
+      { href: "/products", label: "Products", icon: "products" },
       { href: "/threads", label: "Threads", icon: "threads" },
     ],
     more: {
@@ -403,7 +408,7 @@ export const site: SiteConfig = {
     areas: ["AI, distributed systems", "and developer tools."],
     subhead:
       "On the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",
-    primary: { label: "See the work", href: "/projects" },
+    primary: { label: "See the work", href: "/products" },
     secondary: { label: "Read the threads", href: "/threads" },
     figure: { wait: "wait()", signal: "signal()" },
     launcher: {
@@ -418,7 +423,7 @@ export const site: SiteConfig = {
         title: "Products",
         unit: "products",
         line: "What we have built, and what we are building now.",
-        href: "/projects",
+        href: "/products",
       },
       threads: {
         title: "Threads",
@@ -541,9 +546,9 @@ export const site: SiteConfig = {
     {
       title: "Work",
       links: [
-        { label: "Products", href: "/projects" },
-        { label: "inode", href: "/projects/inode" },
-        { label: "notchify", href: "/projects/notchify" },
+        { label: "Products", href: "/products" },
+        { label: "inode", href: "/products/inode" },
+        { label: "notchify", href: "/products/notchify" },
         { label: "Resume", href: "https://resume.binarysemaphore.com" },
         { label: "Learn", href: "https://learn.binarysemaphore.com" },
       ],

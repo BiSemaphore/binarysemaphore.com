@@ -4,10 +4,7 @@ import { projectLink } from "@/lib/subdomains";
 import { countWord } from "@/components/desk/words";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { TwoVoiceHeading } from "@/components/two-voice-heading";
-import { ProductArt } from "@/components/home/art";
-
-// One soft panel colour per product, behind its drawing.
-const PANEL: Record<string, string> = { resume: "bg-lavender", inode: "bg-sage", notchify: "bg-sticky" };
+import { PRODUCT_TONE, ProductArt } from "@/components/product-art";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -35,11 +32,11 @@ export function WorkShelf() {
           {featured.map((project) => {
             const { href, internal } = projectLink(project);
             const ext = internal ? {} : { target: "_blank", rel: "noreferrer noopener" };
-            const key = project.name.toLowerCase();
+            const key = project.slug ?? project.name.toLowerCase();
             return (
               <li key={project.name}>
                 <article className="group relative flex h-full items-center gap-4 rounded-app border border-border bg-background p-2 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none md:flex-col md:items-stretch md:gap-0">
-                  <div className={`flex size-24 shrink-0 items-center overflow-hidden rounded-[1.1rem] sm:size-28 md:aspect-[16/11] md:size-auto ${PANEL[key] ?? "bg-mist"}`}>
+                  <div className={`flex size-24 shrink-0 items-center overflow-hidden rounded-[1.1rem] sm:size-28 md:aspect-[16/11] md:size-auto ${PRODUCT_TONE[key] ?? "bg-mist"}`}>
                     <ProductArt name={key} className="size-full" />
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col py-2 pr-2 md:px-4 md:pt-5 md:pb-4">
@@ -75,7 +72,7 @@ export function WorkShelf() {
               {t.bench}: <span className="font-medium text-foreground">{rest.map((p) => p.name).join(", ")}</span>
             </p>
           ) : null}
-          <Link href="/projects" className="inline-flex h-11 items-center gap-2 rounded-full bg-inset px-5 text-sm font-semibold text-foreground transition-colors hover:bg-border">
+          <Link href="/products" className="inline-flex h-11 items-center gap-2 rounded-full bg-inset px-5 text-sm font-semibold text-foreground transition-colors hover:bg-border">
             {t.all}
             <ArrowRightIcon className="size-4" />
           </Link>

@@ -58,7 +58,7 @@ sentence from you on why they are fine, or a fix.
 already on :3000):
 
 ```
-node .claude/skills/ui-iterate/shoot.mjs --out <scratchpad>/shots --routes / /projects
+node .claude/skills/ui-iterate/shoot.mjs --out <scratchpad>/shots --routes / /products
 ```
 
 Every route renders at 1440x900 and 390x844 with reduced motion, and once
@@ -86,7 +86,7 @@ options are.
    `npm audit` when dependencies changed).
 2. `shoot.mjs` over **every** route the change can reach, not only the one you
    built. Shared components (header, footer, tokens) reach everything: include
-   `/threads`, a thread, `/engineers`, `/projects`, `/contact`, `/learn`.
+   `/threads`, a thread, `/engineers`, `/products`, `/contact`, `/learn`.
 3. `npm run test:e2e` if the smoke specs cover what you touched (they assert
    the home `h1` and the header links).
 4. Update the docs the change makes wrong: `docs/brand.md`, the

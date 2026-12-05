@@ -25,7 +25,7 @@ export default function NotFound() {
           { href: "/", label: "Home" },
           { href: "/threads", label: "Threads" },
           { href: "/learn", label: "Learn" },
-          { href: "/projects", label: "Projects" },
+          { href: "/products", label: "Products" },
         ].map((link) => (
           <li key={link.href}>
             <Link

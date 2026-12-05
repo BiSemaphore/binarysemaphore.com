@@ -41,7 +41,7 @@ Binary Semaphore does **two** things; copy must reflect both:
 ## Projects and team
 
 - **Projects:** edit the `projects` array. A project with a `slug` gets a detail
-  page at `/projects/<slug>` (populate `detail`); without a slug the card links
+  page at `/products/<slug>` (populate `detail`); without a slug the card links
   to its GitHub `href`. Banner images go under `public/`.
 - **Team:** edit the `team` array. Each member's `slug` builds `/team/<slug>`.
 
