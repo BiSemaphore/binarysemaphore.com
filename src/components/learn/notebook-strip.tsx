@@ -25,7 +25,7 @@ export async function NotebookStrip({ base }: { base: string }) {
               href={`${base}/notebooks/${notebook.slug}`}
               className={`flex h-full flex-col rounded-card p-5 transition-transform duration-300 hover:-translate-y-1 ${toneAt(i)}`}
             >
-              <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-foreground/45">
+              <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
                 {notebook.series} {notebook.number}
               </p>
               <p className="mt-2 font-display text-lg font-semibold leading-tight tracking-tight text-foreground">

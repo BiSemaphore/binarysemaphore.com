@@ -27,7 +27,8 @@ const nextConfig: NextConfig = {
       { source: "/team/sanny-kumar", destination: "/engineers/sanny", permanent: true },
       { source: "/engineers/shahid-raza", destination: "/engineers/shahid", permanent: true },
       { source: "/engineers/sanny-kumar", destination: "/engineers/sanny", permanent: true },
-      { source: "/team/:slug", destination: "/engineers/:slug", permanent: true },
+      // Slugs only (no dot): the team photos under public/team/ share the path.
+      { source: "/team/:slug([a-z0-9-]+)", destination: "/engineers/:slug", permanent: true },
       // The products page lived at /projects. Slugs only (no dot), so the
       // product images still served from public/projects/ are untouched.
       { source: "/projects", destination: "/products", permanent: true },
