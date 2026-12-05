@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { aiStack } from "@/lib/ai-stack";
 import { CheckIcon } from "@/components/icons";
 import { Listbox } from "@/components/listbox";
+import { ROOT_DOMAIN } from "@/lib/subdomains";
 
 const a = aiStack.copy.ask;
 
@@ -11,11 +12,11 @@ const fill = (text: string, values: Record<string, string>) => text.replace(/\{(
 
 /**
  * Ask an AI about it: pick the whole chapter or one section, pick how you
- * want it explained, and copy a prompt that carries the context (which guide,
- * which chapter, what it is about) into any assistant. Nothing is sent from
+ * want it explained, and copy a prompt that carries the context (whose guide,
+ * which chapter, a link to it) into any assistant. Nothing is sent from
  * here; the reader takes the prompt wherever they like.
  */
-export function AskAi({ n, chapter, what, sections }: { n: number; chapter: string; what: string; sections: { id: string; text: string }[] }) {
+export function AskAi({ n, slug, chapter, what, sections }: { n: number; slug: string; chapter: string; what: string; sections: { id: string; text: string }[] }) {
   const [topic, setTopic] = useState("");
   const [kind, setKind] = useState(a.kinds[0].id);
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
@@ -27,7 +28,9 @@ export function AskAi({ n, chapter, what, sections }: { n: number; chapter: stri
   const section = sections.find((s) => s.id === topic);
   const subject = section ? fill(a.topicSection, { section: section.text }) : a.topicChapter;
   const ask = a.kinds.find((k) => k.id === kind) ?? a.kinds[0];
-  const prompt = `${fill(a.context, { n: String(n), chapter, what })}\n\n${fill(ask.prompt, { topic: subject })}`;
+  // The chapter's own address, at the picked section when there is one.
+  const url = `https://${ROOT_DOMAIN}/ai-stack?chapter=${slug}&${a.utm}${section ? `#${section.id}` : ""}`;
+  const prompt = `${fill(a.context, { n: String(n), chapter, what, url })}\n\n${fill(ask.prompt, { topic: subject })} ${a.source}`;
 
   const copy = async () => {
     window.clearTimeout(timer.current);

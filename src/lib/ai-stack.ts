@@ -136,7 +136,12 @@ export const aiStack = {
       copy: "Copy prompt",
       copied: "Copied",
       copyFailed: "Select the text and copy it",
-      context: 'I am reading "AI, from the ground up", a guide to building software with a language model inside it. I am on chapter {n}, "{chapter}": {what}',
+      // Names the guide's home and links the exact page, so an assistant that
+      // can browse reads the chapter itself, and a reader who clicks the link
+      // in its answer arrives tagged as coming from a copied prompt.
+      context: 'I am reading the AI engineering guide by Binary Semaphore, on binarysemaphore.com. I am on chapter {n}, "{chapter}": {what} The page is here: {url}',
+      source: "Use that page as the source where you can, and explain in your own words.",
+      utm: "utm_source=ai-prompt&utm_medium=copied-prompt&utm_campaign=ai-stack",
       topicChapter: "the ideas in this chapter",
       topicSection: 'the section "{section}"',
       kinds: [

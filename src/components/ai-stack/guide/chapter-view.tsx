@@ -189,7 +189,7 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
               </div>
 
               <div id="ask-ai" className="mt-14 scroll-mt-24">
-                <AskAi n={chapter.n} chapter={title} what={chapter.what} sections={sections} />
+                <AskAi n={chapter.n} slug={chapter.slug} chapter={title} what={chapter.what} sections={sections} />
               </div>
 
               <div className="mt-14 grid gap-3 sm:grid-cols-2">
