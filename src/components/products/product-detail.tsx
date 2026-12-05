@@ -36,7 +36,7 @@ export function ProductDetail({
     <>
       <header className="px-4 pt-10 pb-12 sm:px-8 sm:pt-14">
         <div className="mx-auto max-w-5xl">
-          <Link href={`${linkBase}/projects`} className="inline-flex min-h-11 items-center gap-2 font-typed text-sm text-muted hover:text-ink">
+          <Link href={`${linkBase}/products`} className="inline-flex min-h-11 items-center gap-2 font-typed text-sm text-muted hover:text-ink">
             <span aria-hidden>&larr;</span> {t.back}
           </Link>
           <p className="mt-6 font-label text-[0.8125rem] font-bold uppercase tracking-[0.14em]">

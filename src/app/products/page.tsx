@@ -5,17 +5,17 @@ import { DeskPage } from "@/components/desk/desk-page";
 import { HandLoop } from "@/components/desk/hand-loop";
 import { countWord } from "@/components/desk/words";
 import { InkFigure } from "@/components/field/figures";
-import { ProductGrid } from "@/components/projects/product-grid";
+import { ProductGrid } from "@/components/products/product-grid";
 import { projects, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Products",
   description: "Open-source tools and products Binary Semaphore develops and maintains.",
-  alternates: { canonical: "/projects" },
+  alternates: { canonical: "/products" },
 };
 
 // The products in the desk look: a light serif heading with the count looped
-// by hand, then every product as a printed card (components/projects).
+// by hand, then every product as a printed card (components/products).
 export default function ProjectsPage() {
   const t = site.productsPage;
   return (

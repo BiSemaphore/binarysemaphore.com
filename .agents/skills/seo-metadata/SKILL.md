@@ -23,7 +23,7 @@ The root `metadata` sets the baseline:
 - **Static pages** (`/about`, `/services`, `/contact`, etc.): export a
   `const metadata: Metadata` with a `title` (the template adds the suffix), a
   `description`, and `alternates: { canonical: "/path" }`.
-- **Dynamic routes** (`/projects/[slug]`, `/team/[slug]`, `/threads/[slug]`):
+- **Dynamic routes** (`/products/[slug]`, `/team/[slug]`, `/threads/[slug]`):
   export `async function generateMetadata({ params })` and build title,
   description, keywords, `openGraph`, and the canonical from the data.
 - **Threads** generate a per-post OG image via the `opengraph-image` route.

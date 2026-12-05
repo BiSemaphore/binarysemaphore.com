@@ -75,7 +75,7 @@ export function WorkShelf() {
               {t.bench}: <span className="font-medium text-foreground">{rest.map((p) => p.name).join(", ")}</span>
             </p>
           ) : null}
-          <Link href="/projects" className="inline-flex h-11 items-center gap-2 rounded-full bg-inset px-5 text-sm font-semibold text-foreground transition-colors hover:bg-border">
+          <Link href="/products" className="inline-flex h-11 items-center gap-2 rounded-full bg-inset px-5 text-sm font-semibold text-foreground transition-colors hover:bg-border">
             {t.all}
             <ArrowRightIcon className="size-4" />
           </Link>

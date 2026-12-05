@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
       { source: "/engineers/shahid-raza", destination: "/engineers/shahid", permanent: true },
       { source: "/engineers/sanny-kumar", destination: "/engineers/sanny", permanent: true },
       { source: "/team/:slug", destination: "/engineers/:slug", permanent: true },
+      // The products page lived at /projects. Slugs only (no dot), so the
+      // product images still served from public/projects/ are untouched.
+      { source: "/projects", destination: "/products", permanent: true },
+      { source: "/projects/:slug([a-z0-9-]+)", destination: "/products/:slug", permanent: true },
     ];
   },
   // Let .md/.mdx files be treated as pages/modules.

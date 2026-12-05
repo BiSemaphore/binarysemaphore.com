@@ -48,7 +48,7 @@ export type Project = {
   featured?: boolean;
   /** A short hand-written margin note beside the project on field pages. */
   note?: string;
-  /** When set, the card links to /projects/<slug> and a detail page is built. */
+  /** When set, the card links to /products/<slug> and a detail page is built. */
   slug?: string;
   /** When set, the product is served at <subdomain>.binarysemaphore.com. */
   subdomain?: string;
@@ -326,7 +326,7 @@ export type SiteConfig = {
     profile: string;
     email: string;
   };
-  /** The products list (/projects) and a product page (/projects/<slug>). */
+  /** The products list (/products) and a product page (/products/<slug>). */
   productsPage: {
     label: string;
     statement: string;

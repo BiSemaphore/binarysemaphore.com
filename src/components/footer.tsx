@@ -9,9 +9,9 @@ const linkCls = "text-[0.9375rem] text-muted transition-colors hover:text-foregr
 const rowCls = "flex min-h-12 items-center justify-between gap-4 py-3 text-[1rem] text-foreground";
 
 function FooterLink({ href, label, linkBase, row = false }: { href: string; label: string; linkBase: string; row?: boolean }) {
-  // A footer entry pointing at a product (/projects/<slug>) that has its own
+  // A footer entry pointing at a product (/products/<slug>) that has its own
   // subdomain links straight to the subdomain, opened in a new tab.
-  const projectMatch = href.match(/^\/projects\/([^/]+)\/?$/);
+  const projectMatch = href.match(/^\/products\/([^/]+)\/?$/);
   const resolved = (projectMatch && productSubdomainUrl(projectMatch[1])) || href;
   if (/^https?:\/\//.test(resolved)) {
     return (

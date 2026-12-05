@@ -31,7 +31,7 @@ Run `lint` and `typecheck` before committing; CI runs both.
 
 ## Structure
 
-- `src/app/` — routes (`/`, `/threads`, `/threads/[slug]`, `/projects/[slug]`), `layout.tsx`, `globals.css`.
+- `src/app/`: routes (`/`, `/threads`, `/threads/[slug]`, `/products`, `/products/[slug]`, the old `/projects` URLs redirect), `layout.tsx`, `globals.css`.
 - `src/components/` — section + UI components (hero, features, projects, team, contact, footer, header, decoration, reveal, doodle, icons).
 - `src/lib/site.ts` — **single source of truth** for all site copy, links, the `team` array, and `projects`. Edit copy here, not in components.
 - Threads live in Postgres, read by `src/lib/threads.ts` on every request. There

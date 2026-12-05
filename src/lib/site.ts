@@ -140,7 +140,7 @@ export const site: SiteConfig = {
     // The study guide leads: it is the newest thing here and the one most
     // people come for.
     { href: "/ai-stack", label: aiStack.copy.guide.label, short: "AI stack" },
-    { href: "/projects", label: "Products" },
+    { href: "/products", label: "Products" },
     { href: "/threads", label: "Threads" },
     { href: "/engineers", label: "Engineers" },
     { href: "https://learn.binarysemaphore.com", label: "Learn", external: true },
@@ -156,7 +156,7 @@ export const site: SiteConfig = {
     items: [
       { href: "/", label: "Home", icon: "home" },
       { href: "/ai-stack", label: "Guide", icon: "guide" },
-      { href: "/projects", label: "Products", icon: "products" },
+      { href: "/products", label: "Products", icon: "products" },
       { href: "/threads", label: "Threads", icon: "threads" },
     ],
     more: {
@@ -403,7 +403,7 @@ export const site: SiteConfig = {
     areas: ["AI, distributed systems", "and developer tools."],
     subhead:
       "On the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",
-    primary: { label: "See the work", href: "/projects" },
+    primary: { label: "See the work", href: "/products" },
     secondary: { label: "Read the threads", href: "/threads" },
     figure: { wait: "wait()", signal: "signal()" },
     launcher: {
@@ -418,7 +418,7 @@ export const site: SiteConfig = {
         title: "Products",
         unit: "products",
         line: "What we have built, and what we are building now.",
-        href: "/projects",
+        href: "/products",
       },
       threads: {
         title: "Threads",
@@ -541,9 +541,9 @@ export const site: SiteConfig = {
     {
       title: "Work",
       links: [
-        { label: "Products", href: "/projects" },
-        { label: "inode", href: "/projects/inode" },
-        { label: "notchify", href: "/projects/notchify" },
+        { label: "Products", href: "/products" },
+        { label: "inode", href: "/products/inode" },
+        { label: "notchify", href: "/products/notchify" },
         { label: "Resume", href: "https://resume.binarysemaphore.com" },
         { label: "Learn", href: "https://learn.binarysemaphore.com" },
       ],

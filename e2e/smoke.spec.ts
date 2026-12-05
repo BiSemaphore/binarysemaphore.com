@@ -8,7 +8,7 @@ test("homepage loads with the brand heading", async ({ page }) => {
 test("primary nav links are present in the header", async ({ page }) => {
   await page.goto("/");
   const header = page.locator("header");
-  for (const href of ["/", "/projects", "/threads", "/engineers", "/about"]) {
+  for (const href of ["/", "/products", "/threads", "/engineers", "/about"]) {
     await expect(header.locator(`a[href="${href}"]`).first()).toBeVisible();
   }
   // A platform, not a company: no contact button in the header.
@@ -19,7 +19,7 @@ test("key routes return 200", async ({ page }) => {
   for (const path of [
     "/about",
     "/services",
-    "/projects",
+    "/products",
     "/engineers",
     "/contact",
     "/threads",
@@ -55,7 +55,7 @@ test.describe("on a phone", () => {
     await page.goto("/threads");
     const bar = page.locator("nav.tab-bar");
     await expect(bar).toBeVisible();
-    for (const href of ["/", "/ai-stack", "/projects", "/threads"]) {
+    for (const href of ["/", "/ai-stack", "/products", "/threads"]) {
       await expect(bar.locator(`a[href="${href}"]`)).toBeVisible();
     }
     await expect(bar.locator('a[aria-current="page"]')).toHaveAttribute("href", "/threads");

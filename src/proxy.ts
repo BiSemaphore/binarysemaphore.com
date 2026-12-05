@@ -43,7 +43,7 @@ export async function proxy(request: NextRequest) {
     if (pathname === "/") {
       // Serve the product's showcase page without a redirect.
       const url = request.nextUrl.clone();
-      url.pathname = `/projects/${slug}`;
+      url.pathname = `/products/${slug}`;
       const headers = new Headers(request.headers);
       // Tells the page it is a subdomain render, so its chrome links to the apex.
       headers.set("x-product-subdomain", sub);
@@ -60,8 +60,8 @@ export async function proxy(request: NextRequest) {
 
   // (c) On the apex, production only: redirect to the canonical subdomain.
   if (root && !sub && isProd) {
-    // Product showcase: /projects/<slug> -> product subdomain.
-    const match = pathname.match(/^\/projects\/([^/]+)\/?$/);
+    // Product showcase: /products/<slug> -> product subdomain.
+    const match = pathname.match(/^\/products\/([^/]+)\/?$/);
     if (match && slugToSub.has(match[1])) {
       return NextResponse.redirect(
         `https://${slugToSub.get(match[1])}.${ROOT_DOMAIN}${search}`,

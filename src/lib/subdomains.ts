@@ -117,7 +117,7 @@ export function projectLink(project: Pick<Project, "slug" | "href">): {
   const host = liveUrl ? hostOf(liveUrl) : null;
   if (subdomainUrl) return { href: subdomainUrl, internal: false, host };
   if (project.slug)
-    return { href: `/projects/${project.slug}`, internal: true, host };
+    return { href: `/products/${project.slug}`, internal: true, host };
   return { href: project.href, internal: false, host };
 }
 
