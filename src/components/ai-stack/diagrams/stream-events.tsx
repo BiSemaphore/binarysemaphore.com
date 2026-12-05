@@ -3,15 +3,16 @@
 import { useState } from "react";
 import { Choice, Figure } from "@/components/ai-stack/diagrams/kit";
 
-// One answer of 412 tokens. Server work before the model starts: auth 20 ms,
-// retrieval 200 ms; the model's first token 640 ms after it is called, then
-// about 150 tokens a second.
-const BEFORE = 220;
+// The same request as the trace diagram in chapter 13: the model is called
+// at 222 ms, its first token comes 640 ms later, and it writes 412 tokens in
+// the remaining 2,340 ms of its 2,980 ms call, about 176 a second.
+const BEFORE = 222;
 const TTFT = 640;
 const TOKENS = 412;
-const RATE = 150;
-const FIRST = BEFORE + TTFT; // 860 ms
-const DONE = FIRST + Math.round((TOKENS / RATE) * 1000); // 3,607 ms
+const WRITE = 2340;
+const RATE = Math.round(TOKENS / (WRITE / 1000)); // 176
+const FIRST = BEFORE + TTFT; // 862 ms
+const DONE = FIRST + WRITE; // 3,202 ms
 const SCALE = 4000;
 
 const EVENTS = [
@@ -50,7 +51,7 @@ export function StreamEvents() {
       caption={`Auth and retrieval take ${BEFORE} ms, the model's first token arrives ${TTFT} ms after it is called, and it writes about ${RATE} tokens a second. Streaming changes nothing about the ${ms(DONE)} total; it changes when the person stops staring at a blank space.`}
     >
       {/* Two timelines on one scale: when work happens, and when the person sees text. */}
-      <div className="space-y-3" role="img" aria-label={`First text visible at ${ms(seen)}; answer complete at ${ms(DONE)}`}>
+      <div className="space-y-3" role="img" aria-label={`First words of the answer at ${ms(seen)}; answer complete at ${ms(DONE)}`}>
         <div>
           <p className="mb-1 text-xs text-muted">server</p>
           <div className="relative h-6 rounded-[0.5rem] bg-inset">
@@ -65,7 +66,7 @@ export function StreamEvents() {
           </div>
         </div>
         <div>
-          <p className="mb-1 text-xs text-muted">what the person sees</p>
+          <p className="mb-1 text-xs text-muted">when the answer appears</p>
           <div className="relative h-6 rounded-[0.5rem] bg-inset">
             <span className="absolute inset-y-0 rounded-r-[0.5rem] bg-ink" style={{ left: `${(seen / SCALE) * 100}%`, right: 0 }} />
           </div>
@@ -74,7 +75,7 @@ export function StreamEvents() {
 
       <dl aria-live="polite" className="mt-4 grid grid-cols-2 gap-2 text-center">
         <div className={`rounded-[0.75rem] px-2 py-3 ${streamed ? "bg-sage" : "bg-coral-mark/25"}`}>
-          <dt className="text-xs">first text visible</dt>
+          <dt className="text-xs">first words of the answer</dt>
           <dd className="font-mono text-lg font-semibold">{ms(seen)}</dd>
         </div>
         <div className="rounded-[0.75rem] bg-inset px-2 py-3">

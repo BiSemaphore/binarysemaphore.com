@@ -13,11 +13,13 @@ const ORDER: Outcome[] = ["both", "fixed", "broken", "neither"];
 // Spread the outcomes through the grid the way a real set looks, not sorted.
 const CELLS: Outcome[] = (() => {
   const pool = ORDER.flatMap((o) => Array.from({ length: COUNTS[o] }, () => o));
-  // A fixed shuffle (a simple linear congruential sequence), same every render.
+  // A fixed shuffle, same every render: a 32-bit linear congruential
+  // sequence (Math.imul keeps it exact), using its high bits, which are the
+  // well-mixed ones.
   let seed = 7;
   for (let i = pool.length - 1; i > 0; i--) {
-    seed = (seed * 1103515245 + 12345) % 2147483648;
-    const j = seed % (i + 1);
+    seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+    const j = (seed >>> 16) % (i + 1);
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
   return pool;

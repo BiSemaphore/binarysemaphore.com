@@ -58,7 +58,7 @@ export function QueueCapacity() {
           <div className="flex h-36 items-end gap-1" role="img" aria-label={`Backlog after ten minutes: ${backlog[MINUTES]} jobs`}>
             {backlog.map((b, m) => (
               <div key={m} className="flex flex-1 flex-col items-center justify-end gap-1">
-                <div className={`w-full rounded-t-[3px] ${growth ? "bg-coral-mark" : "bg-sage"}`} style={{ height: `${Math.max(2, (b / max) * 128)}px` }} />
+                <div className={`w-full rounded-t-[3px] ${growth ? "bg-coral-mark" : utilisation >= 1 ? "bg-sticky" : "bg-sage"}`} style={{ height: `${Math.max(2, (b / max) * 128)}px` }} />
               </div>
             ))}
           </div>
@@ -81,6 +81,14 @@ export function QueueCapacity() {
             <dd className="font-mono text-lg font-semibold">{growth ? `${backlog[MINUTES]} jobs, ${waitEnd.toFixed(1)} min wait` : utilisation >= 1 ? "no headroom" : "keeps up"}</dd>
             {!growth && utilisation >= 1 ? <dd className="mt-1 text-xs leading-snug">On average it keeps pace, but any burst grows a queue that never drains.</dd> : null}
           </div>
+          {growth ? null : (
+            <div className="col-span-2 rounded-[0.75rem] bg-inset px-2 py-3">
+              <dt className="text-xs text-muted">in progress at once (L = &lambda;W)</dt>
+              <dd className="font-mono text-base font-semibold">
+                {arrive} a min &times; {SERVICE_S} s = {(arrive * SERVICE_S) / 60} jobs
+              </dd>
+            </div>
+          )}
         </dl>
       </div>
     </Figure>

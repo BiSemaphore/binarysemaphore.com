@@ -71,7 +71,7 @@ export function CanaryRollout() {
               const bad = s ? fails(s) : false;
               const cell = "px-3 py-2.5 first:rounded-l-[0.625rem] last:rounded-r-[0.625rem]";
               return (
-                <tr key={share} className={s ? (bad ? "bg-coral-mark/25" : "bg-sage") : "bg-inset text-ink/60"}>
+                <tr key={share} className={s ? (bad ? "bg-coral-mark/25" : "bg-sage") : "bg-inset text-muted"}>
                   <td className={`${cell} font-mono`}>{share}%</td>
                   <td className={`${cell} font-mono ${s && s.errors > LIMITS.errors ? "font-semibold" : ""}`}>{s ? `${s.errors}%` : "-"}</td>
                   <td className={`${cell} font-mono ${s && s.evalScore < LIMITS.evalScore ? "font-semibold underline decoration-2" : ""}`}>{s ? s.evalScore : "-"}</td>
