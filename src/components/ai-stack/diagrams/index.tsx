@@ -20,6 +20,8 @@ import { CanaryRollout } from "@/components/ai-stack/diagrams/canary-rollout";
 import { QueueCapacity } from "@/components/ai-stack/diagrams/queue-capacity";
 import { StreamEvents } from "@/components/ai-stack/diagrams/stream-events";
 import { DataMap } from "@/components/ai-stack/diagrams/data-map";
+import { FineTuneOrNot, RouteRequest } from "@/components/ai-stack/diagrams/branch";
+import { CacheQuadrant, ScoringQuadrant } from "@/components/ai-stack/diagrams/quadrant";
 
 /**
  * Diagrams by name, for chapter MDX: <Diagram name="embedding-space" />.
@@ -48,6 +50,10 @@ export const DIAGRAMS = {
   "queue-capacity": QueueCapacity,
   "stream-events": StreamEvents,
   "data-map": DataMap,
+  "fine-tune-or-not": FineTuneOrNot,
+  "route-request": RouteRequest,
+  "cache-quadrant": CacheQuadrant,
+  "scoring-quadrant": ScoringQuadrant,
 } as const;
 
 export function Diagram({ name }: { name: string }) {

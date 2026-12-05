@@ -118,3 +118,30 @@ Run them in ui-iterate's `shoot.mjs` at 390x844, then look at the PNGs:
 5. Does anything scroll sideways that should not? Chips may; the page may not.
 6. Does it still read with the tab bar covering the bottom 88px?
 7. Is the screen shorter than before for the same information?
+
+## Chapter figures: what the second set of references teaches (2026-12-05)
+
+Shahid shared 17 more references for the guide's chapters and explanations,
+saved at `~/workspace/references/binarysemaphore/2026-12-pinterest/chapters/`
+(01 to 17). He marked **15** as "far good": use it as the bar.
+
+- **A decision as type (15).** Mono words branching left to right with thin
+  curly braces, the two or three choices on soft highlighter chips (green for
+  the good path, orange for the other), outcomes as plain mono text. Nothing
+  else: no boxes, no arrows, no icons. Use it for every "which should I use?"
+  moment in a chapter.
+- **One hand-drawn idea (13, 16, 17).** A 2x2 with exactly one cell filled in
+  marker yellow; a Venn with ink outlines and an offset colour wash; a before
+  and after of the same dots. Thin ink line, flat fills, hand capitals for
+  labels, lots of white.
+- **A path with moments (12, 14).** One line, wandering, with a few labelled
+  points on it. Good for processes that loop or retry (agents, evals,
+  incidents).
+- **Charts that explain (04, 05, 06).** Label each line at its end, put short
+  italic notes on the data where something happens, keep axes faint, one
+  highlighted series. No legend boxes when a direct label fits.
+- **Flows and sizes (08, 09, 10, 11).** Proportional circles and curved flows
+  for "where does it go"; use sparingly, only with real numbers.
+
+Every figure still follows the diagram rule: it explains the mechanism with
+real values, and its text is real (no lorem, no decoration).
