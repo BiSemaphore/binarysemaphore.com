@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { NavLink } from "@/components/nav-link";
 import { isCurrent } from "@/components/header-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { ArrowUpRightIcon, BookIcon, CloseIcon, GridIcon, HomeIcon, MoreIcon, ThreadsIcon } from "@/components/icons";
+import { ArrowUpRightIcon, BookIcon, CloseIcon, GridIcon, HomeIcon, MoreIcon, PenIcon } from "@/components/icons";
 import { site } from "@/lib/site";
 import type { TabItem } from "@/lib/site/types";
 
@@ -13,22 +13,35 @@ const glyph: Record<TabItem["icon"], typeof HomeIcon> = {
   home: HomeIcon,
   guide: BookIcon,
   products: GridIcon,
-  threads: ThreadsIcon,
+  threads: PenIcon,
 };
-
-// One paper per row in the More sheet, in nav order, so each place keeps the
-// same colour every time the sheet opens.
-const papers = ["bg-mist", "bg-sage", "bg-sticky", "bg-lavender", "bg-pear"];
 
 function current(href: string, pathname: string | null) {
   return href === "/" ? pathname === "/" : isCurrent(href, pathname);
 }
 
+/** One slot in the bar: an icon, and a small dot under it when it is the current place. */
+function Slot({ on, children }: { on: boolean; children: React.ReactNode }) {
+  return (
+    <span className="relative flex size-11 items-center justify-center">
+      {children}
+      <span
+        aria-hidden
+        className={`absolute bottom-0.5 size-1 rounded-full bg-foreground transition-opacity ${on ? "opacity-100" : "opacity-0"}`}
+      />
+    </span>
+  );
+}
+
+const slotLink = (on: boolean) =>
+  `flex items-center justify-center rounded-full transition-colors ${on ? "text-foreground" : "text-subtle hover:text-foreground"}`;
+
 /**
- * The phone's app shell (below md): a pill that floats above the page with
- * the four main places, and a More sheet for the rest. The current place is a
- * black pill with its label; the others are icons a thumb can reach. Replaces
- * the header menu on phones (.agents/skills/app-feel, mobile refs 10 and 12).
+ * The phone's app shell (below md): a small frosted pill that floats above
+ * the page with the four main places and More. Icons only, no fills: the
+ * current place is darker ink with a dot under it. Names are for screen
+ * readers (aria-label). Replaces the header menu on phones
+ * (.agents/skills/app-feel, mobile refs 10 and 12).
  *
  * The sheet is a native <dialog> opened with showModal(): focus moves into it
  * and stays there, Escape closes it, and the page behind is inert, with no
@@ -40,6 +53,7 @@ export function TabBar({ authed = false, linkBase = "" }: { authed?: boolean; li
   const tabHrefs = new Set(site.tabs.items.map((t) => t.href));
   const rest = site.nav.filter((item) => !tabHrefs.has(item.href));
   const moreIsCurrent = !linkBase && rest.some((item) => !item.external && isCurrent(item.href, pathname));
+  const { more } = site.tabs;
 
   const close = () => sheet.current?.close();
 
@@ -48,47 +62,49 @@ export function TabBar({ authed = false, linkBase = "" }: { authed?: boolean; li
     sheet.current?.close();
   }, [pathname]);
 
-  const { more } = site.tabs;
+  // The sheet is phone-only. If the window grows past md while it is open (a
+  // tablet rotating), close it: a modal dialog hidden by CSS would still make
+  // the whole page inert.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 48rem)");
+    const onChange = () => wide.matches && sheet.current?.close();
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, []);
 
   return (
     <>
-      <nav aria-label="Main" className="tab-bar fixed inset-x-3 z-50 md:hidden">
-        <ul className="mx-auto flex max-w-md items-center justify-between gap-1 rounded-full border border-border bg-background/90 p-1.5 shadow-soft backdrop-blur-md">
+      <nav aria-label="Main" className="tab-bar fixed inset-x-0 z-50 flex justify-center md:hidden">
+        <ul className="flex items-center gap-1 rounded-full border border-border bg-background/80 px-2 py-1 shadow-[0_8px_24px_-12px_rgb(17_17_17/0.25)] backdrop-blur-xl">
           {site.tabs.items.map((tab) => {
             const on = !linkBase && current(tab.href, pathname);
             const Icon = glyph[tab.icon];
             return (
-              <li key={tab.href} className={on ? "shrink-0" : "flex-1"}>
+              <li key={tab.href}>
                 <NavLink
                   href={`${linkBase}${tab.href}`}
                   aria-current={on ? "page" : undefined}
-                  aria-label={on ? undefined : tab.label}
-                  className={
-                    on
-                      ? "flex h-12 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-semibold text-background"
-                      : "flex h-12 items-center justify-center rounded-full text-muted transition-colors hover:bg-inset hover:text-foreground"
-                  }
+                  aria-label={tab.label}
+                  className={slotLink(on)}
                 >
-                  <Icon className="size-[22px] shrink-0" />
-                  {on && <span>{tab.label}</span>}
+                  <Slot on={on}>
+                    <Icon className="size-[22px]" />
+                  </Slot>
                 </NavLink>
               </li>
             );
           })}
-          <li className={moreIsCurrent ? "shrink-0" : "flex-1"}>
+          <li>
             <button
               type="button"
               onClick={() => sheet.current?.showModal()}
               aria-haspopup="dialog"
-              aria-label={moreIsCurrent ? undefined : more.label}
-              className={
-                moreIsCurrent
-                  ? "flex h-12 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-semibold text-background"
-                  : "flex h-12 w-full items-center justify-center rounded-full text-muted transition-colors hover:bg-inset hover:text-foreground"
-              }
+              aria-label={more.label}
+              className={slotLink(moreIsCurrent)}
             >
-              <MoreIcon className="size-[22px] shrink-0" />
-              {moreIsCurrent && <span>{more.label}</span>}
+              <Slot on={moreIsCurrent}>
+                <MoreIcon className="size-[22px]" />
+              </Slot>
             </button>
           </li>
         </ul>
@@ -103,42 +119,38 @@ export function TabBar({ authed = false, linkBase = "" }: { authed?: boolean; li
         }}
         className="more-sheet md:hidden"
       >
-        <div className="rounded-t-app bg-background px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3">
-          <div aria-hidden className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-border-strong" />
+        <div className="rounded-t-app bg-background px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-2.5">
+          <div aria-hidden className="mx-auto mb-2 h-1 w-9 rounded-full bg-border-strong" />
           <div className="flex items-center justify-between">
-            <h2 id="more-sheet-title" className="font-display text-2xl font-semibold tracking-tight text-foreground">
+            <h2 id="more-sheet-title" className="text-sm font-semibold text-subtle">
               {more.title}
             </h2>
             <button
               type="button"
               onClick={close}
               aria-label={more.close}
-              className="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-inset hover:text-foreground"
+              className="-mr-2 inline-flex size-11 items-center justify-center rounded-full text-subtle hover:text-foreground"
             >
-              <CloseIcon className="size-5" />
+              <CloseIcon className="size-[18px]" />
             </button>
           </div>
 
-          <ul className="mt-4 flex flex-col gap-2">
-            {rest.map((item, i) => {
+          <ul className="divide-y divide-border">
+            {rest.map((item) => {
               const on = !linkBase && !item.external && isCurrent(item.href, pathname);
-              const card = `flex min-h-16 items-center justify-between rounded-app px-5 text-lg font-semibold text-ink ${papers[i % papers.length]}`;
+              const row = "flex min-h-13 items-center justify-between text-[1.0625rem] font-medium text-foreground";
               return (
                 <li key={item.href}>
                   {item.external ? (
-                    <a href={item.href} target="_blank" rel="noreferrer noopener" onClick={close} className={card}>
+                    <a href={item.href} target="_blank" rel="noreferrer noopener" onClick={close} className={row}>
                       {item.label}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                      <ArrowUpRightIcon className="size-5" />
+                      <span className="sr-only">{more.newTab}</span>
+                      <ArrowUpRightIcon className="size-4 text-subtle" />
                     </a>
                   ) : (
-                    <NavLink
-                      href={`${linkBase}${item.href}`}
-                      onClick={close}
-                      aria-current={on ? "page" : undefined}
-                      className={`${card} ${on ? "ring-2 ring-ink ring-inset" : ""}`}
-                    >
+                    <NavLink href={`${linkBase}${item.href}`} onClick={close} aria-current={on ? "page" : undefined} className={row}>
                       {item.label}
+                      {on && <span aria-hidden className="size-1.5 rounded-full bg-foreground" />}
                     </NavLink>
                   )}
                 </li>
@@ -146,15 +158,15 @@ export function TabBar({ authed = false, linkBase = "" }: { authed?: boolean; li
             })}
           </ul>
 
-          <div className="mt-4 flex items-center gap-2">
+          <div className="mt-3 flex items-center gap-2">
             <NavLink
               href={`${linkBase}${authed ? "/account" : "/login"}`}
               onClick={close}
-              className="flex h-12 flex-1 items-center justify-center rounded-full bg-foreground text-base font-semibold text-background"
+              className="flex h-11 flex-1 items-center justify-center rounded-full border border-border-strong text-sm font-semibold text-foreground"
             >
               {authed ? more.account : more.signIn}
             </NavLink>
-            <ThemeToggle />
+            <ThemeToggle tooltip={false} />
           </div>
         </div>
       </dialog>

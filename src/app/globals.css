@@ -601,9 +601,14 @@ body {
   border: 0;
   background: transparent;
   overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* A modal dialog makes the page inert but not still: hold it while open. */
+html:has(.more-sheet[open]) {
+  overflow: hidden;
 }
 .more-sheet::backdrop {
-  background: rgb(17 17 17 / 0.4);
+  background: rgb(17 17 17 / 0.3);
 }
 @media (prefers-reduced-motion: no-preference) {
   .more-sheet[open] {
@@ -621,5 +626,32 @@ body {
 @keyframes sheet-fade {
   from {
     opacity: 0;
+  }
+}
+
+/* ---- Home hero: the signal on the figure (components/home/signal-figure) - */
+/* The dot rides the route from wait() to signal(), rests, and goes again.
+   Hidden unless the browser can follow an offset-path and motion is welcome:
+   without a path it would sit at the figure's corner. */
+.signal-dot {
+  opacity: 0;
+}
+@supports (offset-path: path("M0 0")) {
+  @media (prefers-reduced-motion: no-preference) {
+    .signal-dot {
+      opacity: 1;
+      offset-rotate: 0deg;
+      animation: signal-run 5.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+  }
+}
+@keyframes signal-run {
+  0%,
+  12% {
+    offset-distance: 0%;
+  }
+  78%,
+  100% {
+    offset-distance: 100%;
   }
 }

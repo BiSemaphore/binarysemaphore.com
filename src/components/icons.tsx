@@ -373,44 +373,79 @@ export function LockIcon(props: IconProps) {
   );
 }
 
-// The phone tab bar's glyphs: same 24px grid and 1.75 stroke as the rest.
-function TabGlyph({ d, ...props }: IconProps & { d: string }) {
+// The phone tab bar's glyphs, drawn for it: a 24px grid, a 1.6 stroke, round
+// joins, nothing filled except the More dots. Quiet at 22px.
+function Glyph({ children, ...props }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.75}
+      strokeWidth={1.6}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
       {...props}
     >
-      <path d={d} />
+      {children}
     </svg>
   );
 }
 
 export function HomeIcon(props: IconProps) {
-  return <TabGlyph d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" {...props} />;
+  return (
+    <Glyph {...props}>
+      <path d="M4.5 10.2 12 4.5l7.5 5.7v8.8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z" />
+      <path d="M9.75 20v-5.25a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V20" />
+    </Glyph>
+  );
 }
 
 export function BookIcon(props: IconProps) {
-  return <TabGlyph d="M12 6.5C10.3 5.2 7.9 4.5 4 4.5v13c3.9 0 6.3.7 8 2m0-13c1.7-1.3 4.1-2 8-2v13c-3.9 0-6.3.7-8 2m0-13v13" {...props} />;
+  return (
+    <Glyph {...props}>
+      <path d="M12 7.2C10.2 5.7 7.7 5 4.5 5v12.8c3.2 0 5.7.7 7.5 2.2 1.8-1.5 4.3-2.2 7.5-2.2V5c-3.2 0-5.7.7-7.5 2.2Z" />
+      <path d="M12 7.2V20" />
+    </Glyph>
+  );
 }
 
 export function GridIcon(props: IconProps) {
-  return <TabGlyph d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z" {...props} />;
+  return (
+    <Glyph {...props}>
+      <rect x="4.5" y="4.5" width="6" height="6" rx="1.75" />
+      <rect x="13.5" y="4.5" width="6" height="6" rx="1.75" />
+      <rect x="4.5" y="13.5" width="6" height="6" rx="1.75" />
+      <rect x="13.5" y="13.5" width="6" height="6" rx="1.75" />
+    </Glyph>
+  );
 }
 
-export function ThreadsIcon(props: IconProps) {
-  return <TabGlyph d="M5 5.5h14M5 10h14M5 14.5h9M5 19h6" {...props} />;
+/** Writing: a pen over a line, for the threads. */
+export function PenIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M15.2 5.3a1.9 1.9 0 0 1 2.7 2.7L9 16.9l-3.5.8.8-3.5z" />
+      <path d="M13.5 20h6" />
+    </Glyph>
+  );
 }
 
 export function MoreIcon(props: IconProps) {
-  return <TabGlyph d="M6 12h.01M12 12h.01M18 12h.01" strokeWidth={3} {...props} />;
+  return (
+    <Glyph {...props}>
+      <circle cx="6" cy="12" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="18" cy="12" r="1.3" fill="currentColor" stroke="none" />
+    </Glyph>
+  );
 }
 
 export function UserIcon(props: IconProps) {
-  return <TabGlyph d="M12 12a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5ZM5 20c.8-3.4 3.6-5.5 7-5.5s6.2 2.1 7 5.5" {...props} />;
+  return (
+    <Glyph {...props}>
+      <circle cx="12" cy="8.5" r="3.5" />
+      <path d="M5.5 19.5c.9-3.2 3.4-5 6.5-5s5.6 1.8 6.5 5" />
+    </Glyph>
+  );
 }

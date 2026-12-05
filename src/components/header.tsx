@@ -44,9 +44,9 @@ export async function Header({ linkBase = "" }: { linkBase?: string } = {}) {
           <NavLink
             href={`${linkBase}${user ? "/account" : "/login"}`}
             aria-label={user ? site.tabs.more.account : site.tabs.more.signIn}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-inset md:hidden"
+            className="-mr-2 inline-flex size-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-inset md:hidden"
           >
-            <UserIcon className="size-5" />
+            <UserIcon className="size-[22px]" />
           </NavLink>
         </div>
       </div>

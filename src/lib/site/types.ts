@@ -159,7 +159,6 @@ export type FeatureItem = { label: string; body: string };
 
 export type Testimonial = { quote: string; name: string; role: string };
 
-/** A link in the global header. `external` opens a product on its own subdomain. */
 /** One tab in the phone's bottom bar. `icon` names a glyph in tab-bar.tsx. */
 export type TabItem = {
   href: string;
@@ -167,6 +166,7 @@ export type TabItem = {
   icon: "home" | "guide" | "products" | "threads";
 };
 
+/** A link in the global header. `external` opens a product on its own subdomain. */
 export type NavLinkItem = {
   href: string;
   label: string;
@@ -363,7 +363,7 @@ export type SiteConfig = {
    */
   tabs: {
     items: TabItem[];
-    more: { label: string; title: string; close: string; account: string; signIn: string };
+    more: { label: string; title: string; close: string; account: string; signIn: string; newTab: string };
   };
   about: string[];
   mentorship: Mentorship;
@@ -415,18 +415,30 @@ export type SiteConfig = {
     title: string;
     items: { q: string; a: string }[];
   };
-  /** Product-led landing hero. */
+  /**
+   * The home hero (.agents/skills/app-feel): a setup line, a headline in two
+   * voices (bold sans, then the areas in a light serif italic), one line of
+   * substance, and a launcher row of the main places, each with one true
+   * number. Numbers come from data, never typed here.
+   */
   hero: {
-    /** Small setup line above the punch line. */
     setup: string;
-    pills: string[];
-    /** The huge lowercase punch line, with its full stop. */
-    punch: string;
+    /** Set in the bold sans. */
+    lead: string;
+    /** Set in the light serif italic, one per line on wide screens. */
+    areas: string[];
     subhead: string;
     primary: CTA;
     secondary: CTA;
-    /** The card under the hero that points at the guide. */
-    feature: { note: string; label: string; title: string; aside: string; line: string; cta: string; href: string; layers: string[] };
+    /** Labels for the signal figure: a semaphore's two operations. */
+    figure: { wait: string; signal: string };
+    launcher: {
+      label: string;
+      guide: { title: string; unit: string; line: string; href: string };
+      products: { title: string; unit: string; line: string; href: string };
+      threads: { title: string; line: string; href: string };
+      engineers: { title: string; unit: string; line: string; href: string };
+    };
   };
   /** Tech "built with" strip under the hero. */
   builtWith: string[];

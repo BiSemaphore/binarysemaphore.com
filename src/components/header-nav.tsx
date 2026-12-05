@@ -22,9 +22,9 @@ export function NavLabel({ item }: { item: NavLinkItem }) {
 }
 
 /**
- * The header's links, left beside the wordmark. The section you are in is the
- * black pill, the same mark as the phone tab bar's current place, and is
- * announced with aria-current.
+ * The header's links, left beside the wordmark. The section you are in is
+ * darker ink with a dot under it, the same mark as the phone tab bar's current
+ * place, and is announced with aria-current. No fills, no underlines.
  * The only client code in the header: it needs the pathname to know where you
  * are.
  */
@@ -35,8 +35,8 @@ export function HeaderNav({ items, linkBase = "" }: { items: NavLinkItem[]; link
       <ul className="flex items-center gap-0.5">
         {items.map((item) => {
           const current = !linkBase && isCurrent(item.href, pathname);
-          const cls = `flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-semibold transition-colors ${
-            current ? "bg-foreground text-background" : "text-muted hover:bg-inset hover:text-foreground"
+          const cls = `relative flex h-9 shrink-0 items-center whitespace-nowrap px-3 text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-foreground after:transition-opacity ${
+            current ? "text-foreground after:opacity-100" : "text-subtle after:opacity-0 hover:text-foreground"
           }`;
           return (
             <li key={item.href}>

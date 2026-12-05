@@ -158,6 +158,7 @@ export const site: SiteConfig = {
       close: "Close",
       account: "Account",
       signIn: "Sign in",
+      newTab: " (opens in a new tab)",
     },
   },
 
@@ -390,25 +391,39 @@ export const site: SiteConfig = {
 
   // --- Landing hero ------------------------------------------------------
   hero: {
-    setup: "two engineers, one bench.",
-    /** Laid over the punch line, tilted (refs 97, 98). */
-    pills: ["ai", "distributed systems", "developer tools"],
-    punch: "we build.",
+    setup: "Two engineers, one bench.",
+    lead: "We build software for",
+    areas: ["AI, distributed systems", "and developer tools."],
     subhead:
-      "We build on the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",
-    primary: { label: "See our work", href: "/#projects" },
+      "On the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",
+    primary: { label: "See the work", href: "/projects" },
     secondary: { label: "Read the threads", href: "/threads" },
-    /** The card under the hero that points at the AI stack guide. */
-    feature: {
-      note: "new on the bench",
-      label: aiStack.copy.guide.label,
-      title: aiStack.copy.guide.title,
-      aside: aiStack.copy.guide.aside,
-      line: "A free guide in seventeen chapters, with diagrams you can click through. Read it in order, at your own pace.",
-      cta: "start reading",
-      href: "/ai-stack",
-      /** The small drawing of the stack on the card, top to bottom. */
-      layers: ["your app", "agents", "the model", "your data"],
+    figure: { wait: "wait()", signal: "signal()" },
+    launcher: {
+      label: "Where to start",
+      guide: {
+        title: "AI, from the ground up",
+        unit: "chapters",
+        line: "A free guide with diagrams you can click through, read at your own pace.",
+        href: "/ai-stack",
+      },
+      products: {
+        title: "Products",
+        unit: "tools",
+        line: "inode, notchify and resume, all open source.",
+        href: "/projects",
+      },
+      threads: {
+        title: "Threads",
+        line: "What we learn while building, written down.",
+        href: "/threads",
+      },
+      engineers: {
+        title: "Engineers",
+        unit: "of us",
+        line: "Who \u201cwe\u201d is, and what each of us works on.",
+        href: "/engineers",
+      },
     },
   },
 

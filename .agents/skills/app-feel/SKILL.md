@@ -33,8 +33,9 @@ mobile/01 + 07 (arc picker), mobile/02 (arc index), mobile/03 (winding path).
    or below it ("Hey, Sandra / Today, 25 April"). The header is not a nav bar
    with a burger; it is the screen's name.
 2. **A floating tab bar at the bottom** (mobile/10, 12): a pill that floats
-   above the content with a gap on every side, 4 or 5 icons, the current one
-   in a filled circle. It replaces the hamburger menu as the way between the
+   above the content with a gap on every side, 4 or 5 thin line icons, no
+   labels and no fills (Shahid, 2026-12-04: "who uses filled colors"). The
+   current one is darker ink with a small dot under it. It replaces the hamburger menu as the way between the
    main places. Thumb reach decides this: the controls live at the bottom.
    Respect `env(safe-area-inset-bottom)`.
 3. **Chips that scroll sideways** (mobile/10, 11, 12) to filter or switch the
