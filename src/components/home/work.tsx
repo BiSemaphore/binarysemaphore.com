@@ -3,7 +3,7 @@ import { projects, site } from "@/lib/site";
 import { projectLink } from "@/lib/subdomains";
 import { countWord } from "@/components/desk/words";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
-import { HomeHeading } from "@/components/home/heading";
+import { TwoVoiceHeading } from "@/components/two-voice-heading";
 import { ProductArt } from "@/components/home/art";
 
 // One soft panel colour per product, behind its drawing.
@@ -29,7 +29,7 @@ export function WorkShelf() {
   return (
     <section id="projects" aria-labelledby="work-title" className="scroll-mt-20 px-4 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <HomeHeading id="work-title" label={t.label} statement={`${cap(countWord(featured.length))} ${t.statement}`} aside={t.aside} />
+        <TwoVoiceHeading id="work-title" label={t.label} statement={`${cap(countWord(featured.length))} ${t.statement}`} aside={t.aside} />
 
         <ul className="mt-10 grid gap-3 sm:mt-14 sm:gap-4 md:grid-cols-3">
           {featured.map((project) => {

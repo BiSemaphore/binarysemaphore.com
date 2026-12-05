@@ -79,7 +79,7 @@ Run `lint` and `typecheck` before committing; CI runs both.
 ### Where a component goes
 
 - `src/components/*.tsx` — shared primitives used by more than one area
-  (`tooltip`, `photo`, `reveal`, `icons`, `annotate`, `doodle`).
+  (`tooltip`, `photo`, `reveal`, `icons`, `annotate`, `doodle`, `listbox`, which replaces every native select).
 - `src/components/<area>/` — anything only one area uses (`learn/`, `resume/`,
   `auth/`). Nest further only when a subtree earns it, as `learn/topics/` does.
 
@@ -180,6 +180,12 @@ When using it:
   underlines). App surfaces use
   `rounded-app` (1.5rem) even on desk pages. Before designing any page, read
   the **`app-feel` skill**: what Shahid's December 2026 references teach.
+- **No native selects, dropdowns or date pickers** (Shahid's rule): they open
+  the operating system's menu. Use `<Listbox>` (`src/components/listbox.tsx`,
+  the WAI-ARIA select-only combobox) or build our own; no new dependency
+  without asking. `src/components/select.tsx` is the last native one, still
+  used by the resume editor and the admin create form. Section headings in the
+  new look use `<TwoVoiceHeading>` (`src/components/two-voice-heading.tsx`).
 - **UI work goes through the `ui-iterate` skill**: one item at a time, then
   `check.sh` (errors, copy, security) and `shoot.mjs` (screens, contrast,
   overflow, a11y) before the next item.

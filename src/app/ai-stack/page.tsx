@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { DeskPage } from "@/components/desk/desk-page";
+import { TwoVoiceHeading } from "@/components/two-voice-heading";
 import { RequestPath } from "@/components/ai-stack/request-path";
 import { Checklist } from "@/components/ai-stack/ticks";
 import { ChapterView } from "@/components/ai-stack/guide/chapter-view";
@@ -19,6 +20,11 @@ type Search = Promise<{ chapter?: string | string[] }>;
 
 const c = aiStack.copy;
 const g = c.guide;
+
+// The three how-to blocks: one soft colour each, and only the strip's outer
+// corners round (phone: a column; from sm: a row).
+const HOW_TONE = ["bg-sage", "bg-lavender", "bg-pear"];
+const HOW_CORNERS = ["rounded-t-app sm:rounded-tr-none sm:rounded-l-app", "", "rounded-b-app sm:rounded-bl-none sm:rounded-r-app"];
 
 function chapterFor(param: string | string[] | undefined) {
   const slug = Array.isArray(param) ? param[0] : param;
@@ -44,14 +50,12 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   };
 }
 
+// A section heading in the home page's two voices, with its one-line hint.
 function Heading({ id, label, title, hint }: { id: string; label: string; title: string[]; hint?: string }) {
   return (
     <div>
-      <p className="font-label text-[0.8125rem] font-bold uppercase tracking-[0.14em]">{label}</p>
-      <h2 id={id} className="mt-2 font-aside text-[clamp(2rem,4.8vw,3.5rem)] font-light leading-[1.05] tracking-[-0.03em] text-balance">
-        {title[0]} <em className="italic">{title[1]}</em>
-      </h2>
-      {hint ? <p className="mt-3 font-hand text-2xl text-muted">{hint}</p> : null}
+      <TwoVoiceHeading id={id} label={label} statement={title[0]} aside={title[1]} />
+      {hint ? <p className="mt-4 max-w-[52ch] text-[1.0625rem] leading-relaxed text-muted">{hint}</p> : null}
     </div>
   );
 }
@@ -83,32 +87,43 @@ export default async function AiStackPage({ searchParams }: { searchParams: Sear
     <DeskPage>
       <Header />
       <main className="flex-1 pb-16">
-        <section className="px-4 pt-14 pb-10 sm:px-8 sm:pt-20">
-          <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[minmax(0,1fr)_20rem] md:items-start">
-            <div>
-              <p className="font-label text-[0.8125rem] font-bold uppercase tracking-[0.14em]">{g.label}</p>
-              <h1 className="mt-3 font-aside text-[clamp(2.75rem,7vw,5.25rem)] font-light leading-[1.02] tracking-[-0.03em] text-balance">
-                {g.title} <em className="italic">{g.aside}</em>
+        <section className="px-4 pt-10 pb-10 sm:px-8 sm:pt-20">
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
+            {/* The home hero's two voices (.agents/skills/app-feel): the
+                subject in bold sans, the promise in light serif italic. */}
+            <div className="lg:col-span-7">
+              <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+                <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
+                {g.label}
+              </p>
+              <h1 className="mt-5 text-[clamp(3rem,6.4vw,5.5rem)] leading-[0.98] text-foreground">
+                <span className="font-punch font-extrabold tracking-[-0.05em]">{g.title}</span>{" "}
+                <span className="block font-aside font-light italic tracking-[-0.03em]">{g.aside}</span>
               </h1>
-              <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-ink/80">{g.lead}</p>
-              <p className="mt-3 max-w-[58ch] font-typed text-sm leading-relaxed">{g.who}</p>
+              <p className="mt-7 max-w-[48ch] text-[1.0625rem] leading-relaxed text-muted">{g.lead}</p>
+              <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-subtle">{g.who}</p>
               <div className="mt-8">
                 <StartButtons />
               </div>
             </div>
-            <WhereYouAre />
+            <div className="lg:col-span-5">
+              <WhereYouAre />
+            </div>
           </div>
 
-          <div className="mx-auto mt-14 max-w-6xl">
-            <p className="font-label text-xs font-bold uppercase tracking-[0.16em]">{g.howLabel}</p>
-            <ol className="mt-4 grid gap-4 sm:grid-cols-3">
+          {/* How to use it: three colour blocks that touch, one strip of
+              distinct steps (design ref 04), as the home page's steps. */}
+          <div className="mx-auto mt-16 max-w-6xl sm:mt-24">
+            <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+              <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
+              {g.howLabel}
+            </p>
+            <ol className="mt-5 grid sm:grid-cols-3">
               {g.how.map((s, i) => (
-                <li key={s.title} className={`desk-object flex gap-4 p-5 text-ink ${["bg-mist", "bg-sage", "bg-lavender"][i]}`}>
-                  <span className="font-aside text-4xl font-light leading-none">{i + 1}</span>
-                  <span>
-                    <span className="block font-aside text-xl font-light">{s.title}</span>
-                    <span className="mt-1 block font-typed text-xs leading-relaxed">{s.text}</span>
-                  </span>
+                <li key={s.title} className={`flex flex-col p-6 text-ink sm:min-h-[13rem] ${HOW_TONE[i]} ${HOW_CORNERS[i]}`}>
+                  <span className="font-mono text-xs">{`// ${String(i + 1).padStart(2, "0")}`}</span>
+                  <p className="mt-6 font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em] sm:mt-auto">{s.title}</p>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed">{s.text}</p>
                 </li>
               ))}
             </ol>
@@ -118,11 +133,8 @@ export default async function AiStackPage({ searchParams }: { searchParams: Sear
         <section id="chapters" aria-labelledby="chapters-title" className="scroll-mt-20 px-4 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <Heading id="chapters-title" label={g.mapLabel} title={g.mapTitle} hint={g.mapHint} />
-            <div className="mt-8">
-              <BookSearch />
-            </div>
-            <div className="mt-12">
-              <ChapterMap contents={contents} />
+            <div className="mt-10">
+              <ChapterMap contents={contents} search={<BookSearch />} />
             </div>
           </div>
         </section>
@@ -134,7 +146,7 @@ export default async function AiStackPage({ searchParams }: { searchParams: Sear
               <Shelf
                 panels={[
                   { id: "stack", label: g.tabs.stack, node: <StackPanel /> },
-                  { id: "request", label: g.tabs.request, node: <RequestPath bare /> },
+                  { id: "request", label: g.tabs.request, node: <RequestPath /> },
                   { id: "maths", label: g.tabs.maths, node: <MathsPanel /> },
                   { id: "checklist", label: g.tabs.checklist, node: <Checklist /> },
                   { id: "questions", label: g.tabs.questions, node: <QuestionsPanel /> },
