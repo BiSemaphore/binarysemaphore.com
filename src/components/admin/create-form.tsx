@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { createAction, type CreateState } from "@/app/admin/create";
-import { INPUT, BUTTON, CONTROL_H } from "@/components/admin/ui";
-import { Select } from "@/components/select";
+import { INPUT, BUTTON, FIELD, CONTROL_H } from "@/components/admin/ui";
+import { ChevronDownIcon } from "@/components/icons";
+import { Listbox } from "@/components/listbox";
 
 const initial: CreateState = { ok: null };
 
@@ -25,6 +26,7 @@ export function CreateForm({
   subjects?: { slug: string; name: string }[];
 }) {
   const [state, action, pending] = useActionState(createAction, initial);
+  const [scope, setScope] = useState("");
 
   return (
     <form
@@ -35,16 +37,24 @@ export function CreateForm({
 
       <div className="flex flex-wrap items-center gap-2">
         {collection === "channel" ? (
-          <Select name="scope" required defaultValue="" className={CONTROL_H}>
-            <option value="" disabled>
-              subject
-            </option>
-            {subjects?.map((s) => (
-              <option key={s.slug} value={s.slug}>
-                {s.name}
-              </option>
-            ))}
-          </Select>
+          <Listbox
+            name="scope"
+            label="Subject"
+            placeholder="subject"
+            size="compact"
+            value={scope}
+            onChange={setScope}
+            disabled={pending}
+            buttonClassName={`${FIELD} ${CONTROL_H} flex w-full items-center gap-2 text-left`}
+            renderValue={(o) => (
+              <>
+                <span className={`min-w-0 flex-1 truncate ${o ? "" : "text-subtle"}`}>{o ? o.label : "subject"}</span>
+                <ChevronDownIcon aria-hidden className="size-3.5 shrink-0 text-subtle" />
+              </>
+            )}
+            options={(subjects ?? []).map((s) => ({ value: s.slug, label: s.name }))}
+            className="w-56"
+          />
         ) : null}
 
         <input

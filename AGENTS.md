@@ -183,8 +183,8 @@ When using it:
 - **No native selects, dropdowns or date pickers** (Shahid's rule): they open
   the operating system's menu. Use `<Listbox>` (`src/components/listbox.tsx`,
   the WAI-ARIA select-only combobox) or build our own; no new dependency
-  without asking. `src/components/select.tsx` is the last native one, still
-  used by the resume editor and the admin create form. Section headings in the
+  without asking. The last native select (the old `select.tsx`) is gone;
+  `<Listbox>` has `label`, `name`, `placeholder` and a compact size. Section headings in the
   new look use `<TwoVoiceHeading>` (`src/components/two-voice-heading.tsx`).
 - **UI work goes through the `ui-iterate` skill**: one item at a time, then
   `check.sh` (errors, copy, security) and `shoot.mjs` (screens, contrast,
