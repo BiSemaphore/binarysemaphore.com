@@ -157,6 +157,7 @@ export function Editor({
           <Listbox
             label="Template"
             size="compact"
+            align="end"
             value={templateId}
             onChange={(v) => setTemplateId(v as TemplateId)}
             options={TEMPLATES.map((t) => ({ value: t.id, label: t.label }))}

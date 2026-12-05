@@ -31,6 +31,7 @@ export function Listbox({
   buttonClassName,
   renderValue,
   disabled = false,
+  align = "start",
 }: {
   value: string;
   onChange: (value: string) => void;
@@ -50,6 +51,8 @@ export function Listbox({
   buttonClassName?: string;
   renderValue?: (option: ListboxOption | undefined) => React.ReactNode;
   disabled?: boolean;
+  /** Which edge the menu lines up with; "end" for controls at the right of a row. */
+  align?: "start" | "end";
 }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -131,7 +134,7 @@ export function Listbox({
 
   return (
     <div ref={root} className={`relative ${className}`}>
-      {name ? <input type="hidden" name={name} value={value} /> : null}
+      {name ? <input type="hidden" name={name} value={value} disabled={disabled} /> : null}
       <button
         type="button"
         role="combobox"
@@ -146,7 +149,7 @@ export function Listbox({
         onKeyDown={onKey}
         className={
           buttonClassName ??
-          `flex w-full items-center gap-3 bg-inset text-left text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-60 ${size === "compact" ? "min-h-9 rounded-[0.625rem] px-3 font-mono text-xs" : "min-h-14 rounded-full px-5 text-[1rem]"}`
+          `flex w-full items-center gap-3 bg-inset text-left text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-60 ${size === "compact" ? "min-h-8 rounded-[0.625rem] px-3 font-mono text-xs" : "min-h-14 rounded-full px-5 text-[1rem]"}`
         }
       >
         {renderValue ? (
@@ -165,10 +168,11 @@ export function Listbox({
         aria-labelledby={labelledBy}
         aria-label={labelledBy ? undefined : label}
         hidden={!open}
-        className={`absolute top-full left-0 z-30 mt-2 max-h-80 w-max min-w-full max-w-[min(20rem,calc(100vw-2rem))] overflow-y-auto border border-border bg-paper-white shadow-soft ${size === "compact" ? "rounded-[0.875rem] p-1" : "rounded-[1.25rem] p-1.5"}`}
+        className={`absolute top-full ${align === "end" ? "right-0" : "left-0"} z-30 mt-2 max-h-80 w-max min-w-full max-w-[min(20rem,calc(100vw-2rem))] overflow-y-auto border border-border bg-paper-white shadow-soft ${size === "compact" ? "rounded-[0.875rem] p-1" : "rounded-[1.25rem] p-1.5"}`}
       >
         {options.map((o, i) => {
-          const isSelected = i === selected;
+          // Nothing is ticked while the placeholder shows.
+          const isSelected = found >= 0 && i === found;
           return (
             <li
               key={o.value}

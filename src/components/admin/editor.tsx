@@ -149,7 +149,16 @@ export function Editor({
           {words.toLocaleString("en-GB")}w
         </span>
 
-        <StatusControl value={status} onChange={setStatus} disabled={readOnly}>
+        <StatusControl
+          value={status}
+          onChange={(s) => {
+            // The status picker is a listbox, not a native input, so the
+            // form's onChange does not hear it; mark the change here.
+            setStatus(s);
+            setDirty(true);
+          }}
+          disabled={readOnly}
+        >
           <button
             type="submit"
             disabled={pending || readOnly}
