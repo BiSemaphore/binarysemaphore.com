@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { ArrowRightIcon } from "@/components/icons";
-import { HomeHeading } from "@/components/home/heading";
+import { TwoVoiceHeading } from "@/components/two-voice-heading";
 import { AreaGlyph } from "@/components/home/art";
 
 const wrap = "scroll-mt-20 px-4 py-16 sm:px-8 sm:py-24";
@@ -19,7 +19,7 @@ export function AreasPanel() {
   return (
     <section id="services" aria-labelledby="areas-title" className={wrap}>
       <div className="mx-auto max-w-6xl">
-        <HomeHeading id="areas-title" label={t.label} statement={t.statement} aside={t.aside} />
+        <TwoVoiceHeading id="areas-title" label={t.label} statement={t.statement} aside={t.aside} />
         <ul className="mt-8 grid divide-y divide-border sm:mt-14 md:grid-cols-3 md:divide-x md:divide-y-0">
           {site.services.items.map((s, i) => (
             <li key={s.slug} className="py-7 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
@@ -62,7 +62,7 @@ export function StepsBlocks() {
   return (
     <section id="how-we-work" aria-labelledby="steps-title" className={wrap}>
       <div className="mx-auto max-w-6xl">
-        <HomeHeading id="steps-title" label={t.label} statement={t.statement} aside={t.aside} />
+        <TwoVoiceHeading id="steps-title" label={t.label} statement={t.statement} aside={t.aside} />
         <p aria-hidden className="mt-10 flex items-center gap-2 font-mono text-xs text-subtle sm:mt-14">
           {t.start}
           <svg viewBox="0 0 64 10" className="h-2.5 w-16">
@@ -92,7 +92,7 @@ export function FaqList() {
   return (
     <section id="faq" aria-labelledby="faq-title" className={wrap}>
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12 lg:gap-10">
-        <HomeHeading id="faq-title" label={t.label} statement={t.statement} aside={t.aside} className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start" />
+        <TwoVoiceHeading id="faq-title" label={t.label} statement={t.statement} aside={t.aside} className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start" />
         <ul className="space-y-2 lg:col-span-8">
           {site.faq.items.map((item) => (
             <li key={item.q}>

@@ -6,16 +6,16 @@ import { CHECK_KEY, DONE_KEY, useTicks } from "@/components/ai-stack/store";
 
 const c = aiStack.copy;
 
-/** The drawn box every tick on the page uses: ink square, coral check. */
+/** The box every tick on the page uses: a soft square that fills with ink. */
 function Box({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden
-      className="mt-0.5 flex size-6 shrink-0 items-center justify-center border-2 border-ink bg-paper-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink"
+      className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border-2 border-ink transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink motion-reduce:transition-none ${on ? "bg-ink" : "bg-paper-white"}`}
     >
       {on ? (
-        <svg viewBox="0 0 20 20" className="size-full">
-          <path d="M3 11 L8 15 L17 4" fill="none" stroke="var(--coral-mark)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <svg viewBox="0 0 20 20" className="size-4">
+          <path d="M4 10.5 L8.5 15 L16 5" fill="none" stroke="var(--paper-white)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ) : null}
     </span>
@@ -28,7 +28,7 @@ function Tick({ label, on, onChange }: { label: string; on: boolean; onChange: (
     <label htmlFor={id} className="flex min-h-11 cursor-pointer items-start gap-3 py-1.5">
       <input id={id} type="checkbox" checked={on} onChange={onChange} className="peer sr-only" />
       <Box on={on} />
-      <span className={`font-typed text-[0.9375rem] leading-relaxed ${on ? "line-through decoration-coral-mark decoration-2" : ""}`}>{label}</span>
+      <span className={`text-[0.9375rem] leading-relaxed ${on ? "line-through decoration-coral-mark decoration-2" : ""}`}>{label}</span>
     </label>
   );
 }
@@ -61,29 +61,29 @@ export function Checklist() {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <p className="font-typed text-sm" aria-live="polite">
+        <p className="text-sm font-medium" aria-live="polite">
           {n} / {all.length} {c.checkCount}
         </p>
-        <div aria-hidden className="h-4 w-48 border-2 border-ink bg-paper-white">
-          <div className="h-full bg-marker transition-[width] duration-500" style={{ width: `${(n / all.length) * 100}%` }} />
+        <div aria-hidden className="h-2 w-48 overflow-hidden rounded-full bg-inset">
+          <div className="h-full rounded-full bg-ink transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${(n / all.length) * 100}%` }} />
         </div>
         {n ? (
-          <button type="button" onClick={clear} className="inline-flex min-h-11 items-center font-typed text-xs underline underline-offset-4">
+          <button type="button" onClick={clear} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
             {c.reset}
           </button>
         ) : null}
       </div>
-      <div className="mt-8 columns-1 gap-8 md:columns-2">
+      <div className="mt-8 columns-1 gap-3 md:columns-2">
         {aiStack.checklist.map((g, i) => (
-          <section key={g.title} className={`desk-object mb-8 break-inside-avoid p-6 text-ink ${["bg-paper-white", "bg-mist", "bg-sage", "bg-lavender", "bg-pear"][i]}`}>
-            <h3 className="font-aside text-2xl font-light">{g.title}</h3>
+          <section key={g.title} className={`mb-3 break-inside-avoid rounded-app p-6 text-ink ${["bg-inset", "bg-mist", "bg-sage", "bg-lavender", "bg-pear"][i]}`}>
+            <h3 className="font-punch text-xl font-extrabold tracking-[-0.03em]">{g.title}</h3>
             <ul className="mt-3">
               {g.items.map((it) => (
                 <li key={it.text} className="flex items-start justify-between gap-3">
                   <Tick label={it.text} on={ticked.has(it.text)} onChange={() => toggle(it.text)} />
                   <a
                     href={`/ai-stack?chapter=${aiStack.chapters[it.chapters[0] - 1].slug}`}
-                    className="mt-1.5 inline-flex min-h-11 shrink-0 items-start font-typed text-xs text-muted underline-offset-4 hover:underline"
+                    className="mt-1.5 inline-flex min-h-11 shrink-0 items-start font-mono text-xs text-ink/80 underline-offset-4 hover:underline"
                   >
                     ch {it.chapters.join(", ")}
                     <span className="sr-only">: {aiStack.chapters[it.chapters[0] - 1].title}</span>

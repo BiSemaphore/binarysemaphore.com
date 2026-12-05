@@ -157,17 +157,17 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
 
   return (
     <nav aria-label={g.inThis}>
-      <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.16em]">{g.inThis}</p>
-      <p className="mt-1 font-typed text-xs text-muted" aria-live="polite">
-        {current >= 0 ? `${g.sectionOf} ${current + 1} ${g.of} ${heads.length}` : `${heads.length} ${g.sections}`} · {doneCount} {g.readCount}
+      <p className="text-sm font-semibold text-foreground">{g.inThis}</p>
+      <p className="mt-1 text-sm text-subtle" aria-live="polite">
+        {current >= 0 ? `${g.sectionOf} ${current + 1} ${g.of} ${heads.length}` : `${heads.length} ${g.sections}`}, {doneCount} {g.readCount}
       </p>
-      <ol className="mt-3 space-y-0.5">
+      <ol className="mt-4 space-y-0.5">
         {heads.map((h, i) => {
           const isRead = read.includes(h.id);
           const here = i === current;
           return (
             <li key={h.id}>
-              <a href={`#${h.id}`} aria-current={here ? "location" : undefined} className={`flex min-h-9 items-start gap-2.5 py-1 pr-2 font-typed text-[0.8125rem] leading-snug ${here ? "bg-marker" : "hover:bg-sticky"}`}>
+              <a href={`#${h.id}`} aria-current={here ? "location" : undefined} className={`-ml-2 flex min-h-10 items-start gap-2.5 rounded-[0.75rem] py-2 pr-2 pl-2 text-sm leading-snug transition-colors ${here ? "bg-inset font-semibold text-foreground" : "text-muted hover:text-foreground"}`}>
                 <span aria-hidden className={`mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border-2 ${isRead ? "border-ink bg-ink" : here ? "border-ink" : "border-ink/30"}`}>
                   {isRead ? (
                     <svg viewBox="0 0 20 20" className="size-3">
@@ -176,7 +176,7 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
                   ) : null}
                 </span>
                 <span>
-                  <span className="tabular-nums text-ink/70">
+                  <span className="mr-1 font-mono text-xs font-normal tabular-nums text-subtle">
                     {n}.{i + 1}
                   </span>{" "}
                   {h.text}
@@ -187,6 +187,9 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
           );
         })}
       </ol>
+      <a href="#ask" className="mt-5 flex min-h-11 items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-foreground underline-offset-4 hover:underline">
+        {aiStack.copy.ask.title}
+      </a>
     </nav>
   );
 }

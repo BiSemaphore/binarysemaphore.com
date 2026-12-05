@@ -1,9 +1,9 @@
 /**
- * A home section's heading, in the hero's two voices: a small setup line with
+ * A section heading for the home page and the guide, in the hero's two voices: a small setup line with
  * the coral dot, then a bold sans statement followed by a light serif italic
  * aside.
  */
-export function HomeHeading({
+export function TwoVoiceHeading({
   id,
   label,
   statement,

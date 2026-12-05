@@ -7,7 +7,9 @@ import { LAYER_TONE } from "@/components/ai-stack/layer-tone";
 import { Tex } from "@/components/ai-stack/tex";
 import { CheckYourself, DoneToggle } from "@/components/ai-stack/ticks";
 import { ChapterRail, ReadingBar } from "@/components/ai-stack/guide/chapter-rail";
+import { AskAi } from "@/components/ai-stack/guide/ask-ai";
 import { sectionsOf } from "@/lib/chapter-sections";
+import { ArrowRightIcon, ArrowUpRightIcon, ChevronDownIcon } from "@/components/icons";
 
 const c = aiStack.copy;
 const g = c.guide;
@@ -15,8 +17,14 @@ const ROMAN = ["I", "II", "III"];
 
 export const chapterHref = (ch: Chapter) => `/ai-stack?chapter=${ch.slug}`;
 
-function Label({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <p className={`font-label text-xs font-bold uppercase tracking-[0.16em] ${className}`}>{children}</p>;
+/** A small setup line in the home page's voice, with the coral dot. */
+function Setup({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <p className={`flex items-center gap-2.5 text-sm font-medium text-subtle ${className}`}>
+      <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
+      {children}
+    </p>
+  );
 }
 
 /**
@@ -39,38 +47,36 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
       {body ? <ReadingBar /> : null}
       <div className="mx-auto max-w-6xl">
         <nav aria-label="Breadcrumb" className="pt-8">
-          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-typed text-xs text-muted">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-subtle">
             <li>
-              <Link href="/ai-stack#chapters" className="underline-offset-4 hover:text-ink hover:underline">
+              <Link href="/ai-stack#chapters" className="underline-offset-4 hover:text-foreground hover:underline">
                 {g.crumbHome}
               </Link>
             </li>
             <li aria-hidden>/</li>
             <li>
-              {g.part} {ROMAN[part.n - 1]}: {part.title}
-            </li>
-            <li aria-hidden>/</li>
-            <li aria-current="page" className="text-ink">
-              {g.chapter} {chapter.n}
+              {g.part} {ROMAN[part.n - 1]}, {part.title}
             </li>
           </ol>
         </nav>
 
-        <header className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_18rem] md:items-end">
-          <div>
-            <Label>
+        {/* The title in the home page's two voices: the chapter in bold sans,
+            what it is about in light serif italic. */}
+        <header className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div className="lg:col-span-8">
+            <Setup>
               {g.part} {ROMAN[part.n - 1]} · {g.chapter} {chapter.n} {g.of} {aiStack.chapters.length}
-            </Label>
-            <h1 className="mt-3 font-aside text-[clamp(2.5rem,6vw,4.25rem)] font-light leading-[1.04] tracking-[-0.03em] text-balance">{title}</h1>
-            <p className="mt-4 max-w-[52ch] font-aside text-[clamp(1.25rem,2.2vw,1.5rem)] font-light italic leading-snug text-muted">{body?.summary || chapter.what}</p>
+            </Setup>
+            <h1 className="mt-4 text-balance font-punch text-[clamp(2.75rem,6.4vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.05em] text-foreground">{title}</h1>
+            <p className="mt-5 max-w-[40ch] font-aside text-[clamp(1.375rem,2.6vw,1.875rem)] font-light italic leading-snug tracking-[-0.015em] text-muted">{body?.summary || chapter.what}</p>
           </div>
-          <div className={`desk-object -rotate-1 px-5 py-4 text-ink ${TONE_BG[LAYER_TONE[chapter.layer]]}`}>
-            <Label className="text-[0.6875rem]">{c.reader.why}</Label>
-            <p className="mt-1.5 font-typed text-sm leading-relaxed">{chapter.why}</p>
+          <div className={`rounded-app p-6 text-ink lg:col-span-4 ${TONE_BG[LAYER_TONE[chapter.layer]]}`}>
+            <p className="text-sm font-medium">{c.reader.why}</p>
+            <p className="mt-2 text-[1rem] leading-relaxed">{chapter.why}</p>
             {prev ? (
-              <p className="mt-3 border-t border-dashed border-ink/40 pt-2 font-typed text-xs">
+              <p className="mt-4 border-t border-ink/15 pt-3 text-sm">
                 {g.before}:{" "}
-                <Link href={chapterHref(prev)} className="underline underline-offset-4">
+                <Link href={chapterHref(prev)} className="font-semibold underline underline-offset-4">
                   {g.chapter} {prev.n}, {prev.title}
                 </Link>
               </p>
@@ -78,7 +84,7 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
           </div>
         </header>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
+        <div className="mt-14 grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
           <aside className="hidden lg:block">
             <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto">{body ? <ChapterRail slug={chapter.slug} n={chapter.n} title={title} /> : null}</div>
           </aside>
@@ -87,15 +93,18 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
             {/* The contents, for screens too narrow for the rail beside the
                 text: folded until opened, numbered like the headings. */}
             {sections.length ? (
-              <details className="desk-object mb-10 bg-paper-white text-ink lg:hidden">
-                <summary className="flex min-h-11 cursor-pointer items-center justify-between px-4 font-label text-xs font-bold uppercase tracking-[0.16em]">
-                  {g.inThis} · {sections.length} {g.sections}
+              <details className="group mb-10 rounded-[1.25rem] bg-inset text-foreground lg:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 text-[0.9375rem] font-semibold [&::-webkit-details-marker]:hidden">
+                  <span>
+                    {g.inThis} <span className="font-normal text-muted">· {sections.length} {g.sections}</span>
+                  </span>
+                  <ChevronDownIcon className="size-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
                 </summary>
-                <ol className="border-t border-dashed border-ink/40 px-4 py-2">
+                <ol className="border-t border-border px-5 py-2">
                   {sections.map((sec, i) => (
                     <li key={sec.id}>
-                      <a href={`#${sec.id}`} className="flex min-h-10 items-baseline gap-3 py-1 font-typed text-[0.8125rem] leading-snug hover:bg-sticky">
-                        <span className="w-9 shrink-0 tabular-nums text-ink/70">
+                      <a href={`#${sec.id}`} className="flex min-h-11 items-baseline gap-3 py-2 text-[0.9375rem] leading-snug">
+                        <span className="w-9 shrink-0 font-mono text-xs tabular-nums text-subtle">
                           {chapter.n}.{i + 1}
                         </span>
                         <span>{sec.text}</span>
@@ -111,49 +120,52 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
                 <MdxBody source={body.body} math />
               </article>
             ) : (
-              <div className="desk-object bg-paper-white p-6 text-ink sm:p-8">
-                <Label>{g.soon}</Label>
-                <p className="mt-3 font-typed text-[0.9375rem] leading-relaxed">{g.unwritten}</p>
-                <ul className="mt-4 list-inside list-['-_'] space-y-1.5 font-typed text-[0.9375rem]">
+              <div className="rounded-app bg-inset p-7 text-foreground sm:p-9">
+                <Setup>{g.soon}</Setup>
+                <p className="mt-4 text-[1.0625rem] leading-relaxed">{g.unwritten}</p>
+                <ul className="mt-5 space-y-2 text-[1rem] leading-relaxed">
                   {chapter.inside.map((x) => (
-                    <li key={x}>{x}</li>
+                    <li key={x} className="flex gap-3">
+                      <span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-ink" />
+                      {x}
+                    </li>
                   ))}
                 </ul>
-                <a href={`${aiStack.repo}/blob/main/ROADMAP.md`} target="_blank" rel="noreferrer noopener" className="mt-5 inline-flex min-h-11 items-center font-typed text-sm underline underline-offset-4">
+                <a href={`${aiStack.repo}/blob/main/ROADMAP.md`} target="_blank" rel="noreferrer noopener" className="mt-6 inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold underline underline-offset-4">
                   {c.reader.notes}
+                  <ArrowUpRightIcon className="size-4" />
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
             )}
 
-            <section aria-labelledby="end-title" className="mt-20 border-t-2 border-ink pt-10">
-              <h2 id="end-title" className="font-aside text-[clamp(1.75rem,3.6vw,2.5rem)] font-light tracking-[-0.02em]">
-                {g.endLabel}
+            <section aria-labelledby="end-title" className="mt-24 border-t border-border pt-12">
+              <h2 id="end-title" className="text-balance text-[clamp(2rem,4.2vw,3rem)] leading-[1.04] text-foreground">
+                <span className="font-punch font-extrabold tracking-[-0.04em]">{g.endTitle[0]}</span>{" "}
+                <span className="font-aside font-light italic tracking-[-0.02em]">{g.endTitle[1]}</span>
               </h2>
 
-              <div className="mt-8" style={{ filter: "drop-shadow(0 12px 10px rgb(40 30 10 / 0.25))" }}>
-                <div className="desk-curl max-w-2xl rotate-1 bg-marker px-6 pt-5 pb-10 text-ink">
-                  <h3 className="font-label text-xs font-bold uppercase tracking-[0.16em]">{c.reader.build}</h3>
-                  <p className="mt-2 font-typed text-base leading-relaxed">{chapter.build}</p>
-                </div>
+              <div className="mt-10 rounded-app bg-sticky p-7 text-ink sm:p-9">
+                <h3 className="text-sm font-medium">{c.reader.build}</h3>
+                <p className="mt-3 max-w-[56ch] text-[1.125rem] leading-relaxed">{chapter.build}</p>
               </div>
 
               {chapter.maths.length ? (
-                <div className="mt-12">
-                  <h3 className="font-aside text-2xl font-light">{c.reader.maths}</h3>
-                  <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div className="mt-14">
+                  <h3 className="font-punch text-[1.5rem] font-extrabold tracking-[-0.03em]">{c.reader.maths}</h3>
+                  <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                     {chapter.maths.map((m) => {
                       const x = aiStack.maths[m - 1];
                       return (
-                        <li key={m} className="desk-object min-w-0 bg-paper-white p-5 text-ink">
-                          <Label className="text-[0.6875rem]">
+                        <li key={m} className="min-w-0 rounded-app bg-inset p-6 text-ink">
+                          <p className="font-mono text-xs">
                             {g.mathsNote} {m}
-                          </Label>
-                          <p className="mt-1 font-aside text-lg font-light leading-snug">{x.title}</p>
+                          </p>
+                          <p className="mt-2 font-punch text-lg font-extrabold leading-snug tracking-[-0.02em]">{x.title}</p>
                           <span className="block max-w-full overflow-x-auto py-3">
                             <Tex tex={x.formula} display />
                           </span>
-                          <p className="font-typed text-xs leading-relaxed">{x.why}</p>
+                          <p className="text-sm leading-relaxed">{x.why}</p>
                         </li>
                       );
                     })}
@@ -161,31 +173,38 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
                 </div>
               ) : null}
 
-              <div className="mt-12">
-                <h3 className="font-aside text-2xl font-light">{c.reader.check}</h3>
-                <p className="mt-1 font-hand text-xl text-muted">{c.reader.checkHint}</p>
-                <div className="desk-object mt-4 max-w-2xl bg-paper-white px-6 py-5 text-ink">
+              <div className="mt-14">
+                <h3 className="font-punch text-[1.5rem] font-extrabold tracking-[-0.03em]">{c.reader.check}</h3>
+                <p className="mt-2 max-w-[56ch] text-[1rem] leading-relaxed text-muted">{c.reader.checkHint}</p>
+                <div className="mt-5 max-w-2xl rounded-app bg-inset px-6 py-5 text-ink">
                   {checks.length ? <CheckYourself items={checks.map((i) => i.text)} /> : null}
-                  <div className={checks.length ? "mt-3 border-t border-dashed border-ink/40 pt-3" : ""}>
+                  <div className={checks.length ? "mt-3 border-t border-ink/10 pt-3" : ""}>
                     <DoneToggle n={chapter.n} />
                   </div>
                 </div>
               </div>
 
-              <div className="mt-12 grid gap-4 sm:grid-cols-2">
+              <div id="ask" className="mt-14 scroll-mt-24">
+                <AskAi n={chapter.n} chapter={title} what={chapter.what} sections={sections} />
+              </div>
+
+              <div className="mt-14 grid gap-3 sm:grid-cols-2">
                 {next ? (
-                  <Link href={chapterHref(next)} className="desk-object group order-last bg-sage p-5 text-ink sm:order-none">
-                    <Label className="text-[0.6875rem]">{g.nextChapter} &rarr;</Label>
-                    <span className="mt-1 block font-aside text-2xl font-light leading-snug">
-                      <span className="desk-hl-hover">
+                  <Link href={chapterHref(next)} className="group order-last flex items-center gap-4 rounded-app bg-sage p-6 text-ink sm:order-none">
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium">{g.nextChapter}</span>
+                      <span className="mt-1 block font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em]">
                         {next.n}. {next.title}
                       </span>
                     </span>
+                    <ArrowRightIcon className="size-5 shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
                   </Link>
                 ) : null}
-                <Link href="/ai-stack#chapters" className="desk-object group bg-paper-white p-5 text-ink">
-                  <Label className="text-[0.6875rem]">&larr; {g.backToMap}</Label>
-                  <span className="mt-1 block font-typed text-sm">{g.backHint}</span>
+                <Link href="/ai-stack#chapters" className="group flex items-center gap-4 rounded-app border border-border p-6 text-foreground">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[1.0625rem] font-semibold">{g.backToMap}</span>
+                    <span className="mt-1 block text-sm text-muted">{g.backHint}</span>
+                  </span>
                 </Link>
               </div>
             </section>

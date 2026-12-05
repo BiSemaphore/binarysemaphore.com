@@ -10,27 +10,27 @@ const g = c.guide;
 export function MathsPanel() {
   return (
     <div>
-      <p className="max-w-[60ch] font-typed text-sm leading-relaxed">{g.mathsIntro}</p>
-      <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <p className="max-w-[60ch] text-[1rem] leading-relaxed text-muted">{g.mathsIntro}</p>
+      <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {aiStack.maths.map((m, i) => {
           const used = aiStack.chapters.filter((ch) => (ch.maths as number[]).includes(m.n));
           return (
-            <li key={m.n} className={`desk-object min-w-0 p-5 text-ink ${["bg-paper-white", "bg-mist", "bg-sage", "bg-pear", "bg-lavender", "bg-sticky"][i % 6]}`}>
-              <p className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">
+            <li key={m.n} className={`min-w-0 rounded-app p-6 text-ink ${["bg-inset", "bg-mist", "bg-sage", "bg-pear", "bg-lavender", "bg-sticky"][i % 6]}`}>
+              <p className="font-mono text-xs">
                 {g.mathsNote} {m.n}
               </p>
-              <p className="mt-1 font-aside text-lg font-light leading-snug">{m.title}</p>
+              <p className="mt-2 font-punch text-lg font-extrabold leading-snug tracking-[-0.02em]">{m.title}</p>
               <span className="block max-w-full overflow-x-auto py-3">
                 <Tex tex={m.formula} display />
               </span>
-              <p className="font-typed text-xs leading-relaxed">{m.why}</p>
+              <p className="text-sm leading-relaxed">{m.why}</p>
               {used.length ? (
-                <p className="mt-2 font-typed text-xs">
+                <p className="mt-2 text-sm">
                   {g.usedIn}:{" "}
                   {used.map((ch, k) => (
                     <span key={ch.n}>
                       {k ? ", " : ""}
-                      <Link href={`/ai-stack?chapter=${ch.slug}`} className="underline underline-offset-4">
+                      <Link href={`/ai-stack?chapter=${ch.slug}`} className="font-semibold underline underline-offset-4">
                         {g.chapter} {ch.n}
                       </Link>
                     </span>
@@ -51,17 +51,14 @@ export function TrapsPanel() {
     <div className="grid gap-10 md:grid-cols-2">
       <ul className="space-y-3">
         {aiStack.avoid.map((a) => (
-          <li key={a} className="font-typed text-[0.9375rem]">
-            <span className="relative inline-block">
-              {a}
-              <span aria-hidden className="absolute inset-x-[-3%] top-[55%] h-[3px] -rotate-1 rounded-full bg-coral-mark" />
-            </span>
+          <li key={a} className="text-[1.0625rem] leading-relaxed">
+            {/* A real line-through, so the strike follows the text when it wraps. */}
+            <span className="line-through decoration-coral-mark decoration-[3px]">{a}</span>
           </li>
         ))}
       </ul>
-      <div className="self-start" style={{ filter: "drop-shadow(0 14px 12px rgb(40 30 10 / 0.28))" }}>
-        <p className="desk-curl -rotate-1 bg-sticky px-7 pt-6 pb-12 font-typed text-[0.9375rem] leading-relaxed text-ink">{c.edge}</p>
-      </div>
+      {/* The one thing to keep, said in the serif voice on one soft block. */}
+      <p className="self-start rounded-app bg-sticky p-7 font-aside text-[1.375rem] font-light italic leading-snug text-ink sm:p-9">{c.edge}</p>
     </div>
   );
 }
