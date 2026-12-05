@@ -6,7 +6,6 @@ import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { TwoVoiceHeading } from "@/components/two-voice-heading";
 import { PRODUCT_TONE, ProductArt } from "@/components/product-art";
 
-
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // A kind as people write it: acronyms and brand casing kept (site.ts).
@@ -33,7 +32,7 @@ export function WorkShelf() {
           {featured.map((project) => {
             const { href, internal } = projectLink(project);
             const ext = internal ? {} : { target: "_blank", rel: "noreferrer noopener" };
-            const key = project.name.toLowerCase();
+            const key = project.slug ?? project.name.toLowerCase();
             return (
               <li key={project.name}>
                 <article className="group relative flex h-full items-center gap-4 rounded-app border border-border bg-background p-2 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none md:flex-col md:items-stretch md:gap-0">

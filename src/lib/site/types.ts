@@ -336,6 +336,10 @@ export type SiteConfig = {
     moreLabel: string;
     moreTitle: string;
     moreLine: string;
+    /** Screen-reader text after a link that opens a new tab. */
+    newTab: string;
+    /** The one-line install command shown under a product's statements. */
+    install: Partial<Record<string, string>>;
     back: string;
     visit: string;
     github: string;

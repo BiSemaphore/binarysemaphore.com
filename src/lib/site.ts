@@ -93,6 +93,8 @@ export const site: SiteConfig = {
     moreLabel: "On GitHub",
     moreTitle: "Everything else we build",
     moreLine: "Smaller tools and experiments, and the source of the products that are open.",
+    newTab: " (opens in a new tab)",
+    install: { inode: "go install github.com/shahid-io/inode@latest" },
     back: "All products",
     visit: "Visit",
     github: "View on GitHub",

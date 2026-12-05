@@ -118,7 +118,6 @@ function GenericArt() {
   );
 }
 
-
 /** A cohort moving through a course together, one learner a step ahead:
  *  the squares are modules, the line the path, the dots the people on it. */
 function AscentArt() {
@@ -199,4 +198,3 @@ export function ProductArt({ name, className = "" }: { name: string; className?:
     </svg>
   );
 }
-

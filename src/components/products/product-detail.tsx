@@ -65,13 +65,13 @@ export function ProductDetail({
                   <a href={liveUrl} target="_blank" rel="noreferrer noopener" className={solid}>
                     {t.visit} {project.name}
                     <ArrowUpRightIcon aria-hidden className="size-4" />
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    <span className="sr-only">{t.newTab}</span>
                   </a>
                 ) : null}
                 <a href={project.href} target="_blank" rel="noreferrer noopener" className={liveUrl ? quiet : solid}>
                   {isRepo ? t.github : `${t.open} ${project.name}`}
                   <ArrowUpRightIcon aria-hidden className="size-4" />
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  <span className="sr-only">{t.newTab}</span>
                 </a>
               </div>
               <p className="mt-5 text-sm text-subtle">{project.tags.join("  ·  ")}</p>
@@ -93,9 +93,10 @@ export function ProductDetail({
                 {s}
               </p>
             ))}
-            {project.slug === "inode" ? (
+            {project.slug && t.install[project.slug] ? (
               <p className="mt-8 inline-block max-w-full rounded-full bg-inset px-5 py-2.5 font-mono text-sm break-all text-foreground">
-                <span aria-hidden className="select-none text-subtle">$ </span>go install github.com/shahid-io/inode@latest
+                <span aria-hidden className="select-none text-subtle">$ </span>
+                {t.install[project.slug]}
               </p>
             ) : null}
           </div>
@@ -227,7 +228,7 @@ export function ProductDetail({
           >
             <span className="truncate">{project.href.replace(/^https?:\/\//, "")}</span>
             <ArrowUpRightIcon aria-hidden className="size-4 shrink-0" />
-            <span className="sr-only"> (opens in a new tab)</span>
+            <span className="sr-only">{t.newTab}</span>
           </a>
         </div>
       </section>

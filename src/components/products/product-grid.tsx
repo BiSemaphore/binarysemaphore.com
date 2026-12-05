@@ -4,7 +4,6 @@ import { projectLink } from "@/lib/subdomains";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { PRODUCT_TONE, ProductArt } from "@/components/product-art";
 
-
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 // A kind as people write it: acronyms and brand casing kept (site.ts).
 const kindLabel = (k: string) => site.home.work.kinds[k.toLowerCase()] ?? cap(k);
@@ -41,12 +40,13 @@ export function ProductGrid() {
                     <h2 className="mt-0.5 font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em] sm:text-[1.625rem]">
                       <Link href={href} {...ext} className="after:absolute after:inset-0 after:rounded-app focus-visible:outline-none">
                         {project.name}
-                        {internal ? null : <span className="sr-only"> (opens in a new tab)</span>}
+                        {internal ? null : <span className="sr-only">{t.newTab}</span>}
                       </Link>
                     </h2>
                   </div>
-                  <span aria-hidden className="hidden size-9 shrink-0 items-center justify-center rounded-full bg-inset transition-transform group-hover:rotate-45 sm:inline-flex">
-                    <ArrowUpRightIcon className="size-4" />
+                  {/* Up-right only for a link that leaves the site in a new tab. */}
+                  <span aria-hidden className={`hidden size-9 shrink-0 items-center justify-center rounded-full bg-inset transition-transform sm:inline-flex ${internal ? "group-hover:translate-x-0.5" : "group-hover:rotate-45"}`}>
+                    {internal ? <ArrowRightIcon className="size-4" /> : <ArrowUpRightIcon className="size-4" />}
                   </span>
                 </div>
                 <p className="mt-1.5 text-[0.9375rem] leading-snug text-muted sm:mt-2">{project.tagline}</p>
@@ -74,7 +74,7 @@ export function ProductGrid() {
             <span className="block font-punch text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em] sm:text-[1.875rem]">{t.moreTitle}</span>
             <span className="mt-2 block text-[0.9375rem] leading-snug text-muted">{t.moreLine}</span>
           </span>
-          <span className="sr-only"> (opens in a new tab)</span>
+          <span className="sr-only">{t.newTab}</span>
         </a>
       </li>
     </ul>
