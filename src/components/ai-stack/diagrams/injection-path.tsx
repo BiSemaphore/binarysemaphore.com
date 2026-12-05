@@ -31,15 +31,17 @@ export function InjectionPath() {
       return next;
     });
 
-  // Where the attack is stopped, if anywhere. Delimiting alone is a
-  // "maybe": the model may still obey, so it never counts as a stop.
-  const stoppedAt = on.has("allowlist") ? "action" : on.has("approve") ? "action" : on.has("redact") ? "answer" : null;
+  // Where the attack is stopped, if anywhere. Only the layers at the action
+  // stop the email: delimiting is a "maybe" (the model may still obey), and
+  // the output check runs after the action, so it cleans the reply but the
+  // email has already gone.
+  const stoppedAt = on.has("allowlist") || on.has("approve") ? "action" : null;
   const why = on.has("allowlist")
     ? "Stopped at the action: there is no email tool to call."
     : on.has("approve")
       ? "Stopped at the action: a person sees send_email to an outside address and declines."
       : on.has("redact")
-        ? "No email was possible here, but the model pasted customer records into its answer; the output check strips them."
+        ? "Not stopped. The email still went out at the action step; the output check only cleaned the reply the customer sees."
         : on.has("delimit")
           ? "Not stopped. The markers made the model less likely to obey, but on this run it still called send_email."
           : "Not stopped. The model treats the hidden line as an instruction and calls send_email.";

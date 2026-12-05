@@ -59,7 +59,7 @@ const STEPS: Step[] = [
     kind: "answer",
     label: "answer and stop",
     model: "The deploy failed because migrations 0041 and 0042 both add invoices.currency. Issue #318 opened with the log line and both file names.",
-    result: "No tool call in the reply, so the loop ends. Five steps used of a budget of eight.",
+    result: "No tool call in the reply, so the loop ends. Six steps used of a budget of eight.",
     input: 3020,
   },
 ];

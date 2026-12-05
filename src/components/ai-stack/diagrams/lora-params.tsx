@@ -49,9 +49,9 @@ export function LoraParams() {
         <div className="flex items-center justify-center gap-3" aria-hidden>
           <div className="flex size-32 items-center justify-center rounded-[0.5rem] bg-lavender font-mono text-xs">W 4096²</div>
           <span className="text-lg">+</span>
-          <div className="rounded-[0.25rem] bg-coral-mark" style={{ width: Math.max(3, (r / D) * 128 * 8), height: 128 }} title="B" />
+          <div className="rounded-[0.25rem] bg-coral-mark" style={{ width: (r / D) * 128 * 32, height: 128 }} title="B" />
           <span className="text-lg">&times;</span>
-          <div className="rounded-[0.25rem] bg-coral-mark" style={{ width: 128, height: Math.max(3, (r / D) * 128 * 8) }} title="A" />
+          <div className="rounded-[0.25rem] bg-coral-mark" style={{ width: 128, height: (r / D) * 128 * 32 }} title="A" />
         </div>
         <dl aria-live="polite" className="grid grid-cols-2 gap-2 self-center text-center">
           <div className="rounded-[0.75rem] bg-inset px-2 py-3">
@@ -72,7 +72,7 @@ export function LoraParams() {
           </div>
         </dl>
       </div>
-      <p className="mt-2 text-center text-xs text-muted">the coral strips are B and A; their width grows with the rank (drawn 8 times wider so rank 4 is visible)</p>
+      <p className="mt-2 text-center text-xs text-muted">the coral strips are B and A; their width grows with the rank (drawn 32 times wider, so every rank shows)</p>
 
       <ul className="mt-5 space-y-2">
         {rows.map((row) => (

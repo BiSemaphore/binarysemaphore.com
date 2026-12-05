@@ -14,9 +14,10 @@ type Input = {
 };
 
 // A CLIP-style vision encoder at 336 pixels with 14 pixel patches, the
-// arrangement LLaVA-1.5 uses: 24 x 24 = 576 patches, one token each. A
-// high-resolution image is cut into tiles plus one shrunk overview. Audio for
-// comparison: Whisper turns 30 seconds into 1,500 encoder frames.
+// arrangement LLaVA-1.5 uses: 24 x 24 = 576 patches, one token each, one view.
+// LLaVA-NeXT handles a high-resolution image by cutting it into 336 pixel
+// tiles plus one shrunk overview. Audio for comparison: Whisper turns 30
+// seconds into 1,500 encoder frames.
 const INPUTS: Input[] = [
   { id: "small", label: "photo, 336 px", tiles: 1, grid: 24, tokens: 576, how: "Resized to 336 by 336 and cut into 14 pixel patches: 24 across, 24 down, 576 patches. Each becomes one token-sized embedding." },
   { id: "large", label: "scan, 672 px", tiles: 2, grid: 24, tokens: 2880, how: "Too detailed for one pass, so it is cut into four 336 pixel tiles, plus one shrunk overview of the whole page: five times 576 is 2,880 tokens." },
@@ -42,7 +43,7 @@ export function ImageTokens() {
           {i.label}
         </Choice>
       ))}
-      caption="Real values from open models: a CLIP-style encoder at 336 pixels with 14 pixel patches (LLaVA-1.5) and Whisper for audio. Commercial models use their own sizes, but the arithmetic is the same: detail costs tokens, and tokens cost money and context."
+      caption="Real values from open models: a CLIP-style encoder at 336 pixels with 14 pixel patches (one view in LLaVA-1.5; tiles plus an overview in LLaVA-NeXT) and Whisper for audio. Commercial models use their own sizes, but the arithmetic is the same: detail costs tokens, and tokens cost money and context."
     >
       <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
         {x.tiles ? (
