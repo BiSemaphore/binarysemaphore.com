@@ -1,76 +1,82 @@
-import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/lib/site";
+import { projects, site } from "@/lib/site";
 import { projectLink } from "@/lib/subdomains";
-import { tiltFor } from "@/components/desk/tones";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
+import { PRODUCT_TONE, ProductArt } from "@/components/product-art";
 
-// The off-register colour behind each card (ref 106), one per product.
-const PRINTS = ["var(--sticky)", "var(--mist)", "var(--sage)", "var(--lavender)", "var(--marigold)", "var(--pear)"];
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+// A kind as people write it: acronyms and brand casing kept (site.ts).
+const kindLabel = (k: string) => site.home.work.kinds[k.toLowerCase()] ?? cap(k);
+// "live" reads "Live"; a version stays as written ("v0.3").
+const statusLabel = (s: string) => (/^v\d/.test(s) ? s : cap(s));
 
 /**
- * Every product as a printed card (ref 106): a thin ink outline over a colour
- * block a few millimetres off register, a vertical label naming the object,
- * the name in light serif, what it does typed, and a photo taped on when the
- * product has one. On hover the print slides back toward register.
+ * Every product as a card in the home page's language (.agents/skills/
+ * app-feel, design ref 03): a soft colour panel with a drawing of what the
+ * product does, then the kind and status as one quiet line, the name, what it
+ * does and its stack. The whole card is the link. On a phone a card is a row,
+ * drawing left and words right, the way an app lists its items. The last cell
+ * points at everything else, on GitHub.
  */
 export function ProductGrid() {
+  const t = site.productsPage;
   return (
-    <ul className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-16">
-      {projects.map((project, i) => {
+    <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+      {projects.map((project) => {
         const { href, internal } = projectLink(project);
         const ext = internal ? {} : { target: "_blank", rel: "noreferrer noopener" };
+        const key = project.slug ?? project.name.toLowerCase();
+        const meta = [project.kind ? kindLabel(project.kind) : null, project.status ? statusLabel(project.status) : null].filter(Boolean).join("  ·  ");
         return (
-          <li
-            key={project.name}
-            style={{ "--tilt": tiltFor(i, 1, 1.6), "--settle": i % 2 ? "-6deg" : "6deg" } as React.CSSProperties}
-            className="desk-settle group transition-[rotate] duration-300 sm:rotate-[var(--tilt)] sm:hover:rotate-0"
-          >
-            <article
-              style={{ "--print": PRINTS[i % PRINTS.length] } as React.CSSProperties}
-              className="desk-misprint flex h-full min-h-[24rem] flex-col p-6 pl-12 text-ink"
-            >
-              <p
-                aria-hidden
-                className="absolute top-6 left-3 font-label text-[0.6875rem] font-bold uppercase tracking-[0.18em] [writing-mode:vertical-rl] rotate-180"
-              >
-                No. {String(i + 1).padStart(2, "0")}
-                {project.kind ? ` · ${project.kind}` : ""}
-              </p>
-
-              {project.cover ? (
-                <div className="relative mb-6 -rotate-1">
-                  <span aria-hidden className="desk-tape -top-2.5 left-1/2 z-[1] h-5 w-16 -translate-x-1/2 rotate-3" />
-                  <Image
-                    src={project.cover}
-                    alt=""
-                    width={1200}
-                    height={627}
-                    sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
-                    className="aspect-[1200/627] w-full border-4 border-paper-white object-cover desk-object"
-                  />
-                </div>
-              ) : null}
-
-              <div className="flex items-baseline justify-between gap-3">
-                <h2 className="font-aside text-[2.25rem] font-light leading-none tracking-[-0.02em] lowercase">
-                  <Link href={href} {...ext} className="after:absolute after:inset-0 focus-visible:outline-none">
-                    {project.name}
-                    {internal ? null : <span className="sr-only"> (opens in a new tab)</span>}
-                  </Link>
-                </h2>
-                {project.status ? (
-                  <span className="shrink-0 bg-marker px-1.5 font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">
-                    {project.status}
-                  </span>
-                ) : null}
+          <li key={project.name}>
+            <article className="group relative flex h-full items-center gap-4 rounded-app border border-border bg-background p-2 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none sm:flex-col sm:items-stretch sm:gap-0">
+              <div className={`flex size-24 shrink-0 items-center overflow-hidden rounded-[1.1rem] sm:aspect-[16/11] sm:size-auto ${PRODUCT_TONE[key] ?? "bg-mist"}`}>
+                <ProductArt name={key} className="size-full" />
               </div>
-              <p className="mt-4 font-typed text-[0.9375rem] leading-relaxed">{project.tagline}</p>
-              <p className="mt-auto pt-6 font-typed text-xs leading-relaxed text-muted">{project.tags.join(" · ")}</p>
-              <span aria-hidden className="pointer-events-none absolute -inset-1.5 hidden outline-2 outline-ink group-has-[a:focus-visible]:block" />
+              <div className="flex min-w-0 flex-1 flex-col py-2 pr-2 sm:px-4 sm:pt-5 sm:pb-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    {meta ? <p className="text-xs font-medium text-subtle sm:text-sm">{meta}</p> : null}
+                    <h2 className="mt-0.5 font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em] sm:text-[1.625rem]">
+                      <Link href={href} {...ext} className="after:absolute after:inset-0 after:rounded-app focus-visible:outline-none">
+                        {project.name}
+                        {internal ? null : <span className="sr-only"> (opens in a new tab)</span>}
+                      </Link>
+                    </h2>
+                  </div>
+                  <span aria-hidden className="hidden size-9 shrink-0 items-center justify-center rounded-full bg-inset transition-transform group-hover:rotate-45 sm:inline-flex">
+                    <ArrowUpRightIcon className="size-4" />
+                  </span>
+                </div>
+                <p className="mt-1.5 text-[0.9375rem] leading-snug text-muted sm:mt-2">{project.tagline}</p>
+                <p className="mt-auto hidden pt-6 text-sm text-subtle sm:block">{project.tags.slice(0, 4).join("  ·  ")}</p>
+              </div>
+              <ArrowRightIcon aria-hidden className="mr-3 size-5 shrink-0 sm:hidden" />
+              {/* The stretched link covers the card; show its focus on the card. */}
+              <span aria-hidden className="pointer-events-none absolute inset-0 hidden rounded-app outline-2 outline-offset-4 outline-ink group-has-[a:focus-visible]:block" />
             </article>
           </li>
         );
       })}
+      <li>
+        <a
+          href={site.org}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="group flex h-full min-h-28 flex-col justify-between gap-6 rounded-app bg-inset p-6 text-foreground transition-colors hover:bg-border sm:min-h-[22rem] sm:p-7"
+        >
+          <span className="flex items-start justify-between gap-4">
+            <span className="text-sm font-medium text-subtle">{t.moreLabel}</span>
+            <ArrowUpRightIcon aria-hidden className="size-5 shrink-0 transition-transform group-hover:rotate-45 motion-reduce:transition-none" />
+          </span>
+          <span>
+            <span className="block font-punch text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em] sm:text-[1.875rem]">{t.moreTitle}</span>
+            <span className="mt-2 block text-[0.9375rem] leading-snug text-muted">{t.moreLine}</span>
+          </span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </li>
     </ul>
   );
 }

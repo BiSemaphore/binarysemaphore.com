@@ -1,22 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site, type Project, type ProjectDetail } from "@/lib/site";
-import { DeskHeading } from "@/components/desk/heading";
-import { HandLoop } from "@/components/desk/hand-loop";
-import { Note } from "@/components/desk/note";
-import { StepsPath } from "@/components/desk/steps-path";
-import { buttonClass } from "@/components/field/button";
-import { tiltFor, type Tone } from "@/components/desk/tones";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
+import { PRODUCT_TONE, ProductArt } from "@/components/product-art";
+import { TwoVoiceHeading } from "@/components/two-voice-heading";
 
-const wrap = "px-4 py-14 sm:px-8 sm:py-16";
-const NOTE_TONES: Tone[] = ["sticky", "mist", "sage", "lavender", "marigold", "pear"];
+const wrap = "px-4 py-14 sm:px-8 sm:py-20";
+// Soft colours for the feature cards and the steps, in turn.
+const TONES = ["bg-sticky", "bg-mist", "bg-sage", "bg-lavender", "bg-pear", "bg-inset"];
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+// A kind as people write it: acronyms and brand casing kept (site.ts).
+const kindLabel = (k: string) => site.home.work.kinds[k.toLowerCase()] ?? cap(k);
+// "live" reads "Live"; a version stays as written ("v0.3").
+const statusLabel = (s: string) => (/^v\d/.test(s) ? s : cap(s));
 
 /**
- * A product page in the desk look: the product named in light serif with one
- * hand loop, its statements on a pastel sheet (or its picture taped up), what
- * it is next to a typed index card of facts, screenshots as taped polaroids,
- * how it works on the dashed path, what it does as notes, commands as typed
- * slips, and a torn strip to close.
+ * A product page in the home page's language (.agents/skills/app-feel): the
+ * name in bold sans with its lede in light serif italic and the product's
+ * drawing beside it; its statements on one soft block (or its picture); what
+ * it is beside a quiet list of facts; screenshots in rounded frames; how it
+ * works as numbered colour blocks; what it does as soft cards; commands on
+ * code slips; and a coral close. No tilt, tape, stamps or shadows.
  */
 export function ProductDetail({
   project,
@@ -31,77 +36,88 @@ export function ProductDetail({
 }) {
   const t = site.productsPage;
   const isRepo = /^https?:\/\/(www\.)?github\.com\//.test(project.href);
+  const key = project.slug ?? project.name.toLowerCase();
+  const meta = [project.kind ? kindLabel(project.kind) : null, project.status ? statusLabel(project.status) : null].filter(Boolean).join("  ·  ");
+  const close = isRepo ? t.close.repo : t.close.live;
+  const solid = "inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-transform hover:-translate-y-0.5 motion-reduce:transition-none";
+  const quiet = "inline-flex min-h-12 items-center gap-2 rounded-full bg-inset px-6 text-[0.9375rem] font-semibold text-foreground transition-colors hover:bg-border";
 
   return (
     <>
-      <header className="px-4 pt-10 pb-12 sm:px-8 sm:pt-14">
-        <div className="mx-auto max-w-5xl">
-          <Link href={`${linkBase}/products`} className="inline-flex min-h-11 items-center gap-2 font-typed text-sm text-muted hover:text-ink">
-            <span aria-hidden>&larr;</span> {t.back}
+      <header className="px-4 pt-8 pb-10 sm:px-8 sm:pt-12 sm:pb-14">
+        <div className="mx-auto max-w-6xl">
+          <Link href={`${linkBase}/products`} className="-ml-1 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-subtle hover:text-foreground">
+            <ArrowRightIcon aria-hidden className="size-4 rotate-180" />
+            {t.back}
           </Link>
-          <p className="mt-6 font-label text-[0.8125rem] font-bold uppercase tracking-[0.14em]">
-            {project.kind ?? t.label}
-            {project.status ? <span className="ml-3 bg-marker px-1.5">{project.status}</span> : null}
-          </p>
-          <h1 className="mt-3 font-aside text-[clamp(3.5rem,10vw,7.5rem)] font-light lowercase leading-[0.95] tracking-[-0.04em]">
-            <HandLoop>{project.name}</HandLoop>
-          </h1>
-          <p className="mt-6 max-w-[52ch] font-aside text-[clamp(1.375rem,2.4vw,1.75rem)] font-light italic leading-snug">{detail.lede}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            {liveUrl ? (
-              <a href={liveUrl} target="_blank" rel="noreferrer noopener" className={buttonClass("primary", "text-ink")}>
-                {t.visit} {project.name}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ) : null}
-            <a href={project.href} target="_blank" rel="noreferrer noopener" className={buttonClass(liveUrl ? "default" : "primary", liveUrl ? "" : "text-ink")}>
-              {isRepo ? t.github : `${t.open} ${project.name}`}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <p className="font-typed text-xs text-muted">{project.tags.join(" · ")}</p>
+          <div className="mt-6 grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-7">
+              {meta ? (
+                <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+                  <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
+                  {meta}
+                </p>
+              ) : null}
+              <h1 className="mt-4 font-punch text-[clamp(3rem,8vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-foreground">{project.name}</h1>
+              <p className="mt-5 max-w-[40ch] font-aside text-[clamp(1.375rem,2.6vw,1.875rem)] font-light italic leading-snug tracking-[-0.015em] text-muted">{detail.lede}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-2">
+                {liveUrl ? (
+                  <a href={liveUrl} target="_blank" rel="noreferrer noopener" className={solid}>
+                    {t.visit} {project.name}
+                    <ArrowUpRightIcon aria-hidden className="size-4" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : null}
+                <a href={project.href} target="_blank" rel="noreferrer noopener" className={liveUrl ? quiet : solid}>
+                  {isRepo ? t.github : `${t.open} ${project.name}`}
+                  <ArrowUpRightIcon aria-hidden className="size-4" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+              <p className="mt-5 text-sm text-subtle">{project.tags.join("  ·  ")}</p>
+            </div>
+            <div className={`hidden aspect-[16/11] overflow-hidden rounded-app sm:block lg:col-span-5 ${PRODUCT_TONE[key] ?? "bg-mist"}`}>
+              <ProductArt name={key} className="size-full" />
+            </div>
           </div>
         </div>
       </header>
 
       {detail.statements?.length ? (
+        // The statements as type on white: the drawing above already carries
+        // the product's colour, so a second block of it would only repeat it.
         <section aria-label={project.name} className={wrap}>
-          <div className="mx-auto max-w-5xl">
-            <div className="desk-object relative -rotate-1 bg-sticky px-8 py-10 text-ink sm:px-14 sm:py-14">
-              <span aria-hidden className="desk-tape -top-3 left-12 -rotate-6" />
-              {detail.statements.map((s) => (
-                <p key={s} className="font-aside text-[clamp(1.75rem,4vw,3rem)] font-light leading-tight tracking-[-0.02em]">
-                  {s}
-                </p>
-              ))}
-              {project.slug === "inode" ? (
-                <p className="desk-object mt-8 inline-block max-w-full rotate-1 bg-paper-white px-4 py-2 font-mono text-sm break-all">
-                  $ go install github.com/shahid-io/inode@latest
-                </p>
-              ) : null}
-            </div>
+          <div className="mx-auto max-w-6xl border-t border-border pt-12 sm:pt-16">
+            {detail.statements.map((s) => (
+              <p key={s} className="max-w-[26ch] text-balance font-punch text-[clamp(1.75rem,4.4vw,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-foreground">
+                {s}
+              </p>
+            ))}
+            {project.slug === "inode" ? (
+              <p className="mt-8 inline-block max-w-full rounded-full bg-inset px-5 py-2.5 font-mono text-sm break-all text-foreground">
+                <span aria-hidden className="select-none text-subtle">$ </span>go install github.com/shahid-io/inode@latest
+              </p>
+            ) : null}
           </div>
         </section>
       ) : project.image ? (
         <section aria-label={project.name} className={wrap}>
-          <div className="relative mx-auto max-w-4xl rotate-1">
-            <span aria-hidden className="desk-tape -top-3 left-1/2 z-[1] -translate-x-1/2 -rotate-3" />
-            <Image
-              src={project.image}
-              alt={`${project.name} preview`}
-              width={1200}
-              height={627}
-              priority
-              sizes="(max-width: 768px) 100vw, 896px"
-              className="desk-object aspect-[1200/627] w-full border-8 border-paper-white object-cover"
-            />
+          <div className="mx-auto max-w-5xl overflow-hidden rounded-app border border-border">
+            <Image src={project.image} alt={`${project.name} preview`} width={1200} height={627} priority sizes="(max-width: 768px) 100vw, 1024px" className="aspect-[1200/627] w-full object-cover" />
           </div>
         </section>
       ) : null}
 
       <section aria-labelledby="overview-title" className={wrap}>
-        <div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <div>
-            <DeskHeading id="overview-title" label={t.overview} statement={project.tagline} />
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-8">
+            <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+              <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
+              {t.overview}
+            </p>
+            <h2 id="overview-title" className="mt-4 max-w-[26ch] text-balance font-punch text-[clamp(1.75rem,3.6vw,2.75rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-foreground">
+              {project.tagline}
+            </h2>
             <div className="mt-6 space-y-4">
               {detail.overview.map((para, i) => (
                 <p key={i} className="max-w-[64ch] text-[1.0625rem] leading-relaxed text-muted">
@@ -110,14 +126,14 @@ export function ProductDetail({
               ))}
             </div>
           </div>
-          <aside aria-label={t.facts} className="self-start lg:mt-8">
-            <div className="desk-object rotate-1 bg-paper-white p-6 text-ink">
-              <p className="font-label text-sm font-bold uppercase tracking-[0.16em]">{t.facts}</p>
-              <dl className="mt-3">
+          <aside aria-label={t.facts} className="self-start lg:col-span-4 lg:mt-10">
+            <div className="rounded-app bg-inset px-6 py-5 text-foreground">
+              <p className="text-sm font-semibold">{t.facts}</p>
+              <dl className="mt-2 divide-y divide-border">
                 {detail.facts.map((f) => (
-                  <div key={f.label} className="border-b border-ink/60 py-2.5 last:border-b-0">
-                    <dt className="font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">{f.label}:</dt>
-                    <dd className="mt-0.5 font-typed text-sm">{f.value}</dd>
+                  <div key={f.label} className="py-3">
+                    <dt className="text-sm text-subtle">{f.label}</dt>
+                    <dd className="mt-0.5 text-[0.9375rem] font-medium">{f.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -128,16 +144,13 @@ export function ProductDetail({
 
       {detail.screenshots?.length ? (
         <section aria-labelledby="shots-title" className={wrap}>
-          <div className="mx-auto max-w-5xl">
-            <DeskHeading id="shots-title" label={t.screenshots} statement={`${project.name},`} aside={t.asides.shots} />
-            <ul className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-              {detail.screenshots.map((shot, i) => (
-                <li key={shot.src} style={{ rotate: tiltFor(i, 1, 2.5) }} className="desk-settle relative">
-                  <span aria-hidden className="desk-tape -top-3 left-1/2 z-[1] h-5 w-16 -translate-x-1/2 -rotate-3" />
-                  <div className="desk-object bg-paper-white p-3 pb-10">
-                    <div className="relative aspect-square">
-                      <Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 300px" className="object-cover" />
-                    </div>
+          <div className="mx-auto max-w-6xl">
+            <TwoVoiceHeading id="shots-title" label={t.screenshots} statement={`${project.name},`} aside={t.asides.shots} />
+            <ul className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+              {detail.screenshots.map((shot) => (
+                <li key={shot.src} className="rounded-app bg-inset p-2">
+                  <div className="relative aspect-square overflow-hidden rounded-[1.1rem]">
+                    <Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 360px" className="object-cover" />
                   </div>
                 </li>
               ))}
@@ -148,22 +161,29 @@ export function ProductDetail({
 
       {detail.howItWorks?.length ? (
         <section aria-labelledby="how-title" className={wrap}>
-          <div className="mx-auto max-w-5xl">
-            <DeskHeading id="how-title" label={t.howItWorks} statement={t.asides.how[0]} aside={t.asides.how[1]} />
-            <StepsPath steps={detail.howItWorks.map((s) => ({ title: s.step, body: s.body }))} />
+          <div className="mx-auto max-w-6xl">
+            <TwoVoiceHeading id="how-title" label={t.howItWorks} statement={t.asides.how[0]} aside={t.asides.how[1]} />
+            <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {detail.howItWorks.map((s, i) => (
+                <li key={s.step} className={`flex flex-col rounded-app p-6 text-ink ${TONES[i % TONES.length]}`}>
+                  <span className="font-mono text-xs">{`// ${String(i + 1).padStart(2, "0")}`}</span>
+                  <h3 className="mt-6 font-punch text-[1.25rem] font-extrabold leading-tight tracking-[-0.03em]">{s.step}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed">{s.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
       ) : null}
 
       <section aria-labelledby="does-title" className={wrap}>
-        <div className="mx-auto max-w-5xl">
-          <DeskHeading id="does-title" label={t.capabilities} statement={t.asides.does[0]} aside={t.asides.does[1]} />
-          <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto max-w-6xl">
+          <TwoVoiceHeading id="does-title" label={t.capabilities} statement={t.asides.does[0]} aside={t.asides.does[1]} />
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {detail.features.map((f, i) => (
-              <li key={f.title}>
-                <Note title={f.title} tone={NOTE_TONES[i % NOTE_TONES.length]} tilt={tiltFor(i, 4, 2)}>
-                  {f.body}
-                </Note>
+              <li key={f.title} className={`rounded-app p-6 text-ink ${TONES[(i + 1) % TONES.length]}`}>
+                <h3 className="font-punch text-[1.25rem] font-extrabold leading-tight tracking-[-0.03em]">{f.title}</h3>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed">{f.body}</p>
               </li>
             ))}
           </ul>
@@ -172,18 +192,18 @@ export function ProductDetail({
 
       {detail.usage?.length ? (
         <section aria-labelledby="try-title" className={wrap}>
-          <div className="mx-auto max-w-5xl">
-            <DeskHeading id="try-title" label={t.usage} statement={t.asides.usage[0]} aside={t.asides.usage[1]} />
-            <ul className="mt-10 space-y-6">
-              {detail.usage.map((u, i) => (
-                <li key={u.command} style={{ rotate: i % 2 ? "0.4deg" : "-0.4deg" }} className="desk-slide desk-object bg-paper-white text-ink">
-                  <pre className="overflow-x-auto border-b border-dashed border-ink/40 px-5 py-4 font-mono text-[0.8125rem]">
+          <div className="mx-auto max-w-6xl">
+            <TwoVoiceHeading id="try-title" label={t.usage} statement={t.asides.usage[0]} aside={t.asides.usage[1]} />
+            <ul className="mt-10 space-y-3">
+              {detail.usage.map((u) => (
+                <li key={u.command} className="overflow-hidden rounded-app bg-inset text-foreground">
+                  <pre className="overflow-x-auto border-b border-border px-6 py-4 font-mono text-[0.8125rem]">
                     <code>
-                      <span aria-hidden className="select-none text-muted">$ </span>
+                      <span aria-hidden className="select-none text-subtle">$ </span>
                       {u.command}
                     </code>
                   </pre>
-                  <p className="px-5 py-3 font-typed text-sm leading-relaxed">{u.description}</p>
+                  <p className="px-6 py-4 text-[0.9375rem] leading-relaxed text-muted">{u.description}</p>
                 </li>
               ))}
             </ul>
@@ -191,13 +211,22 @@ export function ProductDetail({
         </section>
       ) : null}
 
+      {/* The close, as the home page's: one coral block, one statement, one
+          way on. Ink on coral is 6.6:1. */}
       <section className={wrap}>
-        <div className="mx-auto max-w-3xl bg-coral-mark px-6 py-12 text-center text-ink sm:px-10">
-          <p className="desk-torn mx-auto -rotate-2 bg-paper-white px-6 py-5 font-aside text-[clamp(1.5rem,3.2vw,2.25rem)] font-light italic leading-tight">
-            {isRepo ? t.close.repo : t.close.live}
-          </p>
-          <a href={project.href} target="_blank" rel="noreferrer noopener" className="mt-7 inline-flex min-h-11 items-center font-label text-sm font-bold uppercase tracking-[0.2em] break-all underline underline-offset-4">
-            {project.href.replace(/^https?:\/\//, "")}
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 rounded-app bg-coral-mark px-6 py-10 text-ink sm:px-12 sm:py-14 md:flex-row md:items-end md:justify-between">
+          <h2 className="text-balance text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.04]">
+            <span className="font-punch font-extrabold tracking-[-0.04em]">{close[0]}</span>{" "}
+            <span className="block font-aside font-light italic tracking-[-0.02em]">{close[1]}</span>
+          </h2>
+          <a
+            href={project.href}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex min-h-12 max-w-full shrink-0 items-center gap-2 self-start rounded-full bg-ink px-6 text-[0.9375rem] font-semibold text-paper-white transition-transform hover:-translate-y-0.5 motion-reduce:transition-none md:self-auto"
+          >
+            <span className="truncate">{project.href.replace(/^https?:\/\//, "")}</span>
+            <ArrowUpRightIcon aria-hidden className="size-4 shrink-0" />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
