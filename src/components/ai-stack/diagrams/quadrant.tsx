@@ -4,9 +4,9 @@
  * the one to reach for first.
  */
 
-type Cell = { text: string; line: string; on?: boolean };
+export type Cell = { text: string; line: string; on?: boolean };
 
-function Quadrant({ title, cols, rows, cells, note }: { title: string; cols: [string, string]; rows: [string, string]; cells: [Cell, Cell, Cell, Cell]; note: string }) {
+export function Quadrant({ title, cols, rows, cells, note }: { title: string; cols: [string, string]; rows: [string, string]; cells: [Cell, Cell, Cell, Cell]; note: string }) {
   const label = "font-hand text-[0.9375rem] uppercase tracking-[0.12em] text-ink sm:text-base";
   return (
     <figure className="not-prose my-10 rounded-app border border-border bg-paper-white px-4 py-6 text-ink sm:px-8 sm:py-8">

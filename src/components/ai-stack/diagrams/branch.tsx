@@ -5,7 +5,7 @@
  * no icons. Each named figure below is one real decision from a chapter.
  */
 
-type Node = {
+export type Node = {
   text: string;
   /** A chip behind the words: "go" is the path to take, "stop" the one to avoid. */
   chip?: "go" | "stop";
@@ -85,7 +85,7 @@ function Outline({ node }: { node: Node }) {
   );
 }
 
-function Tree({ title, root, note }: { title: string; root: Node; note: string }) {
+export function Tree({ title, root, note }: { title: string; root: Node; note: string }) {
   return (
     <figure className="not-prose my-10 rounded-app border border-border bg-paper-white px-4 py-6 text-ink sm:px-8 sm:py-8">
       <p className="text-sm font-semibold">{title}</p>
