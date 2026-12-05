@@ -175,6 +175,9 @@
   --radius-card: var(--r-card, 1.25rem);
   --radius-panel: var(--r-panel, 2rem);
   --radius-blob: var(--r-blob, 2.5rem);
+  /* The phone app shell's cards and sheet (.agents/skills/app-feel): rounded
+     on every look, the desk included, because they are app surfaces. */
+  --radius-app: 1.5rem;
 
   /* Soft shadow -> shadow-soft */
   --shadow-soft: var(--shadow-soft);
@@ -571,4 +574,66 @@ body {
   overflow-x: auto;
   overflow-y: hidden;
   padding-block: 0.35em;
+}
+
+/* ---- Phone app shell (components/tab-bar.tsx) -------------------------- */
+/* The bar floats 12px above the bottom edge, or above the home indicator on
+   phones that have one. Below md, a page that shows it keeps room at the end
+   so the last line (the footer's) is never under the bar. */
+.tab-bar {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+@media (width < 48rem) {
+  body:has(.tab-bar) {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* The More sheet: a native dialog pinned to the bottom edge, full width. */
+.more-sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 85dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* A modal dialog makes the page inert but not still: hold it while open. */
+html:has(.more-sheet[open]) {
+  overflow: hidden;
+}
+.more-sheet::backdrop {
+  background: rgb(17 17 17 / 0.3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .more-sheet[open] {
+    animation: sheet-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .more-sheet[open]::backdrop {
+    animation: sheet-fade 0.28s ease-out;
+  }
+}
+@keyframes sheet-up {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- Home hero: the signal on the figure (components/home/signal-figure) - */
+/* The dot rides the route from wait() to signal() by SVG's own animateMotion
+   (it rests at each end), and is hidden when motion is not welcome. */
+@media (prefers-reduced-motion: reduce) {
+  .signal-dot {
+    display: none;
+  }
 }

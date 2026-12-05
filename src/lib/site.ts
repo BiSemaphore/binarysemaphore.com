@@ -45,24 +45,31 @@ export const site: SiteConfig = {
   // principle 3). The work's count is written in from the data.
   home: {
     work: {
-      label: "what we've built",
+      label: "What we've built",
       statement: "tools,",
       aside: "all open source.",
-      bench: "also on the bench",
-      all: "all products",
-      github: "github",
-      see: "see",
+      bench: "Also on the bench",
+      all: "All products",
+      github: "GitHub",
+      newTab: " (opens in a new tab)",
+      kinds: { cli: "CLI", macos: "macOS", saas: "SaaS" },
     },
     areas: {
-      label: "what we work on",
-      statement: "the problems",
+      label: "What we work on",
+      statement: "The problems",
       aside: "we keep coming back to.",
-      more: "read more",
+      more: "Read more",
     },
-    steps: { label: "how we work", statement: "small parts,", aside: "coordinated well." },
-    faq: { label: "questions", statement: "answered", aside: "plainly." },
-    tools: { word: "tools.", aside: "and the ideas behind them:" },
-    closing: { strip: "building something? bring the problem." },
+    steps: { label: "How we work", statement: "Small parts,", aside: "coordinated well.", start: "start" },
+    faq: { label: "Questions", statement: "Answered", aside: "plainly." },
+    tools: {
+      label: "What we build with",
+      tools: "tools we work with",
+      ideas: "ideas we lean on",
+      ideasLead: "With the ideas behind them:",
+      and: "and",
+    },
+    closing: { statement: "Building something?", aside: "Bring the problem." },
   },
 
   // --- Engineers -----------------------------------------------------------
@@ -132,7 +139,7 @@ export const site: SiteConfig = {
   nav: [
     // The study guide leads: it is the newest thing here and the one most
     // people come for.
-    { href: "/ai-stack", label: aiStack.copy.guide.label, short: "AI stack", featured: true },
+    { href: "/ai-stack", label: aiStack.copy.guide.label, short: "AI stack" },
     { href: "/projects", label: "Products" },
     { href: "/threads", label: "Threads" },
     { href: "/engineers", label: "Engineers" },
@@ -140,6 +147,27 @@ export const site: SiteConfig = {
     { href: "https://resume.binarysemaphore.com", label: "Resume", external: true },
     { href: "/about", label: "About" },
   ],
+
+  // --- Phone app shell ------------------------------------------------------
+  // Four places a thumb can reach from any page; everything else in `nav` is
+  // under More. The guide sits next to home because it is what most people
+  // come for.
+  tabs: {
+    items: [
+      { href: "/", label: "Home", icon: "home" },
+      { href: "/ai-stack", label: "Guide", icon: "guide" },
+      { href: "/projects", label: "Products", icon: "products" },
+      { href: "/threads", label: "Threads", icon: "threads" },
+    ],
+    more: {
+      label: "More",
+      title: "Everything else",
+      close: "Close",
+      account: "Account",
+      signIn: "Sign in",
+      newTab: " (opens in a new tab)",
+    },
+  },
 
   // --- Behind the work ---------------------------------------------------
   // Frames the people behind the site.
@@ -370,25 +398,39 @@ export const site: SiteConfig = {
 
   // --- Landing hero ------------------------------------------------------
   hero: {
-    setup: "two engineers, one bench.",
-    /** Laid over the punch line, tilted (refs 97, 98). */
-    pills: ["ai", "distributed systems", "developer tools"],
-    punch: "we build.",
+    setup: "Two engineers, one bench.",
+    lead: "We build software for",
+    areas: ["AI, distributed systems", "and developer tools."],
     subhead:
-      "We build on the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",
-    primary: { label: "See our work", href: "/#projects" },
+      "On the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",
+    primary: { label: "See the work", href: "/projects" },
     secondary: { label: "Read the threads", href: "/threads" },
-    /** The card under the hero that points at the AI stack guide. */
-    feature: {
-      note: "new on the bench",
-      label: aiStack.copy.guide.label,
-      title: aiStack.copy.guide.title,
-      aside: aiStack.copy.guide.aside,
-      line: "A free guide in seventeen chapters, with diagrams you can click through. Read it in order, at your own pace.",
-      cta: "start reading",
-      href: "/ai-stack",
-      /** The small drawing of the stack on the card, top to bottom. */
-      layers: ["your app", "agents", "the model", "your data"],
+    figure: { wait: "wait()", signal: "signal()" },
+    launcher: {
+      label: "Where to start",
+      guide: {
+        title: "AI, from the ground up",
+        unit: "chapters",
+        line: "A free guide with diagrams you can click through, read at your own pace.",
+        href: "/ai-stack",
+      },
+      products: {
+        title: "Products",
+        unit: "products",
+        line: "What we have built, and what we are building now.",
+        href: "/projects",
+      },
+      threads: {
+        title: "Threads",
+        line: "What we learn while building, written down.",
+        href: "/threads",
+      },
+      engineers: {
+        title: "Engineers",
+        unit: "of us",
+        line: "Who \u201cwe\u201d is, and what each of us works on.",
+        href: "/engineers",
+      },
     },
   },
 

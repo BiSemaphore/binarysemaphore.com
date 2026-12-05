@@ -12,6 +12,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Development only: the route indicator sits on the phone tab bar or the
+  // account button wherever it goes. Off; compile and runtime errors still show.
+  devIndicators: false,
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

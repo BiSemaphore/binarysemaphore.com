@@ -73,6 +73,10 @@ field"); the build loop and its checks are in the `ui-iterate` skill.
 - Fonts: `font-display` (Inter Tight, headlines), `font-sans` (Plus Jakarta
   Sans, body/UI), `font-mono` (JetBrains Mono, labels/code), `font-doodle` /
   `font-hand` for occasional accents.
+- Phone app shell and the reference rules: see the `app-feel` skill. App
+  surfaces (tab bar, More sheet, candy cards) use `rounded-app` and the
+  pastel papers (`bg-mist`, `bg-sage`, `bg-sticky`, `bg-lavender`,
+  `bg-pear`) with `text-ink`.
 - Every face is hosted in `src/fonts/` (latin subset, licence beside it) and
   loaded with `next/font/local`. Never import `next/font/google`: its build-time
   fetch kept failing Vercel builds, and `tests/fonts.test.ts` rejects it.

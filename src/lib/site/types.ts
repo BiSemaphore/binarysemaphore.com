@@ -159,13 +159,18 @@ export type FeatureItem = { label: string; body: string };
 
 export type Testimonial = { quote: string; name: string; role: string };
 
+/** One tab in the phone's bottom bar. `icon` names a glyph in tab-bar.tsx. */
+export type TabItem = {
+  href: string;
+  label: string;
+  icon: "home" | "guide" | "products" | "threads";
+};
+
 /** A link in the global header. `external` opens a product on its own subdomain. */
 export type NavLinkItem = {
   href: string;
   label: string;
   external?: boolean;
-  /** Drawn with a hand underline so it stands out among the others. */
-  featured?: boolean;
   /** A shorter label for when the header is tight. */
   short?: string;
 };
@@ -294,12 +299,21 @@ export type SiteConfig = {
   formspreeId: string;
   /** Home page section headings, in two voices (docs/design-principles.md). */
   home: {
-    work: { label: string; statement: string; aside: string; bench: string; all: string; github: string; see: string };
+    work: {
+      label: string;
+      statement: string;
+      aside: string;
+      bench: string;
+      all: string;
+      github: string;
+      newTab: string;
+      kinds: Record<string, string>;
+    };
     areas: { label: string; statement: string; aside: string; more: string };
-    steps: { label: string; statement: string; aside: string };
+    steps: { label: string; statement: string; aside: string; start: string };
     faq: { label: string; statement: string; aside: string };
-    tools: { word: string; aside: string };
-    closing: { strip: string };
+    tools: { label: string; tools: string; ideas: string; ideasLead: string; and: string };
+    closing: { statement: string; aside: string };
   };
   /** The engineers list (/engineers) and a profile (/engineers/<slug>). */
   engineersPage: {
@@ -351,6 +365,15 @@ export type SiteConfig = {
   };
   /** The global header, in the order visitors come for things. */
   nav: NavLinkItem[];
+  /**
+   * The phone's app shell: four places in a floating bar at the bottom, and a
+   * More sheet for the rest of `nav`. Below the md breakpoint this replaces
+   * the header menu.
+   */
+  tabs: {
+    items: TabItem[];
+    more: { label: string; title: string; close: string; account: string; signIn: string; newTab: string };
+  };
   about: string[];
   mentorship: Mentorship;
   /** Short "how we work" band: a lead line plus a couple of process notes. */
@@ -401,18 +424,30 @@ export type SiteConfig = {
     title: string;
     items: { q: string; a: string }[];
   };
-  /** Product-led landing hero. */
+  /**
+   * The home hero (.agents/skills/app-feel): a setup line, a headline in two
+   * voices (bold sans, then the areas in a light serif italic), one line of
+   * substance, and a launcher row of the main places, each with one true
+   * number. Numbers come from data, never typed here.
+   */
   hero: {
-    /** Small setup line above the punch line. */
     setup: string;
-    pills: string[];
-    /** The huge lowercase punch line, with its full stop. */
-    punch: string;
+    /** Set in the bold sans. */
+    lead: string;
+    /** Set in the light serif italic, one per line on wide screens. */
+    areas: string[];
     subhead: string;
     primary: CTA;
     secondary: CTA;
-    /** The card under the hero that points at the guide. */
-    feature: { note: string; label: string; title: string; aside: string; line: string; cta: string; href: string; layers: string[] };
+    /** Labels for the signal figure: a semaphore's two operations. */
+    figure: { wait: string; signal: string };
+    launcher: {
+      label: string;
+      guide: { title: string; unit: string; line: string; href: string };
+      products: { title: string; unit: string; line: string; href: string };
+      threads: { title: string; line: string; href: string };
+      engineers: { title: string; unit: string; line: string; href: string };
+    };
   };
   /** Tech "built with" strip under the hero. */
   builtWith: string[];

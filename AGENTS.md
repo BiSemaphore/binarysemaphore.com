@@ -171,6 +171,15 @@ When using it:
   GitHub-pattern kit in the same folder (`<PageHead>`, `<BorderBox>`,
   `<Label>`, `<Tabs>`, ...) is for app screens only (account, login, the
   resume app), never a showcase page.
+- **The phone app shell** (`src/components/tab-bar.tsx`, rendered by
+  `Header`): below md a floating tab bar (Home, Guide, Products, Threads,
+  More) replaces the header menu; More is a native `<dialog>` sheet with the
+  rest of `site.nav`. Tab copy is `site.tabs`. Icons only, no fills, no
+  labels: the current place is darker ink with a small dot under it, on
+  phones and in the desktop header alike (Shahid rejected filled pills and
+  underlines). App surfaces use
+  `rounded-app` (1.5rem) even on desk pages. Before designing any page, read
+  the **`app-feel` skill**: what Shahid's December 2026 references teach.
 - **UI work goes through the `ui-iterate` skill**: one item at a time, then
   `check.sh` (errors, copy, security) and `shoot.mjs` (screens, contrast,
   overflow, a11y) before the next item.

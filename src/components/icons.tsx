@@ -372,3 +372,80 @@ export function LockIcon(props: IconProps) {
     </svg>
   );
 }
+
+// The phone tab bar's glyphs, drawn for it: a 24px grid, a 1.6 stroke, round
+// joins, nothing filled except the More dots. Quiet at 22px.
+function Glyph({ children, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      {children}
+    </svg>
+  );
+}
+
+export function HomeIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M4.5 10.2 12 4.5l7.5 5.7v8.8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z" />
+      <path d="M9.75 20v-5.25a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V20" />
+    </Glyph>
+  );
+}
+
+export function BookIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M12 7.2C10.2 5.7 7.7 5 4.5 5v12.8c3.2 0 5.7.7 7.5 2.2 1.8-1.5 4.3-2.2 7.5-2.2V5c-3.2 0-5.7.7-7.5 2.2Z" />
+      <path d="M12 7.2V20" />
+    </Glyph>
+  );
+}
+
+export function GridIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <rect x="4.5" y="4.5" width="6" height="6" rx="1.75" />
+      <rect x="13.5" y="4.5" width="6" height="6" rx="1.75" />
+      <rect x="4.5" y="13.5" width="6" height="6" rx="1.75" />
+      <rect x="13.5" y="13.5" width="6" height="6" rx="1.75" />
+    </Glyph>
+  );
+}
+
+/** Writing: a pen over a line, for the threads. */
+export function PenIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M15.2 5.3a1.9 1.9 0 0 1 2.7 2.7L9 16.9l-3.5.8.8-3.5z" />
+      <path d="M13.5 20h6" />
+    </Glyph>
+  );
+}
+
+export function MoreIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <circle cx="6" cy="12" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="18" cy="12" r="1.3" fill="currentColor" stroke="none" />
+    </Glyph>
+  );
+}
+
+export function UserIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <circle cx="12" cy="8.5" r="3.5" />
+      <path d="M5.5 19.5c.9-3.2 3.4-5 6.5-5s5.6 1.8 6.5 5" />
+    </Glyph>
+  );
+}
