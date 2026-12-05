@@ -299,11 +299,20 @@ export type SiteConfig = {
   formspreeId: string;
   /** Home page section headings, in two voices (docs/design-principles.md). */
   home: {
-    work: { label: string; statement: string; aside: string; bench: string; all: string; github: string };
+    work: {
+      label: string;
+      statement: string;
+      aside: string;
+      bench: string;
+      all: string;
+      github: string;
+      newTab: string;
+      kinds: Record<string, string>;
+    };
     areas: { label: string; statement: string; aside: string; more: string };
     steps: { label: string; statement: string; aside: string; start: string };
     faq: { label: string; statement: string; aside: string };
-    tools: { label: string; statement: string; aside: string; tools: string; ideas: string; toolsGroup: string; ideasGroup: string };
+    tools: { label: string; tools: string; ideas: string; ideasLead: string; and: string };
     closing: { statement: string; aside: string };
   };
   /** The engineers list (/engineers) and a profile (/engineers/<slug>). */

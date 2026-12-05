@@ -50,7 +50,7 @@ export async function Header({ linkBase = "" }: { linkBase?: string } = {}) {
           </NavLink>
         </div>
       </div>
-      <TabBar authed={Boolean(user)} linkBase={linkBase} />
+      <TabBar tabs={site.tabs} nav={site.nav} authed={Boolean(user)} linkBase={linkBase} />
     </header>
   );
 }

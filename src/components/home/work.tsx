@@ -11,9 +11,8 @@ const PANEL: Record<string, string> = { resume: "bg-lavender", inode: "bg-sage",
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-// A kind as people write it: acronyms and brand casing kept.
-const KIND: Record<string, string> = { cli: "CLI", macos: "macOS", saas: "SaaS" };
-const kindLabel = (k: string) => KIND[k.toLowerCase()] ?? cap(k);
+// A kind as people write it: acronyms and brand casing kept (site.ts).
+const kindLabel = (k: string) => site.home.work.kinds[k.toLowerCase()] ?? cap(k);
 
 /**
  * What we've built (design ref 03, illustration ref 06): each product a clean
@@ -50,7 +49,7 @@ export function WorkShelf() {
                         <h3 className="mt-0.5 font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em] sm:text-[1.625rem]">
                           <Link href={href} {...ext} className="after:absolute after:inset-0 after:rounded-app focus-visible:outline-none">
                             {project.name}
-                            {internal ? null : <span className="sr-only"> (opens in a new tab)</span>}
+                            {internal ? null : <span className="sr-only">{t.newTab}</span>}
                           </Link>
                         </h3>
                       </div>
@@ -88,7 +87,7 @@ export function WorkShelf() {
           >
             {t.github}
             <ArrowUpRightIcon className="size-4" />
-            <span className="sr-only"> (opens in a new tab)</span>
+            <span className="sr-only">{t.newTab}</span>
           </a>
         </div>
       </div>

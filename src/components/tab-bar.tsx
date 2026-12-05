@@ -6,8 +6,8 @@ import { NavLink } from "@/components/nav-link";
 import { isCurrent } from "@/components/header-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ArrowUpRightIcon, BookIcon, CloseIcon, GridIcon, HomeIcon, MoreIcon, PenIcon } from "@/components/icons";
-import { site } from "@/lib/site";
-import type { TabItem } from "@/lib/site/types";
+import type { NavLinkItem } from "@/lib/site";
+import type { SiteConfig, TabItem } from "@/lib/site/types";
 
 const glyph: Record<TabItem["icon"], typeof HomeIcon> = {
   home: HomeIcon,
@@ -47,17 +47,28 @@ const slotLink = (on: boolean) =>
  * and stays there, Escape closes it, and the page behind is inert, with no
  * focus-trap code of our own.
  */
-export function TabBar({ authed = false, linkBase = "" }: { authed?: boolean; linkBase?: string }) {
+export function TabBar({
+  tabs,
+  nav,
+  authed = false,
+  linkBase = "",
+}: {
+  // Passed in by the server Header, so the copy file never ships to the browser.
+  tabs: SiteConfig["tabs"];
+  nav: NavLinkItem[];
+  authed?: boolean;
+  linkBase?: string;
+}) {
   const pathname = usePathname();
   const sheet = useRef<HTMLDialogElement>(null);
   // Where the last press began: a drag from the panel that ends on the
   // backdrop (selecting text) must not close the sheet.
   const pressedBackdrop = useRef(false);
   const [open, setOpen] = useState(false);
-  const tabHrefs = new Set(site.tabs.items.map((t) => t.href));
-  const rest = site.nav.filter((item) => !tabHrefs.has(item.href));
+  const tabHrefs = new Set(tabs.items.map((t) => t.href));
+  const rest = nav.filter((item) => !tabHrefs.has(item.href));
   const moreIsCurrent = !linkBase && rest.some((item) => !item.external && isCurrent(item.href, pathname));
-  const { more } = site.tabs;
+  const { more } = tabs;
 
   const close = () => sheet.current?.close();
 
@@ -80,7 +91,7 @@ export function TabBar({ authed = false, linkBase = "" }: { authed?: boolean; li
     <>
       <nav aria-label="Main" className="tab-bar fixed inset-x-0 z-50 flex justify-center md:hidden">
         <ul className="flex items-center gap-1 rounded-full border border-border bg-background/80 px-2 py-1 shadow-[0_8px_24px_-12px_rgb(17_17_17/0.25)] backdrop-blur-xl">
-          {site.tabs.items.map((tab) => {
+          {tabs.items.map((tab) => {
             const on = !linkBase && current(tab.href, pathname);
             const Icon = glyph[tab.icon];
             return (

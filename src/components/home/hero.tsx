@@ -19,7 +19,7 @@ export function Hero() {
 
   const tiles: Tile[] = [
     { key: "guide", ...launcher.guide, tone: "bg-mist", big: aiStack.chapters.length, unit: launcher.guide.unit },
-    { key: "products", ...launcher.products, tone: "bg-sage", big: projects.filter((p) => p.featured).length, unit: launcher.products.unit },
+    { key: "products", ...launcher.products, tone: "bg-sage", big: projects.length, unit: launcher.products.unit },
     {
       key: "threads",
       ...launcher.threads,

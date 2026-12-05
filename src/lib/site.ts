@@ -51,6 +51,8 @@ export const site: SiteConfig = {
       bench: "Also on the bench",
       all: "All products",
       github: "GitHub",
+      newTab: " (opens in a new tab)",
+      kinds: { cli: "CLI", macos: "macOS", saas: "SaaS" },
     },
     areas: {
       label: "What we work on",
@@ -62,12 +64,10 @@ export const site: SiteConfig = {
     faq: { label: "Questions", statement: "Answered", aside: "plainly." },
     tools: {
       label: "What we build with",
-      statement: "The tools",
-      aside: "we reach for.",
       tools: "tools we work with",
       ideas: "ideas we lean on",
-      toolsGroup: "Tools",
-      ideasGroup: "Ideas",
+      ideasLead: "With the ideas behind them:",
+      and: "and",
     },
     closing: { statement: "Building something?", aside: "Bring the problem." },
   },
@@ -416,8 +416,8 @@ export const site: SiteConfig = {
       },
       products: {
         title: "Products",
-        unit: "tools",
-        line: "All open source, built in public on GitHub.",
+        unit: "products",
+        line: "What we have built, and what we are building now.",
         href: "/projects",
       },
       threads: {

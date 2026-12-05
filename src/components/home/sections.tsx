@@ -69,11 +69,11 @@ export function StepsBlocks() {
             <path d="M0 5 H60 M55 1 L61 5 L55 9" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </p>
-        <ol className="mt-3 grid sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-3 grid lg:grid-cols-4">
           {site.howWeWork.steps.map((step, i) => (
-            <li key={step.title} className={`flex flex-col p-6 text-ink sm:min-h-[17rem] lg:min-h-[19rem] ${STEP_TONE[i % 4]} ${STEP_CORNERS[i % 4]}`}>
+            <li key={step.title} className={`flex flex-col p-6 text-ink lg:min-h-[19rem] ${STEP_TONE[i % 4]} ${STEP_CORNERS[i % 4]}`}>
               <span className="font-mono text-xs">{`// ${String(i + 1).padStart(2, "0")}`}</span>
-              <h3 className="mt-8 font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em] sm:mt-auto">{step.title}</h3>
+              <h3 className="mt-8 font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em] lg:mt-auto">{step.title}</h3>
               <p className="mt-2 text-[0.9375rem] leading-relaxed">{step.body}</p>
             </li>
           ))}
@@ -115,104 +115,55 @@ export function FaqList() {
 }
 
 
-/** Where `n` chips sit along an arc of radius `r` (in a 800x400 box centred at the bottom), as percentages. */
-function onArc(n: number, r: number, from: number, to: number) {
-  return Array.from({ length: n }, (_, i) => {
-    const a = ((from + ((to - from) * i) / Math.max(1, n - 1)) * Math.PI) / 180;
-    return { left: `${((400 + r * Math.cos(a)) / 800) * 100}%`, top: `${((400 - r * Math.sin(a)) / 400) * 100}%` };
-  });
-}
-
-// One dot colour per group, so the dot says something: ink for a tool,
-// coral for an idea.
-const DOT = { tool: "bg-ink", idea: "bg-coral-mark" } as const;
-
-function Chip({ name, kind }: { name: string; kind: keyof typeof DOT }) {
-  return (
-    <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-background px-3.5 py-1.5 text-sm font-medium text-foreground shadow-[0_6px_16px_-10px_rgb(17_17_17/0.3)]">
-      <span aria-hidden className={`size-1.5 rounded-full ${DOT[kind]}`} />
-      {name}
-    </span>
-  );
-}
-
 /**
- * The stack (illustration ref 07): the tools we reach for first on an outer
- * arc, the ideas behind them on an inner one, and the two real counts in the
- * middle. On a phone the arcs give way to the two groups wrapped under
- * small labels, all on the content margin.
+ * The stack, set as type (the hero's two voices, design ref 09): the tools
+ * we reach for first as one bold sentence, punctuated like one so no line
+ * starts or ends on an ornament, with a coral full stop; then the ideas
+ * behind them in light serif italic, and the two real counts in a quiet row
+ * under a hairline.
  */
-export function StackArcs() {
+export function StackType() {
   const t = site.home.tools;
   const { tools, concepts } = site.techStack;
-  const outer = site.builtWith;
-  const inner = concepts.slice(0, 5);
-  const outerAt = onArc(outer.length, 372, 166, 14);
-  const innerAt = onArc(inner.length, 268, 154, 26);
-  const counts = (align: "start" | "center") => (
-    <dl className={`grid grid-cols-2 gap-6 ${align === "center" ? "mx-auto max-w-sm text-center" : ""}`}>
-      {[
-        [tools.length, t.tools],
-        [concepts.length, t.ideas],
-      ].map(([n, label]) => (
-        <div key={label} className="flex flex-col-reverse">
-          <dt className="mt-1 text-sm text-subtle">{label}</dt>
-          <dd className="font-punch text-[clamp(2.5rem,5vw,3.75rem)] font-extrabold leading-none tracking-[-0.05em] text-foreground">{n}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-
+  const ideas = concepts.slice(0, 4);
   return (
     <section id="stack" aria-labelledby="tools-title" className={wrap}>
       <div className="mx-auto max-w-6xl">
-        <HomeHeading id="tools-title" label={t.label} statement={t.statement} aside={t.aside} className="sm:text-center sm:[&>p]:justify-center" />
-
-        {/* Phone: everything on the content margin. The counts, then each
-            group of chips wrapped under its own small label. */}
-        <div className="sm:hidden">
-          <div className="mt-8">{counts("start")}</div>
+        <h2 id="tools-title" className="flex items-center gap-2.5 text-sm font-medium tracking-normal text-subtle">
+          <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
+          {t.label}
+        </h2>
+        <ul className="mt-6 text-balance font-punch text-[clamp(2rem,5.6vw,4.5rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-foreground">
+          {site.builtWith.map((name, i, all) => {
+            const last = i === all.length - 1;
+            return (
+              <li key={name} className="inline">
+                {last ? `${t.and} ` : null}
+                <span className="whitespace-nowrap">
+                  {name}
+                  {last ? <span className="text-coral-mark">.</span> : i === all.length - 2 ? null : ","}
+                </span>
+                {last ? null : " "}
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-3 max-w-[30ch] font-aside text-[clamp(1.625rem,4vw,3rem)] font-light italic leading-[1.12] tracking-[-0.02em] text-muted">
+          {t.ideasLead} {ideas.slice(0, -1).join(", ")} {t.and} {ideas[ideas.length - 1]}.
+        </p>
+        <dl className="mt-10 flex gap-10 border-t border-border pt-6 sm:mt-14">
           {(
             [
-              [t.toolsGroup, outer, "tool"],
-              [t.ideasGroup, inner, "idea"],
+              [tools.length, t.tools],
+              [concepts.length, t.ideas],
             ] as const
-          ).map(([label, names, kind]) => (
-            <div key={kind} className="mt-8">
-              <p className="text-sm font-medium text-subtle">{label}</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {names.map((name) => (
-                  <li key={name}>
-                    <Chip name={name} kind={kind} />
-                  </li>
-                ))}
-              </ul>
+          ).map(([n, label]) => (
+            <div key={label} className="flex items-baseline gap-2">
+              <dd className="font-punch text-2xl font-extrabold tracking-[-0.04em] text-foreground">{n}</dd>
+              <dt className="text-sm text-subtle">{label}</dt>
             </div>
           ))}
-        </div>
-
-        {/* Wider: the chips on two arcs, the counts inside them. */}
-        <div className="relative mx-auto mt-14 hidden aspect-[2/1] max-w-4xl sm:block">
-          <svg aria-hidden viewBox="0 0 800 400" className="absolute inset-0 size-full">
-            <path d="M28 400 A372 372 0 0 1 772 400" fill="none" stroke="var(--border)" strokeWidth="1.25" />
-            <path d="M132 400 A268 268 0 0 1 668 400" fill="none" stroke="var(--border)" strokeWidth="1.25" />
-          </svg>
-          {(
-            [
-              [outer, outerAt, "tool"],
-              [inner, innerAt, "idea"],
-            ] as const
-          ).map(([names, at, kind]) => (
-            <ul key={kind} className="contents">
-              {names.map((name, i) => (
-                <li key={name} className="absolute -translate-x-1/2 -translate-y-1/2" style={at[i]}>
-                  <Chip name={name} kind={kind} />
-                </li>
-              ))}
-            </ul>
-          ))}
-          <div className="absolute inset-x-0 bottom-2">{counts("center")}</div>
-        </div>
+        </dl>
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { WorkShelf } from "@/components/home/work";
-import { StackArcs, StepsBlocks } from "@/components/home/sections";
+import { StackType, StepsBlocks } from "@/components/home/sections";
 import { StepsPath } from "@/components/desk/steps-path";
 import { Note } from "@/components/desk/note";
 import { tiltFor } from "@/components/desk/tones";
@@ -69,8 +69,9 @@ describe("home sections", () => {
   });
 
   it("the stack's counts are the real lengths of the lists", () => {
-    const html = renderToStaticMarkup(<StackArcs />);
+    const html = renderToStaticMarkup(<StackType />);
     expect(html).toContain(`>${site.techStack.tools.length}</dd>`);
+    expect(html.match(/<li/g)).toHaveLength(site.builtWith.length);
     expect(html).toContain(`>${site.techStack.concepts.length}</dd>`);
   });
 });
