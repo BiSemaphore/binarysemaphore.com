@@ -48,7 +48,7 @@ export default async function RoadmapsIndex() {
                   tone={TONES[i % TONES.length]}
                   className="flex h-full flex-col px-7 py-8 transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-foreground/45">
+                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
                     {roadmap.stages.length} stages &middot;{" "}
                     {countStops(roadmap)} stops
                   </p>

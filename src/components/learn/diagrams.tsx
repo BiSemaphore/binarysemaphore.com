@@ -20,7 +20,7 @@ export function AiPipeline() {
       {stages.map((stage, i) => (
         <li key={stage.name} className="relative">
           <DrawnBox tone={TONES[i % TONES.length]} className="h-full px-5 py-5">
-            <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-foreground/45">
+            <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
               {String(i + 1).padStart(2, "0")}
             </p>
             <p className="mt-2 font-hand text-2xl leading-none text-foreground">

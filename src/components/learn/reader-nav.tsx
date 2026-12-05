@@ -48,7 +48,7 @@ export function ReaderNav({
           return (
             <div key={section.slug}>
               {newPart ? (
-                <p className="mb-1.5 mt-5 font-mono text-[0.6rem] uppercase leading-[1.5] tracking-[0.14em] text-subtle/80">
+                <p className="mb-1.5 mt-5 font-mono text-[0.6rem] uppercase leading-[1.5] tracking-[0.14em] text-subtle">
                   {section.part ? `${section.part} · ` : ""}
                   {section.partTitle}
                 </p>

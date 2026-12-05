@@ -118,7 +118,7 @@ export default async function LearnIndexPage() {
                     <span className="block font-mono text-2xl leading-none tracking-tight text-subtle transition-colors group-hover:text-accent-strong">
                       {notebook.number}
                     </span>
-                    <span className="mt-2 block font-mono text-[0.6rem] uppercase leading-[1.4] tracking-[0.12em] text-subtle/80">
+                    <span className="mt-2 block font-mono text-[0.6rem] uppercase leading-[1.4] tracking-[0.12em] text-subtle">
                       {notebook.series.replace(" Notebook", "")}
                     </span>
                   </span>

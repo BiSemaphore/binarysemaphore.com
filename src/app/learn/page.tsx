@@ -141,7 +141,7 @@ export default async function MentorshipPage() {
                   tone={TONES[i % TONES.length]}
                   className="h-full px-6 py-7"
                 >
-                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-subtle">
+                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
                     {profile.tag}
                   </p>
                   <p className="mt-4 font-hand text-2xl leading-tight text-foreground/80">
@@ -278,7 +278,7 @@ export default async function MentorshipPage() {
                   key={item}
                   className="flex gap-2.5 text-sm leading-6 text-foreground/80"
                 >
-                  <span aria-hidden className="text-foreground/50">
+                  <span aria-hidden className="text-muted">
                     &#10003;
                   </span>
                   {item}
@@ -297,7 +297,7 @@ export default async function MentorshipPage() {
                   key={item}
                   className="flex gap-2.5 text-sm leading-6 text-foreground/80"
                 >
-                  <span aria-hidden className="text-foreground/50">
+                  <span aria-hidden className="text-muted">
                     &#215;
                   </span>
                   {item}
@@ -382,7 +382,7 @@ export default async function MentorshipPage() {
                   <p className="font-hand text-xl leading-snug text-foreground">
                     {q.question}
                   </p>
-                  <p className="mt-4 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-foreground/50">
+                  <p className="mt-4 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted">
                     {q.from}
                   </p>
                 </PaperSheet>

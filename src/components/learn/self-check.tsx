@@ -57,7 +57,7 @@ export function SelfCheck() {
                 <span>
                   <span
                     className={`block text-[0.95rem] leading-6 ${
-                      on ? "text-foreground/55 line-through" : "text-foreground"
+                      on ? "text-muted line-through" : "text-foreground"
                     }`}
                   >
                     {q.question}
