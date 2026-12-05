@@ -20,8 +20,10 @@ import { CanaryRollout } from "@/components/ai-stack/diagrams/canary-rollout";
 import { QueueCapacity } from "@/components/ai-stack/diagrams/queue-capacity";
 import { StreamEvents } from "@/components/ai-stack/diagrams/stream-events";
 import { DataMap } from "@/components/ai-stack/diagrams/data-map";
-import { ActionGate, AgentPattern, FineTuneOrNot, PromptFix, ReleaseCall, RouteRequest, SearchKind } from "@/components/ai-stack/diagrams/branch";
-import { CacheQuadrant, HostingQuadrant, ScoringQuadrant } from "@/components/ai-stack/diagrams/quadrant";
+import { ActionGate, AgentPattern, FineTuneOrNot, PromptFix, ReleaseCall, RouteRequest, SearchKind, Tree } from "@/components/ai-stack/diagrams/branch";
+import { CacheQuadrant, HostingQuadrant, Quadrant, ScoringQuadrant } from "@/components/ai-stack/diagrams/quadrant";
+import { CompareFigure, OverlapFigure, PathFigure } from "@/components/ai-stack/diagrams/figure-kinds";
+import { SECTION_FIGURES } from "@/lib/section-figures";
 
 /**
  * Diagrams by name, for chapter MDX: <Diagram name="embedding-space" />.
@@ -62,7 +64,25 @@ export const DIAGRAMS = {
   "hosting-quadrant": HostingQuadrant,
 } as const;
 
+/** A hand-drawn diagram by name, or else a section figure from its data. */
 export function Diagram({ name }: { name: string }) {
-  const D = DIAGRAMS[name as keyof typeof DIAGRAMS];
-  return D ? <D /> : null;
+  // Own keys only: a name like "constructor" must not reach Object.prototype.
+  if (Object.hasOwn(DIAGRAMS, name)) {
+    const D = DIAGRAMS[name as keyof typeof DIAGRAMS];
+    return <D />;
+  }
+  if (!Object.hasOwn(SECTION_FIGURES, name)) return null;
+  const f = SECTION_FIGURES[name];
+  switch (f.kind) {
+    case "tree":
+      return <Tree title={f.title} root={f.root} note={f.note} />;
+    case "quadrant":
+      return <Quadrant title={f.title} cols={f.cols} rows={f.rows} cells={f.cells} note={f.note} />;
+    case "path":
+      return <PathFigure title={f.title} moments={f.moments} note={f.note} />;
+    case "compare":
+      return <CompareFigure title={f.title} left={f.left} right={f.right} note={f.note} />;
+    case "overlap":
+      return <OverlapFigure title={f.title} sets={f.sets} centre={f.centre} note={f.note} />;
+  }
 }
