@@ -963,10 +963,10 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
   // ---- Chapter 1: Python and ML fundamentals -----------------------------
   "ch1-why": {
     kind: "compare",
-    title: "Where each language earns its place",
-    left: { label: "TypeScript", lines: ["your product and API", "the frontend", "most of the app"] },
-    right: { label: "Python", mark: "go", lines: ["models and notebooks", "data and evaluation", "what the libraries ship first"] },
-    note: "Python is not a replacement for what you already know. It is where the AI tools, examples and models arrive first, so it sits beside your existing stack.",
+    title: "Python, from notebook to production",
+    left: { label: "in the lab", lines: ["models and notebooks", "data and evaluation", "fine-tuning"] },
+    right: { label: "in production", mark: "go", lines: ["FastAPI and Pydantic services", "workers with Celery or RQ", "the same language, shipped"] },
+    note: "Python is where the AI tools arrive first, and it runs real backends too. We build with it alongside Go and TypeScript; the boundary between services is usually an HTTP call or a queue.",
   },
   "ch1-python": {
     kind: "path",
@@ -979,7 +979,7 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
       { label: "async, files, JSON" },
       { label: "a notebook", mark: "go" },
     ],
-    note: "Enough to read AI examples and write small, tidy scripts. Coming from TypeScript, most of it is the same ideas with different punctuation.",
+    note: "Enough to read AI examples and write tidy, typed Python, from scripts to services. Coming from TypeScript or Go, most of it is the same ideas with different punctuation.",
   },
   "ch1-data": {
     kind: "compare",
