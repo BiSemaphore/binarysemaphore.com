@@ -3,8 +3,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
-import { WorkPile } from "@/components/home/work-pile";
-import { FolderTabs } from "@/components/desk/folder-tabs";
+import { WorkShelf } from "@/components/home/work";
+import { StackArcs, StepsBlocks } from "@/components/home/sections";
 import { StepsPath } from "@/components/desk/steps-path";
 import { Note } from "@/components/desk/note";
 import { tiltFor } from "@/components/desk/tones";
@@ -40,8 +40,8 @@ describe("desk tokens", () => {
   });
 });
 
-describe("work pile", () => {
-  const html = renderToStaticMarkup(<WorkPile />);
+describe("work shelf", () => {
+  const html = renderToStaticMarkup(<WorkShelf />);
   const featured = projects.filter((p) => p.featured).slice(0, 3);
 
   it("shows at most three cards, the featured ones", () => {
@@ -49,23 +49,33 @@ describe("work pile", () => {
   });
 
   it("writes the count into the heading as a word (principle 8)", () => {
-    expect(html).toContain(`three ${site.home.work.statement}`);
+    expect(html).toContain(`Three ${site.home.work.statement}`);
   });
 
   it("opens external links safely", () => {
     for (const a of html.match(/<a [^>]*target="_blank"[^>]*>/g) ?? []) expect(a).toContain('rel="noreferrer noopener"');
   });
+
+  it("keeps the drawings out of the accessibility tree", () => {
+    for (const svg of html.match(/<svg[^>]*>/g) ?? []) expect(svg).toContain('aria-hidden="true"');
+  });
+});
+
+describe("home sections", () => {
+  it("the steps are an ordered list, one item per step", () => {
+    const html = renderToStaticMarkup(<StepsBlocks />);
+    expect(html).toContain("<ol");
+    expect(html.match(/<li/g)).toHaveLength(site.howWeWork.steps.length);
+  });
+
+  it("the stack's counts are the real lengths of the lists", () => {
+    const html = renderToStaticMarkup(<StackArcs />);
+    expect(html).toContain(`>${site.techStack.tools.length}</dd>`);
+    expect(html).toContain(`>${site.techStack.concepts.length}</dd>`);
+  });
 });
 
 describe("desk objects", () => {
-  it("folder tabs are an ordered list with one link per folder", () => {
-    const html = renderToStaticMarkup(
-      <FolderTabs more="read more" items={[{ title: "A", body: "a", href: "/a" }, { title: "B", body: "b", href: "/b" }]} />,
-    );
-    expect(html).toMatch(/^<ol/);
-    expect(html.match(/<a /g)).toHaveLength(2);
-  });
-
   it("the steps path is decoration over an ordered list", () => {
     const html = renderToStaticMarkup(<StepsPath steps={site.howWeWork.steps} />);
     expect(html).toContain('<svg aria-hidden="true"');

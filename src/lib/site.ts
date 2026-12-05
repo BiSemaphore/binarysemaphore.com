@@ -45,24 +45,31 @@ export const site: SiteConfig = {
   // principle 3). The work's count is written in from the data.
   home: {
     work: {
-      label: "what we've built",
+      label: "What we've built",
       statement: "tools,",
       aside: "all open source.",
-      bench: "also on the bench",
-      all: "all products",
-      github: "github",
-      see: "see",
+      bench: "Also on the bench",
+      all: "All products",
+      github: "GitHub",
     },
     areas: {
-      label: "what we work on",
-      statement: "the problems",
+      label: "What we work on",
+      statement: "The problems",
       aside: "we keep coming back to.",
-      more: "read more",
+      more: "Read more",
     },
-    steps: { label: "how we work", statement: "small parts,", aside: "coordinated well." },
-    faq: { label: "questions", statement: "answered", aside: "plainly." },
-    tools: { word: "tools.", aside: "and the ideas behind them:" },
-    closing: { strip: "building something? bring the problem." },
+    steps: { label: "How we work", statement: "Small parts,", aside: "coordinated well.", start: "start" },
+    faq: { label: "Questions", statement: "Answered", aside: "plainly." },
+    tools: {
+      label: "What we build with",
+      statement: "The tools",
+      aside: "we reach for.",
+      tools: "tools we work with",
+      ideas: "ideas we lean on",
+      toolsGroup: "Tools",
+      ideasGroup: "Ideas",
+    },
+    closing: { statement: "Building something?", aside: "Bring the problem." },
   },
 
   // --- Engineers -----------------------------------------------------------
