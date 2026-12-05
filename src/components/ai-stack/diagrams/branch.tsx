@@ -151,3 +151,104 @@ export function RouteRequest() {
     />
   );
 }
+
+/** Chapter 4: which prompt technique fixes the problem. */
+export function PromptFix() {
+  return (
+    <Tree
+      title="Which technique fixes it?"
+      note="Name the failure before reaching for a technique. Shape problems want a schema, style problems want examples, reasoning problems want room to think, and missing facts are not a prompting problem at all."
+      root={{
+        text: "output is wrong",
+        children: [
+          { text: "wrong shape", chip: "go", children: [{ text: "structured output" }] },
+          { text: "wrong style", children: [{ text: "a few examples" }] },
+          { text: "wrong reasoning", children: [{ text: "think step by step" }] },
+          { text: "missing facts", chip: "stop", children: [{ text: "use retrieval" }] },
+        ],
+      }}
+    />
+  );
+}
+
+/** Chapter 5: keyword, vector or both. */
+export function SearchKind() {
+  return (
+    <Tree
+      title="Which search should you use?"
+      note="Keyword search finds exact codes and names; vector search finds meaning when the words differ. Real questions mix both, so most products run both and let a reranker order the merged list."
+      root={{
+        text: "a question",
+        children: [
+          { text: "exact words matter", children: [{ text: "keyword (BM25)" }] },
+          { text: "meaning matters", children: [{ text: "vector search" }] },
+          { text: "both, usually", chip: "go", children: [{ text: "hybrid, then rerank" }] },
+        ],
+      }}
+    />
+  );
+}
+
+/** Chapter 7: does this need an agent, and which shape. */
+export function AgentPattern() {
+  return (
+    <Tree
+      title="Does it need an agent?"
+      note="A single tool call is not an agent; do not build a loop for it. When steps are known up front, plan then execute; when they are not, a ReAct loop; reach for several agents only when the work needs genuinely different skills."
+      root={{
+        text: "a task",
+        children: [
+          { text: "one known step", chip: "stop", children: [{ text: "one tool call" }] },
+          {
+            text: "several steps",
+            children: [
+              { text: "known up front", children: [{ text: "plan, then execute" }] },
+              { text: "found as you go", chip: "go", children: [{ text: "a ReAct loop" }] },
+              { text: "different skills", children: [{ text: "a supervisor" }] },
+            ],
+          },
+        ],
+      }}
+    />
+  );
+}
+
+/** Chapter 8: may the agent do this without asking. */
+export function ActionGate() {
+  return (
+    <Tree
+      title="May it act without asking?"
+      note="Sort every tool by its effect, not its name. Reads run freely; writes inside the user's own data run and are logged; anything that leaves the system or cannot be undone waits for a person who sees the exact call."
+      root={{
+        text: "it wants to act",
+        children: [
+          { text: "it only reads", chip: "go", children: [{ text: "run it" }] },
+          {
+            text: "it changes things",
+            children: [
+              { text: "user's own data", children: [{ text: "run, and log" }] },
+              { text: "send or pay", chip: "stop", children: [{ text: "ask a person" }] },
+            ],
+          },
+        ],
+      }}
+    />
+  );
+}
+
+/** Chapter 14: after a release, carry on or roll back. */
+export function ReleaseCall() {
+  return (
+    <Tree
+      title="Carry on, or roll back?"
+      note="A release can be fast and error-free and still be worse, so quality sits beside errors and latency at every stage. Any limit crossed means back, at once, by the rehearsed route."
+      root={{
+        text: "a new stage",
+        children: [
+          { text: "limits hold", chip: "go", children: [{ text: "widen traffic" }] },
+          { text: "a limit broke", chip: "stop", children: [{ text: "roll back" }] },
+        ],
+      }}
+    />
+  );
+}

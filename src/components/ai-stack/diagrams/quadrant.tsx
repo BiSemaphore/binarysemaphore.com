@@ -76,3 +76,21 @@ export function ScoringQuadrant() {
     />
   );
 }
+
+/** Chapter 14: where to run the model. */
+export function HostingQuadrant() {
+  return (
+    <Quadrant
+      title="Where should the model run?"
+      cols={["low volume", "high volume"]}
+      rows={["data may leave", "data must stay in"]}
+      cells={[
+        { text: "hosted API", line: "pay per token, nothing to run", on: true },
+        { text: "hosted, tuned", line: "routing, caching and batch pricing" },
+        { text: "private endpoint", line: "your cloud region, no retention" },
+        { text: "own GPUs", line: "an open model on vLLM, kept busy" },
+      ]}
+      note="Start top left. Move right when the token bill outgrows what routing and caching can save; move down when data cannot leave your network; own GPUs only when both are true and you can keep them busy."
+    />
+  );
+}
