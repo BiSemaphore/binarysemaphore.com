@@ -145,7 +145,7 @@ staging has been dormant since #58. From now on every pull request adds an
 entry here, CI checks it, and a release gathers the entries since the last
 tag. See decisions/0005.
 
-## [2026-12-06] docs | wiki | the wiki log starts
+## [2026-12-06] docs | wiki | the wiki log starts (#154)
 
 `docs/wiki/`: this log, `now.md`, `decisions/` and `lessons.md`, with a CI
 check that a pull request touching the code adds a log entry.
