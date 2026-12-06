@@ -174,6 +174,35 @@ export const site: SiteConfig = {
     },
   },
 
+  // --- Contact -----------------------------------------------------------
+  // The form writes to our own inbox (private.inbox); we reply by email.
+  // Discord is left out while the invite is dead: add it back as a way once
+  // site.discord works again.
+  contactPage: {
+    label: "Contact",
+    statement: "Write to us,",
+    aside: "about anything we make.",
+    lead: "A question about a tool, a chapter of the guide that did not land, a bug you found, or something you are building and want a second pair of eyes on. The form goes to our own inbox, and we reply by email.",
+    form: {
+      title: "Send a message",
+      name: "Name",
+      email: "Email",
+      message: "Message",
+      hint: "Plain text, up to 5,000 characters.",
+      send: "Send message",
+      sending: "Sending",
+      sent: { title: "Thanks, it is on its way.", body: "We reply by email, to the address you gave." },
+      failed: "That did not go through. You can email us instead at",
+    },
+    ways: {
+      title: "Other ways",
+      email: { title: "Email", body: "If you would rather write from your own mail." },
+      github: { title: "GitHub", body: "Our code is public. Open an issue on anything we have published." },
+    },
+    kept: "We keep a message for 12 months, use it only to reply, and then delete it.",
+    privacy: "How we handle it",
+  },
+
   // --- About -------------------------------------------------------------
   // Who "we" is, where the name comes from, and how we think. The steps of
   // how we work live on the home page, so they are not repeated here.

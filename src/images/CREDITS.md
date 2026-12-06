@@ -11,7 +11,6 @@ Sources were resized to 2400px max edge and re-encoded as JPEG q82.
 | `team-coding.jpg` | compagnons | `Im_cQ6hQo10` |
 | `planning-notes.jpg` | brands&people | `Ax8IA8GAjVg` |
 | `wireframes.jpg` | new data services | `0tSiofevpUs` |
-| `notes-dark.jpg` | Kelly Sikkema | `377gw1wN0Ic` |
 | `color-stacks.jpg` | Kelsy Gagnebin | `_JzD95pNLrM` |
 | `the-force-note.jpg` | Lucrezia Carnelos | `JWIOZkvFVWQ` |
 | `notes-window.jpg` | Irfan Simsar | `wxWulfjN-G0` |

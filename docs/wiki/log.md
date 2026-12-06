@@ -189,3 +189,21 @@ long title never spills into the next row. Open state lives in one hook
 
 The map view (#156) and the required Wiki log check, gathered into
 `CHANGELOG.md`; `package.json` at 0.7.0, tagged `v0.7.0` on merge.
+
+## [2026-12-06] feat | contact | the contact page in the new look (#158)
+
+`/contact` moves to the white ground: the hero in two voices, the form on a
+white card, and the other ways to reach us (email, GitHub) as soft colour
+tiles, with one line on how a message is kept and a link to the privacy page.
+The form now shows the route's own reason when it refuses a message (a rate
+limit, a bad address) and offers the email address only when the failure is
+ours. The old dark photo band (`components/contact.tsx`, `notes-dark.jpg`) is
+gone.
+
+## [2026-12-06] incident | discord | the site's Discord invite is dead
+
+Discord answers "Unknown Invite" for `site.discord` (the TODO beside it said
+it would expire on 2026-09-30), so `/discord` and every Discord icon lead
+nowhere. The discord-admin tools cannot create invites; a new invite that
+never expires has to be made in the Discord app and put in `site.discord`.
+Until then the contact page leaves Discord out.
