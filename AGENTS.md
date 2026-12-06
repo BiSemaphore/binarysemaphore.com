@@ -29,6 +29,28 @@ file layout, the exact tokens/utilities, deploys).
 
 Run `lint` and `typecheck` before committing; CI runs both.
 
+## The wiki log and releases
+
+[`docs/wiki/`](docs/wiki/README.md) is the record of what changed and why.
+Read `docs/wiki/now.md` at the start of a session; it says what is live, in
+flight and next.
+
+- **Every pull request adds an entry to `docs/wiki/log.md`** in the same pull
+  request (`## [YYYY-MM-DD] kind | area | what changed (#PR)`, then a few
+  lines on what and why). CI's "Wiki log" job fails a code change without one.
+  Content published from the admin, hand-applied migrations, Discord changes
+  and incidents get an entry too: they leave no trace in git.
+- **Keep `now.md` true** when something goes live, starts or stops. A decision
+  that changes how we build gets a numbered record in `docs/wiki/decisions/`;
+  a bug that taught us something goes in `lessons.md`.
+- **Releases:** a `chore/release-vX.Y.Z` pull request turns the log entries
+  since the last tag into a `CHANGELOG.md` section, bumps `package.json`, and
+  is tagged on merge. Cut one whenever shipped entries are waiting, at the
+  latest at the end of every working session.
+- **Pull requests** are assigned to the owner (`--assignee shahid-io`) and
+  carry no AI attribution: no co-author trailers, no "generated with" lines,
+  in commits, descriptions or squash messages.
+
 ## Structure
 
 - `src/app/`: routes (`/`, `/threads`, `/threads/[slug]`, `/products`, `/products/[slug]`, the old `/projects` URLs redirect), `layout.tsx`, `globals.css`.

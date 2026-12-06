@@ -25,6 +25,31 @@ jobs:
       - run: npm run typecheck
       - run: npm run test
 
+  # docs/wiki/README.md: a pull request that changes the code adds an entry to
+  # docs/wiki/log.md, so the record of what changed and why cannot drift the
+  # way the releases did (docs/wiki/decisions/0005). Docs-only and test-only
+  # changes are exempt.
+  wiki-log:
+    name: Wiki log
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: A code change carries a log entry
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE"...HEAD)
+          code=$(echo "$changed" | grep -vE '^(docs/|tests/|e2e/)|\.md$' || true)
+          if [ -n "$code" ] && ! echo "$changed" | grep -qx 'docs/wiki/log.md'; then
+            echo "::error::This pull request changes code but adds no entry to docs/wiki/log.md (see docs/wiki/README.md)."
+            echo "$code"
+            exit 1
+          fi
+          echo "ok"
+
   e2e:
     name: Smoke (Playwright)
     needs: quality

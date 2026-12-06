@@ -1,0 +1,151 @@
+# Log
+
+Every change, in order, newest at the bottom. One entry per pull request, and
+one for anything that changes the site without a commit (content published
+from the admin, a database or Discord change, an incident).
+
+    ## [YYYY-MM-DD] kind | area | what changed (#PR)
+
+    What changed and where, and why, in a few plain lines.
+
+`kind` is one of feat, fix, content, docs, decision, release, ops. `area` is
+the part of the site (ai-stack, threads, admin, ci, ...). The heading line is
+the format: it greps.
+
+    grep '^## \[' docs/wiki/log.md | tail -20      # the latest changes
+    grep '| ai-stack |' docs/wiki/log.md            # one area's history
+
+## Before this log
+
+Everything up to 0.5.0 (2026-09-07) is in `CHANGELOG.md`. The entries from
+0.5.0 to 2026-12-06 were backfilled from the merged pull requests, which hold
+the detail; they have a heading and no body.
+
+## [2026-09-13] feat | team | redesign team profiles, trim the team, reorder the navbar (#99)
+
+## [2026-09-13] feat | team | show product screenshots on studio build cards (#102)
+
+## [2026-09-13] feat | team | generate a share image for each team profile (#101)
+
+## [2026-09-13] feat | team | rework education and certifications on team profiles (#103)
+
+## [2026-09-13] feat | team | add events and community to team profiles, correct inode copy (#104)
+
+## [2026-09-13] feat | tools | add a local Discord admin MCP server (#105)
+
+## [2026-09-14] feat | seo | sitemap, robots, structured data, and security headers (#107)
+
+## [2026-09-14] feat | discord | announce published threads and production deploys (#106)
+
+## [2026-09-14] fix | ci | build without the database, and report every run to Discord (#109)
+
+## [2026-09-14] feat | privacy | add a privacy page and a 12-month inbox purge (#110)
+
+## [2026-09-14] fix | site | address code review findings on the weekend's changes (#111)
+
+## [2026-09-14] feat | forms | spam protection and a per-address cap on the inbox forms (#112)
+
+## [2026-09-14] fix | fonts | stop preloading the six accent font files (#113)
+
+## [2026-09-14] fix | a11y | raise tertiary text contrast and fix list and heading structure (#114)
+
+## [2026-09-14] fix | team | profile back links go to /team, not the home page (#115)
+
+## [2026-09-14] feat | team | redesign the team page as one editorial row per person (#116)
+
+## [2026-09-14] feat | team | fill in Sanny's profile from his LinkedIn export (#117)
+
+## [2026-09-14] feat | terms | add a terms of use page (#118)
+
+## [2026-09-14] feat | engineers | the team page is now /engineers (#120)
+
+## [2026-09-14] feat | copy | frame the site as a platform, not a company (#119)
+
+## [2026-09-14] feat | engineers | first-name profile URLs and a real carousel for builds and events (#122)
+
+## [2026-10-17] feat | engineers | put a profile's other projects in the carousel (#123)
+
+## [2026-11-30] feat | site | the desk look across home, threads, products, engineers, and a new AI stack page (#124)
+
+## [2026-11-30] fix | desk | the ground is white again, with no grain and no cream (#125)
+
+## [2026-11-30] feat | ai-stack | a guide to follow, chapters with diagrams, read at your own pace (#126)
+
+## [2026-11-30] fix | ai-stack | review fixes from #126, and a pointer cursor on every control (#127)
+
+## [2026-11-30] feat | site | the guide in the header and under the home hero, renamed 'AI, from the ground up' (#128)
+
+## [2026-12-02] feat | ai-stack | a table of contents, and numbered sections (#129)
+
+## [2026-12-02] feat | ai-stack | the memory diagram, for chapter 6 (#130)
+
+## [2026-12-04] feat | desk | the hand voice becomes Mynerve, hosted with the site (#131)
+
+## [2026-12-04] fix | ci | host every font with the site, and run CI's checks before push (#132)
+
+## [2026-12-04] fix | desk | code with no language is readable on the ink slip (#133)
+
+## [2026-12-05] feat | home | the app shell and a new home page (#134)
+
+## [2026-12-05] fix | theme | desk pages ignore a saved dark theme (#136)
+
+## [2026-12-05] feat | ai-stack | the guide in the new look, and ask an AI about any chapter (#135)
+
+## [2026-12-05] feat | footer | an app list on phones (#137)
+
+## [2026-12-05] feat | products | /projects becomes /products, and the products pages in the new look (#138)
+
+## [2026-12-05] feat | ai-stack | ask-an-AI prompts name Binary Semaphore and link the page (#139)
+
+## [2026-12-05] feat | ai-stack | diagrams for part two, the kit in the new look, a copy icon (#140)
+
+## [2026-12-05] feat | ai-stack | diagrams for part three (#141)
+
+## [2026-12-05] feat | ai-stack | chapter figures from the new references (#142)
+
+## [2026-12-05] feat | ai-stack | more chapter figures in the reference style (#143)
+
+## [2026-12-05] fix | site | engineers photo loads, learn labels pass contrast (#144)
+
+## [2026-12-05] feat | site | no native selects left (#145)
+
+## [2026-12-05] feat | ai-stack | a figure for every section, starting with chapter 7 (#146)
+
+## [2026-12-05] feat | ai-stack | section figures for chapters 9 to 11 (#147)
+
+## [2026-12-05] content | ai-stack | all seventeen chapters published
+
+Every chapter body is now a published row in `documents` (collection
+`chapter`, scope `ai-stack`). Written and upserted outside git, so this entry
+is the only trace of it in the repository.
+
+## [2026-12-06] feat | ai-stack | section figures for chapters 12 to 17 (#148)
+
+## [2026-12-06] feat | ai-stack | section figures for chapters 1 to 6 (#149)
+
+## [2026-12-06] fix | ai-stack | python is part of our stack, not just the lab (#150)
+
+## [2026-12-06] feat | threads | the threads pages in the new look (#151)
+
+## [2026-12-06] feat | ai-stack | the contents as a tree (#152)
+
+## [2026-12-06] feat | about | the about page in the new look (#153)
+
+## [2026-12-06] ops | ci | smoke test timed out on /threads after a deploy
+
+The production smoke run for #151 timed out loading /threads twice, on the
+first requests after the deploy. The page loaded in 2.6 s when measured
+straight after, and a rerun passed. A slow first request, not a broken page.
+See lessons.
+
+## [2026-12-06] decision | process | releases resume, and every change is logged
+
+Releases had stopped at 0.5.0: the rule fired on staging to main merges, and
+staging has been dormant since #58. From now on every pull request adds an
+entry here, CI checks it, and a release gathers the entries since the last
+tag. See decisions/0005.
+
+## [2026-12-06] docs | wiki | the wiki log starts
+
+`docs/wiki/`: this log, `now.md`, `decisions/` and `lessons.md`, with a CI
+check that a pull request touching the code adds a log entry.
