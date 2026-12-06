@@ -174,12 +174,57 @@ export const site: SiteConfig = {
     },
   },
 
-  // --- Behind the work ---------------------------------------------------
-  // Frames the people behind the site.
-  about: [
-    "Binary Semaphore takes its name from the simplest synchronization primitive there is, and we treat software the same way: small, well-defined parts that coordinate cleanly and hide the right details behind each interface.",
-    "We work across applied AI, distributed systems, and developer tools. We spend our effort on the essential complexity of a problem and refuse to let the accidental kind pile up, designing for reliability and maintainability from the start rather than bolting them on later. The current focus is inode, a Go CLI that answers questions over your notes with retrieval-augmented generation.",
-  ],
+  // --- About -------------------------------------------------------------
+  // Who "we" is, where the name comes from, and how we think. The steps of
+  // how we work live on the home page, so they are not repeated here.
+  aboutPage: {
+    label: "About",
+    statement: "Two engineers,",
+    aside: "showing the work.",
+    lead: "Binary Semaphore is not a company. It is where the two of us put what we build: tools like inode and notchify, a guide to AI engineering, and threads about what we learn on the way. When someone brings us a real problem, we help with that too.",
+    name: {
+      label: "The name",
+      statement: "A binary semaphore",
+      aside: "lets two things take turns.",
+      body: [
+        "It is the simplest synchronization primitive there is: one value, 1 or 0. Whoever takes it turns it to 0 and goes ahead. Anyone else who asks waits until it is given back. Two processes share one thing and never hold it at the same time.",
+        "We try to build software the same way: small, well-defined parts that coordinate cleanly, each hiding the right details behind an interface that tells the truth.",
+      ],
+      figure: {
+        a: "A",
+        b: "B",
+        value: "S",
+        holds: "holds it",
+        waits: "waits",
+        caption: "S is the semaphore's value. A takes it, so S drops to 0. B asks and waits. When A gives it back, B goes on at once; when B is done, S is 1 again, until A asks once more. A and B never hold it together.",
+      },
+    },
+    people: { label: "The people", statement: "of us,", aside: "who studied together.", more: "Read the profile" },
+    think: {
+      label: "How we think",
+      statement: "A few ideas",
+      aside: "we keep coming back to.",
+      items: [
+        {
+          title: "Essential before accidental",
+          body: "Most of what makes a problem hard is in the problem. We spend our effort there and keep the complexity we add ourselves small.",
+        },
+        {
+          title: "Interfaces that tell the truth",
+          body: "An abstraction should hide details, never facts. If a call can be slow or fail, its shape says so, and the caller can plan for it.",
+        },
+        {
+          title: "Small parts, clear boundaries",
+          body: "Programs that do one thing and compose, in the Unix sense, are easier to test, to replace and to reason about.",
+        },
+        {
+          title: "Built for the bad day",
+          body: "Timeouts, retries with limits, state that stays consistent. We design for failure first, so the system holds up as it grows.",
+        },
+      ],
+    },
+    work: { label: "See the work", href: "/products" },
+  },
 
   // --- How we work -------------------------------------------------------
   howWeWork: {

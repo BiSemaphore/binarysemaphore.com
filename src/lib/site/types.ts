@@ -383,7 +383,23 @@ export type SiteConfig = {
     items: TabItem[];
     more: { label: string; title: string; close: string; account: string; signIn: string; newTab: string };
   };
-  about: string[];
+  /** The about page (/about): the name, the people, how we think. */
+  aboutPage: {
+    label: string;
+    statement: string;
+    aside: string;
+    lead: string;
+    name: {
+      label: string;
+      statement: string;
+      aside: string;
+      body: string[];
+      figure: { a: string; b: string; value: string; holds: string; waits: string; caption: string };
+    };
+    people: { label: string; statement: string; aside: string; more: string };
+    think: { label: string; statement: string; aside: string; items: { title: string; body: string }[] };
+    work: { label: string; href: string };
+  };
   mentorship: Mentorship;
   /** Short "how we work" band: a lead line plus a couple of process notes. */
   howWeWork: {
