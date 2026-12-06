@@ -207,3 +207,19 @@ it would expire on 2026-09-30), so `/discord` and every Discord icon lead
 nowhere. The discord-admin tools cannot create invites; a new invite that
 never expires has to be made in the Discord app and put in `site.discord`.
 Until then the contact page leaves Discord out.
+
+## [2026-12-06] content | ai-stack | chapter 2 rewritten to the new depth (#159)
+
+The pilot for filling the guide's gaps in depth before breadth. Foundation
+models went from about 2,100 words to about 6,700 (11 to 33 minutes by the
+generated reading time): the cross-entropy loss, byte-pair encoding run on
+real words, embeddings with cosine numbers, attention pushed through by hand
+with NumPy, the rest of the block (feed-forward, residuals, normalisation),
+GPT-2's parameters counted to the exact 124,439,808, training compute as
+6ND, scaling laws, mixture of experts, instruction and preference tuning,
+reasoning models, why outputs drift at temperature zero, and a cost worked
+in numbers. Build it is now real code: a bigram model trained by counting,
+attention by hand, and a provider comparison harness. Every Python block was
+run and its printed output pasted as is. Same eleven sections and figures;
+published by updating the `documents` row, the old body kept outside the
+repository.
