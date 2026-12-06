@@ -559,10 +559,11 @@ body {
 .chapter-numbered > h2 {
   counter-increment: section;
 }
-/* A chapter speaks in the home page's voices (.agents/skills/app-feel): its
-   section headings in bold sans, its sub-headings in plain semibold. Threads
-   and notebooks keep the shared serif headings until they move. */
-.chapter-numbered > h2 {
+/* Chapters and threads (.thread-modern) speak in the home page's voices
+   (.agents/skills/app-feel): section headings in bold sans, sub-headings in
+   plain semibold. Notebooks keep the shared serif headings until they move. */
+.chapter-numbered > h2,
+.thread-modern > h2 {
   /* --font-inter-punch is set on .desk (components/desk/fonts.ts), so it is
      read here, inside the page, not through the root-level --font-punch
      token, which resolves before that variable exists. */
@@ -571,14 +572,16 @@ body {
   letter-spacing: -0.035em;
   line-height: 1.1;
 }
-.chapter-numbered > h3 {
+.chapter-numbered > h3,
+.thread-modern > h3 {
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: 1.375rem;
   letter-spacing: -0.015em;
 }
 /* "Say it back" sits on one soft block, set straight: no tilt, no shadow. */
-.chapter-numbered > blockquote {
+.chapter-numbered > blockquote,
+.thread-modern > blockquote {
   rotate: none;
   border-radius: var(--radius-app);
   box-shadow: none;

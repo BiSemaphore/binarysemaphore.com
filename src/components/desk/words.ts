@@ -7,3 +7,9 @@ const WORDS = [
 export function countWord(n: number) {
   return WORDS[n] ?? String(n);
 }
+
+/** The same count, capitalised, for the start of a heading ("Nine threads"). */
+export function CountWord(n: number) {
+  const w = countWord(n);
+  return w.charAt(0).toUpperCase() + w.slice(1);
+}
