@@ -9,6 +9,7 @@ import { LAYER_TONE } from "@/components/ai-stack/layer-tone";
 import { CHECK_KEY, DONE_KEY, useTicks } from "@/components/ai-stack/store";
 import { useContentsView, usePlace, useReadSections } from "@/components/ai-stack/guide/reading";
 import { ContentsTree } from "@/components/ai-stack/guide/contents-tree";
+import { ContentsMap } from "@/components/ai-stack/guide/contents-map";
 import { ROMAN, chapterHref } from "@/lib/guide-tree";
 import type { Section } from "@/lib/chapter-sections";
 
@@ -123,10 +124,10 @@ export function ChapterMap({ contents, search }: { contents: Record<string, Sect
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0 flex-1">{search}</div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-2">
-          {/* Cards or tree: type with a dot under the current one, like the
+          {/* Cards, tree or map: type with a dot under the current one, like the
               tab bar and the shelf, never a filled pill. */}
           <div role="group" aria-label={g.views.label} className="flex gap-5 sm:px-3">
-            {(["cards", "tree"] as const).map((v) => (
+            {(["cards", "tree", "map"] as const).map((v) => (
               <button
                 key={v}
                 type="button"
@@ -150,6 +151,7 @@ export function ChapterMap({ contents, search }: { contents: Record<string, Sect
         </div>
       </div>
       {view === "tree" ? <ContentsTree key={String(openAll)} contents={contents} openAll={openAll} /> : null}
+      {view === "map" ? <ContentsMap key={String(openAll)} contents={contents} openAll={openAll} /> : null}
       {view === "cards" && aiStack.books.map((part, pi) => (
         <section key={part.n} aria-labelledby={`part-${part.n}`} className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
