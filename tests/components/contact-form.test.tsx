@@ -29,7 +29,17 @@ describe("contact form", () => {
     respond(201, { ok: true });
     render(<ContactForm />);
     fill();
-    expect((await screen.findByRole("status")).textContent).toContain(t.sent.title);
+    const thanks = await screen.findByRole("status");
+    expect(thanks.textContent).toContain(t.sent.title);
+    // The focused button is gone, so focus moves to the thanks.
+    await waitFor(() => expect(document.activeElement).toBe(thanks));
+  });
+
+  it("falls back to email when a refusal is not our route's plain sentence", async () => {
+    respond(429, { error: { code: "rate_limited" } });
+    render(<ContactForm />);
+    fill();
+    expect((await screen.findByRole("alert")).textContent).toContain(t.failed);
   });
 
   it("shows the route's own reason when it refuses a message", async () => {

@@ -200,7 +200,7 @@ limit, a bad address) and offers the email address only when the failure is
 ours. The old dark photo band (`components/contact.tsx`, `notes-dark.jpg`) is
 gone.
 
-## [2026-12-06] incident | discord | the site's Discord invite is dead
+## [2026-12-06] incident | discord | the site's Discord invite is dead (#158)
 
 Discord answers "Unknown Invite" for `site.discord` (the TODO beside it said
 it would expire on 2026-09-30), so `/discord` and every Discord icon lead

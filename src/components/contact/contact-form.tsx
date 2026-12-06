@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
 import { ArrowRightIcon } from "@/components/icons";
 import { Honeypot } from "@/components/forms/honeypot";
@@ -20,6 +20,12 @@ const field =
  */
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  // The thanks replaces the form and its focused button, so focus moves to
+  // the thanks: a screen reader reads it, and the keyboard is not lost.
+  const thanks = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status.kind === "sent") thanks.current?.focus();
+  }, [status.kind]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -40,9 +46,11 @@ export function ContactForm() {
         setStatus({ kind: "sent" });
         return;
       }
-      const body = (await res.json().catch(() => ({}))) as { error?: string };
-      // A 4xx says what to fix; a 5xx is ours, so offer email instead.
-      setStatus({ kind: "failed", reason: res.status < 500 ? body.error : undefined });
+      const body = (await res.json().catch(() => ({}))) as { error?: unknown };
+      // A 4xx from our route says what to fix; a 5xx, or a reply from
+      // something in front of the route, is ours, so offer email instead.
+      const reason = res.status < 500 && typeof body.error === "string" ? body.error : undefined;
+      setStatus({ kind: "failed", reason });
     } catch {
       setStatus({ kind: "failed" });
     }
@@ -50,7 +58,7 @@ export function ContactForm() {
 
   if (status.kind === "sent") {
     return (
-      <div role="status" className="rounded-app bg-sage p-6 text-ink sm:p-8">
+      <div ref={thanks} tabIndex={-1} role="status" className="rounded-app bg-sage p-6 text-ink outline-none sm:p-8">
         <p className="font-punch text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em]">{t.sent.title}</p>
         <p className="mt-2 text-[0.9375rem] leading-relaxed">{t.sent.body}</p>
       </div>

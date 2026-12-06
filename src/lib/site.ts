@@ -180,6 +180,7 @@ export const site: SiteConfig = {
   // site.discord works again.
   contactPage: {
     label: "Contact",
+    description: "Write to Binary Semaphore about the tools, the guide, a bug, or something you are building.",
     statement: "Write to us,",
     aside: "about anything we make.",
     lead: "A question about a tool, a chapter of the guide that did not land, a bug you found, or something you are building and want a second pair of eyes on. The form goes to our own inbox, and we reply by email.",

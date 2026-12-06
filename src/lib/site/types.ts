@@ -386,6 +386,8 @@ export type SiteConfig = {
   /** The contact page (/contact): the form, the other ways, how a message is kept. */
   contactPage: {
     label: string;
+    /** The page's meta description. */
+    description: string;
     statement: string;
     aside: string;
     lead: string;

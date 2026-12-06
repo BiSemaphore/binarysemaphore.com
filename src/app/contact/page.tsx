@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Write to Binary Semaphore about the tools, the guide, a bug, or something you are building.",
+  description: site.contactPage.description,
   alternates: { canonical: "/contact" },
 };
 
