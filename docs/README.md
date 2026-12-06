@@ -7,6 +7,7 @@ adding another one.
 
 | Document                                                     | Covers                                                             | Read it before                          |
 | ------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------------------------- |
+| [`wiki/`](wiki/README.md)                                    | The log of every change, where things stand, decisions, lessons.   | Opening any pull request                |
 | [`brand.md`](brand.md)                                       | Identity, copy voice, design language. Portable to other BS repos. | Writing any copy                        |
 | [`database.md`](database.md)                                 | The whole schema, the reasoning, and what was measured.            | Adding a table or a policy              |
 | [`admin.md`](admin.md)                                       | The admin surface at `root.binarysemaphore.com`.                   | Touching anything under `src/app/admin` |

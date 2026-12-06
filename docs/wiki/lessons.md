@@ -1,0 +1,41 @@
+# Lessons
+
+Bugs and surprises that taught us something, so nobody rediscovers them. Newest
+at the bottom. Each: what happened, the cause, what we do now.
+
+## Process
+
+- **A rule tied to a branch died with the branch.** Releases fired on staging
+  to main merges; staging went quiet after #58 and no release was cut for three
+  months. Process that matters lives in CI, not in memory (decisions/0005).
+- **commitlint wants a lowercase subject.** "Part II ..." and "Python ..."
+  were refused. Reword so the subject starts lowercase.
+- **macOS sed has no `\b`.** Use perl or a short Python script for word
+  boundaries.
+
+## Content in Postgres
+
+- **CRLF line endings broke a text match** in the weakref thread body. Normalise
+  to LF, make the edit, restore CRLF, so the stored body keeps its shape.
+- **An escaped dollar breaks KaTeX in chapters.** `\$` in prose opened inline
+  maths. Write amounts in words or cents; the chapter checker flags escaped
+  dollars.
+- **A figure after a lead-in ending in a colon splits the sentence from its
+  list.** Put a section figure before "How it works" or at the section end.
+
+## Styling
+
+- **Desk pages force `rounded-2xl` and `rounded-xl` to 2px.** Use an explicit
+  radius such as `rounded-[1rem]` for app surfaces on desk pages.
+- **A font variable can resolve as invalid at the root.** `.chapter-numbered h2`
+  with `var(--font-punch)` fell back to the default face; it now names
+  `var(--font-inter-punch)` directly.
+- **A grid without `grid-cols-1` overflowed on phones** (the agent-loop
+  diagram), and its harness `main` needed `min-w-0`.
+
+## Deploys
+
+- **The first requests after a deploy can be slow.** The production smoke test
+  timed out on /threads twice right after #151 went live; the page loaded in
+  2.6 s minutes later and the rerun passed. Rerun once before treating a smoke
+  timeout as a broken page.
