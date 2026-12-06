@@ -161,3 +161,20 @@ now. Outside this repository, so this entry is its trace here.
 
 The 52 changes since 0.5.0 plus the wiki log, gathered into `CHANGELOG.md`;
 `package.json` at 0.6.0, tagged `v0.6.0` on merge.
+
+## [2026-12-06] ops | ci | the Wiki log check is required on main
+
+A repository ruleset ("main: wiki log required") makes the Wiki log job a
+required check, so a pull request cannot merge without a new log entry.
+Branch rules only: tags and releases are not affected. Set through the API,
+so this entry is its trace in the repository.
+
+## [2026-12-06] feat | ai-stack | the contents as a map (#156)
+
+A third view beside Cards and Tree: the same tree drawn left to right with
+curved branches (tree refs 02, 04, 06). Every part starts open, the reader's
+chapter opens to its sections, and the branches down to their place are in
+full ink. A part folds with a click; a chapter has its own +/- where its
+branches leave. Phones get a narrower grid that opens on the chapters, with
+the parts a swipe away. Open state lives in one hook
+(`guide/folding.ts`) that the tree and the map share.

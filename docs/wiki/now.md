@@ -13,22 +13,19 @@ Last updated: 2026-12-06.
 - **Still in the older look:** `/contact`, `/engineers` and a profile, the
   legal pages, `/services`.
 - **`/ai-stack`**: all 17 chapters published, every section with a figure, an
-  "Ask an AI" panel per chapter, and the contents as cards or a tree.
+  "Ask an AI" panel per chapter, and the contents as cards, a tree or a map.
 - **The admin** at `root.binarysemaphore.com`; **learn** at
   `learn.binarysemaphore.com`.
 - **Version:** 0.6.0 (2026-12-06).
 
 ## In flight
 
-- **The map view** of the guide's contents (`feat/guide-map`, pushed, no pull
-  request yet): the tree drawn left to right with curved branches, a narrower
-  grid on phones. Needs review.
+- Nothing open.
 
 ## Next, in order
 
-1. The map view: finish, review, merge.
-2. `/contact` and `/engineers` in the new look.
-3. The learning tree, phases 3 and 4: a where-you-are trail inside a chapter,
+1. `/contact` and `/engineers` in the new look.
+2. The learning tree, phases 3 and 4: a where-you-are trail inside a chapter,
    and the chapters' cross-references drawn as a hub chart.
 
 ## Waiting on a decision

@@ -30,11 +30,11 @@ const WIDE: Grid = {
   label: 400,
 };
 const NARROW: Grid = {
-  colX: { guide: 0, part: 140, chapter: 288, section: 472 },
-  boxW: { guide: 116, part: 124, chapter: 156 },
-  rowH: { guide: 88, part: 88, chapter: 80, section: 56 },
-  width: 640,
-  label: 152,
+  colX: { guide: 0, part: 136, chapter: 280, section: 440 },
+  boxW: { guide: 112, part: 120, chapter: 132 },
+  rowH: { guide: 88, part: 88, chapter: 84, section: 64 },
+  width: 620,
+  label: 158,
 };
 const PAD = 12;
 const PART_TONE = ["bg-mist", "bg-sage", "bg-lavender"];
@@ -106,7 +106,7 @@ export function ContentsMap({ contents, openAll }: { contents: Record<string, Se
   useEffect(() => {
     const el = frame.current;
     if (!el || !fold.hereId || el.scrollWidth <= el.clientWidth) return;
-    el.scrollLeft = grid.colX.chapter - 16;
+    el.scrollLeft = grid.colX.chapter - 12;
   }, [fold.hereId, grid]);
 
   return (
@@ -160,15 +160,23 @@ function MapNode({ p, grid, fold, read }: { p: Placed; grid: Grid; fold: ReturnT
         className={`${place} flex min-h-11 items-center gap-2.5 rounded-[0.5rem] pr-2 text-foreground hover:underline ${narrow ? "text-[0.8125rem] leading-snug" : "whitespace-nowrap text-[0.875rem] leading-none"} ${here ? "font-semibold" : ""}`}
       >
         <Mark read={!!isRead} />
-        <span className="w-8 shrink-0 font-mono text-xs text-subtle">{node.number}</span>
-        <span style={{ maxWidth: grid.label }}>{node.label}</span>
-        {isRead ? <span className="sr-only"> ({g.readCount})</span> : null}
-        {here ? (
+        {narrow ? (
+          // On a phone the number leads the label, so the two wrap together
+          // and the label gets the width a number column would take.
+          <span style={{ maxWidth: grid.label }}>
+            <span className="mr-1.5 font-mono text-[0.6875rem] font-normal text-subtle">{node.number}</span>
+            {node.label}
+            {here ? <span aria-hidden className="ml-1.5 inline-block size-2 rounded-full bg-coral-mark" /> : null}
+          </span>
+        ) : (
           <>
-            <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
-            <span className="sr-only">{g.here}</span>
+            <span className="w-8 shrink-0 font-mono text-xs text-subtle">{node.number}</span>
+            <span style={{ maxWidth: grid.label }}>{node.label}</span>
+            {here ? <span aria-hidden className="size-2 shrink-0 rounded-full bg-coral-mark" /> : null}
           </>
-        ) : null}
+        )}
+        {isRead ? <span className="sr-only"> ({g.readCount})</span> : null}
+        {here ? <span className="sr-only">{g.here}</span> : null}
       </Link>
     );
   }
@@ -189,11 +197,11 @@ function MapNode({ p, grid, fold, read }: { p: Placed; grid: Grid; fold: ReturnT
           href={node.href!}
           data-here={here || undefined}
           aria-current={here ? "location" : undefined}
-          className={`flex min-h-11 items-center gap-2 rounded-[0.75rem] border px-3 py-2 pr-4 font-semibold leading-snug transition-colors hover:border-ink ${narrow ? "text-[0.8125rem]" : "text-[0.875rem]"} ${
+          className={`flex min-h-11 items-center gap-2 rounded-[0.75rem] border py-2 pr-4 ${narrow ? "pl-2.5" : "pl-3"} font-semibold leading-snug transition-colors hover:border-ink ${narrow ? "text-[0.8125rem]" : "text-[0.875rem]"} ${
             here ? "border-ink bg-inset" : "border-border bg-background"
           } ${node.written ? "text-foreground" : "text-muted"}`}
         >
-          <span className="w-5 shrink-0 self-start font-mono text-xs font-normal leading-[1.4rem] text-subtle">{node.number}</span>
+          <span className="w-4 shrink-0 self-start font-mono text-xs font-normal leading-[1.4rem] text-subtle">{node.number}</span>
           <span className="min-w-0 flex-1">
             {node.label}
             {isDone ? <CheckIcon aria-label={g.finished} role="img" className="ml-1 inline size-3.5 align-[-0.15em]" /> : null}

@@ -62,7 +62,7 @@ export function Toggle({ open }: { open: boolean }) {
 
 /** Read sections are filled in; the rest are an open ring. */
 export function Mark({ read }: { read: boolean }) {
-  return <span aria-hidden className={`size-3 rounded-full border-2 border-ink ${read ? "bg-ink" : "bg-background"}`} />;
+  return <span aria-hidden className={`size-3 shrink-0 rounded-full border-2 border-ink ${read ? "bg-ink" : "bg-background"}`} />;
 }
 
 const LABEL: Record<TreeNode["kind"], string> = {
