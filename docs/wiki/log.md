@@ -175,11 +175,12 @@ A third view beside Cards and Tree: the same tree drawn left to right with
 curved branches (tree refs 02, 04, 06). Every part starts open, the reader's
 chapter opens to its sections, and the branches down to their place are in
 full ink. A part folds with a click; a chapter has its own +/- where its
-branches leave. Phones get a narrower grid that opens on the chapters, with
-the parts a swipe away. Opening and folding move (tree ref 04): new
+branches leave. Phones get a narrower grid that, once the reader has a place,
+opens on the chapters, with the parts a swipe away. Opening and folding move (tree ref 04): new
 children grow out of the +/- and glide to their rows as they fade in, folded
 ones slide back into it, and the rest of the map moves to make room. It
 interpolates between two layouts with transform and opacity only, and is
-instant under reduced motion. Labels are clamped to their row's lines, so a
+instant under reduced motion; a node still fading in cannot be pressed, and a
+change that interrupts a motion never leaves it half drawn. Labels are clamped to their row's lines, so a
 long title never spills into the next row. Open state lives in one hook
 (`guide/folding.ts`) that the tree and the map share.

@@ -39,10 +39,12 @@ const WIDE: Grid = {
   label: 320,
 };
 const NARROW: Grid = {
-  colX: { guide: 0, part: 136, chapter: 296, section: 472 },
+  // The section column starts past the chapter's +/- tap area (296 + 150 -
+  // 10 + 44 = 480), so the two never overlap.
+  colX: { guide: 0, part: 136, chapter: 296, section: 488 },
   boxW: { guide: 112, part: 132, chapter: 150 },
   rowH: { guide: 96, part: 96, chapter: 84, section: 64 },
-  width: 660,
+  width: 676,
   label: 150,
 };
 const PAD = 12;
@@ -107,10 +109,15 @@ function useMotion(placed: Placed[], grid: Grid) {
   useEffect(() => {
     const before = shown.current;
     const target = new Map(placed.map((p) => [p.node.id, { p, x: p.x, y: p.y, o: 1, leaving: false }]));
-    if (before.size === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Settling at once still has to drop any frames left by a motion this
+    // change interrupted, or the map would freeze on them. The reset waits a
+    // frame so the effect never sets state synchronously.
+    const settle = () => {
       shown.current = target;
-      return;
-    }
+      const raf = requestAnimationFrame(() => setFrames(null));
+      return () => cancelAnimationFrame(raf);
+    };
+    if (before.size === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return settle();
     // The nearest ancestor drawn in a frame set: where a node grows from, or
     // folds back into.
     // Children grow out of (and fold back into) the +/- on its right edge,
@@ -134,10 +141,7 @@ function useMotion(placed: Placed[], grid: Grid) {
       if (target.has(id) || from.o === 0) continue;
       tracks.push({ from, to: { ...from, ...pick(anchor(from.p.parent, target) ?? from), o: 0, leaving: true } });
     }
-    if (tracks.every(({ from, to }) => from.x === to.x && from.y === to.y && from.o === to.o)) {
-      shown.current = target;
-      return;
-    }
+    if (tracks.every(({ from, to }) => from.x === to.x && from.y === to.y && from.o === to.o)) return settle();
 
     let raf = 0;
     const start = performance.now();
@@ -185,8 +189,8 @@ function branch(from: { x: number; y: number }, fromKind: TreeKind, to: { x: num
  * A part opens and folds with a click anywhere on it; a chapter has its own
  * +/- where its branches leave, and its title goes to the chapter. When the
  * map is wider than the screen it scrolls sideways in its own frame (never
- * the page); on a phone it starts at the chapters, with the parts a swipe
- * away.
+ * the page); on a phone with a place it starts at the chapters, with the
+ * parts a swipe away.
  */
 export function ContentsMap({ contents, openAll }: { contents: Record<string, Section[]>; openAll: boolean | null }) {
   const tree = useMemo(() => buildGuideTree(contents), [contents]);
@@ -206,7 +210,8 @@ export function ContentsMap({ contents, openAll }: { contents: Record<string, Se
   const frame = useRef<HTMLDivElement>(null);
 
   // On a phone with a place to show, start at the chapters: their own
-  // chapter and its siblings on the left, its sections beside them.
+  // chapter and its siblings on the left, its sections beside them. With no
+  // place yet the map starts at the guide, so a first visit sees the parts.
   useEffect(() => {
     const el = frame.current;
     if (!el || grid !== NARROW || !fold.hereId || el.scrollWidth <= el.clientWidth) return;
@@ -252,11 +257,12 @@ function MapNode({ f, grid, fold, read }: { f: Frame; grid: Grid; fold: ReturnTy
   const { p } = f;
   const { node } = p;
   const here = node.id === fold.hereId;
-  // Placed by transform, so motion never triggers layout; a node on its way
-  // out cannot be clicked or focused.
+  // Placed by transform, so motion never triggers layout. A node on its way
+  // out, or still fading in, cannot be clicked or focused: a half-visible
+  // node can sit over the +/- that is being pressed again.
   const style = { transform: `translate(${f.x}px, ${f.y}px)`, opacity: f.o };
   const place = "absolute top-0 left-0 -translate-y-1/2";
-  const inert = f.leaving || undefined;
+  const inert = f.leaving || f.o < 1 || undefined;
 
   if (node.kind === "section") {
     const [slug, section] = node.id.split("#");

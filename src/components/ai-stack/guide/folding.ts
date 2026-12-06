@@ -30,16 +30,17 @@ export function useGuideFolding(tree: TreeNode, openAll: boolean | null, startOp
   }, [tree, place]);
   const onPath = useMemo(() => new Set(path.map((n) => n.id)), [path]);
 
-  const isOpen = (n: TreeNode) => {
-    if (n.id in flipped) return flipped[n.id];
+  const unflipped = (n: TreeNode) => {
     if (openAll === true) return true;
     if (openAll === false) return n.kind !== "chapter";
     return startOpen(n, onPath.has(n.id));
   };
+  const openIn = (f: Record<string, boolean>, n: TreeNode) => (n.id in f ? f[n.id] : unflipped(n));
 
   return {
-    isOpen,
-    toggle: (n: TreeNode) => setFlipped((f) => ({ ...f, [n.id]: !isOpen(n) })),
+    isOpen: (n: TreeNode) => openIn(flipped, n),
+    // Read the latest flips, so two quick presses always open and then fold.
+    toggle: (n: TreeNode) => setFlipped((f) => ({ ...f, [n.id]: !openIn(f, n) })),
     // A finished chapter is marked finished, not "you are here", as in the cards.
     hereId: place && done.has(String(place.n)) ? "" : (path.at(-1)?.id ?? ""),
     onPath,
