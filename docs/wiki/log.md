@@ -184,3 +184,8 @@ instant under reduced motion; a node still fading in cannot be pressed, and a
 change that interrupts a motion never leaves it half drawn. Labels are clamped to their row's lines, so a
 long title never spills into the next row. Open state lives in one hook
 (`guide/folding.ts`) that the tree and the map share.
+
+## [2026-12-06] release | process | 0.7.0
+
+The map view (#156) and the required Wiki log check, gathered into
+`CHANGELOG.md`; `package.json` at 0.7.0, tagged `v0.7.0` on merge.

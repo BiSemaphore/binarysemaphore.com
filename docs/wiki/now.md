@@ -16,7 +16,7 @@ Last updated: 2026-12-06.
   "Ask an AI" panel per chapter, and the contents as cards, a tree or a map.
 - **The admin** at `root.binarysemaphore.com`; **learn** at
   `learn.binarysemaphore.com`.
-- **Version:** 0.6.0 (2026-12-06).
+- **Version:** 0.7.0 (2026-12-06).
 
 ## In flight
 
