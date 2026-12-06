@@ -10,6 +10,21 @@ Every release corresponds to a `chore/release-vX.Y.Z` pull request and a matchin
 adds one, and CI checks it. (Releases up to 0.4.2 came from a `staging` to
 `main` pull request; that branch has been dormant since #58.)
 
+## [0.7.0] - 2026-12-06
+
+### Added
+
+- **The guide's contents as a map**: a third view beside Cards and Tree, the
+  same parts, chapters and sections drawn left to right with curved branches.
+  The line down to your place is drawn in full ink, a phone gets a narrower
+  grid that opens on your chapter, and opening or folding a part or chapter
+  moves instead of jumping (instant with reduced motion) (#156).
+
+### Changed
+
+- **The Wiki log check is required on main**: a pull request that changes
+  code cannot merge without a new entry in `docs/wiki/log.md`.
+
 ## [0.6.0] - 2026-12-06
 
 Three months of work in one release, because the release rule had quietly
@@ -308,6 +323,7 @@ marketing site rebrand.
 - Invalid nested `<a>` in template cards (hydration error).
 - Tolerate a missing `text_align` column before the migration runs.
 
+[0.7.0]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.7.0
 [0.6.0]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.6.0
 [0.5.0]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.5.0
 [0.4.2]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.4.2
