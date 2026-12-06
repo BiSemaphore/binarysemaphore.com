@@ -10,6 +10,7 @@ import { CHECK_KEY, DONE_KEY, useTicks } from "@/components/ai-stack/store";
 import { useContentsView, usePlace, useReadSections } from "@/components/ai-stack/guide/reading";
 import { ContentsTree } from "@/components/ai-stack/guide/contents-tree";
 import { ContentsMap } from "@/components/ai-stack/guide/contents-map";
+import { ViewSwitch } from "@/components/ai-stack/guide/view-switch";
 import { ROMAN, chapterHref } from "@/lib/guide-tree";
 import type { Section } from "@/lib/chapter-sections";
 
@@ -120,34 +121,31 @@ export function ChapterMap({ contents, search }: { contents: Record<string, Sect
   const [view, setView] = useContentsView();
   return (
     <div className="space-y-12 sm:space-y-20">
-      {/* Search, and beside it the one switch for every chapter's sections. */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      {/* Search, and beside it how the contents are shown: both with a small
+          label over a field of the same height, so the two sit on one line.
+          Opening every section is its own quiet control under the switch,
+          never a fourth segment. */}
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
         <div className="min-w-0 flex-1">{search}</div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-2">
-          {/* Cards, tree or map: type with a dot under the current one, like the
-              tab bar and the shelf, never a filled pill. */}
-          <div role="group" aria-label={g.views.label} className="flex gap-5 sm:px-3">
-            {(["cards", "tree", "map"] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                aria-pressed={view === v}
-                onClick={() => setView(v)}
-                className={`relative inline-flex min-h-11 items-center text-[0.9375rem] font-semibold transition-colors sm:min-h-14 ${view === v ? "text-foreground" : "text-subtle hover:text-foreground"}`}
-              >
-                {g.views[v]}
-                {view === v ? <span aria-hidden className="absolute bottom-0.5 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-foreground sm:bottom-1.5" /> : null}
-              </button>
-            ))}
+        <div className="sm:w-[24rem]">
+          <p aria-hidden className="text-sm font-medium text-subtle">
+            {g.views.label}
+          </p>
+          {/* The search label is an inline label in a taller line box; mt-4 puts
+              both fields' tops on the same line. */}
+          <div className="mt-4">
+            <ViewSwitch view={view} onChange={setView} labels={g.views} label={g.views.label} />
           </div>
-          <button
-            type="button"
-            onClick={() => setOpenAll(!openAll)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full text-[0.9375rem] font-semibold text-foreground sm:min-h-14 sm:px-5 sm:hover:bg-inset"
-          >
-            <PlusIcon className={`size-4 transition-transform motion-reduce:transition-none ${openAll ? "rotate-45" : ""}`} />
-            {openAll ? g.collapseAll : g.expandAll}
-          </button>
+          <div className="mt-2 flex justify-end">
+            <button
+              type="button"
+              onClick={() => setOpenAll(!openAll)}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-[0.875rem] font-semibold text-foreground hover:bg-inset"
+            >
+              <PlusIcon className={`size-4 transition-transform motion-reduce:transition-none ${openAll ? "rotate-45" : ""}`} />
+              {openAll ? g.collapseAll : g.expandAll}
+            </button>
+          </div>
         </div>
       </div>
       {view === "tree" ? <ContentsTree key={String(openAll)} contents={contents} openAll={openAll} /> : null}
