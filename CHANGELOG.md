@@ -5,9 +5,63 @@ All notable changes to this project are documented here. The format follows
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Every release corresponds to a `chore/release-vX.Y.Z` pull request and a matching
-`vX.Y.Z` tag on `main`. (Releases up to 0.4.2 came from a `staging` to `main`
-pull request; that branch has been dormant since #58 and feature branches merge
-to `main` directly.)
+`vX.Y.Z` tag on `main`. Since 0.6.0 a release gathers the entries in
+[`docs/wiki/log.md`](docs/wiki/log.md) since the last tag; every pull request
+adds one, and CI checks it. (Releases up to 0.4.2 came from a `staging` to
+`main` pull request; that branch has been dormant since #58.)
+
+## [0.6.0] - 2026-12-06
+
+Three months of work in one release, because the release rule had quietly
+stopped firing. The site moved into a new look, the guide went from an idea to
+seventeen published chapters, and the project now keeps a log of every change
+so a release can never fall this far behind again.
+
+### Added
+
+- **AI, from the ground up** at `/ai-stack`: a guide to building software with
+  a model inside it, in 17 chapters and three parts, read at your own pace. A
+  table of contents with numbered sections, shown as cards or as a tree that
+  opens on your place; diagrams you can click through and a figure for every
+  section; read marks and "continue where you were"; and prompts to take any
+  chapter further with an AI, linking back to the page (#126 to #130, #135,
+  #139 to #149, #152).
+- **The new look**: a white ground, headings in two voices, soft colour
+  blocks, and on phones an app shell with a floating tab bar. Home, the guide,
+  products, threads and about are rebuilt in it, and the footer becomes an app
+  list on phones (#124, #134, #135, #137, #138, #151, #153).
+- **Engineers**: the team page became `/engineers` with first-name profile
+  URLs, and profiles gained education, certifications, events, a carousel of
+  builds and a share image each (#99, #101 to #104, #116, #117, #120, #122,
+  #123).
+- **A sitemap, robots rules, structured data and security headers** (#107).
+- **Discord**: a local admin MCP server for the server's channels and roles,
+  and announcements for published threads and production deploys (#105, #106).
+- **Privacy and terms pages**, with a 12-month purge of the inbox (#110, #118).
+- **Spam protection** and a per-address cap on the inbox forms (#112).
+- **The wiki log** in `docs/wiki/`: every change, where things stand,
+  decisions and lessons, with a CI check that a code change adds an entry
+  (#154).
+
+### Changed
+
+- **Products**: `/projects` became `/products`; the old URLs redirect (#138).
+- The copy frames the site as a platform two engineers share, not a company
+  (#119).
+- The guide treats Python as part of the production stack, not only the lab
+  (#150).
+- Every font is hosted with the site, the hand voice is Mynerve, and accent
+  faces are no longer preloaded (#113, #131, #132).
+- No native selects are left anywhere; our own listbox replaces them (#145).
+
+### Fixed
+
+- Tertiary text contrast, and list and heading structure (#114); the engineers
+  photo and the learn labels' contrast (#144).
+- Desk pages ignore a saved dark theme (#136); code with no language is
+  readable (#133); the desk ground is white again (#125).
+- Profile back links (#115); CI builds without the database and reports every
+  run (#109); review findings across the September work (#111, #127).
 
 ## [0.5.0] - 2026-09-07
 
@@ -254,6 +308,11 @@ marketing site rebrand.
 - Invalid nested `<a>` in template cards (hydration error).
 - Tolerate a missing `text_align` column before the migration runs.
 
+[0.6.0]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.6.0
+[0.5.0]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.5.0
+[0.4.2]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.4.2
+[0.4.1]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.4.1
+[0.4.0]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.4.0
 [0.3.0]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.3.0
 [0.2.1]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.2.1
 [0.2.0]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.2.0

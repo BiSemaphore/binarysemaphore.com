@@ -149,3 +149,15 @@ tag. See decisions/0005.
 
 `docs/wiki/`: this log, `now.md`, `decisions/` and `lessons.md`, with a CI
 check that a pull request touching the code adds a log entry.
+
+## [2026-12-06] ops | profile | the GitHub profile in the new look
+
+The profile README at github.com/shahid-io (its own repository,
+shahid-io/shahid-io#3): a banner in the site's look rendered from the site's
+fonts, the engineers profile link, the AI guide, and Learn described as it is
+now. Outside this repository, so this entry is its trace here.
+
+## [2026-12-06] release | process | 0.6.0
+
+The 52 changes since 0.5.0 plus the wiki log, gathered into `CHANGELOG.md`;
+`package.json` at 0.6.0, tagged `v0.6.0` on merge.
