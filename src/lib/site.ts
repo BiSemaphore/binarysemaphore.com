@@ -199,7 +199,7 @@ export const site: SiteConfig = {
         caption: "S is the semaphore's value. A takes it, so S drops to 0. B asks and waits. When A gives it back, B goes on at once; when B is done, S is 1 again, until A asks once more. A and B never hold it together.",
       },
     },
-    people: { label: "The people", statement: "Two of us,", aside: "who studied together.", more: "Read the profile" },
+    people: { label: "The people", statement: "of us,", aside: "who studied together.", more: "Read the profile" },
     think: {
       label: "How we think",
       statement: "A few ideas",

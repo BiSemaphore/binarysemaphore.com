@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { DeskPage } from "@/components/desk/desk-page";
+import { CountWord } from "@/components/desk/words";
 import { TwoVoiceHeading } from "@/components/two-voice-heading";
 import { SemaphoreFigure } from "@/components/about/semaphore-figure";
 import { ArrowRightIcon } from "@/components/icons";
@@ -59,8 +60,8 @@ export default function AboutPage() {
             <div className="lg:col-span-6">
               <TwoVoiceHeading id="name-title" label={t.name.label} statement={t.name.statement} aside={t.name.aside} />
               <div className="mt-6 max-w-[54ch] space-y-4 text-[1.0625rem] leading-relaxed text-muted">
-                {t.name.body.map((p) => (
-                  <p key={p.slice(0, 24)}>{p}</p>
+                {t.name.body.map((p, i) => (
+                  <p key={i}>{p}</p>
                 ))}
               </div>
             </div>
@@ -72,13 +73,13 @@ export default function AboutPage() {
 
         <section aria-labelledby="people-title" className={wrap}>
           <div className="mx-auto max-w-6xl">
-            <TwoVoiceHeading id="people-title" label={t.people.label} statement={t.people.statement} aside={t.people.aside} />
+            <TwoVoiceHeading id="people-title" label={t.people.label} statement={`${CountWord(team.length)} ${t.people.statement}`} aside={t.people.aside} />
             <ul className="mt-10 grid gap-3 sm:mt-14 md:grid-cols-2">
               {team.map((m, i) => (
                 <li key={m.slug} className="group relative flex flex-col rounded-app border border-border bg-background p-6 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none sm:p-8">
                   <span className={`flex size-20 items-center justify-center overflow-hidden rounded-[1.25rem] text-ink ${PERSON_TONE[i % PERSON_TONE.length]}`}>
                     {m.avatar ? (
-                      <Image src={m.avatar} alt="" width={160} height={160} className="size-full object-cover" />
+                      <Image src={m.avatar} alt={m.avatarAlt ?? m.name} width={160} height={160} className="size-full object-cover" />
                     ) : (
                       <span aria-hidden className="font-punch text-[1.75rem] font-extrabold tracking-[-0.04em]">
                         {initials(m.name)}

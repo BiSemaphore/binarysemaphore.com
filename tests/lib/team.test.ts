@@ -115,3 +115,13 @@ describe("events", () => {
     expect(formatEventDate({ date: "2026", until: "2026" })).toBe("2026");
   });
 });
+
+describe("about page copy", () => {
+  it("only says the engineers studied together while there are two of them", async () => {
+    const { site, team } = await import("@/lib/site");
+    // The about page counts the team in its heading, but the aside is only
+    // true of the two founders: rewrite it before adding a third engineer.
+    expect(site.aboutPage.people.aside).toBe("who studied together.");
+    expect(team).toHaveLength(2);
+  });
+});
