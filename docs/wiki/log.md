@@ -261,3 +261,26 @@ serves all five section-figure kinds; tips live in the figure data
 A hint line under the title appears only on figures that have tips. Chapters
 1 to 3 have tips on every figure; the rest follow chapter by chapter as each
 is deepened.
+
+## [2026-12-06] content | ai-stack | chapters 4 and 5 rewritten, Part I complete (#162)
+
+Prompts and model APIs (about 5,300 words, 11 to 26 minutes): streaming
+parsed from the wire, constrained decoding shown in miniature, validate and
+retry with Pydantic, a tool-calling loop, a context packer (with the greedy
+packing trap it exposed), prompt caching worked in dollars, temperature,
+top-k and top-p implemented, backoff with jitter, log-probability routing and
+an evaluation harness. Data and retrieval (about 7,000 words, 17 to 35
+minutes): a structure-aware chunker, an IVF index measured against exact
+search, BM25 from its formula, and a real experiment with nomic-embed-text in
+Ollama over a 27-chunk help centre and 19 labelled questions. Dense search
+scored a perfect recall at 1; equal RRF fusion with BM25 dropped it to 0.79;
+fusing only for queries with identifiers restored 1.00. The chapter now says
+so instead of repeating that hybrid search always helps. All five chapters of
+Part I are at the new depth.
+
+## [2026-12-06] feat | ai-stack | tips on chapter 4 and 5 figures (#162)
+
+Every figure in Part I now has tips, including the first overlap figure
+(ch5-private). Several figures were brought in line with the rewritten
+chapters (ch5-architectures, ch5-build and ch5-wrong no longer recommend
+hybrid search unmeasured).

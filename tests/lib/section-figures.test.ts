@@ -41,7 +41,7 @@ describe("section figures", () => {
 
   it("give every figure in the deepened chapters tips", () => {
     for (const [name, f] of Object.entries(SECTION_FIGURES)) {
-      if (!/^ch[123]-/.test(name)) continue;
+      if (!/^ch[1-5]-/.test(name)) continue;
       expect(JSON.stringify(f), name).toContain('"tip"');
     }
   });
