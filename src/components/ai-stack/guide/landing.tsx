@@ -121,24 +121,26 @@ export function ChapterMap({ contents, search }: { contents: Record<string, Sect
   const [view, setView] = useContentsView();
   return (
     <div className="space-y-12 sm:space-y-20">
-      {/* Search, and beside it how the contents are shown: both with a small
-          label over a field of the same height, so the two sit on one line.
+      {/* Search, and beside it how the contents are shown (stacked below lg,
+          where the search needs the width): both a block label over a field
+          of the same height, so on one line their tops meet.
           Opening every section is its own quiet control under the switch,
           never a fourth segment. */}
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
         <div className="min-w-0 flex-1">{search}</div>
-        <div className="sm:w-[24rem]">
+        <div className="w-full max-w-[24rem] lg:w-[24rem]">
           <p aria-hidden className="text-sm font-medium text-subtle">
             {g.views.label}
           </p>
-          {/* The search label is an inline label in a taller line box; mt-4 puts
-              both fields' tops on the same line. */}
-          <div className="mt-4">
+          {/* Same structure as the search's label and field (a block label,
+              then mt-3), so the two fields share a top edge. */}
+          <div className="mt-3">
             <ViewSwitch view={view} onChange={setView} labels={g.views} label={g.views.label} />
           </div>
           <div className="mt-2 flex justify-end">
             <button
               type="button"
+              aria-pressed={!!openAll}
               onClick={() => setOpenAll(!openAll)}
               className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-[0.875rem] font-semibold text-foreground hover:bg-inset"
             >

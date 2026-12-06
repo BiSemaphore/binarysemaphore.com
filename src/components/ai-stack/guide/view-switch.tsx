@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { ContentsView } from "@/components/ai-stack/guide/reading";
 
 const VIEWS = ["cards", "tree", "map"] as const satisfies readonly ContentsView[];
@@ -40,19 +41,25 @@ function ViewIcon({ view }: { view: ContentsView }) {
  */
 export function ViewSwitch({ view, onChange, labels, label }: { view: ContentsView; onChange: (v: ContentsView) => void; labels: Record<ContentsView, string>; label: string }) {
   const at = VIEWS.indexOf(view);
+  // The tile slides only after the reader presses a segment. On load the
+  // saved view arrives after hydration, and the tile should simply be there.
+  const [pressed, setPressed] = useState(false);
   return (
     <div role="group" aria-label={label} className="relative grid min-h-14 grid-cols-3 rounded-full bg-inset p-1">
       <span
         aria-hidden
         style={{ transform: `translateX(${at * 100}%)` }}
-        className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full border border-border bg-background transition-transform duration-300 ease-out motion-reduce:transition-none"
+        className={`absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full border border-border bg-background ${pressed ? "transition-transform duration-300 ease-out motion-reduce:transition-none" : ""}`}
       />
       {VIEWS.map((v) => (
         <button
           key={v}
           type="button"
           aria-pressed={view === v}
-          onClick={() => onChange(v)}
+          onClick={() => {
+            setPressed(true);
+            onChange(v);
+          }}
           className={`relative z-10 inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 text-[0.9375rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-5 ${
             view === v ? "text-foreground" : "text-muted hover:text-foreground"
           }`}
