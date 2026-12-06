@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { DeskPage } from "@/components/desk/desk-page";
-import { countWord } from "@/components/desk/words";
+import { CountWord } from "@/components/desk/words";
 import { ProductGrid } from "@/components/products/product-grid";
 import { projects, site } from "@/lib/site";
 
@@ -11,8 +11,6 @@ export const metadata: Metadata = {
   description: "Open-source tools and products Binary Semaphore develops and maintains.",
   alternates: { canonical: "/products" },
 };
-
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // The products in the home page's language (.agents/skills/app-feel): the
 // count and the promise in two voices, then every product as a card with a
@@ -31,7 +29,7 @@ export default function ProductsPage() {
             </p>
             <h1 className="mt-5 text-balance text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[1] text-foreground">
               <span className="font-punch font-extrabold tracking-[-0.05em]">
-                {cap(countWord(projects.length))} {t.statement}
+                {CountWord(projects.length)} {t.statement}
               </span>{" "}
               <span className="font-aside font-light italic tracking-[-0.03em]">{t.aside}</span>
             </h1>

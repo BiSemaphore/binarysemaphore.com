@@ -32,7 +32,9 @@ describe("thread index", () => {
     expect(all).toContain('role="combobox"');
     expect(all).toContain("All topics");
     const go = renderToStaticMarkup(<ThreadIndex threads={threads} tags={["go"]} activeTag="go" />);
-    expect(go).toMatch(/role="combobox"[\s\S]*?>go</);
+    // The trigger's own text, not the hidden option list after it.
+    expect(go).toMatch(/role="combobox"[^>]*><span[^>]*>go<\/span>/);
+    expect(all).toMatch(/role="combobox"[^>]*><span[^>]*>All topics<\/span>/);
   });
 
   it("never renders a native select", () => {

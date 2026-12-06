@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { DeskPage } from "@/components/desk/desk-page";
-import { countWord } from "@/components/desk/words";
+import { CountWord } from "@/components/desk/words";
 import { ThreadIndex } from "@/components/threads/thread-index";
 import { getAllThreads, getAllTags } from "@/lib/threads";
 import { site } from "@/lib/site";
@@ -12,8 +12,6 @@ export const metadata: Metadata = {
   description: "Notes and deep-dives on backend & systems, Go, developer tools, and learning in public.",
   alternates: { canonical: "/threads" },
 };
-
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // The threads in the home page's language (.agents/skills/app-feel): the
 // count and the promise in two voices, then the threads as cards with one
@@ -38,7 +36,7 @@ export default async function ThreadsPage({ searchParams }: { searchParams: Prom
             </p>
             <h1 className="mt-5 text-balance text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[1] text-foreground">
               <span className="font-punch font-extrabold tracking-[-0.05em]">
-                {cap(countWord(allThreads.length))} {t.statement}
+                {CountWord(allThreads.length)} {t.statement}
               </span>{" "}
               <span className="font-aside font-light italic tracking-[-0.03em]">{t.aside}</span>
             </h1>

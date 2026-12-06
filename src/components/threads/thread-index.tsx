@@ -20,14 +20,36 @@ export function ThreadIndex({ threads, tags, activeTag }: { threads: ThreadMeta[
 
   return (
     <div>
-      {tags.length > 0 ? <TopicPicker tags={tags} active={activeTag} /> : null}
+      {tags.length > 0 ? (
+        <nav aria-label={t.filterLabel}>
+          <TopicPicker tags={tags} active={activeTag} />
+          {/* Without script the picker cannot navigate, so the topics are
+              plain links too; crawlers read these as well. */}
+          <noscript>
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <li>
+                <Link href="/threads" className="underline underline-offset-4">
+                  {t.all}
+                </Link>
+              </li>
+              {tags.map((tag) => (
+                <li key={tag}>
+                  <Link href={`/threads?tag=${encodeURIComponent(tag)}`} className="underline underline-offset-4">
+                    {tag}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </noscript>
+        </nav>
+      ) : null}
 
       {threads.length === 0 ? (
         <div className="mt-8 rounded-app bg-inset px-6 py-8 text-foreground">
           <p className="text-[1.0625rem] font-semibold">{t.empty.title}</p>
           <Link href="/threads" className="mt-3 inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold underline underline-offset-4">
             {t.empty.body}
-            <ArrowRightIcon className="size-4" />
+            <ArrowRightIcon aria-hidden className="size-4" />
           </Link>
         </div>
       ) : null}
