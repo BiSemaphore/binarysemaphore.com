@@ -1640,9 +1640,9 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     kind: "path",
     title: "From simple to elaborate",
     moments: [
-      { label: "vector search", tip: "In the chapter's experiment this alone scored a perfect recall at 1." },
+      { label: "vector search", mark: "go", tip: "In the chapter's experiment this alone scored a perfect recall at 1." },
       { label: "hybrid", detail: "plus keywords", tip: "Equal fusion dropped recall at 1 to 0.79 there; adding keywords only for identifiers kept 1.00." },
-      { label: "rerank", mark: "go", tip: "Retrieve 50 cheaply, let a cross-encoder put the best 5 first." },
+      { label: "rerank", tip: "Retrieve 50 cheaply, let a cross-encoder put the best 5 first, when measuring shows ranking is the weak part." },
       { label: "query rewriting", tip: "Turns 'what about the second one?' into a standalone search. One more model call." },
       { label: "agentic retrieval", tip: "The model decides when and what to search, and whether to search again. Chapter 7." },
     ],
@@ -1654,7 +1654,7 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     root: {
       text: "a test question",
       children: [
-        { text: "right chunk in top k?", chip: "go", tip: "Recall at 3 is the first stage's job; recall at 1 is the reranker's.", children: [{ text: "recall at k" }] },
+        { text: "right chunk in top k?", chip: "go", tip: "Recall at 3 shows the right chunk was found; recall at 1 shows it was ranked first.", children: [{ text: "recall at k" }] },
         { text: "how high?", tip: "MRR averages 1 over the first right position: ranks 1, 3 and a miss give 0.44.", children: [{ text: "rank of first hit" }] },
         { text: "answer used it?", tip: "Is every claim supported by a cited passage? Chapter 12 automates it.", children: [{ text: "faithfulness" }] },
       ],
