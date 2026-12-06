@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { aiStack } from "@/lib/ai-stack";
-import { buildGuideTree, pathTo, placeId, type TreeNode } from "@/lib/guide-tree";
+import { buildGuideTree, type TreeNode } from "@/lib/guide-tree";
 import type { Section } from "@/lib/chapter-sections";
 import { CheckIcon } from "@/components/icons";
-import { DONE_KEY, useTicks } from "@/components/ai-stack/store";
-import { usePlace, useReadSections } from "@/components/ai-stack/guide/reading";
+import { useReadSections } from "@/components/ai-stack/guide/reading";
+import { useGuideFolding } from "@/components/ai-stack/guide/folding";
 
 const g = aiStack.copy.guide;
 const t = g.tree;
@@ -36,34 +36,9 @@ type Ctx = {
  */
 export function ContentsTree({ contents, openAll }: { contents: Record<string, Section[]>; openAll: boolean | null }) {
   const tree = useMemo(() => buildGuideTree(contents), [contents]);
-  const place = usePlace();
   const read = useReadSections();
-  const done = useTicks(DONE_KEY).ticked;
-  const [flipped, setFlipped] = useState<Record<string, boolean>>({});
-
-  // A remembered section can be renamed away; fall back to its chapter.
-  const path = useMemo(() => {
-    if (!place) return [];
-    const exact = pathTo(tree, placeId(place));
-    return exact.length ? exact : pathTo(tree, place.chapter);
-  }, [tree, place]);
-  const onPath = new Set(path.map((n) => n.id));
-
-  const ctx: Ctx = {
-    isOpen: (n) => {
-      if (n.id in flipped) return flipped[n.id];
-      if (openAll === true) return true;
-      // Folding the sections folds the chapters only, as in the cards; the
-      // guide and its parts stay open so the chapters are still in view.
-      if (openAll === false) return n.kind !== "chapter";
-      return n.kind === "guide" || onPath.has(n.id);
-    },
-    toggle: (n) => setFlipped((f) => ({ ...f, [n.id]: !ctx.isOpen(n) })),
-    // A finished chapter is marked finished, not "you are here", as in the cards.
-    hereId: place && done.has(String(place.n)) ? "" : (path.at(-1)?.id ?? ""),
-    read,
-    done,
-  };
+  const fold = useGuideFolding(tree, openAll, (n, onPath) => n.kind === "guide" || onPath);
+  const ctx: Ctx = { ...fold, read };
 
   return (
     <nav aria-label={t.label}>
@@ -76,7 +51,7 @@ export function ContentsTree({ contents, openAll }: { contents: Record<string, S
 }
 
 /** The +/- square of tree ref 01, drawn so it sits on the guide line. */
-function Toggle({ open }: { open: boolean }) {
+export function Toggle({ open }: { open: boolean }) {
   return (
     <svg aria-hidden viewBox="0 0 20 20" className="size-5">
       <rect x="2.5" y="2.5" width="15" height="15" rx="3" fill="var(--background)" stroke="currentColor" strokeWidth="1.5" />
@@ -86,7 +61,7 @@ function Toggle({ open }: { open: boolean }) {
 }
 
 /** Read sections are filled in; the rest are an open ring. */
-function Mark({ read }: { read: boolean }) {
+export function Mark({ read }: { read: boolean }) {
   return <span aria-hidden className={`size-3 rounded-full border-2 border-ink ${read ? "bg-ink" : "bg-background"}`} />;
 }
 

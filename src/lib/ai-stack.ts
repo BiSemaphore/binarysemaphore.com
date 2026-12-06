@@ -77,7 +77,12 @@ export const aiStack = {
       mapLabel: "Contents",
       expandAll: "Show every section",
       collapseAll: "Fold the sections",
-      views: { label: "Show the contents as", cards: "Cards", tree: "Tree" },
+      views: { label: "Show the contents as", cards: "Cards", tree: "Tree", map: "Map" },
+      map: {
+        label: "The guide as a map",
+        hint: "The same contents, drawn as branches. The dark line runs from the start to where you are; open a part or a chapter to follow it further.",
+        swipe: "Slide the map sideways to follow a branch.",
+      },
       tree: {
         label: "The guide as a tree",
         hint: "Every chapter sits in a part, and every section in a chapter. Open a row to see what is under it; the path to where you are starts open.",
