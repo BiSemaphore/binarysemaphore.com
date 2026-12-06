@@ -223,3 +223,13 @@ attention by hand, and a provider comparison harness. Every Python block was
 run and its printed output pasted as is. Same eleven sections and figures;
 published by updating the `documents` row, the old body kept outside the
 repository.
+
+## [2026-12-06] feat | ai-stack | the contents switch as a segmented control (#160)
+
+Shahid found the Cards, Tree and Map switch weak: three words with a dot read
+as links, "Show every section" sat beside them like a fourth option, and the
+row floated below the search field. It is now one segmented switch with a
+label, on the search field's line and at its height: a soft track, three
+equal segments each with a small line drawing, and a white tile that slides
+under the current one (instant with reduced motion). Opening every section is
+a separate quiet control under it. Phones get the switch full width.

@@ -37,7 +37,7 @@ export function BookSearch() {
 
   return (
     <div className="max-w-xl">
-      <label htmlFor={id} className="text-sm font-medium text-subtle">
+      <label htmlFor={id} className="block text-sm font-medium text-subtle">
         {s.label}
       </label>
       {/* A rounded field on a soft fill, the way an app's search sits. */}
