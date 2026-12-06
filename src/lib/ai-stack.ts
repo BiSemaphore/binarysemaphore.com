@@ -43,7 +43,7 @@ export type Stage = { name: string; layer: LayerId; what: string; chapters: numb
 export const aiStack = {
   repo: "https://github.com/shahid-io/copper-lantern",
   copy: {
-    edge: "Do not drop backend strengths to become an AI engineer; combine them. Node.js, TypeScript, SQL, Postgres, Redis, APIs and system design are the foundation. Python, models, retrieval, agents and production engineering go on top.",
+    edge: "Do not drop backend strengths to become an AI engineer; combine them. Python, Go, TypeScript, SQL, Postgres, Redis, APIs and system design are the foundation. Models, retrieval, agents and production engineering go on top.",
     askNext: "Draw the next card",
     checkLabel: "what you can explain",
     checkTitle: ["twenty-eight things", "you can explain."],
