@@ -27,6 +27,13 @@ describe("contents tree", () => {
     expect(open).not.toContain('hidden=""');
   });
 
+  it("folds only the chapters when the switch folds, so the parts stay in view", () => {
+    const folded = renderToStaticMarkup(<ContentsTree contents={contents} openAll={false} />);
+    expect(folded).toMatch(/<ul id="tree-guide" class/);
+    expect(folded).toMatch(/<ul id="tree-part-1" class/);
+    expect(folded).toMatch(new RegExp(`<ul id="tree-${first.slug}" hidden=""`));
+  });
+
   it("names what each count counts for a screen reader", () => {
     expect(html).toContain(`${aiStack.books.length}<span class="sr-only"> parts</span>`);
   });

@@ -50,9 +50,17 @@ export function ContentsTree({ contents, openAll }: { contents: Record<string, S
   const onPath = new Set(path.map((n) => n.id));
 
   const ctx: Ctx = {
-    isOpen: (n) => flipped[n.id] ?? openAll ?? (n.kind === "guide" || onPath.has(n.id)),
+    isOpen: (n) => {
+      if (n.id in flipped) return flipped[n.id];
+      if (openAll === true) return true;
+      // Folding the sections folds the chapters only, as in the cards; the
+      // guide and its parts stay open so the chapters are still in view.
+      if (openAll === false) return n.kind !== "chapter";
+      return n.kind === "guide" || onPath.has(n.id);
+    },
     toggle: (n) => setFlipped((f) => ({ ...f, [n.id]: !ctx.isOpen(n) })),
-    hereId: path.at(-1)?.id ?? "",
+    // A finished chapter is marked finished, not "you are here", as in the cards.
+    hereId: place && done.has(String(place.n)) ? "" : (path.at(-1)?.id ?? ""),
     read,
     done,
   };

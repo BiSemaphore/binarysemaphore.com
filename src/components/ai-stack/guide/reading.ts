@@ -11,7 +11,12 @@ import { PLACE_KEY, type Place } from "@/components/ai-stack/guide/chapter-rail"
  * the empty state and the browser fills it in.
  */
 
-const noop = () => () => {};
+// Another tab writing the same keys fires "storage" here, so a reader who
+// reads on in one tab and comes back to the contents sees it up to date.
+function subscribeStorage(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
+}
 
 function readPlace() {
   try {
@@ -21,7 +26,7 @@ function readPlace() {
   }
 }
 export function usePlace(): Place | null {
-  const raw = useSyncExternalStore(noop, readPlace, () => "");
+  const raw = useSyncExternalStore(subscribeStorage, readPlace, () => "");
   return useMemo(() => {
     try {
       const p = JSON.parse(raw);
@@ -43,7 +48,7 @@ function readAll() {
   }
 }
 export function useReadSections() {
-  const raw = useSyncExternalStore(noop, readAll, () => "");
+  const raw = useSyncExternalStore(subscribeStorage, readAll, () => "");
   return useMemo(() => {
     const out: Record<string, Set<string>> = {};
     let lists: unknown[] = [];
@@ -63,14 +68,20 @@ export function useReadSections() {
 }
 
 // How the contents are shown, cards or tree, remembered across visits. Other
-// components on the page hear a change through the event.
+// components on the page hear a change through the event. The server renders
+// the cards, so a reader who chose the tree sees the cards for a moment on
+// load; a cookie would avoid that, at the cost of a dynamic read per visit.
 export type ContentsView = "cards" | "tree";
 const VIEW_KEY = "ai-stack:contents-view";
 const VIEW_EVENT = "ai-stack:contents-view";
 
 function subscribeView(onChange: () => void) {
+  const unsubscribe = subscribeStorage(onChange);
   window.addEventListener(VIEW_EVENT, onChange);
-  return () => window.removeEventListener(VIEW_EVENT, onChange);
+  return () => {
+    unsubscribe();
+    window.removeEventListener(VIEW_EVENT, onChange);
+  };
 }
 function readView(): ContentsView {
   try {

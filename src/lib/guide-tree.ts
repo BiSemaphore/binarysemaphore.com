@@ -25,8 +25,9 @@ export type TreeNode = {
   children: TreeNode[];
 };
 
-const ROMAN = ["I", "II", "III"];
-const chapterHref = (slug: string, section?: string) => `/ai-stack?chapter=${slug}${section ? `#${section}` : ""}`;
+export const ROMAN = ["I", "II", "III"];
+/** A chapter's URL, or one of its sections'. The one place that shape lives. */
+export const chapterHref = (slug: string, section?: string) => `/ai-stack?chapter=${slug}${section ? `#${section}` : ""}`;
 
 export function buildGuideTree(contents: Record<string, Section[]>): TreeNode {
   return {

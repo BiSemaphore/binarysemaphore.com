@@ -9,14 +9,14 @@ import { LAYER_TONE } from "@/components/ai-stack/layer-tone";
 import { CHECK_KEY, DONE_KEY, useTicks } from "@/components/ai-stack/store";
 import { useContentsView, usePlace, useReadSections } from "@/components/ai-stack/guide/reading";
 import { ContentsTree } from "@/components/ai-stack/guide/contents-tree";
+import { ROMAN, chapterHref } from "@/lib/guide-tree";
 import type { Section } from "@/lib/chapter-sections";
 
 const c = aiStack.copy;
 const g = c.guide;
-const ROMAN = ["I", "II", "III"];
 // One soft colour per part, behind its written chapters.
 const PART_TONE = ["bg-mist", "bg-sage", "bg-lavender"];
-const href = (slug: string, section?: string) => `/ai-stack?chapter=${slug}${section ? `#${section}` : ""}`;
+const href = chapterHref;
 
 // ------------------------------------------------------------- start here
 
