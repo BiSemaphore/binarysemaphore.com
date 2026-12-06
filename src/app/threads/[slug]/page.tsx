@@ -10,6 +10,7 @@ import {
 import { MdxBody } from "@/lib/mdx/runtime";
 import { threadCovers } from "@/lib/thread-covers";
 import { Photo } from "@/components/photo";
+import { ArrowRightIcon } from "@/components/icons";
 import { Header } from "@/components/header";
 import { JsonLd, articleJsonLd } from "@/components/json-ld";
 import { Footer } from "@/components/footer";
@@ -78,62 +79,61 @@ export default async function ThreadPage({
 
       <main className="flex-1 px-4 pb-24 sm:px-8">
         <div className="relative mx-auto max-w-3xl">
-          <nav className="pt-10 pb-8" aria-label="Breadcrumb">
-            <Link href="/threads" className="inline-flex min-h-11 items-center gap-2 font-typed text-sm text-muted transition-colors hover:text-ink">
-              <span aria-hidden="true">&larr;</span> {t.back}
+          <nav className="pt-8" aria-label="Breadcrumb">
+            <Link href="/threads" className="-ml-1 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-subtle hover:text-foreground">
+              <ArrowRightIcon aria-hidden className="size-4 rotate-180" />
+              {t.back}
             </Link>
           </nav>
 
-          <header>
-            <p className="flex flex-wrap items-center gap-x-2 font-label text-xs font-bold uppercase tracking-[0.14em]">
+          {/* The title in the home page's two voices: bold sans, then the
+              summary in light serif italic. */}
+          <header className="mt-6">
+            <p className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-subtle">
+              <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
               <time dateTime={thread.date}>{formatDate(thread.date)}</time>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden>·</span>
               <span>
                 {thread.readingMinutes} {t.minutes}
               </span>
             </p>
-            <h1 className="mt-4 font-aside text-[clamp(2.5rem,6vw,4.25rem)] font-light leading-[1.05] tracking-[-0.03em] text-balance">{thread.title}</h1>
+            <h1 className="mt-4 text-balance font-punch text-[clamp(2.5rem,6vw,4.25rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-foreground">{thread.title}</h1>
             {thread.description ? (
-              <p className="mt-5 max-w-[56ch] font-aside text-[clamp(1.25rem,2.2vw,1.5rem)] font-light italic leading-snug text-muted">{thread.description}</p>
+              <p className="mt-5 max-w-[48ch] font-aside text-[clamp(1.375rem,2.4vw,1.75rem)] font-light italic leading-snug tracking-[-0.015em] text-muted">{thread.description}</p>
             ) : null}
-            {thread.tags.length > 0 ? (
-              <p className="mt-5 font-typed text-sm text-muted">{thread.tags.map((tag) => `#${tag}`).join("  ")}</p>
-            ) : null}
+            {thread.tags.length > 0 ? <p className="mt-5 font-mono text-xs text-subtle">{thread.tags.map((tag) => `#${tag}`).join("  ")}</p> : null}
           </header>
 
-          {/* The thread is one long sheet, on a small stack of papers. */}
-          <div className="relative mt-12">
-            <div aria-hidden className="desk-object absolute inset-0 hidden translate-x-3 translate-y-3 rotate-[0.8deg] bg-sticky sm:block" />
-            <div className="desk-object relative bg-paper-white px-6 pt-10 pb-12 text-ink sm:px-14 sm:pt-14 sm:pb-16">
-              {cover ? (
-                <div className="relative mb-10 -rotate-1">
-                  <span aria-hidden className="desk-tape -top-3 left-1/2 z-[1] -translate-x-1/2 -rotate-3" />
-                  <Photo src={cover} alt="" priority sizes="(min-width: 768px) 640px, 100vw" className="desk-object aspect-[2/1] w-full border-[6px] border-paper-white" />
-                </div>
-              ) : null}
-              <article className="thread">
-                <MdxBody source={body} />
-              </article>
+          {cover ? (
+            <div className="mt-10 rounded-app border border-border p-2">
+              <Photo src={cover} alt="" priority sizes="(min-width: 768px) 720px, 100vw" className="aspect-[2/1] w-full rounded-[1.1rem]" />
             </div>
-          </div>
+          ) : null}
+
+          <article className="thread thread-modern mt-10">
+            <MdxBody source={body} />
+          </article>
 
           {related.length > 0 ? (
-            <section aria-labelledby="related-title" className="mt-20">
-              <h2 id="related-title" className="font-aside text-[clamp(1.75rem,3.6vw,2.5rem)] font-light tracking-[-0.02em]">
+            <section aria-labelledby="related-title" className="mt-20 border-t border-border pt-12">
+              <h2 id="related-title" className="font-punch text-[clamp(1.75rem,3.6vw,2.5rem)] font-extrabold tracking-[-0.035em] text-foreground">
                 {t.related}
               </h2>
-              <ul className="mt-6 border-t-2 border-ink">
+              <ul className="mt-6 grid gap-3">
                 {related.map((r) => (
-                  <li key={r.slug} className="group relative border-b border-ink/30 py-5">
-                    <p className="font-typed text-xs text-muted">
-                      {formatDate(r.date)} · {r.readingMinutes} {t.minutes}
-                    </p>
-                    <h3 className="mt-1 font-aside text-2xl font-light leading-snug">
-                      <Link href={`/threads/${r.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
-                        <span className="desk-hl-hover">{r.title}</span>
-                      </Link>
-                    </h3>
-                    <span aria-hidden className="pointer-events-none absolute inset-0 hidden outline-2 outline-ink group-has-[a:focus-visible]:block" />
+                  <li key={r.slug} className="group relative flex items-center gap-4 rounded-app border border-border p-5 transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm text-subtle">
+                        {formatDate(r.date)} · {r.readingMinutes} {t.minutes}
+                      </p>
+                      <h3 className="mt-1 font-punch text-[1.25rem] font-extrabold leading-snug tracking-[-0.025em] text-foreground">
+                        <Link href={`/threads/${r.slug}`} className="after:absolute after:inset-0 after:rounded-app focus-visible:outline-none">
+                          {r.title}
+                        </Link>
+                      </h3>
+                    </div>
+                    <ArrowRightIcon aria-hidden className="size-5 shrink-0 text-subtle transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+                    <span aria-hidden className="pointer-events-none absolute inset-0 hidden rounded-app outline-2 outline-offset-4 outline-ink group-has-[a:focus-visible]:block" />
                   </li>
                 ))}
               </ul>
@@ -141,8 +141,9 @@ export default async function ThreadPage({
           ) : null}
 
           <div className="mt-12">
-            <Link href="/threads" className="inline-flex min-h-11 items-center gap-2 font-typed text-sm text-muted transition-colors hover:text-ink">
-              <span aria-hidden="true">&larr;</span> {t.allThreads}
+            <Link href="/threads" className="-ml-1 inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-foreground">
+              <ArrowRightIcon aria-hidden className="size-4 rotate-180" />
+              {t.allThreads}
             </Link>
           </div>
 

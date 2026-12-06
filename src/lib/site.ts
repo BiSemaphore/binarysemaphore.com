@@ -116,24 +116,24 @@ export const site: SiteConfig = {
 
   // --- Threads list --------------------------------------------------------
   threadsPage: {
-    label: "the writing",
+    label: "The writing",
     statement: "threads,",
     aside: "pulled one at a time.",
     lead: "Notes and deep-dives on backend and systems, Go, developer tools, and learning in public. Short ideas and long build logs alike.",
-    all: "all",
-    filterLabel: "Filter threads by tag",
-    tagsField: "tags",
-    back: "threads",
-    related: "pull another thread",
-    allThreads: "all threads",
-    newest: "newest",
+    all: "All topics",
+    filterLabel: "Filter threads by topic",
+    tagsField: "Topic",
+    back: "All threads",
+    related: "Pull another thread",
+    allThreads: "All threads",
+    newest: "Newest",
     minutes: "min read",
     more: {
-      title: "more threads in progress",
+      title: "More threads in progress",
       body: "New notes and build logs land here as they are ready.",
       cta: "Follow on GitHub",
     },
-    empty: { title: "nothing tagged that yet", body: "The full pile is one click away." },
+    empty: { title: "Nothing tagged that yet", body: "See every thread" },
   },
 
   // --- Header --------------------------------------------------------------

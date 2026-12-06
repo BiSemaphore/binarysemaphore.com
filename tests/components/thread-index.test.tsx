@@ -4,6 +4,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 // Covers are static image imports; the index only needs to know which slugs have one.
 vi.mock("@/lib/thread-covers", () => ({ threadCovers: {} }));
+// The topic picker navigates with the router; a static render never calls it.
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
 
 const { ThreadIndex } = await import("@/components/threads/thread-index");
 
@@ -17,28 +19,32 @@ const thread = (slug: string, tags: string[] = []) => ({
 });
 
 describe("thread index", () => {
-  const threads = [thread("a", ["go"]), thread("b", ["rust"])];
+  const threads = [thread("a", ["go"]), thread("b", ["rust"]), thread("c", ["go"])];
 
-  it("is an ordered list with one link per thread", () => {
+  it("links every thread once, the rest in an ordered list under the newest", () => {
     const html = renderToStaticMarkup(<ThreadIndex threads={threads} tags={["go", "rust"]} />);
     expect(html).toContain("<ol");
-    expect(html.match(/href="\/threads\/[ab]"/g)).toHaveLength(2);
+    for (const s of ["a", "b", "c"]) expect(html.match(new RegExp(`href="/threads/${s}"`, "g"))).toHaveLength(1);
   });
 
-  it("marks the active tag, and 'all' when none is chosen", () => {
+  it("shows the picked topic in the picker, and all topics when none is picked", () => {
     const all = renderToStaticMarkup(<ThreadIndex threads={threads} tags={["go"]} />);
-    const current = (html: string) => html.match(/<a [^>]*aria-current="page"[^>]*>/)?.[0] ?? "";
-    expect(current(all)).toContain('href="/threads"');
+    expect(all).toContain('role="combobox"');
+    expect(all).toContain("All topics");
     const go = renderToStaticMarkup(<ThreadIndex threads={threads} tags={["go"]} activeTag="go" />);
-    expect(current(go)).toContain('href="/threads?tag=go"');
+    expect(go).toMatch(/role="combobox"[\s\S]*?>go</);
+  });
+
+  it("never renders a native select", () => {
+    expect(renderToStaticMarkup(<ThreadIndex threads={threads} tags={["go"]} />)).not.toContain("<select");
   });
 
   it("only calls the first thread newest when the list is unfiltered", () => {
-    const filtered = renderToStaticMarkup(<ThreadIndex threads={threads} tags={["go"]} activeTag="go" />);
-    expect(filtered).not.toContain(">newest<");
+    expect(renderToStaticMarkup(<ThreadIndex threads={threads} tags={["go"]} />)).toContain("Newest");
+    expect(renderToStaticMarkup(<ThreadIndex threads={threads} tags={["go"]} activeTag="go" />)).not.toContain("Newest");
   });
 
-  it("says so when a tag has nothing under it", () => {
-    expect(renderToStaticMarkup(<ThreadIndex threads={[]} tags={["go"]} activeTag="go" />)).toContain("nothing tagged that yet");
+  it("says so when a topic has nothing under it", () => {
+    expect(renderToStaticMarkup(<ThreadIndex threads={[]} tags={["go"]} activeTag="go" />)).toContain("Nothing tagged that yet");
   });
 });

@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { DeskPage } from "@/components/desk/desk-page";
-import { HandLoop } from "@/components/desk/hand-loop";
 import { countWord } from "@/components/desk/words";
-import { InkFigure } from "@/components/field/figures";
 import { ThreadIndex } from "@/components/threads/thread-index";
 import { getAllThreads, getAllTags } from "@/lib/threads";
 import { site } from "@/lib/site";
@@ -15,9 +13,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/threads" },
 };
 
-// The threads list in the desk look, in its quiet register: a light serif
-// heading with the count looped by hand, then the threads as the contents
-// page of a notebook (components/threads/thread-index).
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// The threads in the home page's language (.agents/skills/app-feel): the
+// count and the promise in two voices, then the threads as cards with one
+// topic picker (components/threads/thread-index).
 export default async function ThreadsPage({ searchParams }: { searchParams: Promise<{ tag?: string }> }) {
   const t = site.threadsPage;
   const { tag } = await searchParams;
@@ -31,15 +31,18 @@ export default async function ThreadsPage({ searchParams }: { searchParams: Prom
       <Header />
       <main className="flex-1 px-4 pb-24 sm:px-8">
         <div className="mx-auto max-w-5xl">
-          <section className="flex items-end justify-between gap-8 pt-16 pb-14 sm:pt-24">
-            <div>
-              <p className="font-label text-[0.8125rem] font-bold uppercase tracking-[0.14em]">{t.label}</p>
-              <h1 className="mt-3 font-aside text-[clamp(2.75rem,7vw,5.25rem)] font-light leading-[1.02] tracking-[-0.03em] text-balance">
-                <HandLoop>{countWord(allThreads.length)}</HandLoop> {t.statement} <em className="italic">{t.aside}</em>
-              </h1>
-              <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-muted">{t.lead}</p>
-            </div>
-            <InkFigure pose="work" color="var(--ink)" className="hidden h-28 shrink-0 md:block" />
+          <section className="pt-10 pb-10 sm:pt-20 sm:pb-12">
+            <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+              <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
+              {t.label}
+            </p>
+            <h1 className="mt-5 text-balance text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[1] text-foreground">
+              <span className="font-punch font-extrabold tracking-[-0.05em]">
+                {cap(countWord(allThreads.length))} {t.statement}
+              </span>{" "}
+              <span className="font-aside font-light italic tracking-[-0.03em]">{t.aside}</span>
+            </h1>
+            <p className="mt-7 max-w-[52ch] text-[1.0625rem] leading-relaxed text-muted">{t.lead}</p>
           </section>
 
           <ThreadIndex threads={threads} tags={tags} activeTag={activeTag} />
