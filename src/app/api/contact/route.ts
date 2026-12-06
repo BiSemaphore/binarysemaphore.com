@@ -27,7 +27,7 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
+    return NextResponse.json({ error: "That message could not be read. Please try again." }, { status: 400 });
   }
 
   const data = body as Record<string, unknown>;
@@ -45,15 +45,15 @@ export async function POST(request: Request) {
 
   if (!name || !email || !message) {
     return NextResponse.json(
-      { error: "name, email and message are required." },
+      { error: "Please fill in your name, email and message." },
       { status: 400 },
     );
   }
   if (!EMAIL.test(email)) {
-    return NextResponse.json({ error: "Invalid email." }, { status: 400 });
+    return NextResponse.json({ error: "That email address does not look right." }, { status: 400 });
   }
   if (message.length > 5000) {
-    return NextResponse.json({ error: "Message is too long." }, { status: 400 });
+    return NextResponse.json({ error: "That message is longer than 5,000 characters." }, { status: 400 });
   }
 
   const { error } = await createAdminClient().rpc("record_inbox_message", {

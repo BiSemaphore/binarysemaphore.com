@@ -383,6 +383,30 @@ export type SiteConfig = {
     items: TabItem[];
     more: { label: string; title: string; close: string; account: string; signIn: string; newTab: string };
   };
+  /** The contact page (/contact): the form, the other ways, how a message is kept. */
+  contactPage: {
+    label: string;
+    /** The page's meta description. */
+    description: string;
+    statement: string;
+    aside: string;
+    lead: string;
+    form: {
+      title: string;
+      name: string;
+      email: string;
+      message: string;
+      hint: string;
+      send: string;
+      sending: string;
+      sent: { title: string; body: string };
+      failed: string;
+    };
+    /** The links themselves come from site.email and site.org. */
+    ways: { title: string; email: { title: string; body: string }; github: { title: string; body: string } };
+    kept: string;
+    privacy: string;
+  };
   /** The about page (/about): the name, the people, how we think. */
   aboutPage: {
     label: string;
