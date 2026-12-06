@@ -1,6 +1,7 @@
 import type { Node } from "@/components/ai-stack/diagrams/branch";
 import type { Cell } from "@/components/ai-stack/diagrams/quadrant";
 import type { Moment, Side } from "@/components/ai-stack/diagrams/figure-kinds";
+import type { Tipped } from "@/components/ai-stack/diagrams/tip";
 
 /**
  * One small figure per chapter section, as data (Shahid, 2026-12-05: every
@@ -14,7 +15,7 @@ export type FigureSpec =
   | { kind: "quadrant"; title: string; cols: [string, string]; rows: [string, string]; cells: [Cell, Cell, Cell, Cell]; note: string }
   | { kind: "path"; title: string; moments: [Moment, ...Moment[]]; note: string }
   | { kind: "compare"; title: string; left: Side; right: Side; note: string }
-  | { kind: "overlap"; title: string; sets: [string, string] | [string, string, string]; centre: string; note: string };
+  | { kind: "overlap"; title: string; sets: [Tipped, Tipped] | [Tipped, Tipped, Tipped]; centre: string; centreTip?: string; note: string };
 
 export const SECTION_FIGURES: Record<string, FigureSpec> = {
   // ---- Chapter 7: agents and tools ---------------------------------------
@@ -1385,7 +1386,7 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
       label: "the mistake",
       mark: "stop",
       lines: [
-        { text: "sizing for the weights alone", tip: "Sixteen users at 8,000 tokens need 69 GB of cache on Llama 2 7B, five times its weights." },
+        { text: "sizing for the weights alone", tip: "Sixteen users at 8,192 tokens need 69 GB of cache on Llama 2 7B, five times its weights." },
         { text: "reading high TTFT as a slow model", tip: "If streaming speed is fine but the first token is late, requests are queueing." },
         { text: "ignoring output length", tip: "Decode dominates: 300 output tokens took at least 1.2 seconds in the H100 example." },
       ],

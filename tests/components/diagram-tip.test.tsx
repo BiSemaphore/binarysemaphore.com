@@ -4,7 +4,8 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import { Tip } from "@/components/ai-stack/diagrams/tip";
-import { CompareFigure, PathFigure } from "@/components/ai-stack/diagrams/figure-kinds";
+import { CompareFigure, OverlapFigure, PathFigure } from "@/components/ai-stack/diagrams/figure-kinds";
+import { Tree } from "@/components/ai-stack/diagrams/branch";
 
 afterEach(cleanup);
 const bubble = () => document.body.querySelector("span.fixed");
@@ -19,6 +20,17 @@ describe("diagram tips", () => {
     expect(bubble()?.textContent).toBe("Read once per token.");
     fireEvent.keyDown(window, { key: "Escape" });
     expect(bubble()).toBeNull();
+  });
+
+  it("toggles with Enter after focus opened it, without closing on the key press", () => {
+    render(<Tip tip="A note.">part</Tip>);
+    const part = screen.getByRole("button", { name: "part" });
+    fireEvent.focus(part);
+    expect(bubble()).not.toBeNull();
+    fireEvent.keyDown(part, { key: "Enter" });
+    expect(bubble()).toBeNull();
+    fireEvent.keyDown(part, { key: "Enter" });
+    expect(bubble()).not.toBeNull();
   });
 
   it("toggles on tap", () => {
@@ -43,6 +55,17 @@ describe("diagram tips", () => {
     expect(container.textContent).not.toContain("Hover or tap");
     rerender(<PathFigure title="t" note="n" moments={[{ label: "one", tip: "The first step." }, { label: "two" }]} />);
     expect(container.textContent).toContain("Hover or tap");
-    expect(container.querySelector("ol.sr-only")?.textContent).toContain("The first step.");
+    // Each drawing is reachable: the step is a button described by its tip.
+    const step = screen.getAllByRole("button", { name: "one" })[0];
+    expect(document.getElementById(step.getAttribute("aria-describedby")!)?.textContent).toBe("The first step.");
+  });
+
+  it("lets the keyboard reach tips on trees and overlaps", () => {
+    render(<Tree title="t" note="n" root={{ text: "root", children: [{ text: "leaf", tip: "A leaf note." }] }} />);
+    expect(screen.getByRole("button", { name: "leaf" })).toBeTruthy();
+    cleanup();
+    render(<OverlapFigure title="t" note="n" sets={[{ text: "cache", tip: "Kept answers." }, "route"]} centre="both" centreTip="Where they meet." />);
+    expect(screen.getByRole("button", { name: "cache" }).getAttribute("tabindex")).toBe("0");
+    expect(screen.getByRole("button", { name: "both" })).toBeTruthy();
   });
 });

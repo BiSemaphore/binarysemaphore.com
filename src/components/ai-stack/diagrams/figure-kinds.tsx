@@ -47,59 +47,37 @@ export function PathFigure({ title, moments, note }: { title: string; moments: [
 
   return (
     <Frame title={title} note={note} tips={moments.some((m) => m.tip)}>
-      {/* The moments in order for a screen reader, at every width, tips
-          included; the drawn versions below are hidden from it. */}
-      <ol className="sr-only">
-        {moments.map((m, i) => (
-          <li key={i}>
-            {m.label}
-            {m.detail ? `: ${m.detail}` : ""}
-            {m.tip ? `. ${m.tip}` : ""}
-          </li>
-        ))}
-      </ol>
-
-      {/* Phone: a vertical line with the moments down it. */}
-      <ol aria-hidden className="relative ml-1.5 border-l border-ink/50 sm:hidden">
+      {/* Phone: a vertical line with the moments down it. Only one of the
+          two drawings is displayed at a time, so a screen reader and the
+          keyboard meet each moment once, in order, with its tip. */}
+      <ol className="relative ml-1.5 border-l border-ink/50 sm:hidden">
         {moments.map((m, i) => (
           <li key={i} className="relative pb-4 pl-5 last:pb-0">
             <span aria-hidden className="absolute top-1.5 -left-[5px] size-[9px] rounded-full border border-ink bg-paper-white" />
             <span className={`inline-block font-mono text-[0.875rem] leading-snug ${m.mark ? `${MARK[m.mark]} rounded-[0.375rem] px-1.5` : ""}`}>
-              <Tip tip={m.tip} focusable={false}>
-                {m.label}
-              </Tip>
+              <Tip tip={m.tip}>{m.label}</Tip>
             </span>
             {m.detail ? <span className="mt-0.5 block text-sm leading-snug text-muted">{m.detail}</span> : null}
           </li>
         ))}
       </ol>
 
-      {/* From sm: the moments along one waving line. */}
-      <div aria-hidden className="hidden sm:block">
-        <div className="grid" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
-          {moments.map((m, i) => (
-            <div key={i} className={`flex min-h-16 flex-col items-center justify-end px-1 pb-2 text-center ${i % 2 ? "invisible" : ""}`}>
-              <Label m={m} />
-            </div>
-          ))}
-        </div>
-        <svg aria-hidden viewBox="0 0 1000 100" preserveAspectRatio="none" className="block h-14 w-full">
+      {/* From sm: the moments along one waving line. One column per moment,
+          in reading order; each column's label sits above the line or below
+          it by grid placement, not by the order in the page. */}
+      <div role="list" className="hidden sm:grid" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, gridTemplateRows: "auto 3.5rem auto" }}>
+        <svg aria-hidden viewBox="0 0 1000 100" preserveAspectRatio="none" className="block h-14 w-full" style={{ gridRow: 2, gridColumn: "1 / -1" }}>
           <path d={d} fill="none" stroke="var(--ink)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
         </svg>
-        <div className="relative -mt-14 grid h-14" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
-          {moments.map((_, i) => (
-            <div key={i} className="relative">
+        {moments.map((m, i) => (
+          <div key={i} role="listitem" className="grid grid-rows-subgrid text-center" style={{ gridColumn: i + 1, gridRow: "1 / 4" }}>
+            <div className="flex min-h-16 flex-col items-center justify-end px-1 pb-2">{i % 2 ? null : <Label m={m} />}</div>
+            <div className="relative">
               <span aria-hidden className="absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink bg-paper-white" style={{ top: `${i % 2 ? 62 : 38}%` }} />
             </div>
-          ))}
-        </div>
-        <div className="grid" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
-          {moments.map((m, i) => (
-            <div key={i} className={`flex min-h-16 flex-col items-center px-1 pt-2 text-center ${i % 2 ? "" : "invisible"}`}>
-              <Label m={m} />
-            </div>
-          ))}
-        </div>
+            <div className="flex min-h-16 flex-col items-center px-1 pt-2">{i % 2 ? <Label m={m} /> : null}</div>
+          </div>
+        ))}
       </div>
     </Frame>
   );
@@ -109,9 +87,7 @@ function Label({ m }: { m: Moment }) {
   return (
     <>
       <span className={`font-mono text-[0.8125rem] leading-snug ${m.mark ? `${MARK[m.mark]} rounded-[0.375rem] px-1.5 py-0.5` : ""}`}>
-        <Tip tip={m.tip} focusable={false}>
-          {m.label}
-        </Tip>
+        <Tip tip={m.tip}>{m.label}</Tip>
       </span>
       {m.detail ? <span className="mt-1 text-xs leading-snug text-muted">{m.detail}</span> : null}
     </>
@@ -184,7 +160,7 @@ export function OverlapFigure({ title, sets: tipped, centre, centreTip, note }: 
   const cy = three ? 150 : 140;
   return (
     <Frame title={title} note={note} tips={tips.length > 0}>
-      <svg viewBox="0 0 400 300" className="mx-auto block w-full max-w-md" role="img" aria-label={`${sets.join(", ")}; where they meet: ${centre}`}>
+      <svg viewBox="0 0 400 300" className="mx-auto block w-full max-w-md" role={tips.length ? "group" : "img"} aria-label={`${sets.join(", ")}; where they meet: ${centre}`}>
         {circles.map((c, i) => (
           <g key={i}>
             <circle cx={c.cx + 4} cy={c.cy + 4} r="88" fill={c.fill} opacity="0.75" />
@@ -192,13 +168,13 @@ export function OverlapFigure({ title, sets: tipped, centre, centreTip, note }: 
           </g>
         ))}
         {sets.map((s, i) => (
-          <Tip key={i} as="g" tip={tipOf(tipped[i])}>
+          <Tip key={i} as="g" label={s} tip={tipOf(tipped[i])}>
             <text x={labels[i].x} y={labels[i].y} textAnchor="middle" className="fill-ink font-hand text-[15px] uppercase tracking-[0.08em]">
               {s}
             </text>
           </Tip>
         ))}
-        <Tip as="g" tip={centreTip}>
+        <Tip as="g" label={centre} tip={centreTip}>
         <rect x={200 - wide * 3.75 - 7} y={cy - lines.length * 9 - 4} width={wide * 7.5 + 14} height={lines.length * 18 + 8} rx="6" fill="var(--coral-mark)" opacity="0.35" />
         <text textAnchor="middle" className="fill-ink font-mono text-[12.5px]">
           {lines.map((l, i) => (
@@ -209,16 +185,6 @@ export function OverlapFigure({ title, sets: tipped, centre, centreTip, note }: 
         </text>
         </Tip>
       </svg>
-      {/* The svg is one image to a screen reader; its tips are read here. */}
-      {tips.length ? (
-        <ul className="sr-only">
-          {tips.map(([text, tip]) => (
-            <li key={text}>
-              {text}: {tip}
-            </li>
-          ))}
-        </ul>
-      ) : null}
     </Frame>
   );
 }

@@ -34,7 +34,7 @@ describe("section figures", () => {
   });
 
   it("keep tips to a short note", () => {
-    const tips = [...text.matchAll(/"tip":"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
+    const tips = [...text.matchAll(/"(?:tip|centreTip)":"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
     expect(tips.length).toBeGreaterThan(0);
     for (const t of tips) expect(t.length).toBeLessThanOrEqual(160);
   });
