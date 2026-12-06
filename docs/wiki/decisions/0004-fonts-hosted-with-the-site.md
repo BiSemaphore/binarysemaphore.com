@@ -11,8 +11,9 @@ slowed the pages that never used them.
 
 ## Decision
 
-Every face is self-hosted under `src/fonts` (latin only: the content has no
-latin-ext letters), loaded through `next/font/local`. A test forbids
+Every face is self-hosted, under `src/fonts` apart from Mynerve, which lives
+in `src/components/desk/fonts` (latin only: the content has no latin-ext
+letters), loaded through `next/font/local`. A test forbids
 `next/font/google`. Accent faces (brush, hand, doodle) use `preload: false`.
 
 ## Why

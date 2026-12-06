@@ -43,8 +43,11 @@ jobs:
         run: |
           changed=$(git diff --name-only "$BASE"...HEAD)
           code=$(echo "$changed" | grep -vE '^(docs/|tests/|e2e/)|\.md$' || true)
-          if [ -n "$code" ] && ! echo "$changed" | grep -qx 'docs/wiki/log.md'; then
-            echo "::error::This pull request changes code but adds no entry to docs/wiki/log.md (see docs/wiki/README.md)."
+          [ -z "$code" ] && { echo "No code changed."; exit 0; }
+          # A new entry, not just a touched file: rewording or deleting an old
+          # entry does not count.
+          if ! git diff "$BASE"...HEAD -- docs/wiki/log.md | grep -qE '^\+## \['; then
+            echo "::error::This pull request changes code but adds no new entry to docs/wiki/log.md (see docs/wiki/README.md)."
             echo "$code"
             exit 1
           fi
@@ -162,7 +165,7 @@ jobs:
   report:
     name: Report to Discord
     if: always()
-    needs: [quality, e2e, deploy-preview, deploy-production]
+    needs: [quality, wiki-log, e2e, deploy-preview, deploy-production]
     runs-on: ubuntu-latest
     permissions:
       actions: read
