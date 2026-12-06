@@ -1,6 +1,7 @@
 import type { Node } from "@/components/ai-stack/diagrams/branch";
 import type { Cell } from "@/components/ai-stack/diagrams/quadrant";
 import type { Moment, Side } from "@/components/ai-stack/diagrams/figure-kinds";
+import type { Tipped } from "@/components/ai-stack/diagrams/tip";
 
 /**
  * One small figure per chapter section, as data (Shahid, 2026-12-05: every
@@ -14,7 +15,7 @@ export type FigureSpec =
   | { kind: "quadrant"; title: string; cols: [string, string]; rows: [string, string]; cells: [Cell, Cell, Cell, Cell]; note: string }
   | { kind: "path"; title: string; moments: [Moment, ...Moment[]]; note: string }
   | { kind: "compare"; title: string; left: Side; right: Side; note: string }
-  | { kind: "overlap"; title: string; sets: [string, string] | [string, string, string]; centre: string; note: string };
+  | { kind: "overlap"; title: string; sets: [Tipped, Tipped] | [Tipped, Tipped, Tipped]; centre: string; centreTip?: string; note: string };
 
 export const SECTION_FIGURES: Record<string, FigureSpec> = {
   // ---- Chapter 7: agents and tools ---------------------------------------
@@ -964,66 +965,127 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
   "ch1-why": {
     kind: "compare",
     title: "Python, from notebook to production",
-    left: { label: "in the lab", lines: ["models and notebooks", "data and evaluation", "fine-tuning"] },
-    right: { label: "in production", mark: "go", lines: ["FastAPI and Pydantic services", "workers with Celery or RQ", "the same language, shipped"] },
+    left: {
+      label: "in the lab",
+      lines: [
+        { text: "models and notebooks", tip: "PyTorch, Hugging Face and vLLM are Python first, and most shared examples are notebooks." },
+        { text: "data and evaluation", tip: "Pandas for the tables, scikit-learn for baselines and metrics, all in the same process as the model." },
+        { text: "fine-tuning", tip: "Training scripts and libraries such as PEFT for LoRA are Python; chapter 11 uses them." },
+      ],
+    },
+    right: {
+      label: "in production",
+      mark: "go",
+      lines: [
+        { text: "FastAPI and Pydantic services", tip: "Pydantic validates what a model returns at the boundary, the way Zod does in TypeScript." },
+        { text: "workers with Celery or RQ", tip: "Long model jobs run off the request path in a queue, so a slow call never blocks a page." },
+        { text: "the same language, shipped", tip: "No rewrite between experiment and service, which is why Python wins wherever the model is." },
+      ],
+    },
     note: "Python is where the AI tools arrive first, and it runs real backends too. We build with it alongside Go and TypeScript; the boundary between services is usually an HTTP call or a queue.",
   },
   "ch1-python": {
     kind: "path",
     title: "The Python you actually need, in order",
     moments: [
-      { label: "a virtual env" },
-      { label: "lists, dicts, loops" },
-      { label: "functions, classes" },
-      { label: "type hints" },
-      { label: "async, files, JSON" },
-      { label: "a notebook", mark: "go" },
+      { label: "a virtual env", tip: "uv or venv: one environment per project, with a committed lock file. Never the system Python." },
+      { label: "lists, dicts, loops", tip: "Comprehensions are Python's map and filter: [c.text for c in chunks if c.score > 0.7]." },
+      { label: "functions, classes", tip: "Decorators like @tool and @retry wrap functions; agent frameworks use them to define tools." },
+      { label: "type hints", tip: "Hints check nothing at runtime. Pydantic does, and that matters when a model writes your data." },
+      { label: "async, files, JSON", tip: "A loop of awaits runs one at a time. asyncio.gather runs them together; a semaphore caps how many." },
+      { label: "a notebook", mark: "go", tip: "Right for exploring, wrong for anything that runs twice. Restart and run top to bottom before trusting a number." },
     ],
     note: "Enough to read AI examples and write tidy, typed Python, from scripts to services. Coming from TypeScript or Go, most of it is the same ideas with different punctuation.",
   },
   "ch1-data": {
     kind: "compare",
     title: "Two tools for numbers",
-    left: { label: "NumPy", lines: ["arrays of numbers", "fast maths on all at once", "vectors and matrices"] },
-    right: { label: "pandas", lines: ["tables with named columns", "load, clean, group, join", "a spreadsheet in code"] },
+    left: {
+      label: "NumPy",
+      lines: [
+        { text: "arrays of numbers", tip: "One type, stored contiguously, so operations run in compiled code: over 800 times faster than a Python loop in our test." },
+        { text: "fast maths on all at once", tip: "Broadcasting stretches a (10000, 1) array across (10000, 384) without copying it." },
+        { text: "vectors and matrices", tip: "E @ q scores ten thousand embeddings against a query in one line: a brute-force vector search." },
+      ],
+    },
+    right: {
+      label: "pandas",
+      lines: [
+        { text: "tables with named columns", tip: "A DataFrame is SQL you run in memory: filter, group, join, aggregate." },
+        { text: "load, clean, group, join", tip: "groupby plus agg is GROUP BY with COUNT and AVG, the everyday way to read evaluation results." },
+        { text: "a spreadsheet in code", tip: "Unlike a spreadsheet, every step is code you can rerun when the data changes." },
+      ],
+    },
     note: "NumPy holds the vectors and matrices the maths works on; pandas holds the messy tables of real data before they become numbers.",
   },
   "ch1-networks": {
     kind: "path",
-    title: "A neural network, one pass",
+    title: "A neural network, one pass and back",
     moments: [
-      { label: "inputs", detail: "numbers in" },
-      { label: "weights times inputs" },
-      { label: "a bend", detail: "the activation" },
-      { label: "more layers" },
-      { label: "a prediction", mark: "go" },
+      { label: "inputs", detail: "numbers in", tip: "Scaled first: StandardScaler gives each feature mean 0 and spread 1, fitted on training data only." },
+      { label: "weights times inputs", tip: "A matrix multiply plus a bias. These numbers are what training changes." },
+      { label: "a bend", detail: "the activation", tip: "ReLU, tanh or sigmoid. Without a bend, any stack of layers collapses into one straight line." },
+      { label: "more layers", tip: "Each layer works on the previous one's output, so later layers can learn more abstract features." },
+      { label: "a prediction", mark: "go", tip: "Compared with the truth by a loss. Backpropagation then sends the error back through every layer, by the chain rule." },
     ],
     note: "Each layer multiplies by learned weights and bends the result, and stacking layers lets the network learn shapes a straight line never could. Training adjusts the weights.",
   },
   "ch1-maths": {
     kind: "compare",
     title: "Why models work in logs",
-    left: { label: "multiply probabilities", mark: "stop", lines: ["fifty times 0.01", "is ten to the minus 100", "rounds to zero"] },
-    right: { label: "add log-probabilities", mark: "go", lines: ["fifty logs of 0.01", "add to about minus 230", "an ordinary number"] },
+    left: {
+      label: "multiply probabilities",
+      mark: "stop",
+      lines: [
+        { text: "fifty times 0.01", tip: "Fifty tokens each given probability 0.01: an ordinary short answer." },
+        { text: "is ten to the minus 100", tip: "A 64-bit float can just about hold it. The 32-bit floats models use cannot." },
+        { text: "rounds to zero", tip: "Underflow: every answer would score zero and none could be compared." },
+      ],
+    },
+    right: {
+      label: "add log-probabilities",
+      mark: "go",
+      lines: [
+        { text: "fifty logs of 0.01", tip: "log turns a product into a sum: log(a times b) is log a plus log b." },
+        { text: "add to about minus 230", tip: "Exactly minus 230.26, a perfectly ordinary number in any float format." },
+        { text: "an ordinary number", tip: "This is why APIs return logprobs and why every training loss has a log in it." },
+      ],
+    },
     note: "Logarithms turn products into sums, so long chains of small probabilities stay representable. That is why APIs return logprobs and why training losses have a log in them.",
   },
   "ch1-build": {
     kind: "path",
     title: "The classifier, in the order to build it",
     moments: [
-      { label: "load the data" },
-      { label: "look at it" },
-      { label: "split train and test", mark: "key" },
-      { label: "train a model" },
-      { label: "measure on the test set", mark: "go" },
+      { label: "load the data", tip: "569 tumours, 30 measurements each, labelled malignant or benign. It ships with scikit-learn." },
+      { label: "split train and test", mark: "key", tip: "Stratified, so both sets keep the same share of each class. The test set is touched once, at the end." },
+      { label: "a baseline", tip: "Always guessing benign scores 0.632. That is the floor, not zero." },
+      { label: "train models", tip: "Logistic regression reached 0.982 and beat a random forest (0.947) and a small neural network." },
+      { label: "read the mistakes", mark: "go", tip: "Two malignant tumours called benign: recall 0.952. In a screening tool, that is the number that matters." },
     ],
-    note: "The split comes before any training, so the score at the end measures how the model does on data it has never seen, not how well it memorised.",
+    note: "The split comes before any training, so the score at the end measures how the model does on data it has never seen, and the baseline says whether that score means anything.",
   },
   "ch1-wrong": {
     kind: "compare",
     title: "The usual mistakes, and the fix",
-    left: { label: "the mistake", mark: "stop", lines: ["no virtual environment", "testing on training data", "skipping the maths entirely"] },
-    right: { label: "instead", mark: "go", lines: ["one env per project", "a held-out test set", "a little maths, by hand"] },
+    left: {
+      label: "the mistake",
+      mark: "stop",
+      lines: [
+        { text: "awaiting in a loop", tip: "Twenty calls of 0.1 seconds took 2 seconds in a loop and 0.1 with gather." },
+        { text: "testing on training data", tip: "Or leaking into the test set, for example by fitting a scaler on all the data." },
+        { text: "accuracy with no baseline", tip: "95 percent means nothing until you know what always guessing the common answer scores." },
+      ],
+    },
+    right: {
+      label: "instead",
+      mark: "go",
+      lines: [
+        { text: "gather, with a semaphore", tip: "All at once, but no more in flight than the provider allows." },
+        { text: "a held-out test set", tip: "Train, validation for your choices, test once at the end." },
+        { text: "a baseline and the mistakes", tip: "Compare with the simplest rule, then read the confusion matrix." },
+      ],
+    },
     note: "Each of these makes later chapters harder. The test-set habit in particular comes back in evals and fine-tuning.",
   },
 
@@ -1032,29 +1094,44 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     kind: "path",
     title: "From text to tokens",
     moments: [
-      { label: "your text" },
-      { label: "split into pieces", detail: "often parts of words" },
-      { label: "each piece an id" },
-      { label: "the model reads ids", mark: "go" },
+      { label: "your text", tip: "About four characters, or three quarters of an English word, per token." },
+      { label: "split into pieces", detail: "often parts of words", tip: "Byte-pair encoding: merge the most common adjacent pair, again and again, until the vocabulary is full." },
+      { label: "each piece an id", tip: "Vocabularies run from 32,000 ids (Llama 2) to about 200,000 (recent OpenAI models)." },
+      { label: "the model reads ids", mark: "go", tip: "It never sees letters, which is why counting the r's in strawberry trips it up." },
     ],
     note: "Models never see letters or words, only token ids. That is why prices, context windows and limits are all counted in tokens, and why odd spellings cost more.",
   },
   "ch2-embeddings": {
     kind: "compare",
     title: "Words and their vectors",
-    left: { label: "as text", lines: ["refund", "money back", "different letters"] },
-    right: { label: "as embeddings", mark: "go", lines: ["two lists of numbers", "pointing the same way", "close in meaning"] },
+    left: {
+      label: "as text",
+      lines: [
+        { text: "refund", tip: "One token id, looked up as one row of the embedding table." },
+        { text: "money back", tip: "Different tokens entirely: no letters in common with refund." },
+        { text: "different letters", tip: "Keyword search would never match these two." },
+      ],
+    },
+    right: {
+      label: "as embeddings",
+      mark: "go",
+      lines: [
+        { text: "two lists of numbers", tip: "Hundreds or thousands of numbers each. No single number means anything on its own." },
+        { text: "pointing the same way", tip: "Measured by cosine similarity: 1 is the same direction, 0 unrelated." },
+        { text: "close in meaning", tip: "Training moved them together because they are used in the same ways." },
+      ],
+    },
     note: "An embedding places meaning in space, so texts that mean similar things sit near each other even when they share no words. Retrieval and memory are built on this.",
   },
   "ch2-transformer": {
     kind: "path",
     title: "One token, through a transformer",
     moments: [
-      { label: "token embedding" },
-      { label: "attention", detail: "looks at the others", mark: "key" },
-      { label: "feed-forward" },
-      { label: "many layers" },
-      { label: "next-token odds", mark: "go" },
+      { label: "token embedding", tip: "A row from a table of vocabulary size by model width: 50,257 by 768 in GPT-2." },
+      { label: "attention", detail: "looks at the others", mark: "key", tip: "Query against every earlier key, softmax, weighted sum of values. In the worked example, bank put 66 percent on river." },
+      { label: "feed-forward", tip: "Up to four times the width, a bend, back down. Most of the parameters live here." },
+      { label: "many layers", tip: "12 blocks in GPT-2, 32 in Llama 2 7B, each wrapped in a residual connection and normalisation." },
+      { label: "next-token odds", mark: "go", tip: "One score per vocabulary token, softmaxed into probabilities that sum to 1." },
     ],
     note: "Attention is the part that lets each token take in the context around it. Stacked many times, it turns a sequence into a probability for every possible next token.",
   },
@@ -1062,18 +1139,32 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     kind: "path",
     title: "How a model is made",
     moments: [
-      { label: "pretraining", detail: "predict text, at scale" },
-      { label: "instruction tuning", detail: "follow requests" },
-      { label: "preference tuning", detail: "helpful and safe" },
-      { label: "a released model", mark: "go" },
+      { label: "pretraining", detail: "predict text, at scale", tip: "About 6 operations per parameter per token: 8 times 10 to the 22 for Llama 2 7B on 2 trillion tokens." },
+      { label: "instruction tuning", detail: "follow requests", tip: "The same next-token loss, applied only to good responses to instructions." },
+      { label: "preference tuning", detail: "helpful and safe", tip: "RLHF trains a reward model first; DPO adjusts the probabilities directly from pairs of answers." },
+      { label: "a released model", mark: "go", tip: "Reasoning models add reinforcement learning on problems with checkable answers." },
     ],
     note: "Pretraining gives knowledge and fluency; the later stages turn a text predictor into an assistant that follows instructions and declines what it should.",
   },
   "ch2-open": {
     kind: "compare",
     title: "Open weights and a hosted API",
-    left: { label: "open weights", lines: ["you run it", "data stays with you", "you own the serving"] },
-    right: { label: "hosted API", lines: ["they run it", "usually stronger", "pay per token"] },
+    left: {
+      label: "open weights",
+      lines: [
+        { text: "you run it", tip: "A 70B model needs about 140 GB in 16-bit precision: two or more large cards." },
+        { text: "data stays with you", tip: "Nothing leaves your network, which some data rules require." },
+        { text: "you own the serving", tip: "Open weights is not open source: read the licence before you build on one." },
+      ],
+    },
+    right: {
+      label: "hosted API",
+      lines: [
+        { text: "they run it", tip: "Costs nothing when idle and scales with use." },
+        { text: "usually stronger", tip: "The top of the quality range is still mostly proprietary." },
+        { text: "pay per token", tip: "At low or spiky volume nearly always cheaper; at high steady volume your own GPUs can win." },
+      ],
+    },
     note: "Neither is better in general. The choice comes down to quality needed, data rules, volume and how much serving work you want to own.",
   },
   "ch2-limits": {
@@ -1082,9 +1173,9 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     root: {
       text: "a wrong answer",
       children: [
-        { text: "never learned it", children: [{ text: "give it the facts" }] },
-        { text: "after its cutoff", children: [{ text: "retrieve live data" }] },
-        { text: "sounds sure anyway", chip: "stop", children: [{ text: "check, cite" }] },
+        { text: "never learned it", tip: "Rare facts, your internal names and precise numbers saw little or no training data.", children: [{ text: "give it the facts" }] },
+        { text: "after its cutoff", tip: "It also does not reliably know where its knowledge ends.", children: [{ text: "retrieve live data" }] },
+        { text: "sounds sure anyway", chip: "stop", tip: "The training loss rewards plausible text; nothing in pretraining rewards saying I don't know.", children: [{ text: "check, cite" }] },
       ],
     },
     note: "A model predicts likely text, not true text. Missing or stale knowledge is fixed by putting facts in the prompt; confident mistakes are caught by checks and citations.",
@@ -1095,10 +1186,10 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     cols: ["simple task", "hard task"],
     rows: ["low volume", "high volume"],
     cells: [
-      { text: "any good model", line: "start with what works", on: true },
-      { text: "the strongest", line: "quality pays for itself" },
-      { text: "a small model", line: "cheap, fast, enough" },
-      { text: "route between", line: "small first, strong when needed" },
+      { text: "any good model", line: "start with what works", on: true, tip: "At low volume the cost difference is small; spend the effort on the feature." },
+      { text: "the strongest", line: "quality pays for itself", tip: "Maybe a reasoning model, with a thinking budget sized to the task." },
+      { text: "a small model", line: "cheap, fast, enough", tip: "At a tenth of the price, a million requests cost 1,050 dollars instead of 10,500 in the chapter's example." },
+      { text: "route between", line: "small first, strong when needed", tip: "Chapter 9 builds the router and measures quality and cost both ways." },
     ],
     note: "Model choice is an engineering decision: measure quality on your own examples, then weigh cost and speed at the volume you expect.",
   },
@@ -1106,30 +1197,46 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     kind: "path",
     title: "From scores to probabilities",
     moments: [
-      { label: "a logit per token" },
-      { label: "softmax" },
-      { label: "probabilities sum to 1", mark: "go" },
-      { label: "sample one" },
+      { label: "a logit per token", tip: "A raw score for every token in the vocabulary, from the last layer." },
+      { label: "softmax", tip: "Exponentiate and divide by the sum. Temperature divides the logits first." },
+      { label: "probabilities sum to 1", mark: "go", tip: "Logits 2.0, 1.0, 0.1 give 0.66, 0.24, 0.10 at temperature 1, and 0.86, 0.12, 0.02 at 0.5." },
+      { label: "sample one", tip: "Training minimises minus the log of the right token's probability: 0.105 at 0.9, 4.6 at 0.01." },
     ],
     note: "The last layer scores every token in the vocabulary; softmax turns the scores into probabilities, and the whole sequence's probability is their product.",
   },
   "ch2-build": {
     kind: "path",
-    title: "One app, three providers",
+    title: "A model you can hold, then three providers",
     moments: [
-      { label: "one interface" },
-      { label: "provider A" },
-      { label: "provider B" },
-      { label: "an open model" },
-      { label: "compare on the same prompts", mark: "go" },
+      { label: "a bigram model", tip: "Trained by counting which character follows which: 225 parameters, perplexity 2.8 against 15 for guessing." },
+      { label: "attention by hand", tip: "Three tokens through one head in NumPy, mask and softmax included." },
+      { label: "one interface", tip: "complete(prompt) behind an adapter per provider, so nothing else knows which one runs." },
+      { label: "three providers", tip: "Twenty real inputs each, recording tokens, time to first token, cost and whether the JSON parsed." },
+      { label: "compare, blind", mark: "go", tip: "Score the outputs without knowing which provider wrote each, with a rubric written first." },
     ],
-    note: "Writing one thin interface first makes the comparison fair and keeps switching possible later, which chapter 15 builds on.",
+    note: "The first two parts show the mechanism in miniature; the third compares real models fairly, and the thin interface keeps switching possible later.",
   },
   "ch2-wrong": {
     kind: "compare",
     title: "The usual mistakes, and the fix",
-    left: { label: "the mistake", mark: "stop", lines: ["trusting it as a database", "picking by leaderboard", "ignoring token counts"] },
-    right: { label: "instead", mark: "go", lines: ["give it the facts", "test on your examples", "count tokens early"] },
+    left: {
+      label: "the mistake",
+      mark: "stop",
+      lines: [
+        { text: "trusting it as a database", tip: "It predicts text from patterns; facts it saw rarely come out plausible, not correct." },
+        { text: "picking by leaderboard", tip: "Benchmarks measure someone else's task, and some have leaked into training data." },
+        { text: "ignoring token counts", tip: "Other languages can need two to four times the tokens for the same meaning." },
+      ],
+    },
+    right: {
+      label: "instead",
+      mark: "go",
+      lines: [
+        { text: "give it the facts", tip: "Put them in the context, ask for citations, and check them in code." },
+        { text: "test on your examples", tip: "Twenty real inputs, including awkward ones, scored blind." },
+        { text: "count tokens early", tip: "With the provider's own tokenizer, never by splitting on spaces." },
+      ],
+    },
     note: "A language model is a predictor of text. Treating it as a source of truth, or choosing it by someone else's benchmark, causes most early disappointments.",
   },
 
@@ -1138,36 +1245,66 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     kind: "path",
     title: "How big is a 7B model?",
     moments: [
-      { label: "7B weights" },
-      { label: "16-bit: 14 GB" },
-      { label: "8-bit: 7 GB" },
-      { label: "4-bit: 3.5 GB", mark: "go" },
+      { label: "7B weights", tip: "6.74 billion numbers for Llama 2 7B, every one read for every token generated." },
+      { label: "16-bit: 14 GB", tip: "bf16 keeps the range of 32-bit floats with less precision, which suits models." },
+      { label: "8-bit: 7 GB", tip: "About 1 percent output error on one layer in our test: nearly free." },
+      { label: "4-bit: 3.5 GB", mark: "go", tip: "About 10 to 12 percent per layer with groups of 32 to 128; one scale for the whole layer gave 22." },
     ],
     note: "A model is billions of numbers, and its memory is parameters times bytes per parameter. Quantizing to fewer bits shrinks it, with some loss of quality.",
   },
   "ch3-hardware": {
     kind: "compare",
     title: "A CPU and a GPU",
-    left: { label: "CPU", lines: ["a few strong cores", "any kind of work", "slow at huge matrix maths"] },
-    right: { label: "GPU", mark: "go", lines: ["thousands of small cores", "the same maths in parallel", "fast memory, the real limit"] },
+    left: {
+      label: "CPU",
+      lines: [
+        { text: "a few strong cores", tip: "Built for branching, varied work: databases, web servers, your editor." },
+        { text: "any kind of work", tip: "Runs small models with llama.cpp, slowly." },
+        { text: "slow at huge matrix maths", tip: "A transformer is mostly millions of independent multiply-adds." },
+      ],
+    },
+    right: {
+      label: "GPU",
+      mark: "go",
+      lines: [
+        { text: "thousands of small cores", tip: "Plus tensor cores for matrix multiplication: about 989 TFLOP/s in 16-bit on an H100." },
+        { text: "the same maths in parallel", tip: "Ideal for prefill, which pushes every prompt token through at once." },
+        { text: "fast memory, the real limit", tip: "3.35 TB/s on an H100, 120 GB/s on a base M4 laptop. Bandwidth sets decode speed." },
+      ],
+    },
     note: "Model inference is mostly multiplying large matrices, which GPUs do in parallel. Memory bandwidth, more than raw speed, usually sets how fast tokens come out.",
   },
   "ch3-training": {
     kind: "compare",
     title: "Training and inference",
-    left: { label: "training", lines: ["once, or rarely", "about 6N operations a token", "learns the weights"] },
-    right: { label: "inference", mark: "go", lines: ["every request", "about 2N a token", "uses the weights"] },
+    left: {
+      label: "training",
+      lines: [
+        { text: "once, or rarely", tip: "Paid by the model maker, or by you when fine-tuning." },
+        { text: "about 6N operations a token", tip: "Two for the forward pass, four for the backward pass, per parameter." },
+        { text: "learns the weights", tip: "About 16 bytes per parameter with Adam: 108 GB for a 7B model before activations." },
+      ],
+    },
+    right: {
+      label: "inference",
+      mark: "go",
+      lines: [
+        { text: "every request", tip: "For the life of the product, which is why it dominates your bill." },
+        { text: "about 2N a token", tip: "One multiply and one add per weight." },
+        { text: "uses the weights", tip: "About 14 GB for a 7B model in 16-bit, plus the KV cache." },
+      ],
+    },
     note: "Training is a huge one-off cost paid by the model maker; inference is the cost you pay on every request, which is why this chapter is about making it cheaper.",
   },
   "ch3-prefill": {
     kind: "path",
     title: "Why the first token is slow",
     moments: [
-      { label: "the prompt arrives" },
-      { label: "prefill", detail: "all prompt tokens at once", mark: "key" },
-      { label: "first token" },
-      { label: "decode", detail: "one token at a time" },
-      { label: "done", mark: "go" },
+      { label: "the prompt arrives", tip: "It may wait in a queue first; queueing shows up as time to first token." },
+      { label: "prefill", detail: "all prompt tokens at once", mark: "key", tip: "Compute-bound. On our laptop, 1,000 to 3,000 tokens a second." },
+      { label: "first token", tip: "TTFT: prefill plus queueing plus network. What makes a chat feel responsive." },
+      { label: "decode", detail: "one token at a time", tip: "Memory-bound: every weight read per token. 80 to 150 tokens a second on the same laptop." },
+      { label: "done", mark: "go", tip: "Total is roughly TTFT plus output tokens divided by decode speed." },
     ],
     note: "Prefill processes the whole prompt before anything appears, so long prompts mean a slow first token. Decoding then produces one token per step.",
   },
@@ -1177,10 +1314,10 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     root: {
       text: "too slow or costly",
       children: [
-        { text: "model too big", children: [{ text: "quantize it" }] },
-        { text: "many requests", chip: "go", children: [{ text: "batch them" }] },
-        { text: "same prefix", children: [{ text: "cache the prefix" }] },
-        { text: "long answers", children: [{ text: "shorter output" }] },
+        { text: "model too big", tip: "Fewer bytes to hold and to read per token. Measure quality on your task.", children: [{ text: "quantize it" }] },
+        { text: "many requests", chip: "go", tip: "Weights are read once per step for the whole batch: 64 users cost about what one does.", children: [{ text: "batch them" }] },
+        { text: "same prefix", tip: "Keep the KV cache for a shared system prompt and skip its prefill next time.", children: [{ text: "cache the prefix" }] },
+        { text: "long answers", tip: "Or speculative decoding: a draft model guesses, the big one checks several tokens per pass.", children: [{ text: "shorter output" }] },
       ],
     },
     note: "Each fix attacks a different cost: memory, idle hardware, repeated work or the number of tokens decoded. Shorter answers are the cheapest optimisation of all.",
@@ -1188,19 +1325,35 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
   "ch3-context": {
     kind: "compare",
     title: "A short prompt and a long one",
-    left: { label: "short prompt", mark: "go", lines: ["cheap to send", "fast first token", "small KV cache"] },
-    right: { label: "long prompt", mark: "stop", lines: ["paid on every call", "slow first token", "memory grows with it"] },
+    left: {
+      label: "short prompt",
+      mark: "go",
+      lines: [
+        { text: "cheap to send", tip: "Input tokens are billed on every call." },
+        { text: "fast first token", tip: "Less to prefill before anything appears." },
+        { text: "small KV cache", tip: "Half a megabyte per token on Llama 2 7B, a quarter of that with grouped-query attention." },
+      ],
+    },
+    right: {
+      label: "long prompt",
+      mark: "stop",
+      lines: [
+        { text: "paid on every call", tip: "Unless a stable prefix is cached by the provider." },
+        { text: "slow first token", tip: "Attention compares every token with every earlier one, so that part grows with the square of the length." },
+        { text: "memory grows with it", tip: "And every decode step reads the whole cache: decode slowed up to 10 percent in our test." },
+      ],
+    },
     note: "A big context window is a capacity, not a target. Every token sent is paid for in money, latency and memory on every request.",
   },
   "ch3-serving": {
     kind: "path",
     title: "Serving a model yourself",
     moments: [
-      { label: "pick a model" },
-      { label: "quantize to fit" },
-      { label: "a serving engine", detail: "batches, KV cache" },
-      { label: "an API in front" },
-      { label: "keep it busy", mark: "go" },
+      { label: "pick a model", tip: "Check its KV cache per token: grouped-query attention can mean four times the users per card." },
+      { label: "quantize to fit", tip: "GGUF for llama.cpp and Ollama; GPTQ or AWQ for GPU engines." },
+      { label: "a serving engine", detail: "batches, KV cache", tip: "vLLM's PagedAttention stores the cache in small blocks, so little memory is wasted." },
+      { label: "an API in front", tip: "Most engines speak the OpenAI-compatible API, so application code barely changes." },
+      { label: "keep it busy", mark: "go", tip: "Check its concurrency setting: a server that runs one request at a time just queues the rest." },
     ],
     note: "Engines such as vLLM batch many requests and manage the KV cache to get far more from each GPU. Idle GPUs are expensive, so utilisation decides the economics.",
   },
@@ -1208,9 +1361,9 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     kind: "path",
     title: "How fast can a model ever be?",
     moments: [
-      { label: "7B, 4-bit: 3.5 GB" },
-      { label: "GPU 1 TB/s: 285 tok/s", mark: "go" },
-      { label: "laptop 100 GB/s: 28 tok/s" },
+      { label: "7B, 4-bit: 3.5 GB", tip: "Every one of these bytes is read once per token at batch size one." },
+      { label: "GPU 1 TB/s: 285 tok/s", mark: "go", tip: "An RTX 4090 has about 1 TB/s; an H100 has 3.35 TB/s." },
+      { label: "laptop 100 GB/s: 28 tok/s", tip: "Our M4 measured 91 tokens a second against a ceiling of about 120 for a 1 GB model." },
     ],
     note: "At batch size one, every token reads every weight, so tokens per second is at most memory bandwidth divided by model size. Real numbers come in below this ceiling.",
   },
@@ -1218,19 +1371,35 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     kind: "path",
     title: "A model on your own machine",
     moments: [
-      { label: "install a runner" },
-      { label: "a small model" },
-      { label: "measure tokens a second" },
-      { label: "try a bigger one" },
-      { label: "compare to the ceiling", mark: "go" },
+      { label: "one model, three precisions", tip: "Qwen2.5 0.5B at 16, 8 and 4 bits: 994, 531 and 397 MB." },
+      { label: "prefill against decode", tip: "Ten to thirty times faster reading than writing, on every version." },
+      { label: "a longer prompt", tip: "Prefill got faster per token; decode slowed by up to 10 percent." },
+      { label: "four at a time", tip: "Median TTFT rose from 0.12 to 3.37 seconds: the server queued them." },
+      { label: "compare to the ceiling", mark: "go", tip: "16-bit came in at three quarters of it; 4-bit far below, because fixed costs dominate a tiny model." },
     ],
     note: "Measuring real speed on your own hardware and comparing it with the bandwidth ceiling makes the rules of thumb in this chapter concrete.",
   },
   "ch3-wrong": {
     kind: "compare",
     title: "The usual mistakes, and the fix",
-    left: { label: "the mistake", mark: "stop", lines: ["filling the context window", "buying GPUs too early", "ignoring output length"] },
-    right: { label: "instead", mark: "go", lines: ["send only what helps", "hosted until volume says so", "ask for short answers"] },
+    left: {
+      label: "the mistake",
+      mark: "stop",
+      lines: [
+        { text: "sizing for the weights alone", tip: "Sixteen users at 8,192 tokens need 69 GB of cache on Llama 2 7B, five times its weights." },
+        { text: "reading high TTFT as a slow model", tip: "If streaming speed is fine but the first token is late, requests are queueing." },
+        { text: "ignoring output length", tip: "Decode dominates: 300 output tokens took at least 1.2 seconds in the H100 example." },
+      ],
+    },
+    right: {
+      label: "instead",
+      mark: "go",
+      lines: [
+        { text: "leave room for the cache", tip: "Weights plus cache per token times tokens times users." },
+        { text: "check the server's concurrency", tip: "Before buying hardware." },
+        { text: "ask for short answers", tip: "The cheapest latency optimisation there is." },
+      ],
+    },
     note: "Inference cost is tokens times price, and latency is the first token plus the rest. Both fall when fewer tokens go in and come out.",
   },
 

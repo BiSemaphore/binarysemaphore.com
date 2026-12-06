@@ -10,19 +10,23 @@
  *   and what lives where they meet.
  */
 
+import { Tip, TipHint, textOf, tipOf, type Tipped } from "@/components/ai-stack/diagrams/tip";
+
 const MARK = { go: "bg-sage", stop: "bg-coral-mark/30", key: "bg-marker" } as const;
 
-function Frame({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {
+function Frame({ title, note, tips = false, children }: { title: string; note: string; tips?: boolean; children: React.ReactNode }) {
   return (
     <figure className="not-prose my-10 rounded-app border border-border bg-paper-white px-4 py-6 text-ink sm:px-8 sm:py-8">
       <p className="text-sm font-semibold">{title}</p>
+      <TipHint show={tips} />
       <div className="mt-5">{children}</div>
       <figcaption className="mt-5 border-t border-border pt-3 text-sm leading-relaxed text-muted">{note}</figcaption>
     </figure>
   );
 }
 
-export type Moment = { label: string; detail?: string; mark?: keyof typeof MARK };
+/** `tip` is the note a reader opens on hover or tap (diagrams/tip.tsx). */
+export type Moment = { label: string; detail?: string; mark?: keyof typeof MARK; tip?: string };
 
 /**
  * A path with moments. From sm up the moments sit along one gently waving
@@ -42,55 +46,38 @@ export function PathFigure({ title, moments, note }: { title: string; moments: [
   }, "") + ` C ${(pts[n - 1][0] + 1000) / 2} ${pts[n - 1][1]}, ${(pts[n - 1][0] + 1000) / 2} 50, 1000 50`;
 
   return (
-    <Frame title={title} note={note}>
-      {/* The moments in order for a screen reader, at every width; the
-          drawn versions below are hidden from it. */}
-      <ol className="sr-only">
-        {moments.map((m, i) => (
-          <li key={i}>
-            {m.label}
-            {m.detail ? `: ${m.detail}` : ""}
-          </li>
-        ))}
-      </ol>
-
-      {/* Phone: a vertical line with the moments down it. */}
-      <ol aria-hidden className="relative ml-1.5 border-l border-ink/50 sm:hidden">
+    <Frame title={title} note={note} tips={moments.some((m) => m.tip)}>
+      {/* Phone: a vertical line with the moments down it. Only one of the
+          two drawings is displayed at a time, so a screen reader and the
+          keyboard meet each moment once, in order, with its tip. */}
+      <ol className="relative ml-1.5 border-l border-ink/50 sm:hidden">
         {moments.map((m, i) => (
           <li key={i} className="relative pb-4 pl-5 last:pb-0">
             <span aria-hidden className="absolute top-1.5 -left-[5px] size-[9px] rounded-full border border-ink bg-paper-white" />
-            <span className={`inline-block font-mono text-[0.875rem] leading-snug ${m.mark ? `${MARK[m.mark]} rounded-[0.375rem] px-1.5` : ""}`}>{m.label}</span>
+            <span className={`inline-block font-mono text-[0.875rem] leading-snug ${m.mark ? `${MARK[m.mark]} rounded-[0.375rem] px-1.5` : ""}`}>
+              <Tip tip={m.tip}>{m.label}</Tip>
+            </span>
             {m.detail ? <span className="mt-0.5 block text-sm leading-snug text-muted">{m.detail}</span> : null}
           </li>
         ))}
       </ol>
 
-      {/* From sm: the moments along one waving line. */}
-      <div aria-hidden className="hidden sm:block">
-        <div className="grid" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
-          {moments.map((m, i) => (
-            <div key={i} className={`flex min-h-16 flex-col items-center justify-end px-1 pb-2 text-center ${i % 2 ? "invisible" : ""}`}>
-              <Label m={m} />
-            </div>
-          ))}
-        </div>
-        <svg aria-hidden viewBox="0 0 1000 100" preserveAspectRatio="none" className="block h-14 w-full">
+      {/* From sm: the moments along one waving line. One column per moment,
+          in reading order; each column's label sits above the line or below
+          it by grid placement, not by the order in the page. */}
+      <div role="list" className="hidden sm:grid" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, gridTemplateRows: "auto 3.5rem auto" }}>
+        <svg aria-hidden viewBox="0 0 1000 100" preserveAspectRatio="none" className="block h-14 w-full" style={{ gridRow: 2, gridColumn: "1 / -1" }}>
           <path d={d} fill="none" stroke="var(--ink)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
         </svg>
-        <div className="relative -mt-14 grid h-14" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
-          {moments.map((_, i) => (
-            <div key={i} className="relative">
+        {moments.map((m, i) => (
+          <div key={i} role="listitem" className="grid grid-rows-subgrid text-center" style={{ gridColumn: i + 1, gridRow: "1 / 4" }}>
+            <div className="flex min-h-16 flex-col items-center justify-end px-1 pb-2">{i % 2 ? null : <Label m={m} />}</div>
+            <div className="relative">
               <span aria-hidden className="absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink bg-paper-white" style={{ top: `${i % 2 ? 62 : 38}%` }} />
             </div>
-          ))}
-        </div>
-        <div className="grid" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
-          {moments.map((m, i) => (
-            <div key={i} className={`flex min-h-16 flex-col items-center px-1 pt-2 text-center ${i % 2 ? "" : "invisible"}`}>
-              <Label m={m} />
-            </div>
-          ))}
-        </div>
+            <div className="flex min-h-16 flex-col items-center px-1 pt-2">{i % 2 ? <Label m={m} /> : null}</div>
+          </div>
+        ))}
       </div>
     </Frame>
   );
@@ -99,13 +86,15 @@ export function PathFigure({ title, moments, note }: { title: string; moments: [
 function Label({ m }: { m: Moment }) {
   return (
     <>
-      <span className={`font-mono text-[0.8125rem] leading-snug ${m.mark ? `${MARK[m.mark]} rounded-[0.375rem] px-1.5 py-0.5` : ""}`}>{m.label}</span>
+      <span className={`font-mono text-[0.8125rem] leading-snug ${m.mark ? `${MARK[m.mark]} rounded-[0.375rem] px-1.5 py-0.5` : ""}`}>
+        <Tip tip={m.tip}>{m.label}</Tip>
+      </span>
       {m.detail ? <span className="mt-1 text-xs leading-snug text-muted">{m.detail}</span> : null}
     </>
   );
 }
 
-export type Side = { label: string; lines: string[]; mark?: keyof typeof MARK };
+export type Side = { label: string; lines: Tipped[]; mark?: keyof typeof MARK };
 
 /** The same thing two ways, side by side (stacked on a phone), in mono words. */
 export function CompareFigure({ title, left, right, note }: { title: string; left: Side; right: Side; note: string }) {
@@ -116,14 +105,14 @@ export function CompareFigure({ title, left, right, note }: { title: string; lef
         {s.lines.map((l, i) => (
           <li key={i} className="flex gap-2.5 font-mono text-[0.8125rem] leading-snug sm:text-[0.875rem]">
             <span aria-hidden className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-ink" />
-            {l}
+            <Tip tip={tipOf(l)}>{textOf(l)}</Tip>
           </li>
         ))}
       </ul>
     </div>
   );
   return (
-    <Frame title={title} note={note}>
+    <Frame title={title} note={note} tips={[...left.lines, ...right.lines].some((l) => tipOf(l))}>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-8">
         {col(left)}
         <span aria-hidden className="hidden w-px self-stretch bg-ink/40 sm:block" />
@@ -134,7 +123,9 @@ export function CompareFigure({ title, left, right, note }: { title: string; lef
 }
 
 /** Two or three ideas as overlapping outlined circles with a soft wash. */
-export function OverlapFigure({ title, sets, centre, note }: { title: string; sets: [string, string] | [string, string, string]; centre: string; note: string }) {
+export function OverlapFigure({ title, sets: tipped, centre, centreTip, note }: { title: string; sets: [Tipped, Tipped] | [Tipped, Tipped, Tipped]; centre: string; centreTip?: string; note: string }) {
+  const sets = tipped.map(textOf);
+  const tips = [...tipped.map((t) => [textOf(t), tipOf(t)] as const), [centre, centreTip] as const].filter(([, t]) => t);
   const three = sets.length === 3;
   // The centre sits in the small lens where the circles meet, so it wraps to
   // two short lines, split at the space nearest the middle.
@@ -168,8 +159,8 @@ export function OverlapFigure({ title, sets, centre, note }: { title: string; se
       ];
   const cy = three ? 150 : 140;
   return (
-    <Frame title={title} note={note}>
-      <svg viewBox="0 0 400 300" className="mx-auto block w-full max-w-md" role="img" aria-label={`${sets.join(", ")}; where they meet: ${centre}`}>
+    <Frame title={title} note={note} tips={tips.length > 0}>
+      <svg viewBox="0 0 400 300" className="mx-auto block w-full max-w-md" role={tips.length ? "group" : "img"} aria-label={`${sets.join(", ")}; where they meet: ${centre}`}>
         {circles.map((c, i) => (
           <g key={i}>
             <circle cx={c.cx + 4} cy={c.cy + 4} r="88" fill={c.fill} opacity="0.75" />
@@ -177,10 +168,13 @@ export function OverlapFigure({ title, sets, centre, note }: { title: string; se
           </g>
         ))}
         {sets.map((s, i) => (
-          <text key={i} x={labels[i].x} y={labels[i].y} textAnchor="middle" className="fill-ink font-hand text-[15px] uppercase tracking-[0.08em]">
-            {s}
-          </text>
+          <Tip key={i} as="g" label={s} tip={tipOf(tipped[i])}>
+            <text x={labels[i].x} y={labels[i].y} textAnchor="middle" className="fill-ink font-hand text-[15px] uppercase tracking-[0.08em]">
+              {s}
+            </text>
+          </Tip>
         ))}
+        <Tip as="g" label={centre} tip={centreTip}>
         <rect x={200 - wide * 3.75 - 7} y={cy - lines.length * 9 - 4} width={wide * 7.5 + 14} height={lines.length * 18 + 8} rx="6" fill="var(--coral-mark)" opacity="0.35" />
         <text textAnchor="middle" className="fill-ink font-mono text-[12.5px]">
           {lines.map((l, i) => (
@@ -189,6 +183,7 @@ export function OverlapFigure({ title, sets, centre, note }: { title: string; se
             </tspan>
           ))}
         </text>
+        </Tip>
       </svg>
     </Frame>
   );

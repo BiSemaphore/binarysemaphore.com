@@ -121,6 +121,11 @@ export const aiStack = {
       nextChapter: "Next chapter",
       unwritten: "This chapter is being written. Here is what it will cover; until then, the full topic list is in our notes.",
     },
+    // Diagram parts with a dotted underline open a short note on hover,
+    // keyboard focus or tap (src/components/ai-stack/diagrams/tip.tsx).
+    figures: {
+      hint: "Hover or tap a dotted part for more.",
+    },
     search: {
       label: "Search the book",
       placeholder: "chunking, KV cache, embeddings",

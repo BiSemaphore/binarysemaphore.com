@@ -83,6 +83,6 @@ export function Diagram({ name }: { name: string }) {
     case "compare":
       return <CompareFigure title={f.title} left={f.left} right={f.right} note={f.note} />;
     case "overlap":
-      return <OverlapFigure title={f.title} sets={f.sets} centre={f.centre} note={f.note} />;
+      return <OverlapFigure title={f.title} sets={f.sets} centre={f.centre} centreTip={f.centreTip} note={f.note} />;
   }
 }

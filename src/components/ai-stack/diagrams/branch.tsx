@@ -5,8 +5,12 @@
  * no icons. Each named figure below is one real decision from a chapter.
  */
 
+import { Tip, TipHint } from "@/components/ai-stack/diagrams/tip";
+
 export type Node = {
   text: string;
+  /** The note a reader opens on hover or tap (diagrams/tip.tsx). */
+  tip?: string;
   /** A chip behind the words: "go" is the path to take, "stop" the one to avoid. */
   chip?: "go" | "stop";
   children?: Node[];
@@ -28,7 +32,7 @@ const leaves = (n: Node): number => (n.children?.length ? n.children.reduce((t, 
 function Words({ node }: { node: Node }) {
   return (
     <span className={`inline-block max-w-full font-mono text-[0.875rem] leading-snug text-ink sm:max-w-[9.5rem] sm:text-[0.875rem] ${node.chip ? `${CHIP[node.chip]} rounded-[0.375rem] px-2 py-1` : ""}`}>
-      {node.text}
+      <Tip tip={node.tip}>{node.text}</Tip>
     </span>
   );
 }
@@ -51,14 +55,14 @@ function Brace({ many, top = 0, bottom = 0, total = 0 }: { many: boolean; top?: 
 function Branch({ node }: { node: Node }) {
   const kids = node.children ?? [];
   return (
-    <div className="flex flex-col sm:flex-row sm:items-stretch">
+    <div role="listitem" className="flex flex-col sm:flex-row sm:items-stretch">
       <div className={`flex ${ROW} items-center py-1 sm:shrink-0 sm:py-0`}>
         <Words node={node} />
       </div>
       {kids.length ? (
         <>
           <Brace many={kids.length > 1} top={(leaves(kids[0]) * ROW_REM) / 2} bottom={(leaves(kids[kids.length - 1]) * ROW_REM) / 2} total={leaves(node) * ROW_REM} />
-          <div className="ml-2 flex min-w-0 flex-col border-l border-ink/40 pl-4 sm:ml-0 sm:justify-center sm:border-0 sm:pl-0">
+          <div role="list" className="ml-2 flex min-w-0 flex-col border-l border-ink/40 pl-4 sm:ml-0 sm:justify-center sm:border-0 sm:pl-0">
             {kids.map((k) => (
               <Branch key={k.text} node={k} />
             ))}
@@ -69,34 +73,20 @@ function Branch({ node }: { node: Node }) {
   );
 }
 
-/** Reads the tree as nested lists for a screen reader. */
-function Outline({ node }: { node: Node }) {
-  return (
-    <li>
-      {node.text}
-      {node.children?.length ? (
-        <ul>
-          {node.children.map((k) => (
-            <Outline key={k.text} node={k} />
-          ))}
-        </ul>
-      ) : null}
-    </li>
-  );
-}
+const hasTip = (n: Node): boolean => !!n.tip || (n.children ?? []).some(hasTip);
 
 export function Tree({ title, root, note }: { title: string; root: Node; note: string }) {
   return (
     <figure className="not-prose my-10 rounded-app border border-border bg-paper-white px-4 py-6 text-ink sm:px-8 sm:py-8">
       <p className="text-sm font-semibold">{title}</p>
-      <div aria-hidden className="mt-4 overflow-x-auto pb-1">
-        <div className="sm:w-max sm:min-w-full">
+      <TipHint show={hasTip(root)} />
+      {/* The drawing is the outline: nested lists in reading order, braces
+          hidden, so a screen reader and the keyboard reach every tip. */}
+      <div className="mt-4 overflow-x-auto pb-1">
+        <div role="list" className="sm:w-max sm:min-w-full">
           <Branch node={root} />
         </div>
       </div>
-      <ul className="sr-only">
-        <Outline node={root} />
-      </ul>
       <figcaption className="mt-4 border-t border-border pt-3 text-sm leading-relaxed text-muted">{note}</figcaption>
     </figure>
   );

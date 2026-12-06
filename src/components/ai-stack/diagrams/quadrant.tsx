@@ -4,13 +4,17 @@
  * the one to reach for first.
  */
 
-export type Cell = { text: string; line: string; on?: boolean };
+import { Tip, TipHint } from "@/components/ai-stack/diagrams/tip";
+
+/** `tip` is the note a reader opens on hover or tap (diagrams/tip.tsx). */
+export type Cell = { text: string; line: string; on?: boolean; tip?: string };
 
 export function Quadrant({ title, cols, rows, cells, note }: { title: string; cols: [string, string]; rows: [string, string]; cells: [Cell, Cell, Cell, Cell]; note: string }) {
   const label = "font-hand text-[0.9375rem] uppercase tracking-[0.12em] text-ink sm:text-base";
   return (
     <figure className="not-prose my-10 rounded-app border border-border bg-paper-white px-4 py-6 text-ink sm:px-8 sm:py-8">
       <p className="text-sm font-semibold">{title}</p>
+      <TipHint show={cells.some((c) => c.tip)} />
       <div className="mx-auto mt-6 grid max-w-xl grid-cols-[1.75rem_minmax(0,1fr)_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[2.25rem_minmax(0,1fr)_minmax(0,1fr)]">
         <span />
         {cols.map((c) => (
@@ -28,7 +32,9 @@ export function Quadrant({ title, cols, rows, cells, note }: { title: string; co
                   key={c}
                   className={`flex min-h-32 flex-col items-center justify-center border-ink p-3 text-center sm:min-h-40 sm:p-4 ${cell.on ? "bg-marker" : ""} ${r === 0 ? "border-t-[1.5px]" : ""} border-b-[1.5px] ${c === 0 ? "border-x-[1.5px]" : "border-r-[1.5px]"}`}
                 >
-                  <span className="font-hand text-[1.0625rem] uppercase leading-tight tracking-[0.06em] sm:text-xl">{cell.text}</span>
+                  <span className="font-hand text-[1.0625rem] uppercase leading-tight tracking-[0.06em] sm:text-xl">
+                    <Tip tip={cell.tip}>{cell.text}</Tip>
+                  </span>
                   <span className="mt-2 text-xs leading-snug sm:text-sm">{cell.line}</span>
                 </div>
               );
