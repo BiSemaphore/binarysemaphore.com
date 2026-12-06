@@ -284,3 +284,28 @@ Every figure in Part I now has tips, including the first overlap figure
 (ch5-private). Several figures were brought in line with the rewritten
 chapters (ch5-architectures, ch5-build and ch5-wrong no longer recommend
 hybrid search unmeasured).
+
+## [2026-12-06] content | ai-stack | Part II rewritten from papers and specs (#163)
+
+Chapters 6 to 10 at the new depth, each now ending with further reading.
+Shahid asked for no local models, so the code is plain Python with stand-ins
+and illustrative values, and the depth comes from published sources:
+memory from Generative Agents and MemGPT (a SQLite store using the recency,
+importance and relevance score, which reproduced the chapter's opening
+failure until only events were allowed to fade); agents from Anthropic's
+"Building effective agents", ReAct and the MCP specification (a checkpointed
+agent loop and a spec-shaped MCP server); guardrails from the OWASP Top 10
+for LLM applications, Greshake and colleagues on indirect injection and
+Willison's lethal trifecta (redaction with Luhn and Verhoeff checksums, an
+image-exfiltration guard, an SSRF guard, a trifecta check, Wilson
+intervals); routing and caching from FrugalGPT and RouteLLM (a cascade
+simulation, a semantic-cache threshold test in which no threshold was safe, a
+circuit breaker through an outage); multimodal from ViT, CLIP, Whisper and
+LLaVA (patches, CLIP's contrastive loss, a voice latency budget, scene-change
+sampling). Reading times went from 10 to 13 minutes to 21 to 25.
+
+## [2026-12-06] feat | ai-stack | tips on every Part II figure (#163)
+
+45 figures across chapters 6 to 10, applied by script from a table of tips
+so the figure data was not retyped. Every figure in Parts I and II now has
+tips.
