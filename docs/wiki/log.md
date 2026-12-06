@@ -233,3 +233,31 @@ label, on the search field's line and at its height: a soft track, three
 equal segments each with a small line drawing, and a white tile that slides
 under the current one (instant with reduced motion). Opening every section is
 a separate quiet control under it. Phones get the switch full width.
+
+## [2026-12-06] content | ai-stack | chapters 1 and 3 rewritten to the new depth (#161)
+
+Following chapter 2. Python and ML (about 5,500 words, from 10 to 27 minutes):
+asyncio measured three ways with a semaphore, broadcasting, a Pandas
+evaluation summary, cross-entropy, gradient descent stepped by hand, Adam,
+precision and recall, a network trained on XOR with backpropagation written
+out in NumPy, a gradient check, the same network in PyTorch, and a classifier
+build that compares against a baseline and shows overfitting live. Compute and
+inference (about 5,250 words, from 10 to 26 minutes): bf16 and fp16,
+quantization measured with and without groups and outliers, real GPU figures,
+training memory per parameter, arithmetic intensity, KV cache sizes for three
+real models and what they mean for concurrency, a roofline for batching,
+speculative decoding, FlashAttention and PagedAttention, and a build measured
+on a base M4 laptop with Ollama (prefill against decode, quantization, prompt
+length, and a server that queued concurrent requests). Every code block was
+run; measured outputs are pasted as they came.
+
+## [2026-12-06] feat | ai-stack | tips on diagram parts (#161)
+
+Shahid asked for hover detail on the figures. A dotted part now opens a short
+note: hover or keyboard focus on a desktop, tap on a phone, closed by a second
+tap, a tap elsewhere, Escape or scrolling. One component (`diagrams/tip.tsx`)
+serves all five section-figure kinds; tips live in the figure data
+(`section-figures.ts`), and the text versions screen readers get include them.
+A hint line under the title appears only on figures that have tips. Chapters
+1 to 3 have tips on every figure; the rest follow chapter by chapter as each
+is deepened.

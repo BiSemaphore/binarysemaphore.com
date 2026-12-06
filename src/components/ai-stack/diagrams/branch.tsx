@@ -5,8 +5,12 @@
  * no icons. Each named figure below is one real decision from a chapter.
  */
 
+import { Tip, TipHint } from "@/components/ai-stack/diagrams/tip";
+
 export type Node = {
   text: string;
+  /** The note a reader opens on hover or tap (diagrams/tip.tsx). */
+  tip?: string;
   /** A chip behind the words: "go" is the path to take, "stop" the one to avoid. */
   chip?: "go" | "stop";
   children?: Node[];
@@ -28,7 +32,9 @@ const leaves = (n: Node): number => (n.children?.length ? n.children.reduce((t, 
 function Words({ node }: { node: Node }) {
   return (
     <span className={`inline-block max-w-full font-mono text-[0.875rem] leading-snug text-ink sm:max-w-[9.5rem] sm:text-[0.875rem] ${node.chip ? `${CHIP[node.chip]} rounded-[0.375rem] px-2 py-1` : ""}`}>
-      {node.text}
+      <Tip tip={node.tip} focusable={false}>
+        {node.text}
+      </Tip>
     </span>
   );
 }
@@ -74,6 +80,7 @@ function Outline({ node }: { node: Node }) {
   return (
     <li>
       {node.text}
+      {node.tip ? `. ${node.tip}` : ""}
       {node.children?.length ? (
         <ul>
           {node.children.map((k) => (
@@ -85,10 +92,13 @@ function Outline({ node }: { node: Node }) {
   );
 }
 
+const hasTip = (n: Node): boolean => !!n.tip || (n.children ?? []).some(hasTip);
+
 export function Tree({ title, root, note }: { title: string; root: Node; note: string }) {
   return (
     <figure className="not-prose my-10 rounded-app border border-border bg-paper-white px-4 py-6 text-ink sm:px-8 sm:py-8">
       <p className="text-sm font-semibold">{title}</p>
+      <TipHint show={hasTip(root)} />
       <div aria-hidden className="mt-4 overflow-x-auto pb-1">
         <div className="sm:w-max sm:min-w-full">
           <Branch node={root} />

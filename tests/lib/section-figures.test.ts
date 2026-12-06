@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SECTION_FIGURES } from "@/lib/section-figures";
 import { DIAGRAMS } from "@/components/ai-stack/diagrams";
+import { textOf } from "@/components/ai-stack/diagrams/tip";
 
 describe("section figures", () => {
   const text = JSON.stringify(SECTION_FIGURES);
@@ -23,12 +24,25 @@ describe("section figures", () => {
       if (f.kind !== "overlap") continue;
       expect(f.centre.length).toBeLessThanOrEqual(24);
       // A set's label sits inside its own circle.
-      for (const set of f.sets) expect(set.length).toBeLessThanOrEqual(f.sets.length === 3 ? 10 : 12);
+      for (const set of f.sets) expect(textOf(set).length).toBeLessThanOrEqual(f.sets.length === 3 ? 10 : 12);
       for (const w of f.centre.split(" ")) expect(w.length).toBeLessThanOrEqual(11);
     }
   });
 
   it("give every figure a caption that explains it", () => {
     for (const f of Object.values(SECTION_FIGURES)) expect(f.note.length).toBeGreaterThan(40);
+  });
+
+  it("keep tips to a short note", () => {
+    const tips = [...text.matchAll(/"tip":"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
+    expect(tips.length).toBeGreaterThan(0);
+    for (const t of tips) expect(t.length).toBeLessThanOrEqual(160);
+  });
+
+  it("give every figure in the deepened chapters tips", () => {
+    for (const [name, f] of Object.entries(SECTION_FIGURES)) {
+      if (!/^ch[123]-/.test(name)) continue;
+      expect(JSON.stringify(f), name).toContain('"tip"');
+    }
   });
 });
