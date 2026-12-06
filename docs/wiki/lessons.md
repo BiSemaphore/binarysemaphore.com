@@ -30,6 +30,10 @@ at the bottom. Each: what happened, the cause, what we do now.
 - **A font variable can resolve as invalid at the root.** `.chapter-numbered h2`
   with `var(--font-punch)` fell back to the default face; it now names
   `var(--font-inter-punch)` directly.
+- **shoot.mjs reports code tokens as low contrast on white when a code block
+  scrolls sideways.** Tokens past the block's right edge are clipped, and the
+  checker measures them against the page behind. Check by eye; chapter 5 had
+  215 such spans and none was really on white.
 - **A grid without `grid-cols-1` overflowed on phones** (the agent-loop
   diagram), and its harness `main` needed `min-w-0`.
 
