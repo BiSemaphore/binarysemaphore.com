@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { aiStack, type LayerId } from "@/lib/ai-stack";
 import { ArrowRightIcon, CheckIcon, ChevronDownIcon, PlusIcon } from "@/components/icons";
 import { TONE_BG } from "@/components/desk/tones";
 import { LAYER_TONE } from "@/components/ai-stack/layer-tone";
 import { CHECK_KEY, DONE_KEY, useTicks } from "@/components/ai-stack/store";
-import { PLACE_KEY, type Place } from "@/components/ai-stack/guide/chapter-rail";
+import { useContentsView, usePlace, useReadSections } from "@/components/ai-stack/guide/reading";
+import { ContentsTree } from "@/components/ai-stack/guide/contents-tree";
 import type { Section } from "@/lib/chapter-sections";
 
 const c = aiStack.copy;
@@ -16,26 +17,6 @@ const ROMAN = ["I", "II", "III"];
 // One soft colour per part, behind its written chapters.
 const PART_TONE = ["bg-mist", "bg-sage", "bg-lavender"];
 const href = (slug: string, section?: string) => `/ai-stack?chapter=${slug}${section ? `#${section}` : ""}`;
-
-const noop = () => () => {};
-function readPlace() {
-  try {
-    return window.localStorage.getItem(PLACE_KEY) ?? "";
-  } catch {
-    return "";
-  }
-}
-function usePlace(): Place | null {
-  const raw = useSyncExternalStore(noop, readPlace, () => "");
-  return useMemo(() => {
-    try {
-      const p = JSON.parse(raw);
-      return p && typeof p.chapter === "string" ? p : null;
-    } catch {
-      return null;
-    }
-  }, [raw]);
-}
 
 // ------------------------------------------------------------- start here
 
@@ -123,41 +104,6 @@ export function WhereYouAre() {
 // ------------------------------------------------------------- the map
 
 /**
- * The chapters in order, part by part, as stops on a line: finished ones
- * ticked, the one you are reading marked, the ones not written yet dashed.
- * Each part ends with what you can build by then.
- */
-// Which sections of each chapter this browser has read, kept by the chapter
-// rail under ai-stack:read:<slug>. Read as one snapshot so the contents and
-// the rail agree.
-function readAll() {
-  try {
-    return JSON.stringify(aiStack.chapters.map((ch) => window.localStorage.getItem(`ai-stack:read:${ch.slug}`) ?? "[]"));
-  } catch {
-    return "";
-  }
-}
-function useReadSections() {
-  const raw = useSyncExternalStore(noop, readAll, () => "");
-  return useMemo(() => {
-    const out: Record<string, Set<string>> = {};
-    let lists: unknown[] = [];
-    try {
-      lists = raw ? JSON.parse(raw) : [];
-    } catch {}
-    // Each chapter on its own: one bad stored value costs only its own marks.
-    aiStack.chapters.forEach((ch, i) => {
-      let ids: unknown = [];
-      try {
-        ids = typeof lists[i] === "string" ? JSON.parse(lists[i] as string) : [];
-      } catch {}
-      out[ch.slug] = new Set(Array.isArray(ids) ? ids.map(String) : []);
-    });
-    return out;
-  }, [raw]);
-}
-
-/**
  * The table of contents and the path in one: parts, then numbered chapters
  * (finished ticked, the one you are reading marked, unwritten ones dashed),
  * and under each written chapter its numbered sections, each a link straight
@@ -170,21 +116,41 @@ export function ChapterMap({ contents, search }: { contents: Record<string, Sect
   const readSections = useReadSections();
   const ready = new Set(Object.keys(contents));
   const [openAll, setOpenAll] = useState<boolean | null>(null);
+  const [view, setView] = useContentsView();
   return (
     <div className="space-y-12 sm:space-y-20">
       {/* Search, and beside it the one switch for every chapter's sections. */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0 flex-1">{search}</div>
-        <button
-          type="button"
-          onClick={() => setOpenAll(!openAll)}
-          className="inline-flex min-h-11 items-center gap-2 self-start rounded-full text-[0.9375rem] font-semibold text-foreground sm:min-h-14 sm:self-auto sm:px-5 sm:hover:bg-inset"
-        >
-          <PlusIcon className={`size-4 transition-transform motion-reduce:transition-none ${openAll ? "rotate-45" : ""}`} />
-          {openAll ? g.collapseAll : g.expandAll}
-        </button>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-2">
+          {/* Cards or tree: type with a dot under the current one, like the
+              tab bar and the shelf, never a filled pill. */}
+          <div role="group" aria-label={g.views.label} className="flex gap-5 sm:px-3">
+            {(["cards", "tree"] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={view === v}
+                onClick={() => setView(v)}
+                className={`relative inline-flex min-h-11 items-center text-[0.9375rem] font-semibold transition-colors sm:min-h-14 ${view === v ? "text-foreground" : "text-subtle hover:text-foreground"}`}
+              >
+                {g.views[v]}
+                {view === v ? <span aria-hidden className="absolute bottom-0.5 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-foreground sm:bottom-1.5" /> : null}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setOpenAll(!openAll)}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full text-[0.9375rem] font-semibold text-foreground sm:min-h-14 sm:px-5 sm:hover:bg-inset"
+          >
+            <PlusIcon className={`size-4 transition-transform motion-reduce:transition-none ${openAll ? "rotate-45" : ""}`} />
+            {openAll ? g.collapseAll : g.expandAll}
+          </button>
+        </div>
       </div>
-      {aiStack.books.map((part, pi) => (
+      {view === "tree" ? <ContentsTree key={String(openAll)} contents={contents} openAll={openAll} /> : null}
+      {view === "cards" && aiStack.books.map((part, pi) => (
         <section key={part.n} aria-labelledby={`part-${part.n}`} className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
