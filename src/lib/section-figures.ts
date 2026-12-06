@@ -70,7 +70,7 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
       { label: "step 1 saved", tip: "A checkpoint per step, keyed by run id." },
       { label: "step 2 saved", tip: "The state: goal, history, calls already made." },
       { label: "waits for approval", tip: "As long as it takes, without holding a process open.", detail: "as long as it takes", mark: "key" },
-      { label: "the server restarts", tip: "In the chapter's demo the process was killed after step 4.", mark: "stop" },
+      { label: "the server restarts", tip: "Everything in memory is gone; only the saved checkpoints survive.", mark: "stop" },
       { label: "resumes at step 3", tip: "Reads the last checkpoint and carries on, nothing lost.", detail: "from the checkpoint", mark: "go" },
     ],
     note: "Saving the state after every step, keyed by the run id, is what lets an agent pause for a person, survive a deploy, and be inspected afterwards.",
@@ -212,8 +212,8 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
   "ch8-maths": {
     kind: "compare",
     title: "What a clean result can claim",
-    left: { label: "0 of 50 attacks", lines: [{ text: "true rate could be 6%", tip: "0 of 50: the Wilson interval reaches 7.1%, the rule of three 6%." }, { text: "not proof of safety", tip: "Zero successes in a small test proves little." }] },
-    right: { label: "0 of 300 attacks", mark: "go", lines: [{ text: "true rate likely below 1%", tip: "0 of 300 gives an upper bound of about 1.3%." }, { text: "still only for these attacks", tip: "Attackers write new phrasings faster than tests list them." }] },
+    left: { label: "0 of 50 attacks", lines: [{ text: "true rate could be 6%", tip: "Rule of three: 3 in 50. The stricter Wilson interval reaches a little higher, 7.1%." }, { text: "not proof of safety", tip: "Zero successes in a small test proves little." }] },
+    right: { label: "0 of 300 attacks", mark: "go", lines: [{ text: "true rate could be about 1%", tip: "Rule of three: 3 in 300. The Wilson interval puts the upper end at 1.3%." }, { text: "still only for these attacks", tip: "Attackers write new phrasings faster than tests list them." }] },
     note: "The rule of three: with no failures in n tries, the true rate could still be about 3 in n. Security claims need large attack sets, and they only cover the attacks you tried.",
   },
   "ch8-wrong": {
@@ -285,9 +285,10 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     moments: [
       { label: "all strong: 0.9c", tip: "Every request on the strong model, at example prices." },
       { label: "30% cached: 0.63c", tip: "0.7 times 0.9, with hits costing almost nothing." },
-      { label: "70% routed: 0.32c", tip: "Misses split 70 to 30 between a 0.075c model and the strong one.", mark: "go" },
+      { label: "70% routed: 0.32c", tip: "Routing alone, no cache: 0.7 times 0.075 plus 0.3 times 0.9." },
+      { label: "both: 0.23c", tip: "0.7 of requests miss the cache, and each miss costs the routed 0.32c.", mark: "go" },
     ],
-    note: "Expected cost is the hit rate times almost nothing, plus the misses at their model's price. Caching and routing multiply: together they cut this example to about a third.",
+    note: "Expected cost is the hit rate times almost nothing, plus the misses at their model's price. Caching and routing multiply: together they cut this example to about a quarter.",
   },
   "ch9-wrong": {
     kind: "compare",
