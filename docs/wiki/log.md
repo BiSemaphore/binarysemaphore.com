@@ -518,3 +518,19 @@ a failed sign-in keeps `next`; and the copy no longer says one sign-in
 covers the subdomains, because the session cookie is per host. Sharing it
 would mean a cookie domain in `utils/supabase`, an access change of its
 own.
+
+## [2026-12-12] feat | site | the 404 and the error page in the new look (#178)
+
+The last public pages in the older look. The 404 has the header and footer,
+a two-voice heading ("Nothing here, but plenty one tap away.") and four
+ways out as colour tiles. It serves every host, so on a subdomain (learn,
+resume, a product) the header, footer and tiles point at the apex with the
+same `linkBase` the product pages use; a path like /threads means nothing on
+learn. The error boundary is a client component and cannot render the header
+(a server component that reads the session), so it draws its own frame: the
+wordmark home, the message, the reference, Try again and Go home.
+`global-error.tsx` is unchanged on purpose. Copy is in `site.ts`. Review
+fixes: the error boundary is bundled into every route, so it no longer
+imports `site.ts` or `DeskPage` (that shipped the whole copy file and the
+desk fonts to every page); its copy is `site/error-copy.ts`, which `site.ts`
+re-exports. On learn and resume the 404 leads with a tile back to that app.

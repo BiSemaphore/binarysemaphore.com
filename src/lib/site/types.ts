@@ -9,6 +9,7 @@
 
 import type { DiagramName } from "@/components/ai-stack/diagrams";
 import type { Moment } from "@/components/ai-stack/diagrams/figure-kinds";
+import type { errorCopy } from "@/lib/site/error-copy";
 
 export type ProjectDetail = {
   /** One-sentence summary shown under the title on the detail page. */
@@ -418,6 +419,18 @@ export type SiteConfig = {
     /** The places an account is for, with where they live. */
     go: { title: string; body: string; href: string }[];
   };
+  /** The 404, for every wrong URL on every host. */
+  notFoundPage: {
+    label: string;
+    statement: string;
+    aside: string;
+    lead: string;
+    go: { href: string; title: string; body: string }[];
+    /** On an app subdomain, a first tile back to that app's own home. */
+    back: Record<string, { title: string; body: string }>;
+  };
+  /** The route error boundary (error.tsx); see site/error-copy.ts. */
+  errorPage: typeof errorCopy;
   /** The contact page (/contact): the form, the other ways, how a message is kept. */
   contactPage: {
     label: string;

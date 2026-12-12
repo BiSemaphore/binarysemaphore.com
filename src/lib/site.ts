@@ -1,4 +1,5 @@
 import { aiStack } from "@/lib/ai-stack";
+import { errorCopy } from "@/lib/site/error-copy";
 /**
  * Single source of truth for site copy, links, the team and the projects.
  *
@@ -211,6 +212,26 @@ export const site: SiteConfig = {
       { title: "Study notebooks", body: "Read them in the browser or download a PDF.", href: "https://learn.binarysemaphore.com" },
     ],
   },
+
+  // --- Not found and errors ----------------------------------------------
+  notFoundPage: {
+    label: "404",
+    statement: "Nothing here,",
+    aside: "but plenty one tap away.",
+    lead: "The page has moved or never existed. Neither is your fault.",
+    go: [
+      { href: "/", title: "Home", body: "What we build, and who we are." },
+      { href: "/ai-stack", title: "The AI guide", body: "AI engineering from the ground up, in parts and chapters." },
+      { href: "/products", title: "Products", body: "The tools we run: inode, notchify, the resume builder and more." },
+      { href: "/threads", title: "Threads", body: "What we learned building them, written down." },
+    ],
+    back: {
+      learn: { title: "The study notebooks", body: "Back to the catalog, to find the notebook you were after." },
+      resume: { title: "The resume builder", body: "Back to your resumes." },
+    },
+  },
+  // Its own small module: error.tsx is bundled into every page.
+  errorPage: errorCopy,
 
   // --- Contact -----------------------------------------------------------
   // The form writes to our own inbox (private.inbox); we reply by email.
