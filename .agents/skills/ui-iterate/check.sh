@@ -81,8 +81,14 @@ stray=$(git ls-files --others --exclude-standard | grep -vE '^(public|\.claude|\
 [ -n "$stray" ] && { warn "untracked scratch files (keep them in the scratchpad)"; echo "$stray"; } || echo "ok    no scratch files"
 # A stash pop or rebase that conflicts leaves markers behind, and lint only
 # catches them in files it parses (2026-12-13: one reached a commit in an .mjs).
-markers=$(git grep -nE '^(<{7}|>{7}|\|{7}) ' -- ':!*.png' ':!*.jpg' 2>/dev/null; git diff --name-only --diff-filter=AM origin/main 2>/dev/null | xargs grep -lE '^(<{7}|>{7}|\|{7})( |$)' 2>/dev/null)
-[ -n "$markers" ] && { fail "merge conflict markers left in"; echo "$markers"; } || echo "ok    no conflict markers"
+markers=""
+while IFS= read -r f; do
+  [ -f "$f" ] || continue
+  case "$f" in *.png|*.jpg|*.jpeg|*.webp|*.gif|*.woff2|*.pdf) continue ;; esac
+  hit=$(grep -nE '^(<{7}|={7}|>{7}|\|{7})( |$)' "$f" 2>/dev/null) && markers="$markers$f: $hit
+"
+done <<< "$changed"
+[ -n "$markers" ] && { fail "merge conflict markers left in"; printf '%s' "$markers"; } || echo "ok    no conflict markers"
 gen=$(echo "$changed" | grep '^src/content/notebooks/')
 [ -n "$gen" ] && fail "generated notebook MDX edited by hand"
 

@@ -50,7 +50,9 @@ Binary Semaphore does **two** things; copy must reflect both:
 - Photography: optimized files in `src/images/`, imported statically and
   rendered through `<Photo>` (blur-up + lazy). See `src/images/CREDITS.md`.
 - Tech-stack logos: SVGs in `public/tech/`.
-- Thread covers: mapped in `src/lib/thread-covers.ts` (slug -> imported image).
+- Thread covers: drawn, never photos. `src/components/threads/thread-art.tsx`
+  maps a slug to its drawing (`THREAD_ART`) and its colour (`THREAD_TONE`);
+  a thread without an entry gets the generic drawing.
 
 ## Long-form posts
 

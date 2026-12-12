@@ -575,4 +575,7 @@ up. Also: `shoot.mjs` lists text painted through `background-clip: text`
 (the `<Bold>` pen mark) for a check by eye, instead of failing it as white
 on white. And `check.sh` fails on merge conflict markers in a changed file: a
 conflicted stash pop put markers in `shoot.mjs` and only the pre-push lint
-caught them (lessons.md).
+caught them (lessons.md). Review fixes: the marker check reads only changed files, catches every
+marker shape, and cannot hang on empty input; the cover test fails when a
+thread is coloured but not drawn; the content-editing skill points at the
+new file; and AGENTS.md says the short labels inside a drawing live with it.

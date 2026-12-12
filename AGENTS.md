@@ -60,7 +60,7 @@ flight and next.
 
 - `src/app/`: routes (`/`, `/threads`, `/threads/[slug]`, `/products`, `/products/[slug]`, the old `/projects` URLs redirect), `layout.tsx`, `globals.css`.
 - `src/components/` — section + UI components (hero, features, projects, team, contact, footer, header, decoration, reveal, doodle, icons).
-- `src/lib/site.ts` — **single source of truth** for all site copy, links, the `team` array, and `projects`. Edit copy here, not in components.
+- `src/lib/site.ts`: the **single source of truth** for all site copy, links, the `team` array, and `projects`. Edit copy here, not in components. One exception: the short labels drawn inside an illustration (`wait()`, `model`, `6 → 7` in `product-art.tsx` and `threads/thread-art.tsx`) are part of the drawing and live with it.
 - Threads live in Postgres, read by `src/lib/threads.ts` on every request. There
   is **no cache layer**: `unstable_cache` + `revalidateTag` was built, measured,
   and found never to invalidate, so an edit took an hour to reach a reader. Do

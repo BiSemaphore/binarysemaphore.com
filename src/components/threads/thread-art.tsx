@@ -209,7 +209,7 @@ function GenericThreadArt() {
   );
 }
 
-const THREAD_ART: Record<string, () => React.JSX.Element> = {
+export const THREAD_ART: Record<string, () => React.JSX.Element> = {
   "what-is-a-binary-semaphore": SemaphoreArt,
   "how-semantic-search-works": SemanticArt,
   "an-mcp-server-for-your-notes": McpArt,
