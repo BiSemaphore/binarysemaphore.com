@@ -10,9 +10,8 @@ Last updated: 2026-12-12.
 
 - **The new look** (white ground, two-voice headings, soft colour blocks):
   home, `/ai-stack`, `/products`, `/threads` and a thread, `/about`,
-  `/contact`.
-- **Still in the older look:** `/engineers` and a profile, the legal pages,
-  `/services`.
+  `/contact`, `/engineers` and each profile.
+- **Still in the older look:** the legal pages, `/services`.
 - **`/ai-stack`**: all 17 chapters at the new depth (worked numbers,
   verified plain-Python code, further reading from papers and specs), every
   section with a figure, tips on every figure part, an "Ask an AI" panel per
@@ -27,13 +26,12 @@ Last updated: 2026-12-12.
 
 ## Next, in order
 
-1. `/engineers` and a profile in the new look.
-2. The legal pages and `/services` in the new look.
-3. The learning tree, phases 3 and 4: a where-you-are trail inside a chapter,
+1. The legal pages and `/services` in the new look.
+2. The learning tree, phases 3 and 4: a where-you-are trail inside a chapter,
    and the chapters' cross-references drawn as a hub chart.
-4. Five new guide chapters: neural networks and training, inference serving,
+3. Five new guide chapters: neural networks and training, inference serving,
    context engineering, agents in depth, image and audio generation.
-5. **Last, once everything above is done:** brief the inode-studio session
+4. **Last, once everything above is done:** brief the inode-studio session
    to make an Instagram carousel about the revamped website (Shahid,
    2026-12-12). Not before.
 

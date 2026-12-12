@@ -15,7 +15,7 @@ export function StudioBuildCard({ project }: { project: Project }) {
     >
       {project.cover ? (
         // Decorative: the name and tagline below already say what it is.
-        <div className="relative -mx-2 -mt-2 mb-5 aspect-[1200/627] overflow-hidden rounded-2xl border border-border bg-background">
+        <div className="relative -mx-2 -mt-2 mb-5 aspect-[1200/627] overflow-hidden rounded-[1.25rem] border border-border bg-background">
           <Image
             src={project.cover}
             alt=""
@@ -31,7 +31,7 @@ export function StudioBuildCard({ project }: { project: Project }) {
           {project.name}
         </span>
       </div>
-      <h3 className="mt-5 font-display text-xl font-bold leading-snug tracking-tight text-foreground">
+      <h3 className="mt-5 font-punch text-xl font-extrabold leading-snug tracking-[-0.03em] text-foreground">
         {project.tagline}
       </h3>
       <ul className="mt-auto flex flex-wrap gap-2 pt-5">

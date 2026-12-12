@@ -3,10 +3,9 @@ import Link from "next/link";
 import { ArrowUpRightIcon } from "@/components/icons";
 
 /*
- * A white card resting in an off-white tray, with a footer line printed on
- * the tray below it. Neutral on purpose: the tray is the page ink mixed a few
- * percent into the background, so it reads one step off the page in both
- * themes without introducing a colour.
+ * One bordered card with a ruled footer line (where the thing lives). `tray`
+ * is the page ink mixed a few percent into the background, now used only by
+ * CardTile's letter tile.
  */
 const tray =
   "border-border bg-[color-mix(in_oklab,var(--foreground)_4%,var(--background))]";
@@ -26,12 +25,12 @@ export function TrayCard({
 }) {
   const body = (
     <div
-      className={`flex h-full flex-col rounded-[1.75rem] desk:rounded-none border p-1.5 pb-0 shadow-soft transition-shadow duration-300 group-hover:shadow-lg ${tray}`}
+      className="flex h-full flex-col rounded-app border border-border bg-background transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
     >
-      <div className="flex flex-1 flex-col rounded-[1.4rem] desk:rounded-none border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_20px_-8px_rgba(0,0,0,0.12)] transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:-rotate-1">
+      <div className="flex flex-1 flex-col p-6">
         {children}
       </div>
-      <div className="flex items-center justify-between gap-3 px-5 py-3.5 text-xs font-medium tracking-wide text-subtle transition-colors duration-300 group-hover:text-foreground">
+      <div className="flex items-center justify-between gap-3 border-t border-border px-6 py-3.5 text-xs font-medium text-subtle transition-colors duration-300 group-hover:text-foreground">
         <span className="min-w-0 truncate">{footer}</span>
         {href ? (
           <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
@@ -41,7 +40,7 @@ export function TrayCard({
   );
 
   const wrap =
-    "group block h-full min-w-0 rounded-[1.75rem] desk:rounded-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+    "group block h-full min-w-0 rounded-app focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink";
 
   if (!href) return <div className="h-full">{body}</div>;
   return internal ? (
@@ -60,7 +59,7 @@ export function CardTile({ label }: { label: string }) {
   return (
     <span
       aria-hidden
-      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-display text-base font-bold text-foreground ring-1 ring-inset ring-border ${tray}`}
+      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.75rem] font-punch text-base font-extrabold text-foreground ring-1 ring-inset ring-border ${tray}`}
     >
       {label.trim()[0]?.toUpperCase()}
     </span>
@@ -70,7 +69,7 @@ export function CardTile({ label }: { label: string }) {
 /** Small tag chip. */
 export function CardChip({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-block rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-muted shadow-[0_1px_1px_rgba(0,0,0,0.04)]">
+    <span className="inline-block rounded-[0.5rem] border border-border bg-background px-2.5 py-1 text-xs font-medium text-muted">
       {children}
     </span>
   );

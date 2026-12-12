@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { DeskPage } from "@/components/desk/desk-page";
-import { HandLoop } from "@/components/desk/hand-loop";
-import { countWord } from "@/components/desk/words";
-import { IdCard } from "@/components/engineers/id-card";
+import { CountWord } from "@/components/desk/words";
+import { EngineerCard } from "@/components/engineers/engineer-card";
 import { site, team } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,30 +12,38 @@ export const metadata: Metadata = {
   alternates: { canonical: "/engineers" },
 };
 
-// The engineers in the desk look: the count looped by hand, then each person
-// as an ID card on the desk (components/engineers/id-card).
+// The engineers in the new look: the hero in two voices (as on about and
+// contact), then one card per person, side by side from md.
 export default function EngineersPage() {
   const t = site.engineersPage;
   return (
     <DeskPage>
       <Header />
-      <main className="flex-1 px-4 pb-28 sm:px-8">
-        <div className="mx-auto max-w-6xl">
-          <section className="pt-16 pb-16 sm:pt-24">
-            <p className="font-label text-[0.8125rem] font-bold uppercase tracking-[0.14em]">{t.label}</p>
-            <h1 className="mt-3 font-aside text-[clamp(2.75rem,7vw,5.25rem)] font-light leading-[1.02] tracking-[-0.03em] text-balance">
-              <HandLoop>{countWord(team.length)}</HandLoop> {t.statement} <em className="italic">{t.aside}</em>
+      <main className="flex-1 pb-16">
+        <section className="px-4 pt-10 pb-6 sm:px-8 sm:pt-20">
+          <div className="mx-auto max-w-6xl">
+            <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+              <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
+              {t.label}
+            </p>
+            <h1 className="mt-5 text-balance text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[1] text-foreground">
+              <span className="font-punch font-extrabold tracking-[-0.05em]">
+                {CountWord(team.length)} {t.statement}
+              </span>{" "}
+              <span className="block font-aside font-light italic tracking-[-0.03em]">{t.aside}</span>
             </h1>
-            <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-muted">{t.lead}</p>
-          </section>
-          <ul className="grid gap-16 md:grid-cols-2 md:gap-14">
+            <p className="mt-7 max-w-[56ch] text-[1.0625rem] leading-relaxed text-muted">{t.lead}</p>
+          </div>
+        </section>
+        <section className="px-4 py-10 sm:px-8 sm:py-16">
+          <ul className="mx-auto grid max-w-6xl gap-3 md:grid-cols-2">
             {team.map((member, i) => (
               <li key={member.slug}>
-                <IdCard member={member} index={i} />
+                <EngineerCard member={member} index={i} />
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       </main>
       <Footer />
     </DeskPage>

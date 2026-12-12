@@ -38,9 +38,9 @@ export function ProfileSection({
         ) : (
           <h2
             id={`${id}-heading`}
-            className="flex items-baseline gap-3 font-label text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-foreground"
+            className="flex items-baseline gap-3 font-punch text-[clamp(1.5rem,3vw,2rem)] font-extrabold leading-tight tracking-[-0.035em] text-foreground"
           >
-            <span className="font-typed font-normal text-muted">{String(index).padStart(2, "0")}</span>
+            <span className="font-mono text-sm font-normal tracking-normal text-subtle">{String(index).padStart(2, "0")}</span>
             {label}
           </h2>
         )}

@@ -11,10 +11,10 @@ export function Experience({ stints }: { stints: Stint[] }) {
       {stints.map((stint, s) => (
         <li
           key={`${stint.company}-${s}`}
-          className="rounded-panel border border-border bg-card p-6 shadow-soft sm:p-7"
+          className="rounded-app border border-border bg-background p-6 sm:p-7"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h3 className="font-display text-xl font-bold tracking-tight text-foreground">
+            <h3 className="font-punch text-xl font-extrabold tracking-[-0.03em] text-foreground">
               {stint.company}
             </h3>
             {stint.location ? (
@@ -38,11 +38,9 @@ export function Experience({ stints }: { stints: Stint[] }) {
                   />
                 ) : null}
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                  <p className="font-semibold text-accent-strong">{job.role}</p>
+                  <p className="font-semibold text-foreground">{job.role}</p>
                   {job.period ? (
-                    <span className="rounded-full bg-background px-3 py-1 font-mono text-xs text-subtle ring-1 ring-inset ring-border">
-                      {job.period}
-                    </span>
+                    <span className="font-mono text-xs text-subtle">{job.period}</span>
                   ) : null}
                 </div>
                 {job.summary ? (
@@ -51,7 +49,7 @@ export function Experience({ stints }: { stints: Stint[] }) {
 
                 {job.highlights && job.highlights.length > 0 ? (
                   <details className="group mt-3" open={s === 0 && r === 0}>
-                    <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full py-1 text-sm font-medium text-foreground transition-colors hover:text-accent-strong [&::-webkit-details-marker]:hidden">
+                    <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full py-1 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:underline [&::-webkit-details-marker]:hidden">
                       <span
                         aria-hidden
                         className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-background font-mono text-xs ring-1 ring-inset ring-border transition-transform group-open:rotate-90"
@@ -71,7 +69,7 @@ export function Experience({ stints }: { stints: Stint[] }) {
                         >
                           <span
                             aria-hidden
-                            className="absolute left-0 top-[0.75em] h-1.5 w-1.5 rounded-full bg-accent/60"
+                            className="absolute left-0 top-[0.75em] h-1.5 w-1.5 rounded-full bg-coral-mark"
                           />
                           {point}
                         </li>
@@ -81,16 +79,8 @@ export function Experience({ stints }: { stints: Stint[] }) {
                 ) : null}
 
                 {job.stack && job.stack.length > 0 ? (
-                  <ul className="mt-4 flex flex-wrap gap-1.5">
-                    {job.stack.map((tech) => (
-                      <li
-                        key={tech}
-                        className="rounded-full bg-background px-2.5 py-1 font-mono text-[11px] text-subtle ring-1 ring-inset ring-border"
-                      >
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
+                  // The stack as one plain line, not a cloud of chips.
+                  <p className="mt-4 font-mono text-xs leading-relaxed text-subtle">{job.stack.join(", ")}</p>
                 ) : null}
               </li>
             ))}

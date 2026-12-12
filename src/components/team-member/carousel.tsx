@@ -72,7 +72,7 @@ export function Carousel({
           if (e.key === "ArrowLeft") prev();
           if (e.key === "ArrowRight") next();
         }}
-        className="overflow-hidden px-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:px-10"
+        className="overflow-hidden px-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink lg:px-10"
       >
         <ul className="flex touch-pan-y gap-4">
           {items.map((item) => (
@@ -112,7 +112,7 @@ export function Carousel({
               onClick={prev}
               disabled={!canPrev}
               aria-label="Previous"
-              className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-soft transition-colors hover:border-foreground/40 disabled:cursor-default disabled:opacity-30 disabled:hover:border-border"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:border-foreground/40 disabled:cursor-default disabled:opacity-30 disabled:hover:border-border"
             >
               <ArrowRightIcon className="h-4 w-4 rotate-180" />
             </button>
@@ -121,7 +121,7 @@ export function Carousel({
               onClick={next}
               disabled={!canNext}
               aria-label="Next"
-              className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-soft transition-colors hover:border-foreground/40 disabled:cursor-default disabled:opacity-30 disabled:hover:border-border"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:border-foreground/40 disabled:cursor-default disabled:opacity-30 disabled:hover:border-border"
             >
               <ArrowRightIcon className="h-4 w-4" />
             </button>

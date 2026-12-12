@@ -339,3 +339,26 @@ every chapter.
 The guide rewritten in depth with tips on every figure, the contents switch,
 and the contact page in the new look (#158 to #164), gathered into
 `CHANGELOG.md`; `package.json` at 0.8.0, tagged `v0.8.0` on merge.
+
+## [2026-12-12] feat | engineers | the list and profiles in the new look (#166)
+
+`/engineers` and each profile move from the desk look to the new one. The
+list: the hero in two voices, then one card per person with a portrait on a
+soft tile, the summary, their numbers large, builds and the latest event as
+plain lines, and the social links. The tilted ID card, tape, sticker and
+sticky note are gone (`engineers/id-card.tsx` deleted, `engineer-card.tsx`
+added). A profile: the role and focus as the setup line, the name and its
+one-line description in two voices, filled and outlined pill buttons, a
+number strip in the punch voice, section headings in the punch voice, the
+section components without shadows, tilt or desk fonts, skills and each job's
+stack as plain lines instead of chip clouds, and the coral band replaced by a
+quiet "Need a hand with something?" card that links to `/contact` and
+`/products`. On a phone the portrait comes first and small, so the screen
+opens on who this is.
+Review fixes: the number strip stays two columns until the card is wide,
+hover lift respects reduced motion, the name alone is the h1 (the
+description is its own paragraph), and the disclosure toggles underline on
+hover. Shahid's profile gains his current role: Software Engineer II at
+UsefulBI Corporation since September 2026 (full stack: backend code, code
+review, system design; Python, FastAPI, React, Kubernetes, AWS). Only the
+public stack is listed, nothing about the employer's internal systems.
