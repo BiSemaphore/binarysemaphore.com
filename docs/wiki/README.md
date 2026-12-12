@@ -10,6 +10,7 @@ way and how it got here.
 | [`now.md`](./now.md)         | What is live, in flight, next, and waiting                | Rewritten in place              |
 | [`decisions/`](./decisions/) | Why we chose what we chose: problem, decision, trade-offs | One file per decision, numbered |
 | [`lessons.md`](./lessons.md) | Bugs that taught us something                             | Append under its heading        |
+| [`todo.md`](./todo.md)       | Every piece of website work, done or not, to check        | Tick when merged and live       |
 
 ## The rules
 

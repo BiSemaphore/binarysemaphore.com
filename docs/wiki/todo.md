@@ -1,0 +1,80 @@
+# To do
+
+Everything on the website, done or not, in one list Shahid can check. Tick a
+box only when the change is merged and live; give the pull request. `now.md`
+says where things stand in a sentence; this is the full list.
+
+Last checked: 2026-12-12, against `main` (every `page.tsx` inspected for the
+new look, not from memory).
+
+## Pages in the new look
+
+The new look: white ground, headings in two voices, soft colour blocks,
+`DeskPage` or `FieldPage`.
+
+- [x] Home `/` (#134)
+- [x] AI guide `/ai-stack`, every chapter (#135, #140)
+- [x] Products `/products` and each product (#138)
+- [x] Threads `/threads` and each thread (#151)
+- [x] About `/about` (#153)
+- [x] Contact `/contact` (#158)
+- [x] Engineers `/engineers` and each profile (#166, #167)
+- [x] Privacy `/privacy` and terms `/terms` (#168)
+- [x] Services `/services`, `/services/applied-ai`,
+      `/services/distributed-systems`, `/services/developer-tools` (#168)
+- [ ] Sign in `/login` (still the older look)
+- [ ] Account `/account` (still the older look)
+- [ ] Not found and error pages (`not-found.tsx`, `error.tsx`,
+      `global-error.tsx`): check and move
+- [ ] Learn, `learn.binarysemaphore.com` (its own look; decide whether it
+      moves)
+- [ ] Resume app, `resume.binarysemaphore.com` (its own look; decide
+      whether it moves)
+- [ ] Admin, `root.binarysemaphore.com` (internal; lowest priority)
+
+## Site-wide
+
+- [ ] Header redesign: three zones, Inter, the current place in brand blue,
+      a round account button (built, pull request next)
+- [x] The phone tab bar marks the current place in brand blue (with the
+      header)
+- [ ] Theme switch: a dark palette for the new look, the switch shown again
+      (in progress)
+- [x] Home closing heading in the logo's navy instead of black (with the
+      header)
+- [ ] Discord: a new invite that never expires (waiting on Shahid; every
+      Discord link is dead until then)
+- [ ] Discord back on the contact page's "other ways" (after the invite)
+
+## The AI guide
+
+- [x] All 17 chapters rewritten in depth, with verified code (#159 to #164,
+      content in Postgres)
+- [x] Further reading on every chapter
+- [x] Tips on every part of every figure (#161 to #164)
+- [x] The contents as cards, tree and map, behind one switch (#152, #156,
+      #160)
+- [ ] Learning tree phase 3: a where-you-are trail inside a chapter
+- [ ] Learning tree phase 4: the chapters' cross-references as a hub chart
+- [ ] New chapter: neural networks and training
+- [ ] New chapter: inference serving
+- [ ] New chapter: context engineering
+- [ ] New chapter: agents in depth
+- [ ] New chapter: image and audio generation
+- [ ] An "ask about this chapter" side panel (waiting on Shahid: model, who
+      may ask, a spending cap, whose API key)
+
+## Project process
+
+- [x] Wiki log, decisions, lessons, a required CI check (#154)
+- [x] Releases from the log: 0.6.0, 0.7.0, 0.8.0
+- [ ] Skills for the work done most lately: writing and verifying a guide
+      chapter, figure tips, the wiki log and releases
+- [ ] Release 0.9.0 when the header and theme work is merged
+- [ ] Remove the four local Ollama models (about 4 GB), if Shahid agrees
+
+## Last, after everything above
+
+- [ ] Brief the inode-studio session to make an Instagram carousel about the
+      revamped website (Shahid, 2026-12-12: only when everything else is
+      done)
