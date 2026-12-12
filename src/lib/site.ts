@@ -773,12 +773,34 @@ export const team: TeamMember[] = [
     builds: ["inode", "notchify", "resume", "learn"],
     experience: [
       {
-        role: "Software Engineer II",
+        role: "Software Engineer II (SDE 2)",
         company: "UsefulBI Corporation",
         period: "Sep 2026 - Present",
         summary:
-          "Full-stack engineer: writes backend code, reviews code, and designs systems to scale and stay reliable.",
-        stack: ["Python", "FastAPI", "React", "Kubernetes", "AWS"],
+          "Full-stack engineer on an AI product on AWS: builds the Python and FastAPI backend, reviews code across the stack, and designs services that scale and stay reliable.",
+        highlights: [
+          "Builds FastAPI services in Python behind a React and TypeScript (Vite) frontend; both run as containers on Kubernetes (Amazon EKS), deployed with Helm from images in ECR.",
+          "Works in a system whose AI features run on Amazon Bedrock: models, agents, guardrails and AgentCore.",
+          "Background jobs go through SQS, files and generated outputs live in S3, email goes out through SES, and a few tasks run on Lambda with logs in CloudWatch.",
+          "Configuration and database credentials sit in Secrets Manager, and CI/CD runs from GitHub Actions into AWS through an OIDC role, with no long-lived keys.",
+          "Reviews code across the backend and frontend, and designs new services for scale and reliability.",
+        ],
+        stack: [
+          "Python",
+          "FastAPI",
+          "React",
+          "TypeScript",
+          "Kubernetes (EKS)",
+          "Helm",
+          "Amazon Bedrock",
+          "S3",
+          "SQS",
+          "Secrets Manager",
+          "SES",
+          "Lambda",
+          "CloudWatch",
+          "GitHub Actions",
+        ],
       },
       {
         role: "Full-Stack Developer",
