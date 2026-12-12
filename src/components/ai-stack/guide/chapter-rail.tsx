@@ -59,7 +59,7 @@ export function ReadingBar() {
  * It reads the sections from the rendered article (the h2s rehype-slug gave
  * ids), so it needs nothing from the server and works for any chapter.
  */
-export function ChapterRail({ slug, n }: { slug: string; n: number }) {
+export function ChapterRail({ slug, n, title }: { slug: string; n: number; title: string }) {
   const [heads, setHeads] = useState<{ id: string; text: string }[]>([]);
   const [current, setCurrent] = useState(-1);
   const readHere = useReadSections()[slug];
@@ -81,8 +81,6 @@ export function ChapterRail({ slug, n }: { slug: string; n: number }) {
     // sections never reach the line). Also where "continue reading" points,
     // saved even for a chapter with no sections at all.
     let raf = 0;
-    // Saved only when the section changes, not on every frame of a scroll.
-    let saved: number | null = null;
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
@@ -94,9 +92,10 @@ export function ChapterRail({ slug, n }: { slug: string; n: number }) {
         // the screen when it opens is at its start, not its end.)
         if (hs.length && window.scrollY > 0 && article.getBoundingClientRect().bottom < window.innerHeight) now = hs.length - 1;
         setCurrent(now);
-        if (now === saved) return;
-        saved = now;
-        progress.setPlace(now >= 0 ? { chapter: slug, section: hs[now].id, sectionTitle: hs[now].textContent ?? undefined } : { chapter: slug });
+        // Written only when it differs from what is stored (update() checks),
+        // so a scroll writes once per section, and the tab being read always
+        // wins over another tab's place.
+        progress.setPlace(now >= 0 ? { chapter: slug, title, section: hs[now].id, sectionTitle: hs[now].textContent ?? undefined } : { chapter: slug, title });
       });
     };
 
@@ -131,7 +130,7 @@ export function ChapterRail({ slug, n }: { slug: string; n: number }) {
       clearInterval(timer);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [slug]);
+  }, [slug, title]);
 
   if (!heads.length) return null;
   const doneCount = heads.filter((h) => readHere?.has(h.id)).length;

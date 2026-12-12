@@ -12,18 +12,21 @@ import { aiStack } from "@/lib/ai-stack";
  * One versioned record under one key, rather than a key per chapter:
  * - chapters are named by slug, never by number, so adding a chapter does
  *   not move a tick onto its neighbour;
- * - the place stores ids only, and the chapter's number and title are looked
- *   up, so a renamed chapter shows its new name;
+ * - the place stores the chapter by slug, and its number is looked up, so
+ *   a chapter moved in the order shows its new number;
  * - anything that no longer names a real chapter or checklist item is
  *   dropped on read, so the record cannot fill up with leftovers.
  *
  * Read through useSyncExternalStore: the server renders the empty record and
  * the browser fills it in, and every component on the page shares one
  * snapshot, so a tick in a chapter shows on the overview without a reload.
- * Another tab writing the key updates this one through the storage event.
+ * Every read goes to storage itself, never a cached copy, so a write from
+ * another tab is never overwritten with an older record.
  */
 
-export type Place = { chapter: string; section?: string; sectionTitle?: string };
+/** `title` is the chapter's title as its page showed it, which an edit in
+ *  the admin can change; the number is always looked up from the slug. */
+export type Place = { chapter: string; title?: string; section?: string; sectionTitle?: string };
 
 export type Progress = {
   v: 1;
@@ -53,6 +56,7 @@ function asPlace(v: unknown): Place | null {
   if (typeof p.chapter !== "string" || !CHAPTERS.has(p.chapter)) return null;
   return {
     chapter: p.chapter,
+    ...(typeof p.title === "string" ? { title: p.title } : {}),
     ...(typeof p.section === "string" ? { section: p.section } : {}),
     ...(typeof p.sectionTitle === "string" ? { sectionTitle: p.sectionTitle } : {}),
   };
@@ -96,6 +100,7 @@ export const LEGACY_KEYS = {
  * Progress saved under the old keys, as one record, or null when there is
  * none. The old "done" list held chapter numbers; they are turned into slugs
  * here, while the numbers still mean what they meant when they were saved.
+ * The old place carried its title, which is kept.
  */
 export function migrateLegacy(get: (key: string) => string | null): Progress | null {
   const json = (key: string): unknown => {
@@ -128,8 +133,8 @@ export function migrateLegacy(get: (key: string) => string | null): Progress | n
 // ------------------------------------------------------------- the store
 
 const listeners = new Set<() => void>();
-// The current record as stored. Also where it lives when storage is blocked.
-let current: string | null = null;
+// Where the record lives when storage is blocked (a private window, say).
+let fallback: string | null = null;
 
 function storage(): Storage | null {
   try {
@@ -139,33 +144,51 @@ function storage(): Storage | null {
   }
 }
 
-function snapshot(): string {
-  if (current !== null) return current;
+/** The record as one canonical string: the same progress, the same string. */
+const canonical = (p: Progress) => JSON.stringify(parseProgress(JSON.stringify(p)));
+
+/** Two records as one: everything either has, the newer place first. */
+export function mergeProgress(a: Progress, b: Progress): Progress {
+  const read: Record<string, string[]> = { ...a.read };
+  for (const [slug, ids] of Object.entries(b.read)) read[slug] = [...new Set([...(read[slug] ?? []), ...ids])];
+  return { v: 1, done: [...new Set([...a.done, ...b.done])], read, explain: [...new Set([...a.explain, ...b.explain])], place: a.place ?? b.place };
+}
+
+const legacyKeys = () => [LEGACY_KEYS.done, LEGACY_KEYS.explain, LEGACY_KEYS.place, ...[...CHAPTERS].map(LEGACY_KEYS.read)];
+
+/**
+ * Moves anything under the old keys into the record, then removes them.
+ * Runs when this module loads in the browser, never during a render. It runs
+ * on every load, not once: a tab still open on the old code can write the
+ * old keys after the first move, and those marks are added on the next load
+ * rather than lost.
+ */
+function moveLegacy() {
   const s = storage();
+  if (!s) return;
+  try {
+    const old = migrateLegacy((k) => s.getItem(k));
+    if (old) s.setItem(PROGRESS_KEY, canonical(mergeProgress(parseProgress(s.getItem(PROGRESS_KEY)), old)));
+    legacyKeys().forEach((k) => s.removeItem(k));
+  } catch {}
+}
+if (typeof window !== "undefined") moveLegacy();
+
+function snapshot(): string {
   let raw: string | null = null;
   try {
-    raw = s?.getItem(PROGRESS_KEY) ?? null;
-    if (raw === null && s) {
-      // First visit since the record replaced the old keys: move them over
-      // once, then remove them.
-      const moved = migrateLegacy((k) => s.getItem(k));
-      if (moved) {
-        raw = JSON.stringify(moved);
-        s.setItem(PROGRESS_KEY, raw);
-      }
-      [LEGACY_KEYS.done, LEGACY_KEYS.explain, LEGACY_KEYS.place, ...[...CHAPTERS].map(LEGACY_KEYS.read)].forEach((k) => s.removeItem(k));
-    }
-  } catch {}
-  current = JSON.stringify(parseProgress(raw));
-  return current;
+    raw = storage()?.getItem(PROGRESS_KEY) ?? null;
+  } catch {
+    raw = fallback;
+  }
+  // A string, so React sees the same snapshot until the stored text changes.
+  return raw ?? fallback ?? EMPTY_RAW;
 }
 
 function subscribe(onChange: () => void) {
   listeners.add(onChange);
   const onStorage = (e: StorageEvent) => {
-    if (e.key !== PROGRESS_KEY && e.key !== null) return;
-    current = null; // re-read what the other tab wrote
-    onChange();
+    if (e.key === PROGRESS_KEY || e.key === null) onChange();
   };
   window.addEventListener("storage", onStorage);
   return () => {
@@ -175,9 +198,10 @@ function subscribe(onChange: () => void) {
 }
 
 function update(change: (p: Progress) => Progress) {
-  const next = JSON.stringify(change(parseProgress(snapshot())));
-  if (next === current) return;
-  current = next;
+  const before = parseProgress(snapshot());
+  const next = canonical(change(before));
+  if (next === canonical(before)) return; // nothing changed, nothing written
+  fallback = next;
   try {
     storage()?.setItem(PROGRESS_KEY, next);
   } catch {}
@@ -231,11 +255,11 @@ export function useReadSections(): Record<string, Set<string>> {
   return useMemo(() => Object.fromEntries(aiStack.chapters.map((ch) => [ch.slug, new Set(read[ch.slug] ?? [])])), [read]);
 }
 
-/** Where the reader was, with the chapter's current number and title. */
+/** Where the reader was, with the chapter's current number. */
 export function usePlace(): (Place & { n: number; title: string }) | null {
   const { place } = useProgress();
   return useMemo(() => {
     const ch = place && aiStack.chapters.find((c) => c.slug === place.chapter);
-    return place && ch ? { ...place, n: ch.n, title: ch.title } : null;
+    return place && ch ? { ...place, n: ch.n, title: place.title ?? ch.title } : null;
   }, [place]);
 }

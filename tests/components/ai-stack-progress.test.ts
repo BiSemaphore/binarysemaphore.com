@@ -45,7 +45,7 @@ describe("migrateLegacy", () => {
       done: [second.slug],
       read: { [first.slug]: ["s1", "s2"] },
       explain: [item],
-      place: { chapter: first.slug, section: "s2", sectionTitle: "Two" },
+      place: { chapter: first.slug, title: "old title", section: "s2", sectionTitle: "Two" },
     });
   });
 
@@ -113,6 +113,30 @@ describe("the store", () => {
     });
   });
 
+  it("never writes over what another tab saved", async () => {
+    const { progress } = await import("@/components/ai-stack/progress");
+    progress.toggleDone(first.slug);
+    // Another tab marks the second chapter done, straight into storage.
+    const other = JSON.parse(localStorage.getItem(PROGRESS_KEY)!);
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify({ ...other, done: [first.slug, second.slug] }));
+    progress.markRead(first.slug, "s1");
+    expect(JSON.parse(localStorage.getItem(PROGRESS_KEY)!).done).toEqual([first.slug, second.slug]);
+  });
+
+  it("adds old keys a tab on the old code wrote after the first move", async () => {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify({ v: 1, done: [first.slug], read: {}, explain: [], place: null }));
+    localStorage.setItem(LEGACY_KEYS.read(second.slug), JSON.stringify(["late"]));
+    await import("@/components/ai-stack/progress");
+    expect(JSON.parse(localStorage.getItem(PROGRESS_KEY)!)).toMatchObject({ done: [first.slug], read: { [second.slug]: ["late"] } });
+    expect(localStorage.getItem(LEGACY_KEYS.read(second.slug))).toBeNull();
+  });
+
+  it("keeps the title the chapter page showed", async () => {
+    const { progress, parseProgress: parse } = await import("@/components/ai-stack/progress");
+    progress.setPlace({ chapter: first.slug, title: "A title edited in the admin" });
+    expect(parse(localStorage.getItem(PROGRESS_KEY)).place).toEqual({ chapter: first.slug, title: "A title edited in the admin" });
+  });
+
   it("still works for the visit when storage is blocked", async () => {
     const get = vi.spyOn(localStorage, "getItem").mockImplementation(() => {
       throw new Error("blocked");
@@ -120,8 +144,9 @@ describe("the store", () => {
     const set = vi.spyOn(localStorage, "setItem").mockImplementation(() => {
       throw new Error("blocked");
     });
-    const { progress } = await import("@/components/ai-stack/progress");
+    const { progress, useProgress } = await import("@/components/ai-stack/progress");
     expect(() => progress.toggleExplain(item)).not.toThrow();
+    expect(useProgress).toBeTypeOf("function");
     get.mockRestore();
     set.mockRestore();
   });

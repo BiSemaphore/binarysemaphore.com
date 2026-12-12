@@ -447,10 +447,14 @@ keys: `ai-stack:done` held chapter numbers (so a new chapter would move every
 tick onto its neighbour), each chapter had its own `ai-stack:read:<slug>`,
 and the place was rewritten on every frame of a scroll. Now it is one
 versioned record, `ai-stack:progress` (`components/ai-stack/progress.ts`):
-chapters by slug, the place as ids with the number and title looked up,
-anything that no longer names a real chapter or checklist item dropped on
-read, read marks for headings a chapter no longer has forgotten, and a write
-only when something changed (5 writes for 40 scroll steps, measured). The
-old keys are moved over once, numbers turned into slugs, then removed. It
-stays in the browser on purpose: Safari clears it after seven days without a
-visit, which is an accepted cost for something this light.
+chapters by slug (the number looked up), the place with the title its
+page showed (an admin edit can change it), anything that no longer names a
+real chapter or checklist item dropped on read, read marks for headings a
+chapter no longer has forgotten, and a write only when something changed (5
+writes for 40 scroll steps, measured). Every read goes to storage, never a
+cached copy, so one tab cannot write over another's ticks. The old keys are
+merged in when the module loads (numbers turned into slugs) and removed; it
+runs on every load, so a tab still on the old code loses nothing. Reverting
+this would lose progress saved since, because the old code reads only the
+old keys. It stays in the browser on purpose: Safari clears it after seven
+days without a visit, an accepted cost for something this light.
