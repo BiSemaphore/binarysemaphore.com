@@ -11,7 +11,8 @@ Last updated: 2026-12-12.
 - **The new look** (white ground, two-voice headings, soft colour blocks):
   home, `/ai-stack`, `/products`, `/threads` and a thread, `/about`,
   `/contact`, `/engineers` and each profile, the legal pages, `/services`.
-  Every public page is now in the new look.
+  Every page on binarysemaphore.com is in it, outside learn and the resume
+  app, which have their own looks and have not moved.
 - **`/ai-stack`**: all 17 chapters at the new depth (worked numbers,
   verified plain-Python code, further reading from papers and specs), every
   section with a figure, tips on every figure part, an "Ask an AI" panel per

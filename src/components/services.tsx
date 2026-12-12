@@ -13,7 +13,7 @@ const TONE = ["bg-mist", "bg-sage", "bg-lavender", "bg-sticky", "bg-pear"];
 export function Services() {
   const { items } = site.services;
   return (
-    <section id="services" aria-label={site.services.title} className="scroll-mt-20 px-4 py-10 sm:px-8 sm:py-14">
+    <section id="services" className="scroll-mt-20 px-4 py-10 sm:px-8 sm:py-14">
       <ul className="mx-auto grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, i) => (
           <li key={item.slug} className="flex">
@@ -24,7 +24,9 @@ export function Services() {
               <span className="font-mono text-xs">{`// ${String(i + 1).padStart(2, "0")}`}</span>
               <h2 className="mt-4 font-punch text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em]">{item.title}</h2>
               <p className="mt-2 text-[0.9375rem] leading-relaxed">{item.body}</p>
-              <ArrowRightIcon className="mt-auto size-4 self-end pt-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+              <span className="mt-auto flex justify-end pt-5">
+                <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+              </span>
             </Link>
           </li>
         ))}

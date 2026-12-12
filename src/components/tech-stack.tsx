@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
  * /services.
  */
 export function TechStack() {
-  const { label, title, tools, concepts } = site.techStack;
+  const { label, title, lead, toolsLabel, conceptsLabel, tools, concepts } = site.techStack;
   return (
     <section id="stack" aria-labelledby="stack-title" className="scroll-mt-20 px-4 py-10 sm:px-8 sm:py-14">
       <div className="mx-auto max-w-6xl">
@@ -18,7 +18,9 @@ export function TechStack() {
         <h2 id="stack-title" className="mt-4 font-punch text-[clamp(1.75rem,3.4vw,2.5rem)] font-extrabold leading-tight tracking-[-0.04em] text-foreground">
           {title}
         </h2>
-        <div className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-8">
+        <p className="mt-4 max-w-[60ch] text-[1.0625rem] leading-relaxed text-muted">{lead}</p>
+        <h3 className="mt-10 text-sm font-semibold text-foreground">{toolsLabel}</h3>
+        <div className="mt-5 flex flex-wrap items-center gap-x-9 gap-y-8">
           {tools.map((tool) => (
             <Image
               key={tool.slug}
@@ -32,7 +34,15 @@ export function TechStack() {
             />
           ))}
         </div>
-        <p className="mt-10 max-w-3xl font-mono text-sm leading-relaxed text-subtle">{concepts.join(", ")}</p>
+        <h3 className="mt-12 text-sm font-semibold text-foreground">{conceptsLabel}</h3>
+        {/* A real list, drawn as one plain line: commas come from CSS. */}
+        <ul className="mt-3 max-w-3xl font-mono text-sm leading-relaxed text-subtle">
+          {concepts.map((c) => (
+            <li key={c} className="inline after:content-[',_'] last:after:content-none">
+              {c}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
