@@ -487,4 +487,5 @@ copy of a weaker check. The check runs again after parsing, because
 resolving dot segments turns `/.//evil.com` into `//evil.com` (the review
 caught that), and a repeated `next` (an array) falls back instead of
 crashing the learn sign-in page. Tests cover `@`, `//`, `/\`, dot segments,
-control characters, arrays and full URLs.
+control characters, arrays and full URLs. The forwarded host the callback puts in
+front is accepted only when it is one of ours.

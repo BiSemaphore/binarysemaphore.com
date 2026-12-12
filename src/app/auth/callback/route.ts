@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { safeNext } from "@/lib/safe-next";
+import { isTrustedHost } from "@/lib/subdomains";
 
 /**
  * OAuth callback. The provider redirects here with a `code`; we exchange it for
@@ -18,7 +19,10 @@ export async function GET(request: Request) {
     if (!error) {
       // Behind Vercel's proxy the origin is the internal host; prefer the
       // forwarded host so the redirect lands on the public URL.
-      const forwardedHost = request.headers.get("x-forwarded-host");
+      // Only a host we own: Vercel sets this header, but behind any other
+      // proxy a client could, and the host is half of where we send them.
+      const forwarded = request.headers.get("x-forwarded-host");
+      const forwardedHost = isTrustedHost(forwarded) ? forwarded : null;
       const isLocal = process.env.NODE_ENV === "development";
       const base =
         isLocal || !forwardedHost ? origin : `https://${forwardedHost}`;
