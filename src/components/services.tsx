@@ -1,47 +1,34 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { SectionHeading } from "@/components/section-heading";
-import { Reveal } from "@/components/reveal";
-import { ArrowUpRightIcon } from "@/components/icons";
+import { ArrowRightIcon } from "@/components/icons";
+
+// Soft colour blocks, one per area (design refs 03 and 04), in turn.
+const TONE = ["bg-mist", "bg-sage", "bg-lavender", "bg-sticky", "bg-pear"];
 
 /**
- * Services showcase: the areas we work in, as cards. Used on the homepage (with
- * its own heading) and on the /services page (heading off, since PageIntro
- * supplies the title + lead there).
+ * The areas we work in, as soft colour tiles with a numbered label, a short
+ * heading and two lines of body; each tile is one link to its page. Used on
+ * /services, where PageIntro supplies the title and lead.
  */
-export function Services({ showHeading = true }: { showHeading?: boolean }) {
-  const { label, title, lead, items } = site.services;
+export function Services() {
+  const { items } = site.services;
   return (
-    <section id="services" className="section scroll-mt-20">
-      <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
-        {showHeading ? (
-          <div className="mb-8 max-w-2xl">
-            <SectionHeading label={label} title={title} />
-            <p className="text-lg leading-8 text-muted">{lead}</p>
-          </div>
-        ) : null}
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, i) => (
-            <Reveal key={item.title} delay={(i % 3) * 80} className="flex">
-              <Link
-                href={`/services/${item.slug}`}
-                className="group flex w-full flex-col rounded-panel border border-border bg-card p-6 shadow-soft transition-transform duration-200 hover:-translate-y-1"
-              >
-                <h3 className="flex items-start justify-between gap-3 font-display text-xl font-semibold tracking-tight text-foreground">
-                  <span className="transition-colors group-hover:text-accent-strong">
-                    {item.title}
-                  </span>
-                  <ArrowUpRightIcon className="mt-1 h-4 w-4 shrink-0 text-subtle transition-colors group-hover:text-accent" />
-                </h3>
-                <p className="mt-2 text-[15px] leading-7 text-muted">
-                  {item.body}
-                </p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </div>
+    <section id="services" aria-label={site.services.title} className="scroll-mt-20 px-4 py-10 sm:px-8 sm:py-14">
+      <ul className="mx-auto grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item, i) => (
+          <li key={item.slug} className="flex">
+            <Link
+              href={`/services/${item.slug}`}
+              className={`group flex w-full flex-col rounded-app p-6 text-ink transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none sm:p-7 ${TONE[i % TONE.length]}`}
+            >
+              <span className="font-mono text-xs">{`// ${String(i + 1).padStart(2, "0")}`}</span>
+              <h2 className="mt-4 font-punch text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em]">{item.title}</h2>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed">{item.body}</p>
+              <ArrowRightIcon className="mt-auto size-4 self-end pt-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

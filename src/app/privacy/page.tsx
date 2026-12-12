@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PageIntro } from "@/components/page-intro";
+import { DeskPage } from "@/components/desk/desk-page";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -21,14 +22,15 @@ const UPDATED = "14 September 2026";
  */
 export default function PrivacyPage() {
   return (
-    <>
+    <DeskPage>
       <Header />
       <main className="flex-1 pb-4">
-        <PageIntro label="Privacy" title="What we keep, and why" />
-        <section className="mx-auto w-full max-w-7xl px-6 lg:px-10">
+        <PageIntro label="Privacy" title="What we keep," aside="and why." />
+        <section className="px-4 py-10 sm:px-8 sm:py-14">
+          <div className="mx-auto max-w-6xl">
           <div className="max-w-2xl space-y-10 text-base leading-8 text-muted">
             <p className="text-lg">
-              Binary Semaphore is a small software studio. This site collects
+              Binary Semaphore is where two engineers show what they build. This site collects
               very little, and this page lists all of it. Last updated{" "}
               {UPDATED}.
             </p>
@@ -142,17 +144,18 @@ export default function PrivacyPage() {
               .
             </p>
           </div>
+          </div>
         </section>
       </main>
       <Footer />
-    </>
+    </DeskPage>
   );
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="space-y-3">
-      <h2 className="font-display text-xl font-bold tracking-tight text-foreground">{title}</h2>
+      <h2 className="font-punch text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em] text-foreground">{title}</h2>
       {children}
     </div>
   );

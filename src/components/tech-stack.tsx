@@ -1,25 +1,24 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
-import { SectionHeading } from "@/components/section-heading";
 
 /**
- * Tech stack: a wall of larger logos shown faded + grayscale, each returning to
- * its own color on hover. Concept-level items (no logos) sit below as text
- * chips. Used on the homepage and /services.
+ * The tools we use, as a wall of logos (faded until hovered), with the ideas
+ * behind them as one plain line rather than a cloud of chips. Used on
+ * /services.
  */
-export function TechStack({ showHeading = true }: { showHeading?: boolean }) {
-  const { label, title, lead, tools, concepts } = site.techStack;
+export function TechStack() {
+  const { label, title, tools, concepts } = site.techStack;
   return (
-    <section id="stack" className="section scroll-mt-20">
-      <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
-        {showHeading ? (
-          <div className="mb-8 max-w-2xl">
-            <SectionHeading label={label} title={title} />
-            <p className="text-lg leading-8 text-muted">{lead}</p>
-          </div>
-        ) : null}
-
-        <div className="flex flex-wrap items-center gap-x-9 gap-y-8">
+    <section id="stack" aria-labelledby="stack-title" className="scroll-mt-20 px-4 py-10 sm:px-8 sm:py-14">
+      <div className="mx-auto max-w-6xl">
+        <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+          <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
+          {label}
+        </p>
+        <h2 id="stack-title" className="mt-4 font-punch text-[clamp(1.75rem,3.4vw,2.5rem)] font-extrabold leading-tight tracking-[-0.04em] text-foreground">
+          {title}
+        </h2>
+        <div className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-8">
           {tools.map((tool) => (
             <Image
               key={tool.slug}
@@ -33,16 +32,7 @@ export function TechStack({ showHeading = true }: { showHeading?: boolean }) {
             />
           ))}
         </div>
-
-        <ul className="mt-10 flex flex-wrap gap-2">
-          {concepts.map((concept) => (
-            <li key={concept}>
-              <span className="inline-block rounded-full border border-border px-3 py-1 font-mono text-sm text-subtle">
-                {concept}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <p className="mt-10 max-w-3xl font-mono text-sm leading-relaxed text-subtle">{concepts.join(", ")}</p>
       </div>
     </section>
   );
