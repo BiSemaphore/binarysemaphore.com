@@ -35,7 +35,7 @@ export async function Header({ linkBase = "" }: { linkBase?: string } = {}) {
               would outrank `hidden` in the stylesheet. The phone finds the
               theme toggle in the tab bar's More sheet. */}
           <div className="hidden md:block">
-            <ThemeToggle />
+            <ThemeToggle className="size-10 border-border text-foreground hover:bg-inset" />
           </div>
           {/* The account as one round control, not a wide pill: it is a
               secondary action on a site whose ask is to see the work. */}

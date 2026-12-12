@@ -534,3 +534,25 @@ fixes: the error boundary is bundled into every route, so it no longer
 imports `site.ts` or `DeskPage` (that shipped the whole copy file and the
 desk fonts to every page); its copy is `site/error-copy.ts`, which `site.ts`
 re-exports. On learn and resume the 404 leads with a tile back to that app.
+
+## [2026-12-12] feat | site | dark mode for the new look, and the switch back (#179)
+
+Shahid: the theme switch was gone since the revamp. The new look now has a
+dark palette (`:root.dark:has(.desk)` in `styles/desk.css`), chosen by the
+visitor; white stays the default ground. The hard part was paper: white
+figures, pastel tiles, coral blocks, grey ink tiles and the sticky quote
+must stay light with ink type on a dark desk. Each re-declares the light
+tokens for what is drawn on it, and `--ink`/`--paper-white` swap on the dark
+page itself, so a mark straight on the page (the chapter rail's read
+circles, the home page's semaphore figure, filled buttons) turns light.
+Code blocks get their own ground (`--code-ground`) instead of
+`--foreground`, which made them light in dark. Prose moved from `--ink` to
+`--foreground`. `shoot.mjs` gains `--dark`, and measures text in a box that
+scrolls sideways where it is visible (a long code line's midpoint can sit
+past the edge). Checked: 17 routes clean in dark at both widths, and light
+still clean. `todo.md` gains an "In progress" and an "Up next" section,
+rewritten at every merge (Shahid: he wants to see what is moving). Review
+fixes: a pale pastel shown on hover or when open (the home FAQ, guide search
+results) mixed with the dark ground into a mid grey under light text, so
+those states take `bg-inset` in dark; and the checker now clips text both
+ways, through nested boxes.

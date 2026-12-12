@@ -96,7 +96,7 @@ export function FaqList() {
         <ul className="space-y-2 lg:col-span-8">
           {site.faq.items.map((item) => (
             <li key={item.q}>
-              <details className="group rounded-[1.25rem] bg-inset transition-colors open:bg-mist/60">
+              <details className="group rounded-[1.25rem] bg-inset transition-colors open:bg-mist/60 dark:open:bg-inset">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[1.0625rem] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
                   {item.q}
                   <span aria-hidden className="relative size-5 shrink-0">

@@ -51,7 +51,7 @@ const components: MDXComponents = {
     />
   ),
   p: (props) => (
-    <p className="my-4 text-[15px] leading-7 text-muted desk:my-5 desk:text-[1.0625rem] desk:leading-8 desk:text-ink/85" {...props} />
+    <p className="my-4 text-[15px] leading-7 text-muted desk:my-5 desk:text-[1.0625rem] desk:leading-8 desk:text-foreground/85" {...props} />
   ),
   a: ({ href = "", ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) => {
     const external = /^https?:\/\//.test(href);
@@ -71,13 +71,13 @@ const components: MDXComponents = {
   },
   ul: (props) => (
     <ul
-      className="my-4 list-disc space-y-2 pl-6 text-[15px] leading-7 text-muted marker:text-subtle desk:text-[1.0625rem] desk:leading-8 desk:text-ink/85 desk:marker:text-coral-mark"
+      className="my-4 list-disc space-y-2 pl-6 text-[15px] leading-7 text-muted marker:text-subtle desk:text-[1.0625rem] desk:leading-8 desk:text-foreground/85 desk:marker:text-coral-mark"
       {...props}
     />
   ),
   ol: (props) => (
     <ol
-      className="my-4 list-decimal space-y-2 pl-6 text-[15px] leading-7 text-muted marker:text-subtle desk:text-[1.0625rem] desk:leading-8 desk:text-ink/85 desk:marker:font-typed"
+      className="my-4 list-decimal space-y-2 pl-6 text-[15px] leading-7 text-muted marker:text-subtle desk:text-[1.0625rem] desk:leading-8 desk:text-foreground/85 desk:marker:font-typed"
       {...props}
     />
   ),

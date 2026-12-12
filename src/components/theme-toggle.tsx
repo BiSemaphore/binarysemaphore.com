@@ -24,7 +24,7 @@ export function ThemeToggle({ className = "", tooltip = true }: { className?: st
         onClick={toggle}
         aria-label="Toggle dark mode"
         data-theme-toggle
-        className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${className || "border-border text-muted hover:bg-card-hover hover:text-foreground"}`}
+        className={`inline-flex items-center justify-center rounded-full border transition-colors ${className || "h-11 w-11 border-border text-muted hover:bg-card-hover hover:text-foreground"}`}
       >
         <SunIcon className="hidden h-[18px] w-[18px] dark:block" />
         <MoonIcon className="h-[18px] w-[18px] dark:hidden" />

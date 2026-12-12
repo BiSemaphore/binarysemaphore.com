@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Runtime gate for UI work. Renders each route at desktop and phone widths,
 // saves screenshots, and reports what a reviewer would otherwise catch by hand.
-//   node .claude/skills/ui-iterate/shoot.mjs --out <scratchpad>/shots [--base http://localhost:3000] [--routes / /threads]
+//   node .claude/skills/ui-iterate/shoot.mjs --out <scratchpad>/shots [--base http://localhost:3000] [--dark] [--routes / /threads]
+//   --dark sets the theme a visitor chose to dark (localStorage "theme") before every page loads.
 // Exit code 1 when any route has an error-level finding.
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
@@ -17,6 +18,7 @@ const out = opt('--out');
 if (!out) { console.error('--out <dir> is required (use the session scratchpad, not the repo)'); process.exit(2); }
 const ri = argv.indexOf('--routes');
 const routes = ri < 0 ? ['/'] : argv.slice(ri + 1).filter((a) => !a.startsWith('--'));
+const dark = argv.includes('--dark');
 const viewports = [['desktop', 1440, 900], ['phone', 390, 844]];
 mkdirSync(out, { recursive: true });
 
@@ -81,7 +83,21 @@ function audit(isPhone) {
     let opacity = 1; for (let e = el; e; e = e.parentElement) opacity *= +getComputedStyle(e).opacity;
     if (opacity < 0.05) continue;
     const label = `"${t.textContent.trim().slice(0, 36)}"`;
-    const x = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
+    // Text in a box that scrolls or clips (a long line in a code block, a
+    // list scrolled inside a sidebar) is measured where it is visible: its
+    // midpoint can sit past the box's edge, over whatever is beside it. The
+    // visible rectangle starts as the text's and shrinks at each clipping
+    // box, both ways; text clipped out entirely is not on screen and skipped.
+    let L = r.left, R = r.right, T = r.top, B = r.bottom, hidden = false;
+    for (let a = el.parentElement; a && !hidden; a = a.parentElement) {
+      const o = getComputedStyle(a);
+      if (o.overflowX === 'visible' && o.overflowY === 'visible') continue;
+      const q = a.getBoundingClientRect();
+      L = Math.max(L, q.left); R = Math.min(R, q.right); T = Math.max(T, q.top); B = Math.min(B, q.bottom);
+      hidden = R <= L || B <= T;
+    }
+    if (hidden) continue;
+    const x = Math.min(innerWidth - 1, Math.max(0, (L + R) / 2)), y = Math.min(innerHeight - 1, Math.max(0, (T + B) / 2));
     const stack = document.elementsFromPoint(x, y);
     const layers = []; let onImage = false, solid = null, solidEl = null;
     // An element that paints nothing (a copy button at opacity 0 until hover)
@@ -126,6 +142,7 @@ for (const route of routes) {
       // layouts are what it checks, as a real phone shows them.
       const touch = vp === 'phone' ? { hasTouch: true, isMobile: true } : {};
       const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: motion === 'reduce' ? 2 : 1, reducedMotion: motion, ...touch });
+      if (dark) await ctx.addInitScript(() => { try { localStorage.setItem('theme', 'dark'); } catch {} });
       const p = await ctx.newPage();
       const runtime = [];
       p.on('console', (m) => { if (m.type() === 'error') runtime.push(`console: ${m.text().slice(0, 160)}`); });

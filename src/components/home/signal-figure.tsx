@@ -25,7 +25,7 @@ const DOT_PATH = `M${ROUTE.map(([x, y]) => `${x - X0} ${y - Y0}`).join(" L")}`;
 // One paper per stop, so the line reads as a series of distinct steps. The
 // two ends are ink and marigold: where the signal waits, and where it lands.
 const FILL = [
-  "var(--ink)",
+  "var(--foreground)",
   "var(--mist)",
   "var(--sage)",
   "var(--coral-mark)",
@@ -43,7 +43,8 @@ const PAIRS: { x: number; y: number; fill: string }[] = [
 
 /**
  * The hero's figure: what a binary semaphore is, drawn plainly. Coloured
- * nodes on a faint grid joined by one black line, and a small dot that
+ * nodes on a faint grid joined by one line in the page's ink (--foreground,
+ * so it turns light in dark mode), and a small dot that
  * travels from wait() to signal() along it. Decoration (aria-hidden): the
  * headline carries the meaning. The dot only shows where motion is welcome
  * (globals.css, .signal-dot).
@@ -68,13 +69,13 @@ export function SignalFigure({ className = "" }: { className?: string }) {
         <circle key={`${x}-${y}`} cx={x} cy={y} r="18" fill={FILL[i]} />
       ))}
 
-      <path d={PATH} fill="none" stroke="var(--ink)" strokeWidth="1.75" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={PATH} fill="none" stroke="var(--foreground)" strokeWidth="1.75" strokeLinejoin="round" strokeLinecap="round" />
 
       {/* SVG's own motion along the route: every current browser follows it,
           and a browser that did not would leave the dot at the start node,
           never at the corner. Rests at each end (keyTimes). Hidden when
           motion is not welcome (globals.css, .signal-dot). */}
-      <circle className="signal-dot" cx="0" cy="0" r="5" fill="var(--paper-white)" stroke="var(--ink)" strokeWidth="1.75" transform={`translate(${X0} ${Y0})`}>
+      <circle className="signal-dot" cx="0" cy="0" r="5" fill="var(--paper-white)" stroke="var(--foreground)" strokeWidth="1.75" transform={`translate(${X0} ${Y0})`}>
         <animateMotion
           dur="5.5s"
           repeatCount="indefinite"

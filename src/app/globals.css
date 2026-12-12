@@ -1,14 +1,13 @@
 @import "tailwindcss";
 
 /* Class-based dark mode (toggle adds `.dark` on <html>) instead of the
-   Tailwind v4 default of prefers-color-scheme.
+   Tailwind v4 default of prefers-color-scheme. Light is the default; dark
+   applies only when a visitor chooses it (layout.tsx's theme script).
 
-   Never inside a desk page. Desk pages are always light (styles/desk.css
-   forces the light tokens and hides the toggle), but a reader who once chose
-   dark still has `.dark` on <html>, and every `dark:` utility under it fired:
-   the wordmark swapped to its light-text logo on the white header and
-   vanished. The :where keeps the exclusion at zero specificity. */
-@custom-variant dark (&:where(.dark, .dark *):not(:where(.desk, .desk *)));
+   Desk pages were once always light and excluded here; since 2026-12-12 the
+   new look has its own dark palette (styles/desk.css, `:root.dark:has(.desk)`),
+   so `dark:` utilities apply everywhere again. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Inside a field page (styles/field.css): `field:hidden`, `field:block`, ... */
 @custom-variant field (&:where(.field, .field *));
