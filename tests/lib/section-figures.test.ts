@@ -42,7 +42,7 @@ describe("section figures", () => {
   it("give every part of every figure in the deepened chapters a tip", () => {
     const tipOf = (x: unknown) => (typeof x === "string" ? undefined : (x as { tip?: string }).tip);
     for (const [name, f] of Object.entries(SECTION_FIGURES)) {
-      if (!/^ch([1-9]|10)-/.test(name)) continue;
+      if (!/^ch\d+-/.test(name)) continue;
       const parts: [string, string | undefined][] =
         f.kind === "path" ? f.moments.map((m) => [m.label, m.tip])
         : f.kind === "compare" ? [...f.left.lines, ...f.right.lines].map((l) => [textOf(l), tipOf(l)])
