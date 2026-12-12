@@ -43,15 +43,18 @@ export function Pre(props: ComponentPropsWithoutRef<"pre">) {
 
   // With a mouse the button floats over the block's corner and shows on
   // hover. A touch screen has no hover, so there it sits above the block,
-  // always visible and a full tap target, never over the first line of code.
+  // always visible and a full tap target, never over the first line of code;
+  // the block's own top margin moves to the wrapper so the pair keeps the
+  // spacing a block has on its own, and the hover colour, which sticks after
+  // a tap, is for a mouse only.
   return (
-    <div className="group relative pointer-coarse:flex pointer-coarse:flex-col">
+    <div className="group relative pointer-coarse:mt-3 pointer-coarse:flex pointer-coarse:flex-col pointer-coarse:[&>pre]:mt-0!">
       <pre ref={ref} {...props} />
       <button
         type="button"
         onClick={copy}
         aria-label={copied ? "Copied to clipboard" : "Copy code to clipboard"}
-        className="absolute right-3 top-3 rounded-md border border-border bg-card px-2 py-1 font-mono text-[11px] leading-none text-subtle opacity-0 transition-opacity duration-150 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue group-hover:opacity-100 pointer-coarse:static pointer-coarse:order-first pointer-coarse:-mb-3 pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:self-end pointer-coarse:border-0 pointer-coarse:bg-transparent pointer-coarse:px-1 pointer-coarse:text-xs pointer-coarse:text-muted pointer-coarse:opacity-100"
+        className="absolute right-3 top-3 rounded-md border border-border bg-card px-2 py-1 font-mono text-[11px] leading-none text-subtle opacity-0 transition-opacity duration-150 pointer-fine:hover:text-foreground focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue group-hover:opacity-100 pointer-coarse:static pointer-coarse:order-first pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:self-end pointer-coarse:border-0 pointer-coarse:bg-transparent pointer-coarse:px-1 pointer-coarse:text-xs pointer-coarse:text-muted pointer-coarse:opacity-100"
       >
         {copied ? "copied" : "copy"}
       </button>
