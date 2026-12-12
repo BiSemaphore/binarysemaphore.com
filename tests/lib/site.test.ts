@@ -7,6 +7,8 @@ import {
   getTeamMember,
   getService,
 } from "@/lib/site";
+import { aiStack } from "@/lib/ai-stack";
+import { DIAGRAMS } from "@/components/ai-stack/diagrams";
 
 describe("site config", () => {
   it("has the core identity fields", () => {
@@ -80,6 +82,21 @@ describe("services", () => {
   it("is resolvable by slug via getService", () => {
     for (const s of site.services.items) {
       expect(getService(s.slug)?.title).toBe(s.title);
+    }
+  });
+
+  // The page drops an unknown slug quietly, so a typo or a rename would
+  // hide a card (or a whole section) with nothing else failing.
+  it("names only real products, chapters and diagrams", () => {
+    const productSlugs = new Set(projects.map((p) => p.slug));
+    const chapterSlugs = new Set(aiStack.chapters.map((c) => c.slug));
+    for (const s of site.services.items) {
+      expect(s.products.length, s.slug).toBeGreaterThan(0);
+      expect(s.chapters.length, s.slug).toBeGreaterThan(0);
+      for (const p of s.products) expect(productSlugs.has(p), `${s.slug}: product ${p}`).toBe(true);
+      for (const c of s.chapters) expect(chapterSlugs.has(c), `${s.slug}: chapter ${c}`).toBe(true);
+      if ("diagram" in s.figure) expect(Object.hasOwn(DIAGRAMS, s.figure.diagram), s.slug).toBe(true);
+      else expect(s.figure.moments.length, s.slug).toBeGreaterThan(0);
     }
   });
 });

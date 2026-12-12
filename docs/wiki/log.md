@@ -422,10 +422,19 @@ Shahid: the three service pages were blank text. Each now has a working
 figure beside its overview (the guide's retrieval pipeline for applied AI,
 its queue and capacity simulator for distributed systems, a "tool that
 disappears" path figure with tips for developer tools), its offerings as
-numbered colour tiles, the products that show the work with their own
-pictures (inode; Ascent and Booking.go on colour tiles until they have
-screenshots; inode and notchify), and three guide chapters to go deeper.
+numbered colour tiles, the products that show the work, and three guide
+chapters to go deeper.
 One product runs full width with its picture beside its words. The mapping
 lives with each service in `site.ts`. Also: `todo.md` ticks the header
 (#171) and gains a rule, in the wiki README and AGENTS.md, that every pull
 request keeps it current.
+
+Shahid also asked for the old cover photos to go: product cards on the
+service pages and the engineer profiles now show each product's drawing on
+its colour (`product-art.tsx`), the same as the home page and `/products`.
+Learn gained a drawing (an open notebook, one line marked). `cover` is gone
+from projects, and the unused `components/projects.tsx` with it; the files
+stay in `public/` because published threads may link them. Review fixes: a
+service's figure is typed to a real diagram name or a non-empty path, and a
+test checks every product, chapter and diagram a service names. Thread
+covers are next, separately.

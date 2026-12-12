@@ -7,7 +7,7 @@
 
 /** One soft panel colour per product, behind its drawing, wherever it is
  *  shown (the home shelf, the products list, a product page). */
-export const PRODUCT_TONE: Record<string, string> = { resume: "bg-lavender", inode: "bg-sage", notchify: "bg-sticky", ascent: "bg-mist", "booking-go": "bg-pear" };
+export const PRODUCT_TONE: Record<string, string> = { resume: "bg-lavender", inode: "bg-sage", notchify: "bg-sticky", ascent: "bg-mist", "booking-go": "bg-pear", learn: "bg-marigold" };
 
 const INK = "var(--ink)";
 const PAPER = "var(--paper-white)";
@@ -100,6 +100,28 @@ function NotchifyArt() {
   );
 }
 
+/** An open study notebook: ruled pages, one line marked as the thing to
+ *  remember, and a tick for a section done. */
+function LearnArt() {
+  const left = [70, 92, 114, 136, 158];
+  return (
+    <>
+      <path d="M40 46 q60 -14 120 6 v150 q-60 -20 -120 -6 z" fill={PAPER} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
+      <path d="M280 46 q-60 -14 -120 6 v150 q60 -20 120 -6 z" fill={PAPER} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
+      {left.map((y, i) => (
+        <rect key={i} x="58" y={y} width={i === 4 ? 54 : 86} height="5" rx="2.5" fill={INK} opacity="0.22" />
+      ))}
+      <rect x="178" y="88" width="90" height="16" rx="3" fill="var(--sticky)" />
+      <rect x="182" y="94" width="76" height="5" rx="2.5" fill={INK} opacity="0.6" />
+      <rect x="182" y="70" width="70" height="5" rx="2.5" fill={INK} opacity="0.22" />
+      <rect x="182" y="118" width="80" height="5" rx="2.5" fill={INK} opacity="0.22" />
+      <rect x="182" y="140" width="56" height="5" rx="2.5" fill={INK} opacity="0.22" />
+      <circle cx="252" cy="170" r="13" fill="var(--sage)" stroke={INK} strokeWidth={LINE} />
+      <path d="M245 170 l5 5 l9 -10" fill="none" stroke={INK} strokeWidth={LINE} strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  );
+}
+
 /** Anything without its own drawing: a few nodes joined by one line. */
 function GenericArt() {
   const pts: [number, number][] = [
@@ -184,6 +206,7 @@ const PRODUCT_ART: Record<string, () => React.JSX.Element> = {
   resume: ResumeArt,
   inode: InodeArt,
   notchify: NotchifyArt,
+  learn: LearnArt,
   ascent: AscentArt,
   "booking.go": BookingArt,
   "booking-go": BookingArt,

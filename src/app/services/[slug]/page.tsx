@@ -5,9 +5,9 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PageIntro } from "@/components/page-intro";
 import { DeskPage } from "@/components/desk/desk-page";
-import Image from "next/image";
+import { PRODUCT_TONE, ProductArt } from "@/components/product-art";
 import { Diagram } from "@/components/ai-stack/diagrams";
-import { PathFigure, type Moment } from "@/components/ai-stack/diagrams/figure-kinds";
+import { PathFigure } from "@/components/ai-stack/diagrams/figure-kinds";
 import { aiStack } from "@/lib/ai-stack";
 import { ArrowRightIcon } from "@/components/icons";
 import { site, getService, projects } from "@/lib/site";
@@ -79,7 +79,7 @@ export default async function ServicePage({
               {"diagram" in figure ? (
                 <Diagram name={figure.diagram} />
               ) : (
-                <PathFigure title={figure.title} note={figure.note} moments={figure.moments as [Moment, ...Moment[]]} />
+                <PathFigure title={figure.title} note={figure.note} moments={figure.moments} />
               )}
             </div>
           </div>
@@ -111,7 +111,7 @@ export default async function ServicePage({
               {/* One product runs the full width, picture beside its words;
                   two or more sit side by side. */}
               <ul className={`mt-6 grid gap-3 ${built.length > 1 ? "md:grid-cols-2" : ""}`}>
-                {built.map((p, i) => (
+                {built.map((p) => (
                   <li key={p.slug}>
                     <Link
                       href={`/products/${p.slug}`}
@@ -119,17 +119,14 @@ export default async function ServicePage({
                         built.length === 1 ? "md:grid md:grid-cols-2" : ""
                       }`}
                     >
-                      {p.cover ? (
-                        <span className={`relative block aspect-[1200/627] overflow-hidden border-border bg-inset ${built.length === 1 ? "border-b md:border-r md:border-b-0" : "border-b"}`}>
-                          <Image src={p.cover} alt="" fill sizes="(min-width: 768px) 34rem, 100vw" className="object-cover" />
-                        </span>
-                      ) : (
-                        // No screenshot yet: the name on a soft tile, with what it is built from.
-                        <span className={`flex aspect-[1200/627] flex-col justify-end p-6 text-ink ${TONE[(i + 2) % TONE.length]}`}>
-                          <span className="font-punch text-[clamp(2.25rem,5vw,3.5rem)] font-extrabold leading-none tracking-[-0.05em]">{p.name}</span>
-                          <span className="mt-3 font-mono text-xs">{p.tags.join(", ")}</span>
-                        </span>
-                      )}
+                      {/* The product's drawing on its colour, as on the products page. */}
+                      <span
+                        className={`flex aspect-[1200/627] items-center overflow-hidden ${PRODUCT_TONE[p.slug ?? ""] ?? "bg-mist"} ${
+                          built.length === 1 ? "md:aspect-auto md:min-h-72" : ""
+                        }`}
+                      >
+                        <ProductArt name={p.slug ?? ""} className="mx-auto h-full max-h-80 w-auto" />
+                      </span>
                       <span className={`flex flex-1 flex-col p-6 ${built.length === 1 ? "md:justify-center md:p-10" : ""}`}>
                         <span className="font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em] text-foreground">{p.name}</span>
                         <span className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{p.tagline}</span>
@@ -152,7 +149,7 @@ export default async function ServicePage({
               <h2 id="deeper-title" className="font-punch text-[clamp(1.75rem,3.4vw,2.5rem)] font-extrabold leading-tight tracking-[-0.04em] text-foreground">
                 {t.deeper}
               </h2>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+              <ul className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                 {chapters.map((ch) => (
                   <li key={ch.slug}>
                     <Link

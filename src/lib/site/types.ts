@@ -7,6 +7,9 @@
  * diff as a shape change.
  */
 
+import type { DiagramName } from "@/components/ai-stack/diagrams";
+import type { Moment } from "@/components/ai-stack/diagrams/figure-kinds";
+
 export type ProjectDetail = {
   /** One-sentence summary shown under the title on the detail page. */
   lede: string;
@@ -36,11 +39,10 @@ export type Project = {
   /** Optional banner image (path under /public), ~1.9:1 aspect. */
   image?: string;
   /**
-   * Product screenshot for the compact build cards on team profiles (path
-   * under /public), 1200:627. Kept apart from `image` so the homepage grid,
-   * where only some products have one, is unaffected.
+   * Which drawing in `components/product-art` stands for it, when it has no
+   * slug of its own (Learn, which is an offer rather than a product).
    */
-  cover?: string;
+  art?: string;
   /** Optional: shown as a small monospace label on the card, e.g. "v0.3". */
   status?: string;
   /** What kind of thing it is, in plain words ("cli", "web app"), for the object label. */
@@ -452,8 +454,8 @@ export type SiteConfig = {
       /** The figure beside the overview: a guide diagram by name, or a path
        *  figure drawn from data (diagrams/figure-kinds), with tips. */
       figure:
-        | { diagram: string }
-        | { title: string; note: string; moments: { label: string; detail?: string; mark?: "go" | "stop" | "key"; tip?: string }[] };
+        | { diagram: DiagramName }
+        | { title: string; note: string; moments: [Moment, ...Moment[]] };
       /** Product slugs that show this kind of work (site.projects). */
       products: string[];
       /** Guide chapter slugs that go deeper (src/lib/ai-stack.ts). */

@@ -43,6 +43,11 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [ ] Theme switch: a dark palette for the new look, the switch shown again
       (in progress)
 - [x] Home closing heading in the logo's navy instead of black (#171)
+- [x] Product covers: the old cover photos replaced by each product's
+      drawing on its colour (service pages, engineer profiles), with a new
+      drawing for Learn (#172)
+- [ ] Thread covers: the photos on `/threads` and each thread, redesigned in
+      the new look
 - [ ] Discord: a new invite that never expires (waiting on Shahid; every
       Discord link is dead until then)
 - [ ] Discord back on the contact page's "other ways" (after the invite)
