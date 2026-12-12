@@ -13,8 +13,7 @@ What is being built right now, with its pull request or branch. Every merge
 rewrites this section to match what is still in flight at that moment, so
 the copy on `main` is never more than one merge out of date.
 
-- Thread covers in the new look, in place of the old photos (starting next,
-  after #179)
+- Nothing in flight. Next: the first item below.
 
 ## Up next, in order
 
@@ -63,8 +62,9 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [x] Product covers: the old cover photos replaced by each product's
       drawing on its colour (service pages, engineer profiles), with a new
       drawing for Learn (#172)
-- [ ] Thread covers: the photos on `/threads` and each thread, redesigned in
-      the new look
+- [x] Thread covers: every thread drawn as the idea it explains, on its own
+      colour, in place of the stock photos; a new thread gets a generic
+      drawing until it has its own (#180)
 - [ ] Discord: a new invite that never expires (waiting on Shahid; every
       Discord link is dead until then)
 - [ ] Discord back on the contact page's "other ways" (after the invite)

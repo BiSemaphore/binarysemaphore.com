@@ -2,8 +2,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
-// Covers are static image imports; the index only needs to know which slugs have one.
-vi.mock("@/lib/thread-covers", () => ({ threadCovers: {} }));
 // The topic picker navigates with the router; a static render never calls it.
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
 

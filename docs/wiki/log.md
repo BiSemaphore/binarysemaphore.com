@@ -556,3 +556,26 @@ fixes: a pale pastel shown on hover or when open (the home FAQ, guide search
 results) mixed with the dark ground into a mid grey under light text, so
 those states take `bg-inset` in dark; and the checker now clips text both
 ways, through nested boxes.
+
+## [2026-12-12] feat | threads | drawn covers in place of the stock photos (#180)
+
+Shahid: the old cover photos looked odd in the new look. Each of the nine
+threads now has a drawing of the idea it explains, in the product art's
+language (few marks, flat colour, one ink line): a token and a gate for the
+semaphore, a query and its three nearest for semantic search, notes and a
+model joined by one plug for MCP, data inside the machine for running on
+your own device, a long bar and a short one for the Go port, a ticked
+upgrade list, a clock and the runs it starts, JSX becoming a call, and a
+strong and a weak reference for WeakRef. A thread without its own drawing
+gets a generic one, so none ships bare. `components/threads/thread-art.tsx`
+replaces `lib/thread-covers.ts`; the eight photos and their credits are
+gone, and the mdx-thread skill says how to add a drawing. The wide covers
+are shorter (3:1 on the index, 5:2 on a thread) so a drawing is not blown
+up. Also: `shoot.mjs` lists text painted through `background-clip: text`
+(the `<Bold>` pen mark) for a check by eye, instead of failing it as white
+on white. And `check.sh` fails on merge conflict markers in a changed file: a
+conflicted stash pop put markers in `shoot.mjs` and only the pre-push lint
+caught them (lessons.md). Review fixes: the marker check reads only changed files, catches every
+marker shape, and cannot hang on empty input; the cover test fails when a
+thread is coloured but not drawn; the content-editing skill points at the
+new file; and AGENTS.md says the short labels inside a drawing live with it.

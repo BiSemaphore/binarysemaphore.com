@@ -97,6 +97,10 @@ function audit(isPhone) {
       hidden = R <= L || B <= T;
     }
     if (hidden) continue;
+    // Text painted through background-clip: text (the <Bold> pen mark) has a
+    // transparent fill, which children inherit; what shows is a gradient a
+    // script cannot measure.
+    if (cs.backgroundClip === 'text' || rgba(cs.webkitTextFillColor || cs.color)[3] === 0) { warns.push(`CLIP-TEXT (check by eye): ${label}`); continue; }
     const x = Math.min(innerWidth - 1, Math.max(0, (L + R) / 2)), y = Math.min(innerHeight - 1, Math.max(0, (T + B) / 2));
     const stack = document.elementsFromPoint(x, y);
     const layers = []; let onImage = false, solid = null, solidEl = null;

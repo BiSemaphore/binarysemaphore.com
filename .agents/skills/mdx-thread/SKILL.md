@@ -61,16 +61,14 @@ Unlike the rest of the site, thread prose is the **owner's editorial writing**:
 em dashes are allowed here, and the tone can be more personal. Keep it technical
 and honest.
 
-## Cover image (optional)
+## Cover
 
-Covers are not in frontmatter. To add one, import an image in
-`src/lib/thread-covers.ts` and map the slug to it:
-
-```ts
-"how-semantic-search-works": wireframes,
-```
-
-Images live in `src/images/` (statically imported, blur-up via `<Photo>`).
+Every thread has a drawn cover, never a photo. A thread without its own
+drawing gets the generic one (a thread with three knots) automatically. To
+give it its own, add a function to `src/components/threads/thread-art.tsx`
+that draws the idea the thread explains (few marks, flat colour, one ink
+line, as `product-art.tsx` does), map the slug to it in `THREAD_ART`, and
+pick its tile colour in `THREAD_TONE`.
 
 ## Verify
 
