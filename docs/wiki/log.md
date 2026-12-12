@@ -483,5 +483,8 @@ could start a sign-in with that value and send the provider link to someone:
 after signing in they would land on the other site (phishing; the session
 cookies stay on ours). `src/lib/safe-next.ts` now accepts only a path on this
 site, used by the callback and the learn sign-in page, which had its own
-copy of a weaker check. Tests cover `@`, `//`, `/\`, control characters and
-full URLs.
+copy of a weaker check. The check runs again after parsing, because
+resolving dot segments turns `/.//evil.com` into `//evil.com` (the review
+caught that), and a repeated `next` (an array) falls back instead of
+crashing the learn sign-in page. Tests cover `@`, `//`, `/\`, dot segments,
+control characters, arrays and full URLs.
