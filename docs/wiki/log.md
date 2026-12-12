@@ -362,3 +362,13 @@ hover. Shahid's profile gains his current role: Software Engineer II at
 UsefulBI Corporation since September 2026 (full stack: backend code, code
 review, system design; Python, FastAPI, React, Kubernetes, AWS). Only the
 public stack is listed, nothing about the employer's internal systems.
+
+## [2026-12-12] content | engineers | Shahid's current role, written in full (#167)
+
+His UsefulBI Corporation role becomes Software Engineer II (SDE 2), a
+full-stack role on an AI product on AWS: a rewritten summary, five
+highlights and the stack (FastAPI and Python, React and TypeScript, EKS with
+Helm, Bedrock, SQS, S3, SES, Lambda, CloudWatch, Secrets Manager, GitHub
+Actions with OIDC), written from his own description of the stack. It missed
+#166 because its commit subject started with a capital letter and the hook
+refused it.
