@@ -2,17 +2,18 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { DeskPage } from "@/components/desk/desk-page";
-import { Wordmark } from "@/components/wordmark";
-import { site } from "@/lib/site";
+import { errorCopy as t } from "@/lib/site/error-copy";
 
 /**
  * The route error boundary, in the new look.
  *
- * Must be a client component (a framework requirement), so it cannot render
- * the site header, which is a server component that reads the session. It
- * draws its own light frame instead: the wordmark home, the message, the way
- * out. "Go home" is a plain "/", which is the right home on every host.
+ * It is a client component (a framework requirement) and is bundled into
+ * every route, so it stays small: its copy comes from a module of its own,
+ * not site.ts, and it draws its own light frame rather than DeskPage (whose
+ * fonts would load everywhere) or the header (a server component that reads
+ * the session). The `desk` class still gives it the new look's white tokens;
+ * the type is the faces the root layout already loads. "/" is the right home
+ * on every host, so the links are plain.
  */
 export default function Error({
   error,
@@ -31,13 +32,15 @@ export default function Error({
     });
   }, [error]);
 
-  const t = site.errorPage;
   return (
-    <DeskPage>
+    <div className="desk flex min-h-full flex-1 flex-col">
       <div className="border-b border-border px-4 py-4 sm:px-8">
         <div className="mx-auto max-w-6xl">
-          <Link href="/" aria-label="Binary Semaphore home" className="inline-flex min-h-11 items-center">
-            <Wordmark />
+          <Link href="/" aria-label={t.homeLabel} className="inline-flex min-h-11 items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small local SVG; next/image adds nothing */}
+            <img src="/brand/logo.svg" alt="" width={194} height={28} className="h-7 w-auto dark:hidden" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small local SVG; next/image adds nothing */}
+            <img src="/brand/logo-dark.svg" alt="" width={194} height={28} className="hidden h-7 w-auto dark:block" />
           </Link>
         </div>
       </div>
@@ -47,9 +50,9 @@ export default function Error({
             <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
             {t.label}
           </p>
-          <h1 className="mt-5 text-balance text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[1] text-foreground">
-            <span className="font-punch font-extrabold tracking-[-0.05em]">{t.statement}</span>{" "}
-            <span className="block font-aside font-light italic tracking-[-0.03em]">{t.aside}</span>
+          <h1 className="mt-5 text-balance font-display text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[1] text-foreground">
+            <span className="font-extrabold tracking-[-0.045em]">{t.statement}</span>{" "}
+            <span className="block font-light tracking-[-0.03em] text-muted">{t.aside}</span>
           </h1>
           <p className="mt-7 max-w-[52ch] text-[1.0625rem] leading-relaxed text-muted">{t.lead}</p>
 
@@ -73,6 +76,6 @@ export default function Error({
           </div>
         </div>
       </main>
-    </DeskPage>
+    </div>
   );
 }

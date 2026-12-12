@@ -529,4 +529,8 @@ same `linkBase` the product pages use; a path like /threads means nothing on
 learn. The error boundary is a client component and cannot render the header
 (a server component that reads the session), so it draws its own frame: the
 wordmark home, the message, the reference, Try again and Go home.
-`global-error.tsx` is unchanged on purpose. Copy is in `site.ts`.
+`global-error.tsx` is unchanged on purpose. Copy is in `site.ts`. Review
+fixes: the error boundary is bundled into every route, so it no longer
+imports `site.ts` or `DeskPage` (that shipped the whole copy file and the
+desk fonts to every page); its copy is `site/error-copy.ts`, which `site.ts`
+re-exports. On learn and resume the 404 leads with a tile back to that app.

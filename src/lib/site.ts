@@ -1,4 +1,5 @@
 import { aiStack } from "@/lib/ai-stack";
+import { errorCopy } from "@/lib/site/error-copy";
 /**
  * Single source of truth for site copy, links, the team and the projects.
  *
@@ -224,16 +225,13 @@ export const site: SiteConfig = {
       { href: "/products", title: "Products", body: "The tools we run: inode, notchify, the resume builder and more." },
       { href: "/threads", title: "Threads", body: "What we learned building them, written down." },
     ],
+    back: {
+      learn: { title: "The study notebooks", body: "Back to the catalog, to find the notebook you were after." },
+      resume: { title: "The resume builder", body: "Back to your resumes." },
+    },
   },
-  errorPage: {
-    label: "Something broke",
-    statement: "That did not work,",
-    aside: "and the fault is ours.",
-    lead: "Trying again is worth a go: plenty of these pass on their own. If it keeps happening, the reference below helps us find it.",
-    retry: "Try again",
-    home: "Go home",
-    reference: "Reference",
-  },
+  // Its own small module: error.tsx is bundled into every page.
+  errorPage: errorCopy,
 
   // --- Contact -----------------------------------------------------------
   // The form writes to our own inbox (private.inbox); we reply by email.
