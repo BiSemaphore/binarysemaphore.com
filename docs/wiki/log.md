@@ -551,4 +551,8 @@ Code blocks get their own ground (`--code-ground`) instead of
 scrolls sideways where it is visible (a long code line's midpoint can sit
 past the edge). Checked: 17 routes clean in dark at both widths, and light
 still clean. `todo.md` gains an "In progress" and an "Up next" section,
-rewritten at every merge (Shahid: he wants to see what is moving).
+rewritten at every merge (Shahid: he wants to see what is moving). Review
+fixes: a pale pastel shown on hover or when open (the home FAQ, guide search
+results) mixed with the dark ground into a mid grey under light text, so
+those states take `bg-inset` in dark; and the checker now clips text both
+ways, through nested boxes.

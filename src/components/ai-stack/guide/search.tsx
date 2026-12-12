@@ -64,7 +64,7 @@ export function BookSearch() {
               const ch = aiStack.chapters.find((c) => c.slug === h.slug);
               return (
                 <li key={h.slug}>
-                  <Link href={`/ai-stack?chapter=${h.slug}`} className="block rounded-[1.25rem] bg-inset px-5 py-4 text-foreground transition-colors hover:bg-mist/60">
+                  <Link href={`/ai-stack?chapter=${h.slug}`} className="block rounded-[1.25rem] bg-inset px-5 py-4 text-foreground transition-colors hover:bg-mist/60 dark:hover:bg-inset">
                     <span className="block font-mono text-xs text-subtle">
                       {aiStack.copy.reader.chapter} {ch?.n}
                     </span>

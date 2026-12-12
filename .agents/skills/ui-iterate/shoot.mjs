@@ -83,21 +83,21 @@ function audit(isPhone) {
     let opacity = 1; for (let e = el; e; e = e.parentElement) opacity *= +getComputedStyle(e).opacity;
     if (opacity < 0.05) continue;
     const label = `"${t.textContent.trim().slice(0, 36)}"`;
-    let x = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
-    // Text in a box that scrolls or clips (a long line in a code block) is
-    // measured where it is visible: the midpoint of a long line can sit past
-    // the box's edge, over whatever is beside it. Text clipped out entirely
-    // is not on screen, so it is skipped.
-    let hidden = false;
+    // Text in a box that scrolls or clips (a long line in a code block, a
+    // list scrolled inside a sidebar) is measured where it is visible: its
+    // midpoint can sit past the box's edge, over whatever is beside it. The
+    // visible rectangle starts as the text's and shrinks at each clipping
+    // box, both ways; text clipped out entirely is not on screen and skipped.
+    let L = r.left, R = r.right, T = r.top, B = r.bottom, hidden = false;
     for (let a = el.parentElement; a && !hidden; a = a.parentElement) {
       const o = getComputedStyle(a);
       if (o.overflowX === 'visible' && o.overflowY === 'visible') continue;
       const q = a.getBoundingClientRect();
-      const left = Math.max(q.left, r.left), right = Math.min(q.right, r.right);
-      if (right <= left) { hidden = true; break; }
-      x = Math.min(Math.max(x, left + 1), right - 1);
+      L = Math.max(L, q.left); R = Math.min(R, q.right); T = Math.max(T, q.top); B = Math.min(B, q.bottom);
+      hidden = R <= L || B <= T;
     }
     if (hidden) continue;
+    const x = Math.min(innerWidth - 1, Math.max(0, (L + R) / 2)), y = Math.min(innerHeight - 1, Math.max(0, (T + B) / 2));
     const stack = document.elementsFromPoint(x, y);
     const layers = []; let onImage = false, solid = null, solidEl = null;
     // An element that paints nothing (a copy button at opacity 0 until hover)

@@ -75,7 +75,7 @@ export function AskAi({ n, slug, chapter, what, sections }: { n: number; slug: s
             return (
               <label
                 key={k.id}
-                className={`flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.25rem] px-5 py-3 text-ink transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${on ? "bg-mist" : "bg-inset hover:bg-mist/50"}`}
+                className={`flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.25rem] px-5 py-3 text-ink transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${on ? "bg-mist" : "bg-inset hover:bg-mist/50 dark:hover:bg-inset"}`}
               >
                 <input
                   type="radio"
