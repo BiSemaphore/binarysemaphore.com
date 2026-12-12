@@ -35,7 +35,7 @@ mobile/01 + 07 (arc picker), mobile/02 (arc index), mobile/03 (winding path).
 2. **A floating tab bar at the bottom** (mobile/10, 12): a pill that floats
    above the content with a gap on every side, 4 or 5 thin line icons, no
    labels and no fills (Shahid, 2026-12-04: "who uses filled colors"). The
-   current one is darker ink with a small dot under it. It replaces the hamburger menu as the way between the
+   current one turns brand blue (`text-brand`) with a small dot under it (Shahid, 2026-12-12: colour, not only a dot). It replaces the hamburger menu as the way between the
    main places. Thumb reach decides this: the controls live at the bottom.
    Respect `env(safe-area-inset-bottom)`.
 3. **Chips that scroll sideways** (mobile/10, 11, 12) to filter or switch the

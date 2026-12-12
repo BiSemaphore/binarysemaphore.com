@@ -394,3 +394,21 @@ now waits for the document, which is all it checks. Failed smoke runs upload
 their Playwright traces for a week. #167 had been merged on that red run;
 lessons.md records both mistakes (merging without reading results, a
 refused commit going unnoticed).
+||||||| parent of 40ac874 (feat(header): three zones, Inter, a coloured current place, a round account button)
+
+
+## [2026-12-12] feat | header | the header redesigned, and two accent colours (#171)
+
+Shahid found the bar generic: a crowded left cluster, a long empty middle,
+a Sign in pill that took space for little, and a current item marked only by
+a dot. Now three zones after design ref 03 (the mark left, the places
+centred, round controls right), the nav in Inter (the headline face), the
+current place in brand blue with a blue dot (header and phone tab bar
+alike), and the account as one round button with a tooltip. Two accent
+tokens join the palette: `--brand` (#0072b5, the logo's azure deepened to
+5.15:1 for small text, for where you are and what you can act on) and
+`--warm` (#e2531f, large headline emphasis only), plus `--brand-deep` (the
+logo's navy). The home page's closing heading, "Building something? Bring
+the problem.", moves from black to the logo's navy (4.59:1 on coral), with
+its button to match. AGENTS.md and the app-feel skill now describe the
+coloured current place.

@@ -197,7 +197,7 @@ When using it:
   `Header`): below md a floating tab bar (Home, Guide, Products, Threads,
   More) replaces the header menu; More is a native `<dialog>` sheet with the
   rest of `site.nav`. Tab copy is `site.tabs`. Icons only, no fills, no
-  labels: the current place is darker ink with a small dot under it, on
+  labels: the current place turns brand blue (`text-brand`, #0072b5) with a small dot under it, on
   phones and in the desktop header alike (Shahid rejected filled pills and
   underlines). App surfaces use
   `rounded-app` (1.5rem) even on desk pages. Before designing any page, read
