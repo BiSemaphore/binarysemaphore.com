@@ -473,3 +473,15 @@ page. Products without a mark keep their letter. Also: two unused constants
 in `home/art.tsx` that warned on every push are gone, and a lesson on dev
 servers serving stale CSS (the current nav item looked black locally while
 the live site was blue).
+
+## [2026-12-12] fix | auth | the sign-in callback no longer redirects off the site (#176)
+
+Found while moving `/login` to the new look. `/auth/callback` redirected to
+`${base}${next}` with `next` straight from the URL, so `next=@evil.com`
+gave `https://binarysemaphore.com@evil.com`, whose host is evil.com. Anyone
+could start a sign-in with that value and send the provider link to someone:
+after signing in they would land on the other site (phishing; the session
+cookies stay on ours). `src/lib/safe-next.ts` now accepts only a path on this
+site, used by the callback and the learn sign-in page, which had its own
+copy of a weaker check. Tests cover `@`, `//`, `/\`, control characters and
+full URLs.

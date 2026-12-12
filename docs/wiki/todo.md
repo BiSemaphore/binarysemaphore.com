@@ -80,6 +80,11 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [ ] An "ask about this chapter" side panel (waiting on Shahid: model, who
       may ask, a spending cap, whose API key)
 
+## Security
+
+- [x] The sign-in callback could send a signed-in reader to another site
+      through `next` (an open redirect); one shared check now (#176)
+
 ## Project process
 
 - [x] Wiki log, decisions, lessons, a required CI check (#154)

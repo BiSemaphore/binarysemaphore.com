@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { safeNext } from "@/lib/safe-next";
 
 /**
  * OAuth callback. The provider redirects here with a `code`; we exchange it for
@@ -8,7 +9,8 @@ import { createClient } from "@/utils/supabase/server";
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/account";
+  // Untrusted: only a path on this site, never another host.
+  const next = safeNext(searchParams.get("next"), "/account");
 
   if (code) {
     const supabase = await createClient();
