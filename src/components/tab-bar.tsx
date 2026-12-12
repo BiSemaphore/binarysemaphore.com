@@ -27,19 +27,19 @@ function Slot({ on, children }: { on: boolean; children: React.ReactNode }) {
       {children}
       <span
         aria-hidden
-        className={`absolute bottom-0.5 size-1 rounded-full bg-foreground transition-opacity ${on ? "opacity-100" : "opacity-0"}`}
+        className={`absolute bottom-0.5 size-1 rounded-full bg-brand transition-opacity ${on ? "opacity-100" : "opacity-0"}`}
       />
     </span>
   );
 }
 
 const slotLink = (on: boolean) =>
-  `flex items-center justify-center rounded-full transition-colors ${on ? "text-foreground" : "text-subtle hover:text-foreground"}`;
+  `flex items-center justify-center rounded-full transition-colors ${on ? "text-brand" : "text-subtle hover:text-foreground"}`;
 
 /**
  * The phone's app shell (below md): a small frosted pill that floats above
  * the page with the four main places and More. Icons only, no fills: the
- * current place is darker ink with a dot under it. Names are for screen
+ * current place turns brand blue with a blue dot under it, as in the header. Names are for screen
  * readers (aria-label). Replaces the header menu on phones
  * (.agents/skills/app-feel, mobile refs 10 and 12).
  *

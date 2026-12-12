@@ -372,7 +372,6 @@ Helm, Bedrock, SQS, S3, SES, Lambda, CloudWatch, Secrets Manager, GitHub
 Actions with OIDC), written from his own description of the stack. It missed
 #166 because its commit subject started with a capital letter and the hook
 refused it.
-||||||| parent of 78bca1e (docs(wiki): log the legal and services pages, and every page in the new look)
 
 ## [2026-12-12] feat | site | privacy, terms and services in the new look (#168)
 
@@ -394,3 +393,25 @@ now waits for the document, which is all it checks. Failed smoke runs upload
 their Playwright traces for a week. #167 had been merged on that red run;
 lessons.md records both mistakes (merging without reading results, a
 refused commit going unnoticed).
+
+## [2026-12-12] feat | header | the header redesigned, and two accent colours (#171)
+
+Shahid found the bar generic: a crowded left cluster, a long empty middle,
+a Sign in pill that took space for little, and a current item marked only by
+a dot. Now three zones after design ref 03 (the mark left, the places
+centred, round controls right), the nav in Inter (the headline face), the
+current place in brand blue with a blue dot (header and phone tab bar
+alike), and the account as one round button with a tooltip. Two accent
+tokens join the palette: `--brand` (#0072b5, the logo's azure deepened to
+5.15:1 for small text, for where you are and what you can act on) and
+`--warm` (#e2531f, large headline emphasis only), plus `--brand-deep` (the
+logo's navy). The home page's closing heading, "Building something? Bring
+the problem.", moves from black to the logo's navy (4.59:1 on coral), with
+its button to match. AGENTS.md and the app-feel skill now describe the
+coloured current place. Review fixes: the phone tab bar renders outside
+the header (the header's backdrop blur had become its containing block and
+pinned it to the top), the centred grid uses minmax(0, 1fr) and shows the
+mark alone between md and lg so seven places fit, the brand blue has a dark
+value (#5cb8f5) for pages outside the new look, and Inter applies to the
+nav only inside it (`desk:font-punch`), so no face jumps while a page
+loads.

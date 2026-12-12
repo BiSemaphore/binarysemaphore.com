@@ -36,6 +36,14 @@
    red accent, and dark contrast bands (#111 / #1e1e1e) for hero/footer drama.
    Generous radii, soft shadows. */
 :root {
+  /* The two accents of the new look (2026-12-12): brand blue marks where you
+     are and what you can act on (the logo's azure, deepened to 5.15:1 on
+     white for small text); warm marks emphasis in large headlines only
+     (3.82:1, large text). */
+  --brand: #0072b5;
+  --brand-deep: #003554; /* the logo's navy: headings on coral (4.59:1) */
+  --warm: #e2531f;
+
   /* Canvas */
   --background: #f6f6f4; /* neutral white-smoke */
   --foreground: #111111; /* near-black ink */
@@ -99,6 +107,7 @@
 }
 
 .dark {
+  --brand: #5cb8f5; /* 7.3:1 on #1e1e1e */
   --background: #1e1e1e; /* deep neutral */
   --foreground: #f5f5f5;
   --muted: #d1d1d1; /* light-grey */
@@ -146,6 +155,11 @@
   --color-band: var(--band);
   --color-band-deep: var(--band-deep);
   --color-band-border: var(--band-border);
+
+  /* The new look's two accents -> text-brand, text-warm */
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-warm: var(--warm);
 
   /* Candy panel colors -> bg-coral, text-blue, etc. */
   --color-coral: var(--coral);

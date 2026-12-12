@@ -169,7 +169,7 @@ export function StackType() {
   );
 }
 
-/** The close: one coral block, one sentence, one way to reach us. Ink on coral is 6.6:1. */
+/** The close: one coral block, one sentence, one way to reach us. Navy heading on coral 4.59:1, ink body 5.97:1. */
 export function ClosingBlock() {
   const t = site.home.closing;
   const { body, cta } = site.closing;
@@ -177,7 +177,9 @@ export function ClosingBlock() {
     <section id="contact" aria-labelledby="closing-title" className={wrap}>
       <div className="mx-auto flex max-w-6xl flex-col gap-8 rounded-app bg-coral-mark px-6 py-10 text-ink sm:px-12 sm:py-14 md:flex-row md:items-end md:justify-between">
         <div>
-          <h2 id="closing-title" className="text-balance text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.04]">
+          {/* The heading in the logo's navy (Shahid, 2026-12-12: not black);
+              navy on coral is 4.59:1, white would be 2.79:1. */}
+          <h2 id="closing-title" className="text-balance text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.04] text-brand-deep">
             <span className="font-punch font-extrabold tracking-[-0.04em]">{t.statement}</span>{" "}
             <span className="block font-aside font-light italic tracking-[-0.02em]">{t.aside}</span>
           </h2>
@@ -185,7 +187,7 @@ export function ClosingBlock() {
         </div>
         <Link
           href={cta.href}
-          className="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-full bg-ink px-6 text-[0.9375rem] font-semibold text-paper-white transition-transform hover:-translate-y-0.5 motion-reduce:transition-none md:self-auto"
+          className="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-full bg-brand-deep px-6 text-[0.9375rem] font-semibold text-paper-white transition-transform hover:-translate-y-0.5 motion-reduce:transition-none md:self-auto"
         >
           {cta.label}
           <ArrowRightIcon className="size-4" />

@@ -22,9 +22,11 @@ export function NavLabel({ item }: { item: NavLinkItem }) {
 }
 
 /**
- * The header's links, left beside the wordmark. The section you are in is
- * darker ink with a dot under it, the same mark as the phone tab bar's current
- * place, and is announced with aria-current. No fills, no underlines.
+ * The header's links, centred in the bar. The section you are in turns brand
+ * blue with a blue dot under it (Shahid, 2026-12-12: the current item should
+ * change colour, not only gain a dot), and is announced with aria-current.
+ * No fills, no underlines. Inter, the headline face, so the bar matches the
+ * page.
  * The only client code in the header: it needs the pathname to know where you
  * are.
  */
@@ -35,8 +37,8 @@ export function HeaderNav({ items, linkBase = "" }: { items: NavLinkItem[]; link
       <ul className="flex items-center gap-0.5">
         {items.map((item) => {
           const current = !linkBase && isCurrent(item.href, pathname);
-          const cls = `relative flex h-9 shrink-0 items-center whitespace-nowrap px-3 text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-foreground after:transition-opacity ${
-            current ? "text-foreground after:opacity-100" : "text-subtle after:opacity-0 hover:text-foreground"
+          const cls = `relative flex h-10 shrink-0 items-center whitespace-nowrap px-2 text-sm font-medium tracking-[-0.01em] desk:font-punch lg:px-3 lg:text-[0.9375rem] transition-colors after:absolute after:bottom-0.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-brand after:transition-opacity ${
+            current ? "text-brand after:opacity-100" : "text-muted after:opacity-0 hover:text-foreground"
           }`;
           return (
             <li key={item.href}>
