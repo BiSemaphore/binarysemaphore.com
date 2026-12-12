@@ -13,14 +13,12 @@ What is being built right now, with its pull request or branch. Every merge
 rewrites this section to match what is still in flight at that moment, so
 the copy on `main` is never more than one merge out of date.
 
-- Nothing in flight. Next: the first item below.
+- Release 0.9.0: the header, progress, logos, sign in, error pages, dark
+  mode and covers shipped since 0.8.0 (starting next)
 
 ## Up next, in order
 
-1. Skills: writing and verifying a guide chapter, figure tips, the wiki log
-   and releases
-2. Release 0.9.0
-3. Learning tree phase 3: a where-you-are trail inside a chapter
+1. Learning tree phase 3: a where-you-are trail inside a chapter
 
 ## Pages in the new look
 
@@ -109,8 +107,9 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [x] Smoke tests that do not flake on image loading, and traces kept for
       failures (#169)
 - [x] Releases from the log: 0.6.0, 0.7.0, 0.8.0
-- [ ] Skills for the work done most lately: writing and verifying a guide
-      chapter, figure tips, the wiki log and releases
+- [x] Skills for the work done most lately: `guide-chapter` (write, verify
+      and publish a chapter, with its scripts), `figure-tips`, `wiki-release`
+      (#181)
 - [ ] Release 0.9.0 when the theme work is merged
 - [ ] Screenshots for Ascent and Booking.go (their cards show a colour tile
       until then)

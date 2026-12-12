@@ -51,7 +51,8 @@ flight and next.
 - **Releases:** a `chore/release-vX.Y.Z` pull request turns the log entries
   since the last tag into a `CHANGELOG.md` section, bumps `package.json`, and
   is tagged on merge. Cut one whenever shipped entries are waiting, at the
-  latest at the end of every working session.
+  latest at the end of every working session. The `wiki-release` skill walks
+  the log, `todo.md`, the rebase of two open pull requests and a release.
 - **Pull requests** are assigned to the owner (`--assignee shahid-io`) and
   carry no AI attribution: no co-author trailers, no "generated with" lines,
   in commits, descriptions or squash messages.
@@ -69,7 +70,9 @@ flight and next.
   a one-way sync and the files were deleted. A body is compiled at request time by
   `src/lib/mdx/runtime.tsx`, whose plugin list must stay in step with the one in
   `next.config.ts` (Turbopack takes plugin names, the runtime takes functions).
-- `/ai-stack` is a guide in parts, chapters and sections, read at the reader's
+- `/ai-stack` (write and publish a chapter with the `guide-chapter` skill,
+  figures and their tips with `figure-tips`) is a guide in parts, chapters
+  and sections, read at the reader's
   own pace: **no weeks, hours or schedules anywhere** (owner's rule; a test
   enforces it). Its structure (parts, chapters, maths notes, checklist,
   glossary) is `src/lib/ai-stack.ts`; each chapter's prose is a `documents`

@@ -1,0 +1,80 @@
+---
+name: guide-chapter
+description: Write, verify and publish a chapter of the AI guide (/ai-stack) for binarysemaphore. Use when writing a new chapter, deepening or correcting one, adding further reading, or checking a chapter's code and numbers. Covers where chapters live (Postgres, not git), the house rules for chapter prose, running every code block with plain Python, the MDX compile check, the backup-then-publish step, and the wiki entry that records it.
+---
+
+# Guide chapter: write, verify, publish
+
+A chapter's **structure** (part, number, slug, title, the "what you learn"
+line, its checklist items) is code in `src/lib/ai-stack.ts`. Its **prose** is
+a row in Postgres: `public.documents`, `collection = 'chapter'`,
+`scope = 'ai-stack'`, read by `src/lib/chapters.ts` on every request and
+edited at Chapters in the admin. `reading_minutes` is a generated column.
+There is no file for a chapter body in git.
+
+Scripts live next to this file. Everything they write goes to a scratch
+directory you pass in (the session scratchpad), never the repo.
+
+```
+assemble.py   template.mdx + real .py files + their real output -> chapter.mdx
+verify.sh     runs every python block, counts dashes and clock words, lists diagrams, compiles
+compile.mjs   the MDX compile with the chapter plugins (GFM, maths via KaTeX)
+publish.sh    backs up the live body, then writes the new one through the management API
+```
+
+## Rules for chapter prose
+
+- **No clocks.** No weeks, hours, schedules or "day 1" anywhere in the guide
+  (Shahid's rule; a test enforces it on the structure, `verify.sh` counts it
+  in prose).
+- **No em or en dashes, no emojis.** Plain, concrete, engineer's voice; "we".
+- **Nothing invented.** Every number, version, date, price, benchmark and
+  quote comes from a source you read (a paper, official docs, the project's
+  own repo) or from code you ran. Cite it in "Further reading". If you cannot
+  check a number, leave it out.
+- **Code that runs.** Every python block runs as printed and its output is
+  the real output. Stand-ins are plain Python or NumPy. **Never run or pull a
+  local language model** (Ollama or otherwise) to verify a chapter: it uses
+  Shahid's machine for something he did not ask for (memory:
+  feedback-no-local-llm).
+- **Figures explain, never decorate.** `<Diagram name="..." />` names a
+  registered diagram (`src/components/ai-stack/diagrams/index.tsx`) or a
+  section figure (`src/lib/section-figures.ts`, see the `figure-tips` skill).
+  Every figure uses real values.
+- **Terms and maths.** `<Term t="...">` for a word in the glossary; `$...$`
+  for maths (KaTeX, chapters only). A literal dollar is written `\$`.
+- **Sections are `##` headings**; their ids come from the text, and the
+  chapter rail, the contents tree and reading progress key on them. Renaming
+  a heading drops its read marks for readers who had it, so rename on
+  purpose.
+- Every chapter ends with "Where people go wrong" and "Further reading".
+
+## The loop
+
+1. **Read the live chapter first.** Back it up even if you only change a
+   word (`publish.sh` also does this, but read before you write).
+2. **Write in a scratch folder.** Prose in `template.mdx`; each runnable
+   block as its own `.py` file whose first line is `# file: name.py`, pulled
+   in with `{{file:name.py}}`, and its output with `{{out:name.out}}`.
+3. **Run the code and save the output**, then assemble:
+   `python3 assemble.py <dir> chapter.mdx`.
+4. **Verify:** `PY=<venv>/bin/python bash verify.sh chapter.mdx <scratch>`.
+   Dashes 0, escaped dollars only where meant, clock words empty, every
+   block runs, "compiled ok". A venv with numpy:
+   `python3 -m venv <scratch>/venv && <scratch>/venv/bin/pip install numpy`.
+5. **Review the numbers** with a second pass (a code-review agent on the
+   chapter file works): wrong arithmetic in a worked example is the most
+   common defect this guide has shipped.
+6. **Publish:** `bash publish.sh <slug> chapter.mdx <scratch>`. It prints the
+   new `reading_minutes` and length; a missing row or a short backup stops it.
+7. **Look at it** on the site (`/ai-stack?chapter=<slug>`) with `shoot.mjs`,
+   light and `--dark`, at both widths.
+8. **Log it.** Content published to Postgres leaves no trace in git, so add
+   an entry to `docs/wiki/log.md` in the next pull request
+   (`## [YYYY-MM-DD] content | ai-stack | what changed (#PR)`), and keep
+   `todo.md` current (see `wiki-release`).
+
+## Rolling back
+
+The backup is the live row as JSON (`<scratch>/backups/<slug>.<time>.json`).
+To restore, write its `body_mdx` to a file and run `publish.sh` with it.
