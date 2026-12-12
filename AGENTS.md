@@ -51,7 +51,8 @@ flight and next.
 - **Releases:** a `chore/release-vX.Y.Z` pull request turns the log entries
   since the last tag into a `CHANGELOG.md` section, bumps `package.json`, and
   is tagged on merge. Cut one whenever shipped entries are waiting, at the
-  latest at the end of every working session.
+  latest at the end of every working session. The `wiki-release` skill walks
+  the log, `todo.md`, the rebase of two open pull requests and a release.
 - **Pull requests** are assigned to the owner (`--assignee shahid-io`) and
   carry no AI attribution: no co-author trailers, no "generated with" lines,
   in commits, descriptions or squash messages.
@@ -80,6 +81,8 @@ flight and next.
   mechanism with real values, never decoration) and `<Term t="...">` (plain
   meanings from the glossary). Maths (`$...$`) is typeset by KaTeX for
   chapters only (`MdxBody math`), so a dollar sign in a thread stays a dollar.
+  Write and publish a chapter with the `guide-chapter` skill, and figures
+  and their tips with `figure-tips`.
 - `src/lib/learn.ts` — reads the study notebook catalog from Postgres, serving
   `learn.binarysemaphore.com` (`src/app/learn/`). The `notebooks` table is the
   catalog; this file holds the types, the three editions and the lecture series,

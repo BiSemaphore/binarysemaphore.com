@@ -17,6 +17,8 @@ import { useMDXComponents } from "@/mdx-components";
  * name because it cannot receive imported functions; this takes the functions
  * themselves. Same plugins, same options, two spellings. If a thread suddenly
  * loses its syntax highlighting or its heading anchors, they have drifted.
+ * The guide-chapter skill's `compile.mjs` mirrors `mathOptions` too, to check
+ * a chapter before it is published: change it with this.
  *
  * `remark-frontmatter` is deliberately absent: the frontmatter was parsed once
  * by the sync script and lives in columns. A body in the database is prose

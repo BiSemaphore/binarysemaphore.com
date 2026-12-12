@@ -579,3 +579,28 @@ caught them (lessons.md). Review fixes: the marker check reads only changed file
 marker shape, and cannot hang on empty input; the cover test fails when a
 thread is coloured but not drawn; the content-editing skill points at the
 new file; and AGENTS.md says the short labels inside a drawing live with it.
+
+## [2026-12-13] docs | skills | skills for chapters, figure tips, and the wiki and releases (#181)
+
+Shahid asked why the project had so few skills for the work done most. Three
+new ones, under `.agents/skills/` and linked from `.claude/skills/`:
+`guide-chapter` (where a chapter lives, the house rules for its prose, and
+the scripts that were living in a session scratchpad: `assemble.py` stitches
+real code and its real output into a chapter, `verify.sh` runs every block
+with plain Python and counts dashes and clock words, `compile.mjs` compiles
+the body with the chapter plugins, `publish.sh` backs up the live row and
+writes the new one); `figure-tips` (the figure kinds, the tip rules, the test
+that holds them); and `wiki-release` (the log, `todo.md`'s In progress, the
+rebase two open pull requests need, and cutting a release). AGENTS.md points
+at them. Review fixes, all tested: a `run.py` step writes the output files
+`assemble.py` needs (the order was circular); `verify.sh` and every script
+exit non-zero on failure and work from outside the repo; `compile.mjs`
+mirrors the site's chapter plugins exactly and fails on a formula KaTeX
+cannot set (runtime.tsx points back to it); `publish.sh` validates the slug,
+backs up drafts through the management API, and checks one row changed.
+Publishing the live foundation-models body back left its checksum the same. A second review's fixes, tested the same way: the assembled chapter lands
+where the next step looks; `verify.sh` checks every `<Diagram name>` against
+the registry, runs blocks in chapter order (not pycon transcripts, no
+duplicate names), and leaves a hash that `publish.sh` requires; publish reads
+the token from the environment or through zsh, never by sourcing a zsh file
+in bash.
