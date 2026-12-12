@@ -90,12 +90,3 @@ async function readBodies(): Promise<{ slug: string; body: string }[]> {
   if (error) throw new Error(`Could not read the contents: ${error.message}`);
   return (data ?? []).filter((r) => r.body_mdx).map((r) => ({ slug: r.slug as string, body: r.body_mdx as string }));
 }
-
-/**
- * The table of contents: every written chapter's sections, by slug. Reads the
- * bodies (the headings live in them), which is a few hundred KB at most for
- * the whole guide; nothing here is cached, as for every other read.
- */
-export async function getContents(): Promise<Record<string, Section[]>> {
-  return (await getGuideIndex()).contents;
-}

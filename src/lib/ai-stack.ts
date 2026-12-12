@@ -82,7 +82,7 @@ export const aiStack = {
       // which, from the "(chapter 5)" citations in the chapters themselves.
       links: {
         label: "How the chapters lean on each other",
-        hint: "Every line is a chapter pointing back to another, coloured by the part it comes from. Pick a chapter to see what it leans on and what leans on it.",
+        hint: "Every line is a chapter pointing to another, coloured by the part it comes from. Pick a chapter to see what it leans on and what leans on it.",
         legend: "Lines run from the part a chapter is in",
         leansOn: "Leans on",
         leanedOnBy: "Leaned on by",

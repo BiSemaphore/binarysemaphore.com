@@ -11,13 +11,25 @@
 export type GuideLink = { from: number; to: number; count: number };
 
 // "chapter 5", "Chapter 5", "chapters 4 and 6", "chapters 3, 7 and 12",
-// "chapters 3, 7, and 12", "chapters 2 or 3".
-const CITE = /\b[Cc]hapters?\s+(\d+(?:(?:\s*,\s*|\s+and\s+|\s+or\s+|\s*,\s*and\s+)\d+)*)/g;
+// "chapters 3, 7, and 12", "chapters 2 or 3". Not "chapter 5.3" (a section
+// number) and not "chapter 3 of Goodfellow" (another book's chapter).
+const CITE = /\b[Cc]hapters?\s+(\d+(?:(?:\s*,\s*|\s+and\s+|\s+or\s+|\s*,\s*and\s+)\d+)*)(?!\.\d|\d|\s+of\b)/g;
+
+/**
+ * The prose a citation can be in: not code (a fence or inline backticks),
+ * where "chapter 3" is data, and not the further reading list, which names
+ * other books' chapters.
+ */
+export function proseOf(body: string): string {
+  const reading = body.search(/^## Further reading\b/m);
+  const main = reading === -1 ? body : body.slice(0, reading);
+  return main.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
+}
 
 /** The numbers one body cites, each as often as it is cited. */
 export function citedIn(body: string): number[] {
   const out: number[] = [];
-  for (const m of body.matchAll(CITE)) {
+  for (const m of proseOf(body).matchAll(CITE)) {
     for (const n of m[1].match(/\d+/g) ?? []) out.push(Number(n));
   }
   return out;

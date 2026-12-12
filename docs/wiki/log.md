@@ -645,4 +645,8 @@ it names the most leaned-on chapter (today chapter 5, by 13 chapters). On a
 phone the drawing would be too small to tap, so the same facts are a list.
 The links come from the chapters' own "(chapter 5)" citations, parsed by
 `lib/guide-links.ts` (tested) from the same read of the bodies that builds
-the contents (`getGuideIndex`), so it costs no extra query: 131 links today.
+the contents (`getGuideIndex`), so it costs no extra query: 130 links today. Review fixes: a citation in code, in the
+further reading list ("chapter 3 of" another book) or a section number
+("chapter 5.3") is not a link; the picked chapter's own links start at it;
+the spoken update follows a pick, never a hover; a separate focus ring;
+"Show every section" hides in this view; `getContents` is gone.

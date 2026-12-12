@@ -139,7 +139,8 @@ export function ChapterMap({ contents, links, search }: { contents: Record<strin
           <div className="mt-3">
             <ViewSwitch view={view} onChange={setView} labels={g.views} label={g.views.label} />
           </div>
-          <div className="mt-2 flex justify-end">
+          {/* Folding sections means nothing in the links view. */}
+          <div className={`mt-2 flex justify-end ${view === "links" ? "invisible" : ""}`}>
             <button
               type="button"
               aria-pressed={!!openAll}

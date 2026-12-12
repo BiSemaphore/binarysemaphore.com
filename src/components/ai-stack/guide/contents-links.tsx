@@ -4,11 +4,10 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { aiStack } from "@/lib/ai-stack";
 import type { GuideLink } from "@/lib/guide-links";
-import { chapterHref } from "@/lib/guide-tree";
+import { chapterHref, ROMAN } from "@/lib/guide-tree";
 
 const g = aiStack.copy.guide;
 const t = g.links;
-const ROMAN = ["I", "II", "III"];
 
 // Each part's colour: its paper for the hub and its chapters' nodes, and a
 // darker line of the same hue for the links it makes (3:1 or more on white,
@@ -75,13 +74,20 @@ export function ContentsLinks({ links }: { links: GuideLink[] }) {
           {/* The links: under everything, faded when a chapter is picked
               unless they touch it. */}
           {links.map((l) => {
-            const hub = { x: CX - 60, y: HUB_Y[partOf(l.from)] };
             const to = nodes[l.to - 1];
             const on = focus === null || l.from === focus || l.to === focus;
+            // A line starts at its part's hub; for the picked chapter's own
+            // links it starts at the chapter, bowing left between the two, so
+            // what it leans on is drawn from it.
+            const own = focus !== null && l.from === focus;
+            const from = nodes[l.from - 1];
+            const d = own
+              ? `M${from.x - 17} ${from.y} C${from.x - 240} ${from.y}, ${to.x - 240} ${to.y}, ${to.x - 17} ${to.y}`
+              : `M${CX - 60} ${HUB_Y[partOf(l.from)]} C${CX + 160} ${HUB_Y[partOf(l.from)]}, ${to.x - 200} ${to.y}, ${to.x - 17} ${to.y}`;
             return (
               <path
                 key={`${l.from}-${l.to}`}
-                d={`M${hub.x} ${hub.y} C${hub.x + 220} ${hub.y}, ${to.x - 200} ${to.y}, ${to.x - 17} ${to.y}`}
+                d={d}
                 fill="none"
                 stroke={PART_LINE[partOf(l.from)]}
                 strokeWidth={Math.min(1.25 + (l.count - 1) * 0.6, 4)}
@@ -124,9 +130,11 @@ export function ContentsLinks({ links }: { links: GuideLink[] }) {
                 }}
                 onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(node.n)}
                 onPointerLeave={() => setHovered(null)}
-                className="cursor-pointer outline-none [&:focus-visible>circle:first-child]:stroke-[3]"
+                className="group/node cursor-pointer outline-none"
                 opacity={dim ? 0.35 : 1}
               >
+                {/* The keyboard's ring: ink, outside the node, unlike a pick. */}
+                <circle cx={node.x} cy={node.y} r={24} fill="none" stroke="var(--ink)" strokeWidth={2} strokeDasharray="3 3" className="opacity-0 group-focus-visible/node:opacity-100" />
                 <circle cx={node.x} cy={node.y} r={17} fill={PART_FILL[node.part]} stroke={isPicked ? "var(--ink)" : PART_LINE[node.part]} strokeWidth={isPicked ? 3 : 1.5} />
                 <text x={node.x} y={node.y + 5} textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="14" fill="var(--ink)">
                   {node.n}
@@ -151,8 +159,8 @@ export function ContentsLinks({ links }: { links: GuideLink[] }) {
 
         {/* What the picked chapter leans on and what leans on it. */}
         <div aria-live="polite" className="mt-4 rounded-[1rem] bg-inset p-4 text-[0.9375rem] sm:p-5">
-          {focus !== null ? (
-            <Detail n={focus} leansOn={leansOn(focus).map((l) => l.to)} leanedOnBy={leanedOnBy(focus).map((l) => l.from)} />
+          {picked !== null ? (
+            <Detail n={picked} leansOn={leansOn(picked).map((l) => l.to)} leanedOnBy={leanedOnBy(picked).map((l) => l.from)} />
           ) : (
             <p>
               {t.pick}
