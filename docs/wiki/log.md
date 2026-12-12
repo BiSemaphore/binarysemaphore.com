@@ -385,3 +385,12 @@ plain line, and each service page's offerings become plain bordered cards.
 Both legal pages called Binary Semaphore "a software studio", which
 contradicts the positioning (not a company), so that phrase now says what
 the site is: two engineers showing what they build.
+
+## [2026-12-12] fix | ci | the engineer profile smoke test no longer flakes, and failures keep their traces (#169)
+
+The profile test waited for the full load event, every image included, and
+timed out on #167 and #168 while passing on main, on a rerun and locally. It
+now waits for the document, which is all it checks. Failed smoke runs upload
+their Playwright traces for a week. #167 had been merged on that red run;
+lessons.md records both mistakes (merging without reading results, a
+refused commit going unnoticed).

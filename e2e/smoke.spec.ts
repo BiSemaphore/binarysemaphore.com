@@ -43,7 +43,10 @@ test("an engineer card opens the profile", async ({ page }) => {
 });
 
 test("an engineer profile links back to the engineers page, not the home page", async ({ page }) => {
-  await page.goto("/engineers/shahid");
+  // Wait for the document, not every image: the link is what this test is
+  // about, and on a busy CI runner the first resized image could push the
+  // full load event past the timeout (#167, #168).
+  await page.goto("/engineers/shahid", { waitUntil: "domcontentloaded" });
   await page.locator('main a[href="/engineers"]').first().click();
   await expect(page).toHaveURL(/\/engineers$/);
 });
