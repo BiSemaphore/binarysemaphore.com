@@ -8,8 +8,7 @@ import {
   formatDate,
 } from "@/lib/threads";
 import { MdxBody } from "@/lib/mdx/runtime";
-import { threadCovers } from "@/lib/thread-covers";
-import { Photo } from "@/components/photo";
+import { ThreadArt } from "@/components/threads/thread-art";
 import { ArrowRightIcon } from "@/components/icons";
 import { Header } from "@/components/header";
 import { JsonLd, articleJsonLd } from "@/components/json-ld";
@@ -70,7 +69,6 @@ export default async function ThreadPage({
   if (!thread || !body) notFound();
 
   const t = site.threadsPage;
-  const cover = threadCovers[slug];
 
   return (
     <DeskPage>
@@ -104,11 +102,9 @@ export default async function ThreadPage({
             {thread.tags.length > 0 ? <p className="mt-5 font-mono text-xs text-subtle">{thread.tags.map((tag) => `#${tag}`).join("  ")}</p> : null}
           </header>
 
-          {cover ? (
-            <div className="mt-10 rounded-app border border-border p-2">
-              <Photo src={cover} alt="" priority sizes="(min-width: 768px) 720px, 100vw" className="aspect-[2/1] w-full rounded-[1.1rem]" />
-            </div>
-          ) : null}
+          <div className="mt-10 rounded-app border border-border p-2">
+            <ThreadArt slug={slug} className="aspect-[5/2] w-full rounded-[1.1rem]" />
+          </div>
 
           <article className="thread thread-modern mt-10">
             <MdxBody source={body} />

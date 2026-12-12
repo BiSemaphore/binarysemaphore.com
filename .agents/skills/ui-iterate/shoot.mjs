@@ -83,6 +83,9 @@ function audit(isPhone) {
     let opacity = 1; for (let e = el; e; e = e.parentElement) opacity *= +getComputedStyle(e).opacity;
     if (opacity < 0.05) continue;
     const label = `"${t.textContent.trim().slice(0, 36)}"`;
+    // Text painted through background-clip: text (the <Bold> pen mark) has a
+    // transparent colour; what shows is a gradient a script cannot measure.
+    if (cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text') { warns.push(`CLIP-TEXT (check by eye): ${label}`); continue; }
     // Text in a box that scrolls or clips (a long line in a code block, a
     // list scrolled inside a sidebar) is measured where it is visible: its
     // midpoint can sit past the box's edge, over whatever is beside it. The

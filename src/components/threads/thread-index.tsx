@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { formatDate, type ThreadMeta } from "@/lib/threads";
-import { threadCovers } from "@/lib/thread-covers";
-import { Photo } from "@/components/photo";
+import { ThreadArt } from "@/components/threads/thread-art";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { TopicPicker } from "@/components/threads/topic-picker";
 
@@ -96,10 +95,9 @@ function Meta({ thread }: { thread: ThreadMeta }) {
 /** The newest thread: a larger card, its cover across the top. */
 function Featured({ thread }: { thread: ThreadMeta }) {
   const t = site.threadsPage;
-  const cover = threadCovers[thread.slug];
   return (
     <article className="group relative mt-8 overflow-hidden rounded-app border border-border bg-background p-2 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none">
-      {cover ? <Photo src={cover} alt="" priority sizes="(min-width: 1024px) 960px, 100vw" className="aspect-[21/9] w-full rounded-[1.1rem] object-cover" /> : null}
+      <ThreadArt slug={thread.slug} className="aspect-[3/1] w-full rounded-[1.1rem]" />
       <div className="px-4 pt-5 pb-4 sm:px-6">
         <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
           <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
@@ -123,7 +121,6 @@ function Featured({ thread }: { thread: ThreadMeta }) {
 
 /** One thread as a card: words left, the cover as the object on the right. */
 function ThreadCard({ thread }: { thread: ThreadMeta }) {
-  const cover = threadCovers[thread.slug];
   return (
     <li className="group relative flex items-center gap-4 rounded-app border border-border bg-background p-4 transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none sm:gap-6 sm:p-5">
       <div className="min-w-0 flex-1">
@@ -136,11 +133,7 @@ function ThreadCard({ thread }: { thread: ThreadMeta }) {
         {thread.description ? <p className="mt-1.5 line-clamp-2 max-w-[64ch] text-[0.9375rem] leading-relaxed text-muted">{thread.description}</p> : null}
         {thread.tags.length ? <p className="mt-2 hidden font-mono text-xs text-subtle sm:block">{thread.tags.slice(0, 4).map((tag) => `#${tag}`).join("  ")}</p> : null}
       </div>
-      {cover ? (
-        <Photo src={cover} alt="" sizes="160px" className="aspect-square w-20 shrink-0 rounded-[1rem] object-cover sm:aspect-[4/3] sm:w-40" />
-      ) : (
-        <ArrowRightIcon aria-hidden className="size-5 shrink-0 text-subtle" />
-      )}
+      <ThreadArt slug={thread.slug} className="aspect-square w-20 shrink-0 rounded-[1rem] sm:aspect-[4/3] sm:w-40" />
       <span aria-hidden className="pointer-events-none absolute inset-0 hidden rounded-app outline-2 outline-offset-4 outline-ink group-has-[a:focus-visible]:block" />
     </li>
   );

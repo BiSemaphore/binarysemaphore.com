@@ -35,6 +35,12 @@ at the bottom. Each: what happened, the cause, what we do now.
 - **A figure after a lead-in ending in a colon splits the sentence from its
   list.** Put a section figure before "How it works" or at the section end.
 
+- **A conflicted stash pop can reach a commit.** Popping work onto a rebased
+  branch conflicted in `shoot.mjs`; the markers were committed, and only the
+  pre-push lint caught them, because it happens to parse that file. Look at
+  `git status` after every pop and rebase; `check.sh` now fails on markers
+  in any changed file.
+
 ## Styling
 
 - **Desk pages force `rounded-2xl` and `rounded-xl` to 2px.** Use an explicit
