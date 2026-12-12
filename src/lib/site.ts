@@ -74,13 +74,13 @@ export const site: SiteConfig = {
 
   // --- Engineers -----------------------------------------------------------
   engineersPage: {
-    label: "the people",
+    label: "The people",
     statement: "engineers,",
     aside: "one bench.",
     lead: "The people behind the work, who build things and care about getting the fundamentals right.",
-    builds: "builds",
-    latest: "latest",
-    profile: "read the profile",
+    builds: "Builds",
+    latest: "Latest",
+    profile: "Read the profile",
     email: "Email",
   },
 

@@ -21,7 +21,7 @@ const kindDot: Record<TeamEvent["kind"], string> = {
  */
 function EventArt({ event }: { event: TeamEvent }) {
   const logo = event.logo ? (
-    <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-soft ring-1 ring-black/5">
+    <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-[0.75rem] bg-white p-1 ring-1 ring-black/5">
       <Image
         src={event.logo}
         alt=""
@@ -35,7 +35,7 @@ function EventArt({ event }: { event: TeamEvent }) {
 
   return (
     <div className="relative">
-      <div className="aspect-[16/10] overflow-hidden rounded-xl border border-border bg-background">
+      <div className="aspect-[16/10] overflow-hidden rounded-[0.75rem] border border-border bg-background">
         {event.cover ? (
           <Image
             src={event.cover}
@@ -70,7 +70,7 @@ function EventCard({ event }: { event: TeamEvent }) {
           <p className="font-mono text-xs text-subtle">{formatEventDate(event)}</p>
         </div>
         <div className="mt-2 flex items-start justify-between gap-3">
-          <h3 className="font-display text-lg font-bold leading-snug tracking-tight text-foreground">
+          <h3 className="font-punch text-lg font-extrabold leading-snug tracking-[-0.03em] text-foreground">
             {event.name}
           </h3>
           {event.href ? (
@@ -84,7 +84,7 @@ function EventCard({ event }: { event: TeamEvent }) {
       </div>
     </>
   );
-  const card = "group flex h-full flex-col rounded-2xl border border-border bg-card p-4 shadow-soft";
+  const card = "group flex h-full flex-col rounded-[1.25rem] border border-border bg-background p-4";
   return event.href ? (
     <a
       href={event.href}

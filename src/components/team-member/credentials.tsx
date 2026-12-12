@@ -34,7 +34,7 @@ function CertCard({ cert }: { cert: NonNullable<TeamMember["certifications"]>[nu
     </>
   );
   const card =
-    "group flex h-full items-start gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-soft";
+    "group flex h-full items-start gap-3.5 rounded-[1.25rem] border border-border bg-background p-4";
   return cert.href ? (
     <a
       href={cert.href}
@@ -52,7 +52,7 @@ function CertCard({ cert }: { cert: NonNullable<TeamMember["certifications"]>[nu
 function YearGroup({ group }: { group: CertYear }) {
   return (
     <div className="sm:grid sm:grid-cols-[5.5rem_1fr] sm:gap-6">
-      <p className="font-display text-2xl font-bold tracking-tight text-subtle sm:pt-3">
+      <p className="font-punch text-2xl font-extrabold tracking-[-0.03em] text-subtle sm:pt-3">
         {group.year}
       </p>
       <ul className="mt-3 grid gap-3 sm:mt-0 sm:grid-cols-2">
@@ -90,12 +90,12 @@ export function Credentials({ member }: { member: TeamMember }) {
                   >
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
                       {short ? (
-                        <p className="shrink-0 font-display text-4xl font-bold tracking-tight text-foreground sm:w-28">
+                        <p className="shrink-0 font-punch text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:w-28">
                           {short}
                         </p>
                       ) : null}
                       <div className="min-w-0 sm:border-l sm:border-border sm:pl-8">
-                        <p className="font-display text-lg font-bold leading-snug text-foreground">
+                        <p className="font-punch text-lg font-extrabold leading-snug text-foreground">
                           {name}
                         </p>
                         <p className="mt-1 text-[15px] leading-6 text-muted">{edu.school}</p>
@@ -118,7 +118,7 @@ export function Credentials({ member }: { member: TeamMember }) {
             ))}
             {earlier.length > 0 ? (
               <details className="group space-y-6">
-                <summary className="inline-flex cursor-pointer list-none items-center gap-2 py-1 text-sm font-medium text-foreground transition-colors hover:text-accent-strong sm:ml-[7rem] [&::-webkit-details-marker]:hidden">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-2 py-1 text-sm font-medium text-foreground transition-colors hover:text-foreground sm:ml-[7rem] [&::-webkit-details-marker]:hidden">
                   <span
                     aria-hidden
                     className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-background text-xs ring-1 ring-inset ring-border transition-transform group-open:rotate-90"

@@ -15,8 +15,6 @@ import { Header } from "@/components/header";
 import { JsonLd, personJsonLd } from "@/components/json-ld";
 import { Footer } from "@/components/footer";
 import { DeskPage } from "@/components/desk/desk-page";
-import { HandLoop } from "@/components/desk/hand-loop";
-import { buttonClass } from "@/components/field/button";
 import { Reveal } from "@/components/reveal";
 import {
   GitHubIcon,
@@ -65,8 +63,6 @@ export async function generateMetadata({
 // Static class names so Tailwind sees them; indexed by fact count.
 const factCols = ["", "", "sm:grid-cols-2", "sm:grid-cols-3", "sm:grid-cols-4"];
 
-const chip =
-  "rounded-full bg-background px-3 py-1.5 font-mono text-xs text-subtle ring-1 ring-inset ring-border";
 
 /** "github.com/shahid-io/beeline" from a URL, for a card's tray footer. */
 function repoLabel(href: string | undefined): string {
@@ -88,37 +84,49 @@ function initials(name: string): string {
     .toUpperCase();
 }
 
-function Hero({ member }: { member: TeamMember }) {
-  const [firstName, ...restName] = member.name.split(/\s+/);
+// One soft tile behind the portrait, as on the about page and the list.
+const TONE = ["bg-mist", "bg-sage"];
+
+const pill =
+  "inline-flex h-12 items-center gap-2 rounded-full px-5 text-[0.9375rem] font-semibold transition-colors";
+
+function Hero({ member, index }: { member: TeamMember; index: number }) {
+  const [firstName] = member.name.split(/\s+/);
   const latest = latestEvent(member);
   return (
-    <header className="grid items-center gap-14 lg:grid-cols-[1fr_auto] lg:gap-20">
+    <header className="grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-16">
       <div>
-        <p className="font-label text-[0.8125rem] font-bold uppercase tracking-[0.14em]">{member.role}</p>
-        <h1 className="mt-4 font-aside text-[clamp(3.25rem,8vw,6rem)] font-light leading-[0.98] tracking-[-0.035em]">
-          <HandLoop>{firstName}</HandLoop> {restName.join(" ")}
+        <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+          <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
+          {member.role}
+          {member.focus ? `, ${member.focus.toLowerCase()}` : ""}
+        </p>
+        <h1 className="mt-5 text-balance text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[1] text-foreground">
+          <span className="font-punch font-extrabold tracking-[-0.05em]">{member.name},</span>{" "}
+          {member.description ? (
+            <span className="block font-aside text-[clamp(1.5rem,3vw,2.5rem)] font-light italic leading-[1.15] tracking-[-0.02em]">
+              {member.description}
+            </span>
+          ) : null}
         </h1>
-        {member.description ? (
-          <p className="mt-6 max-w-[52ch] font-aside text-[clamp(1.25rem,2.2vw,1.5rem)] font-light italic leading-snug">{member.description}</p>
-        ) : null}
 
         <div className="mt-8 flex flex-wrap gap-3">
           {member.email ? (
-            <a href={`mailto:${member.email}`} className={buttonClass("primary", "text-ink")}>
-              <MailIcon className="h-4 w-4" />
+            <a href={`mailto:${member.email}`} className={`${pill} bg-foreground text-background hover:bg-foreground/85`}>
+              <MailIcon className="size-4" />
               Email {firstName}
             </a>
           ) : null}
           {member.linkedin ? (
-            <a href={member.linkedin} target="_blank" rel="noreferrer noopener" className={buttonClass("default")}>
-              <LinkedInIcon className="h-4 w-4" />
+            <a href={member.linkedin} target="_blank" rel="noreferrer noopener" className={`${pill} border border-border text-foreground hover:bg-inset`}>
+              <LinkedInIcon className="size-4" />
               LinkedIn
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           ) : null}
           {member.github ? (
-            <a href={member.github} target="_blank" rel="noreferrer noopener" className={buttonClass("default")}>
-              <GitHubIcon className="h-4 w-4" />
+            <a href={member.github} target="_blank" rel="noreferrer noopener" className={`${pill} border border-border text-foreground hover:bg-inset`}>
+              <GitHubIcon className="size-4" />
               GitHub
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
@@ -126,40 +134,25 @@ function Hero({ member }: { member: TeamMember }) {
         </div>
 
         {latest ? (
-          <a href="#events" className="mt-8 inline-block max-w-full rotate-[-1.5deg]" style={{ filter: "drop-shadow(0 10px 10px rgb(40 30 10 / 0.25))" }}>
-            <span className="desk-curl block bg-sticky px-4 pt-3 pb-6 text-ink">
-              <span className="block font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">{site.engineersPage.latest}:</span>
-              <span className="mt-1 block font-typed text-sm">
-                {latest.name}, {formatEventDate(latest)} <span aria-hidden>&darr;</span>
-              </span>
-            </span>
-          </a>
+          <p className="mt-6 text-sm text-muted">
+            <span className="font-semibold text-foreground">{site.engineersPage.latest}: </span>
+            <a href="#events" className="underline decoration-border underline-offset-4 hover:decoration-foreground">
+              {latest.name}, {formatEventDate(latest)}
+            </a>
+          </p>
         ) : null}
       </div>
 
-      <div className="relative mx-auto w-fit rotate-2 lg:mx-0">
-        <span aria-hidden className="desk-tape -top-3 left-1/2 z-[1] -translate-x-1/2 -rotate-6" />
-        <div className="desk-object bg-paper-white p-3 pb-12">
-          {member.avatar ? (
-            <Image
-              src={member.avatar}
-              alt={member.avatarAlt ?? member.name}
-              width={288}
-              height={288}
-              priority
-              className="h-56 w-56 object-cover sm:h-64 sm:w-64"
-            />
-          ) : (
-            <span aria-hidden className="flex h-56 w-56 items-center justify-center bg-mist font-aside text-6xl text-ink sm:h-64 sm:w-64">
-              {initials(member.name)}
-            </span>
-          )}
-        </div>
-        {member.focus ? (
-          <span className="desk-object absolute -bottom-4 -left-8 -rotate-6 rounded-full bg-marker px-4 py-1.5 font-hand text-2xl leading-none text-ink">
-            {member.focus.toLowerCase()}
+      {/* On a phone the portrait comes first and small, so the screen opens on
+          who this is; from lg it sits beside the name, large. */}
+      <div className={`order-first flex size-24 items-center justify-center overflow-hidden rounded-[1.25rem] text-ink sm:size-40 lg:order-none lg:size-64 lg:rounded-app ${TONE[index % TONE.length]}`}>
+        {member.avatar ? (
+          <Image src={member.avatar} alt={member.avatarAlt ?? member.name} width={288} height={288} priority className="size-full object-cover" />
+        ) : (
+          <span aria-hidden className="font-punch text-3xl font-extrabold tracking-[-0.04em] lg:text-6xl">
+            {initials(member.name)}
           </span>
-        ) : null}
+        )}
       </div>
     </header>
   );
@@ -284,24 +277,12 @@ export default async function TeamMemberPage({
       id: "skills",
       label: "Skills",
       body: (
-        <dl className="divide-y divide-border rounded-panel border border-border bg-card px-6 shadow-soft">
+        // Plain lists, not chip clouds: a group's skills read as one line.
+        <dl className="divide-y divide-border border-y border-border">
           {member.skillGroups.map((group) => (
-            <div
-              key={group.title}
-              className="py-5 sm:grid sm:grid-cols-[8.5rem_1fr] sm:gap-6"
-            >
-              <dt className="pt-1.5 text-sm font-semibold text-foreground">
-                {group.title}
-              </dt>
-              <dd className="mt-3 sm:mt-0">
-                <ul className="flex flex-wrap gap-1.5">
-                  {group.items.map((skill) => (
-                    <li key={skill} className={chip}>
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
+            <div key={group.title} className="py-4 sm:grid sm:grid-cols-[9rem_1fr] sm:gap-6">
+              <dt className="text-sm font-semibold text-foreground">{group.title}</dt>
+              <dd className="mt-1 text-[0.9375rem] leading-relaxed text-muted sm:mt-0">{group.items.join(", ")}</dd>
             </div>
           ))}
         </dl>
@@ -312,13 +293,7 @@ export default async function TeamMemberPage({
       id: "skills",
       label: "Focus areas",
       body: (
-        <ul className="flex flex-wrap gap-2">
-          {member.skills.map((skill) => (
-            <li key={skill} className={chip}>
-              {skill}
-            </li>
-          ))}
-        </ul>
+        <p className="text-[0.9375rem] leading-relaxed text-muted">{member.skills.join(", ")}</p>
       ),
     });
   }
@@ -340,23 +315,21 @@ export default async function TeamMemberPage({
         <nav className="pt-10 pb-10 text-sm" aria-label="Breadcrumb">
           <Link
             href="/engineers"
-            className="inline-flex min-h-11 items-center gap-2 font-typed text-muted transition-colors hover:text-ink"
+            className="inline-flex min-h-11 items-center gap-2 font-medium text-muted transition-colors hover:text-foreground"
           >
-            <span aria-hidden="true">&larr;</span> engineers
+            <span aria-hidden="true">&larr;</span> Engineers
           </Link>
         </nav>
 
-        <Hero member={member} />
+        <Hero member={member} index={Math.max(0, team.findIndex((m) => m.slug === member.slug))} />
 
         {facts.length >= 2 ? (
           <Reveal>
-            <dl
-              className={`desk-object mt-16 grid grid-cols-2 gap-px bg-ink/20 ${factCols[facts.length] ?? "sm:grid-cols-4"}`}
-            >
+            <dl className={`mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border py-8 ${factCols[facts.length] ?? "sm:grid-cols-4"}`}>
               {facts.map((fact) => (
-                <div key={fact.label} className="flex flex-col-reverse bg-paper-white px-6 py-5 text-ink">
-                  <dt className="mt-1 font-label text-[0.6875rem] font-bold uppercase tracking-[0.14em]">{fact.label}</dt>
-                  <dd className="font-aside text-4xl font-light tracking-[-0.02em] sm:text-5xl">
+                <div key={fact.label} className="flex flex-col-reverse">
+                  <dt className="mt-1 text-sm text-subtle">{fact.label}</dt>
+                  <dd className="font-punch text-[clamp(2.25rem,5vw,3.25rem)] font-extrabold leading-none tracking-[-0.05em] text-foreground">
                     {fact.value}
                   </dd>
                 </div>
@@ -385,29 +358,29 @@ export default async function TeamMemberPage({
               </ProfileSection>
             ))}
 
-            <Reveal>
-              <section className="bg-coral-mark px-6 py-10 text-ink sm:px-10">
-                <h2 className="desk-torn -rotate-1 bg-paper-white px-6 py-5 font-aside text-[clamp(1.5rem,3vw,2.25rem)] font-light italic leading-tight">
-                  Need a hand with something?
-                </h2>
-                <p className="mt-6 max-w-2xl text-base leading-7">{site.services.lead}</p>
-                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-                  <Link href="/#contact" className="inline-flex min-h-11 items-center font-label text-sm font-bold uppercase tracking-[0.2em] underline underline-offset-4">
-                    Write to us
-                  </Link>
-                  <Link href="/#projects" className="inline-flex min-h-11 items-center font-label text-sm font-bold uppercase tracking-[0.2em] underline underline-offset-4">
-                    See what we have built
-                  </Link>
-                </div>
-              </section>
-            </Reveal>
+            {/* Help on request, as a quiet card: a consequence of the work, never a pitch. */}
+            <section aria-labelledby="hand-title" className="rounded-app border border-border p-6 sm:p-10">
+              <h2 id="hand-title" className="text-balance text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.05] text-foreground">
+                <span className="font-punch font-extrabold tracking-[-0.04em]">Need a hand</span>{" "}
+                <span className="font-aside font-light italic tracking-[-0.02em]">with something?</span>
+              </h2>
+              <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-muted">{site.services.lead}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/contact" className={`${pill} bg-foreground text-background hover:bg-foreground/85`}>
+                  Write to us
+                </Link>
+                <Link href="/products" className={`${pill} border border-border text-foreground hover:bg-inset`}>
+                  See what we have built
+                </Link>
+              </div>
+            </section>
 
             <div className="border-t border-border pt-8">
               <Link
                 href="/engineers"
-                className="inline-flex min-h-11 items-center gap-2 font-typed text-sm text-muted transition-colors hover:text-ink"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
               >
-                <span aria-hidden="true">&larr;</span> the other engineers
+                <span aria-hidden="true">&larr;</span> The other engineers
               </Link>
             </div>
           </div>
