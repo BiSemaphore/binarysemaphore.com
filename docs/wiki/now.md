@@ -17,8 +17,9 @@ Last updated: 2026-12-13.
 - **`/ai-stack`**: all 17 chapters at the new depth (worked numbers,
   verified plain-Python code, further reading from papers and specs), every
   section with a figure, tips on every figure part, an "Ask an AI" panel per
-  chapter, the contents as cards, a tree or a map behind one switch, and on
-  narrow screens a trail that always names the section you are in.
+  chapter, the contents as cards, a tree, a map or the links between
+  chapters behind one switch, and on narrow screens a trail that always
+  names the section you are in.
 - **The admin** at `root.binarysemaphore.com`; **learn** at
   `learn.binarysemaphore.com`.
 - **Version:** 0.9.0 (2026-12-13).
@@ -29,11 +30,9 @@ Last updated: 2026-12-13.
 
 ## Next, in order
 
-1. The learning tree, phase 4: the chapters' cross-references drawn as a
-   hub chart.
-2. Five new guide chapters: neural networks and training, inference serving,
+1. Five new guide chapters: neural networks and training, inference serving,
    context engineering, agents in depth, image and audio generation.
-3. **Last, once everything above is done:** brief the inode-studio session
+2. **Last, once everything above is done:** brief the inode-studio session
    to make an Instagram carousel about the revamped website (Shahid,
    2026-12-12). Not before.
 

@@ -11,7 +11,7 @@ import { ChapterMap, QuestionsPanel, Shelf, StackPanel, StartButtons, WhereYouAr
 import { MathsPanel, TrapsPanel } from "@/components/ai-stack/guide/panels";
 import { BookSearch } from "@/components/ai-stack/guide/search";
 import { aiStack } from "@/lib/ai-stack";
-import { getChapter, getContents } from "@/lib/chapters";
+import { getChapter, getGuideIndex } from "@/lib/chapters";
 // Chapters and the maths notes typeset formulas with KaTeX on the server;
 // this is the stylesheet that lays them out. Only this route loads it.
 import "katex/dist/katex.min.css";
@@ -82,7 +82,7 @@ export default async function AiStackPage({ searchParams }: { searchParams: Sear
     );
   }
 
-  const contents = await getContents();
+  const { contents, links } = await getGuideIndex();
   return (
     <DeskPage>
       <Header />
@@ -134,7 +134,7 @@ export default async function AiStackPage({ searchParams }: { searchParams: Sear
           <div className="mx-auto max-w-6xl">
             <Heading id="chapters-title" label={g.mapLabel} title={g.mapTitle} hint={g.mapHint} />
             <div className="mt-10">
-              <ChapterMap contents={contents} search={<BookSearch />} />
+              <ChapterMap contents={contents} links={links} search={<BookSearch />} />
             </div>
           </div>
         </section>

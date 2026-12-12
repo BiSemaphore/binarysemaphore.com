@@ -13,8 +13,7 @@ What is being built right now, with its pull request or branch. Every merge
 rewrites this section to match what is still in flight at that moment, so
 the copy on `main` is never more than one merge out of date.
 
-- Learning tree phase 4: the chapters' cross-references as a hub chart
-  (starting next, after #183)
+- Nothing in flight. Next: the first item below.
 
 ## Up next, in order
 
@@ -90,7 +89,8 @@ The new look: white ground, headings in two voices, soft colour blocks,
       #160)
 - [x] Learning tree phase 3: a where-you-are trail inside a chapter, on
       narrow screens (#183)
-- [ ] Learning tree phase 4: the chapters' cross-references as a hub chart
+- [x] Learning tree phase 4: the chapters' cross-references as a hub chart,
+      a fourth contents view, Links (#184)
 - [ ] New chapter: neural networks and training
 - [ ] New chapter: inference serving
 - [ ] New chapter: context engineering

@@ -7,7 +7,7 @@ import type { Section } from "@/lib/chapter-sections";
  * which is what the contents tree (and, later, the map) draws.
  *
  * Nothing here is stored: parts and chapters are configuration in
- * `ai-stack.ts`, sections are the headings `getContents()` reads from the
+ * `ai-stack.ts`, sections are the headings `getGuideIndex()` reads from the
  * bodies. So the tree can never disagree with the pages it points at.
  */
 export type TreeKind = "guide" | "part" | "chapter" | "section";
