@@ -32,7 +32,9 @@ export default async function LoginPage({
 }) {
   const { error, next } = await searchParams;
   // Back to where they were asked to sign in, if that is a page on this site.
-  const destination = safeNext(next, "/account");
+  // Never back to this page itself: a signed-in visitor would loop on it.
+  const wanted = safeNext(next, "/account");
+  const destination = /^\/login(?:[/?#]|$)/.test(wanted) ? "/account" : wanted;
   // Already signed in? Skip the sign-in screen.
   if (await getCurrentUser()) redirect(destination);
   const t = site.loginPage;

@@ -511,4 +511,10 @@ because nothing else uses an account. `/account` matches: a greeting, who
 you are signed in as, sign out, and tiles to the two places. `/login` now
 honours `?next=` through `safeNext` (#176), so the account page's own link
 back works; it ignored it before. `SignInButtons` gains a `desk` look; the
-learn, resume and admin sign-in pages keep theirs. Copy is in `site.ts`.
+learn, resume and admin sign-in pages keep theirs, though every page's
+waiting label is now "One moment" (from `site.ts`, where the copy lives).
+Review fixes: `/login?next=/login` no longer loops for a signed-in visitor;
+a failed sign-in keeps `next`; and the copy no longer says one sign-in
+covers the subdomains, because the session cookie is per host. Sharing it
+would mean a cookie domain in `utils/supabase`, an access change of its
+own.

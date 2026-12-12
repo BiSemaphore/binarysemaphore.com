@@ -389,7 +389,6 @@ export type SiteConfig = {
     items: TabItem[];
     more: { label: string; title: string; close: string; account: string; signIn: string; newTab: string };
   };
-  /** The contact page (/contact): the form, the other ways, how a message is kept. */
   /** The sign-in page, `/login`. */
   loginPage: {
     label: string;
@@ -419,6 +418,7 @@ export type SiteConfig = {
     /** The places an account is for, with where they live. */
     go: { title: string; body: string; href: string }[];
   };
+  /** The contact page (/contact): the form, the other ways, how a message is kept. */
   contactPage: {
     label: string;
     /** The page's meta description. */

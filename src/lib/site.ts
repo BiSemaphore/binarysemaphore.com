@@ -174,19 +174,17 @@ export const site: SiteConfig = {
     },
   },
 
-  // --- Contact -----------------------------------------------------------
-  // The form writes to our own inbox (private.inbox); we reply by email.
-  // Discord is left out while the invite is dead: add it back as a way once
-  // site.discord works again.
   // --- Sign in ------------------------------------------------------------
   // What an account does today, and nothing more: the resume builder keeps
   // your resumes in it, and it opens the study notebooks (free for now).
+  // The session is per host (no shared cookie domain), so the copy promises
+  // the same account in each place, never one sign-in for all of them.
   loginPage: {
     label: "Account",
     description: "Sign in to Binary Semaphore with GitHub or Google.",
     statement: "Sign in,",
     aside: "and keep what you make here.",
-    lead: "One account for the resume builder and the study notebooks. Sign in with GitHub or Google; there is no password to remember.",
+    lead: "The same GitHub or Google account works here, in the resume builder and in the study notebooks; each asks you to sign in once. There is no password to remember.",
     usesTitle: "What it is for",
     uses: [
       { title: "Resume builder", body: "Your resumes are saved to your account, so they are there on any device." },
@@ -204,7 +202,7 @@ export const site: SiteConfig = {
     label: "Account",
     hello: "Hello,",
     aside: "you are signed in.",
-    lead: "Your account is the same everywhere on Binary Semaphore: the resume builder and the study notebooks both know you.",
+    lead: "Sign in to the resume builder or the study notebooks with the same GitHub or Google account, and what you made there is waiting.",
     signedInWith: "Signed in with",
     signOut: "Sign out",
     goTitle: "Where to go",
@@ -214,6 +212,10 @@ export const site: SiteConfig = {
     ],
   },
 
+  // --- Contact -----------------------------------------------------------
+  // The form writes to our own inbox (private.inbox); we reply by email.
+  // Discord is left out while the invite is dead: add it back as a way once
+  // site.discord works again.
   contactPage: {
     label: "Contact",
     description: "Write to Binary Semaphore about the tools, the guide, a bug, or something you are building.",
