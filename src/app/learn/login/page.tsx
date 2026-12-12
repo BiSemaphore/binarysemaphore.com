@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default async function LearnLoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string | string[] }>;
 }) {
   const base = await learnBase();
   const { next } = await searchParams;
