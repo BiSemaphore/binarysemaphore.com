@@ -3,13 +3,26 @@
 import { useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { GitHubIcon, GoogleIcon } from "@/components/icons";
+import { site } from "@/lib/site";
 
 type Provider = "github" | "google";
 
-const buttonClass =
-  "inline-flex w-full items-center justify-center gap-3 rounded-xl border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-card-hover disabled:opacity-60";
+const t = site.loginPage;
 
-export function SignInButtons({ next = "/account" }: { next?: string }) {
+// The older look (learn, resume, admin sign-in) and the new look (/login):
+// tall round buttons, GitHub filled as the one primary action.
+const LOOK = {
+  card: {
+    github: "inline-flex w-full items-center justify-center gap-3 rounded-xl border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-card-hover disabled:opacity-60",
+    google: "inline-flex w-full items-center justify-center gap-3 rounded-xl border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-card-hover disabled:opacity-60",
+  },
+  desk: {
+    github: "inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-colors hover:bg-foreground/85 disabled:opacity-60",
+    google: "inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full border border-ink/15 bg-paper-white px-6 text-[0.9375rem] font-semibold text-ink transition-colors hover:border-ink/40 disabled:opacity-60",
+  },
+};
+
+export function SignInButtons({ next = "/account", look = "card" }: { next?: string; look?: keyof typeof LOOK }) {
   const [loading, setLoading] = useState<Provider | null>(null);
 
   async function signIn(provider: Provider) {
@@ -30,19 +43,19 @@ export function SignInButtons({ next = "/account" }: { next?: string }) {
         type="button"
         onClick={() => signIn("github")}
         disabled={loading !== null}
-        className={buttonClass}
+        className={LOOK[look].github}
       >
         <GitHubIcon className="h-5 w-5" />
-        {loading === "github" ? "Redirecting…" : "Continue with GitHub"}
+        {loading === "github" ? t.redirecting : t.github}
       </button>
       <button
         type="button"
         onClick={() => signIn("google")}
         disabled={loading !== null}
-        className={buttonClass}
+        className={LOOK[look].google}
       >
         <GoogleIcon className="h-5 w-5" />
-        {loading === "google" ? "Redirecting…" : "Continue with Google"}
+        {loading === "google" ? t.redirecting : t.google}
       </button>
     </div>
   );
