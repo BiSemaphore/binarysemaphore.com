@@ -372,3 +372,16 @@ Helm, Bedrock, SQS, S3, SES, Lambda, CloudWatch, Secrets Manager, GitHub
 Actions with OIDC), written from his own description of the stack. It missed
 #166 because its commit subject started with a capital letter and the hook
 refused it.
+||||||| parent of 78bca1e (docs(wiki): log the legal and services pages, and every page in the new look)
+
+## [2026-12-12] feat | site | privacy, terms and services in the new look (#168)
+
+The last pages in the older look move over. `PageIntro` becomes the
+two-voice hero shared with about, contact and the engineers; privacy and
+terms keep their text under punch-voice headings on the white desk ground;
+`/services` shows its areas as soft colour tiles numbered `// 01` (design
+ref 04), the tech stack keeps its logos and turns its chip cloud into one
+plain line, and each service page's offerings become plain bordered cards.
+Both legal pages called Binary Semaphore "a software studio", which
+contradicts the positioning (not a company), so that phrase now says what
+the site is: two engineers showing what they build.
