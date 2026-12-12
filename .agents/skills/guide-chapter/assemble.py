@@ -1,17 +1,27 @@
 """Stitch a chapter from a template and real files, so the code and its
 output in the chapter are exactly what ran.
 
+  python3 run.py <chapter dir> [python]      # writes <name>.out for each <name>.py
   python3 assemble.py <chapter dir> <out.mdx>
 
 In <chapter dir>/template.mdx, {{file:name.py}} becomes that file's text and
-{{out:name.out}} becomes the output saved by verify.sh.
+{{out:name.out}} becomes the output run.py saved. A missing file stops it.
 """
+import os
 import re
 import sys
 
-d = sys.argv[1].rstrip("/") + "/"
-t = open(d + "template.mdx").read()
-t = re.sub(r"\{\{file:([\w.]+)\}\}", lambda m: open(d + m.group(1)).read().rstrip("\n"), t)
-t = re.sub(r"\{\{out:([\w.]+)\}\}", lambda m: open(d + m.group(1)).read().rstrip("\n"), t)
-open(d + sys.argv[2], "w").write(t)
+d = os.path.abspath(sys.argv[1])
+t = open(os.path.join(d, "template.mdx")).read()
+
+
+def put(m):
+    p = os.path.join(d, m.group(2))
+    if not os.path.exists(p):
+        sys.exit(f"missing {m.group(2)}: run run.py first" if m.group(1) == "out" else f"missing {m.group(2)}")
+    return open(p).read().rstrip("\n")
+
+
+t = re.sub(r"\{\{(file|out):([\w.]+)\}\}", put, t)
+open(os.path.join(d, sys.argv[2]), "w").write(t)
 print("assembled", len(t.split()), "words")

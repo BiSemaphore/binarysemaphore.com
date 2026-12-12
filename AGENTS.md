@@ -70,9 +70,7 @@ flight and next.
   a one-way sync and the files were deleted. A body is compiled at request time by
   `src/lib/mdx/runtime.tsx`, whose plugin list must stay in step with the one in
   `next.config.ts` (Turbopack takes plugin names, the runtime takes functions).
-- `/ai-stack` (write and publish a chapter with the `guide-chapter` skill,
-  figures and their tips with `figure-tips`) is a guide in parts, chapters
-  and sections, read at the reader's
+- `/ai-stack` is a guide in parts, chapters and sections, read at the reader's
   own pace: **no weeks, hours or schedules anywhere** (owner's rule; a test
   enforces it). Its structure (parts, chapters, maths notes, checklist,
   glossary) is `src/lib/ai-stack.ts`; each chapter's prose is a `documents`
@@ -83,6 +81,8 @@ flight and next.
   mechanism with real values, never decoration) and `<Term t="...">` (plain
   meanings from the glossary). Maths (`$...$`) is typeset by KaTeX for
   chapters only (`MdxBody math`), so a dollar sign in a thread stays a dollar.
+  Write and publish a chapter with the `guide-chapter` skill, and figures
+  and their tips with `figure-tips`.
 - `src/lib/learn.ts` — reads the study notebook catalog from Postgres, serving
   `learn.binarysemaphore.com` (`src/app/learn/`). The `notebooks` table is the
   catalog; this file holds the types, the three editions and the lecture series,

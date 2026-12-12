@@ -16,11 +16,16 @@ Scripts live next to this file. Everything they write goes to a scratch
 directory you pass in (the session scratchpad), never the repo.
 
 ```
-assemble.py   template.mdx + real .py files + their real output -> chapter.mdx
-verify.sh     runs every python block, counts dashes and clock words, lists diagrams, compiles
-compile.mjs   the MDX compile with the chapter plugins (GFM, maths via KaTeX)
-publish.sh    backs up the live body, then writes the new one through the management API
+run.py        runs every .py in the chapter folder, saves <name>.out; fails if one fails
+assemble.py   template.mdx + the .py files + their .out -> chapter.mdx; a missing file stops it
+verify.sh     dashes, clock words, every python block runs, compiles; exits 1 on any failure
+compile.mjs   the compile the site does (runtime.tsx's chapter plugins); fails on any message
+publish.sh    checks the slug, backs up the row, writes the body, checks one row changed
 ```
+
+Every script finds the repo from its own location, so run them from the
+scratch folder. Each exits non-zero when something is wrong; nothing is
+published unless `verify.sh` printed "verified".
 
 ## Rules for chapter prose
 
@@ -56,17 +61,21 @@ publish.sh    backs up the live body, then writes the new one through the manage
 2. **Write in a scratch folder.** Prose in `template.mdx`; each runnable
    block as its own `.py` file whose first line is `# file: name.py`, pulled
    in with `{{file:name.py}}`, and its output with `{{out:name.out}}`.
-3. **Run the code and save the output**, then assemble:
-   `python3 assemble.py <dir> chapter.mdx`.
-4. **Verify:** `PY=<venv>/bin/python bash verify.sh chapter.mdx <scratch>`.
-   Dashes 0, escaped dollars only where meant, clock words empty, every
-   block runs, "compiled ok". A venv with numpy:
+3. **Run the code and save its output**, then assemble:
+   `python3 run.py <dir> <venv>/bin/python`, then
+   `python3 assemble.py <dir> chapter.mdx`. A venv with numpy:
    `python3 -m venv <scratch>/venv && <scratch>/venv/bin/pip install numpy`.
+4. **Verify:** `bash verify.sh chapter.mdx <scratch> <venv>/bin/python`.
+   It must end with "verified": no dashes, no study clock ("week 2",
+   "day 3", "two weeks", "hours a day"), every python block runs, and the
+   body compiles as the site compiles it.
 5. **Review the numbers** with a second pass (a code-review agent on the
    chapter file works): wrong arithmetic in a worked example is the most
    common defect this guide has shipped.
-6. **Publish:** `bash publish.sh <slug> chapter.mdx <scratch>`. It prints the
-   new `reading_minutes` and length; a missing row or a short backup stops it.
+6. **Publish:** `bash publish.sh <slug> chapter.mdx <scratch>`. It refuses a
+   slug that is not one, backs up the row (drafts too: it reads through the
+   management API, not the public key), writes the body and checks exactly
+   one row changed, printing the new `reading_minutes` and length.
 7. **Look at it** on the site (`/ai-stack?chapter=<slug>`) with `shoot.mjs`,
    light and `--dark`, at both widths.
 8. **Log it.** Content published to Postgres leaves no trace in git, so add

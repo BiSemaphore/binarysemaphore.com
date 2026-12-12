@@ -592,4 +592,10 @@ the body with the chapter plugins, `publish.sh` backs up the live row and
 writes the new one); `figure-tips` (the figure kinds, the tip rules, the test
 that holds them); and `wiki-release` (the log, `todo.md`'s In progress, the
 rebase two open pull requests need, and cutting a release). AGENTS.md points
-at them.
+at them. Review fixes, all tested: a `run.py` step writes the output files
+`assemble.py` needs (the order was circular); `verify.sh` and every script
+exit non-zero on failure and work from outside the repo; `compile.mjs`
+mirrors the site's chapter plugins exactly and fails on a formula KaTeX
+cannot set (runtime.tsx points back to it); `publish.sh` validates the slug,
+backs up drafts through the management API, and checks one row changed.
+Publishing the live foundation-models body back left its checksum the same.
