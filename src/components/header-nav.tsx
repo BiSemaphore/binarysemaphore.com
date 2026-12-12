@@ -37,7 +37,7 @@ export function HeaderNav({ items, linkBase = "" }: { items: NavLinkItem[]; link
       <ul className="flex items-center gap-0.5">
         {items.map((item) => {
           const current = !linkBase && isCurrent(item.href, pathname);
-          const cls = `relative flex h-10 shrink-0 items-center whitespace-nowrap px-3 font-punch text-[0.9375rem] font-medium tracking-[-0.01em] transition-colors after:absolute after:bottom-0.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-brand after:transition-opacity ${
+          const cls = `relative flex h-10 shrink-0 items-center whitespace-nowrap px-2 text-sm font-medium tracking-[-0.01em] desk:font-punch lg:px-3 lg:text-[0.9375rem] transition-colors after:absolute after:bottom-0.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-brand after:transition-opacity ${
             current ? "text-brand after:opacity-100" : "text-muted after:opacity-0 hover:text-foreground"
           }`;
           return (

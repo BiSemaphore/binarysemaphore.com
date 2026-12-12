@@ -107,6 +107,7 @@
 }
 
 .dark {
+  --brand: #5cb8f5; /* 7.3:1 on #1e1e1e */
   --background: #1e1e1e; /* deep neutral */
   --foreground: #f5f5f5;
   --muted: #d1d1d1; /* light-grey */

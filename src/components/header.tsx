@@ -18,13 +18,15 @@ import { getCurrentUser } from "@/utils/supabase/auth";
 export async function Header({ linkBase = "" }: { linkBase?: string } = {}) {
   const user = await getCurrentUser();
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
       {/* Three zones, after design ref 03: the mark on the left, the places
           centred, the actions on the right. Below md the places move to the
           floating tab bar, so the bar is the mark and the account. */}
-      <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-6 px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr] lg:px-10">
+      <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-6 px-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-10">
         <NavLink href={`${linkBase}/`} aria-label="Binary Semaphore home" className="justify-self-start">
-          <Wordmark />
+          {/* Between md and lg the places need the room: the mark alone. */}
+          <Wordmark textClassName="md:max-lg:hidden" />
         </NavLink>
         <HeaderNav items={site.nav} linkBase={linkBase} />
 
@@ -48,7 +50,11 @@ export async function Header({ linkBase = "" }: { linkBase?: string } = {}) {
           </Tooltip>
         </div>
       </div>
-      <TabBar tabs={site.tabs} nav={site.nav} authed={Boolean(user)} linkBase={linkBase} />
     </header>
+    {/* Outside <header> on purpose: the header's backdrop blur would make it
+        the containing block for the bar's position: fixed, pinning the
+        phone tab bar to the header instead of the bottom of the screen. */}
+    <TabBar tabs={site.tabs} nav={site.nav} authed={Boolean(user)} linkBase={linkBase} />
+    </>
   );
 }
