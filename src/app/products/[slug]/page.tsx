@@ -30,8 +30,12 @@ export async function generateMetadata({
   return {
     title: project.name,
     description: project.detail.lede,
-    // Its own logo in the tab, where it has one.
-    ...(project.mark ? { icons: { icon: project.mark } } : {}),
+    // Its own logo in the tab and on a home screen, where it has one. Setting
+    // icons here replaces the site's file icons for this page, so the apple
+    // icon is given too: a square PNG beside the SVG (the system rounds it).
+    ...(project.mark
+      ? { icons: { icon: [{ url: project.mark, type: "image/svg+xml" }], apple: project.mark.replace(/\.svg$/, ".png") } }
+      : {}),
     openGraph: {
       title,
       description: project.detail.lede,

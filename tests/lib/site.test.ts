@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import {
   site,
   projects,
@@ -97,6 +99,16 @@ describe("services", () => {
       for (const c of s.chapters) expect(chapterSlugs.has(c), `${s.slug}: chapter ${c}`).toBe(true);
       if ("diagram" in s.figure) expect(Object.hasOwn(DIAGRAMS, s.figure.diagram), s.slug).toBe(true);
       else expect(s.figure.moments.length, s.slug).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("product marks", () => {
+  it("each mark is an SVG with its home-screen PNG beside it", () => {
+    for (const p of projects.filter((x) => x.mark)) {
+      expect(p.mark, p.name).toMatch(/^\/.+\.svg$/);
+      expect(existsSync(join(process.cwd(), "public", p.mark!)), p.mark).toBe(true);
+      expect(existsSync(join(process.cwd(), "public", p.mark!.replace(/\.svg$/, ".png"))), p.name).toBe(true);
     }
   });
 });
