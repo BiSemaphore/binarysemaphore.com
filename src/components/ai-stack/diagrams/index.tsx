@@ -64,6 +64,9 @@ export const DIAGRAMS = {
   "hosting-quadrant": HostingQuadrant,
 } as const;
 
+/** The name of a hand-drawn diagram, for data that points at one by name. */
+export type DiagramName = keyof typeof DIAGRAMS;
+
 /** A hand-drawn diagram by name, or else a section figure from its data. */
 export function Diagram({ name }: { name: string }) {
   // Own keys only: a name like "constructor" must not reach Object.prototype.

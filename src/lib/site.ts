@@ -286,6 +286,14 @@ export const site: SiteConfig = {
     label: "Services",
     title: "What we work on",
     lead: "The kinds of problems we keep coming back to, in our own tools and when someone asks for help with theirs.",
+    detail: {
+      offerings: "What this involves",
+      built: "Built this way",
+      deeper: "Go deeper in the guide",
+      readChapter: "Read the chapter",
+      cta: "Start a conversation",
+      all: "All services",
+    },
     items: [
       {
         slug: "applied-ai",
@@ -310,6 +318,9 @@ export const site: SiteConfig = {
             body: "We measure whether a feature helps before it ships, and we are upfront about what the model can and cannot do.",
           },
         ],
+        figure: { diagram: "rag-pipeline" },
+        products: ["inode"],
+        chapters: ["data-and-retrieval", "agents-and-tools", "evals-and-testing"],
       },
       {
         slug: "distributed-systems",
@@ -334,6 +345,9 @@ export const site: SiteConfig = {
             body: "Metrics, traces, and logs that show what the system is actually doing, so problems are visible before users feel them.",
           },
         ],
+        figure: { diagram: "queue-capacity" },
+        products: ["ascent", "booking-go"],
+        chapters: ["architecture-and-system-design", "routing-and-caching", "observability-and-tracing"],
       },
       {
         slug: "developer-tools",
@@ -358,6 +372,19 @@ export const site: SiteConfig = {
             body: "Tools that run on your own machine and keep working when the network does not, so your workflow does not depend on someone else's uptime.",
           },
         ],
+        figure: {
+          title: "A tool that disappears",
+          note: "The test for every tool we ship: you stop noticing it, because it starts at once, does its one job, and hands its output straight to the next thing.",
+          moments: [
+            { label: "starts at once", tip: "No daemon to wait for and no login screen. A Go binary starts in milliseconds." },
+            { label: "does one thing", tip: "inode searches your notes; notchify lives in the notch. Neither tries to be everything." },
+            { label: "sensible defaults", mark: "key", tip: "It works on the first run. Flags exist for the cases that need them, not to make it start." },
+            { label: "composes", tip: "Plain text in and out, so it pipes into grep, jq or the next tool without glue code." },
+            { label: "stays out of the way", mark: "go", tip: "Runs on your machine: with its defaults, inode answers from your notes offline." },
+          ],
+        },
+        products: ["inode", "notchify"],
+        chapters: ["agents-and-tools", "deployment-and-llmops", "observability-and-tracing"],
       },
     ],
   },
@@ -1108,7 +1135,7 @@ const learnBuild: Project = {
   description: mentorship.summary,
   tags: ["Mentorship", "Computer science", "One to one"],
   href: "https://learn.binarysemaphore.com",
-  cover: "/projects/learn.jpg",
+  art: "learn",
 };
 
 /** Resolve a `builds` slug: a project, or "learn" for the mentorship offer. */
@@ -1135,7 +1162,6 @@ export const projects: Project[] = [
       "A resume builder with 21 templates, a live side-by-side editor, rich text, and one-click PDF export. Free, runs in your browser, and your data stays in your account.",
     tags: ["Next.js", "Supabase", "PDF", "Templates"],
     href: "https://resume.binarysemaphore.com",
-    cover: "/projects/resume.jpg",
     status: "live",
     featured: true,
     slug: "resume",
@@ -1215,7 +1241,6 @@ export const projects: Project[] = [
       "Embeds every note, fetches the nearest ones to a question with k-nearest-neighbour search, and has a language model answer only from those. SQLite with sqlite-vec and Ollama by default, so it runs on your machine; PostgreSQL with pgvector, Claude, OpenAI, and Voyage AI are opt-in, and a read-only MCP server lets Claude Code or Cursor query the same store.",
     tags: ["Go", "RAG", "pgvector", "MCP", "Ollama"],
     href: "https://github.com/shahid-io/inode",
-    cover: "/projects/inode.png",
     featured: true,
     note: "runs on your machine",
     slug: "inode",
@@ -1407,7 +1432,6 @@ export const projects: Project[] = [
       "Stays hidden until you move the cursor to the notch (or press a global hotkey), then drops a panel of small tools you reach for while building: a file shelf you can drag in and out of any app, searchable clipboard history grouped into links, colors, code, and text, format converters for JSON, Base64, and URLs, a screen color picker and generators (UUID, timestamps), and a port peek that shows what is listening and lets you free it. Follows light or dark mode, and runs entirely on your machine with no dock or menu-bar icon.",
     tags: ["Swift", "macOS", "AppKit", "SwiftUI"],
     href: "https://github.com/BiSemaphore/notchify",
-    cover: "/projects/notchify/cover.jpg",
     featured: true,
     slug: "notchify",
     detail: {

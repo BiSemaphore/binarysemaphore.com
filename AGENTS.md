@@ -40,6 +40,9 @@ flight and next.
   lines on what and why). CI's "Wiki log" job fails a code change without one.
   Content published from the admin, hand-applied migrations, Discord changes
   and incidents get an entry too: they leave no trace in git.
+- **Keep `todo.md` current in every pull request**: tick what the pull
+  request finishes (with its number) and add anything it finds. It is the
+  checklist Shahid uses to recheck the work (his rule, 2026-12-12).
 - **Keep `now.md` true** when something goes live, starts or stops. A decision
   that changes how we build gets a numbered record in `docs/wiki/decisions/`;
   a bug that taught us something goes in `lessons.md`.
