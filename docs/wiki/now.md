@@ -19,7 +19,7 @@ Last updated: 2026-12-12.
   chapter, and the contents as cards, a tree or a map behind one switch.
 - **The admin** at `root.binarysemaphore.com`; **learn** at
   `learn.binarysemaphore.com`.
-- **Version:** 0.7.0 (2026-12-06).
+- **Version:** 0.8.0 (2026-12-12).
 
 ## In flight
 

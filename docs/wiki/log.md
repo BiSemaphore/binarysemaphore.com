@@ -333,3 +333,9 @@ ends with its sources.
 59 figures across chapters 11 to 17, so every part of every figure in the
 guide now opens a note. The test now checks every part of every figure in
 every chapter.
+
+## [2026-12-12] release | process | 0.8.0
+
+The guide rewritten in depth with tips on every figure, the contents switch,
+and the contact page in the new look (#158 to #164), gathered into
+`CHANGELOG.md`; `package.json` at 0.8.0, tagged `v0.8.0` on merge.
