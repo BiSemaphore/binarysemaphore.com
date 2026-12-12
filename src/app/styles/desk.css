@@ -448,3 +448,11 @@
     animation: none;
   }
 }
+
+/* A chapter on a narrow screen has the section trail under the header (64px
+   + 48px), so a heading jumped to lands below both; elsewhere scroll-mt-24. */
+@media (width < 64rem) {
+  .chapter-numbered :is(h2, h3) {
+    scroll-margin-top: 8rem;
+  }
+}

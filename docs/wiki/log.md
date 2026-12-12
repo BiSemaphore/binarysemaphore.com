@@ -627,4 +627,8 @@ it (`useHere`), so the two never disagree. A link in the sheet closes it
 before scrolling (the open sheet locks the page), and headings leave room
 for the trail when jumped to. Also: the header is solid. Its translucent
 background let page text ghost through, unblurred, because the blur never
-reached the isolated page layer.
+reached the isolated page layer. Review fixes: the trail is fixed under the header
+rather than sticky in the text column, so it takes no room while hidden and
+spans a tablet's width; "back to the start" leaves focus on the breadcrumb;
+the larger heading margin applies to chapters only; read time is measured
+under the trail; and the sheet closes if the screen grows past lg.

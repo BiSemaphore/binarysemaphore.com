@@ -12,6 +12,9 @@ const heads = [
   { id: "choosing-well", text: "Choosing well and failing well" },
 ];
 
+// jsdom has no matchMedia; the trail only listens to it.
+window.matchMedia ??= ((query: string) => ({ matches: false, media: query, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia;
+
 afterEach(() => {
   act(() => setHere({ heads: [], current: -1 }));
   cleanup();
@@ -37,7 +40,7 @@ describe("ChapterTrail", () => {
   it("stays out of the way above the first section", () => {
     render(<ChapterTrail slug="agents-and-tools" n={7} />);
     act(() => setHere({ heads, current: -1 }));
-    const bar = document.querySelector("div.sticky") as HTMLElement;
+    const bar = document.querySelector("div.fixed") as HTMLElement;
     expect(bar.className).toContain("opacity-0");
     expect(bar.hasAttribute("inert")).toBe(true);
   });

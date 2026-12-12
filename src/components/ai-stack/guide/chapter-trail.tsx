@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { aiStack } from "@/lib/ai-stack";
 import { useReadSections } from "@/components/ai-stack/progress";
 import { useHere } from "@/components/ai-stack/guide/chapter-rail";
@@ -25,8 +25,17 @@ export function ChapterTrail({ slug, n }: { slug: string; n: number }) {
   const read = useReadSections()[slug];
   const sheet = useRef<HTMLDialogElement>(null);
   const pressedBackdrop = useRef(false);
-  const [open, setOpen] = useState(false);
   const close = () => sheet.current?.close();
+
+  // The sheet is for narrow screens. If the screen grows past lg while it is
+  // open (a tablet turned), close it: a modal dialog hidden by CSS would leave
+  // the page locked and inert.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 64rem)");
+    const onChange = () => wide.matches && sheet.current?.close();
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, []);
   // The page cannot scroll while the sheet is open (globals.css locks it), so
   // a link in the sheet closes it first and then goes to its section.
   const go = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -38,6 +47,10 @@ export function ChapterTrail({ slug, n }: { slug: string; n: number }) {
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       target.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
       history.replaceState(null, "", `#${id}`);
+      // Focus goes where the reader went, not back to the trail, which hides
+      // (and goes inert) above the first section.
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
     });
   };
 
@@ -47,8 +60,10 @@ export function ChapterTrail({ slug, n }: { slug: string; n: number }) {
 
   return (
     <>
+      {/* Fixed under the header, across the whole width: it takes no room in
+          the page, so nothing moves when it appears. */}
       <div
-        className={`sticky top-16 z-30 -mx-4 border-b border-border bg-background px-4 transition-[opacity,transform] duration-200 motion-reduce:transition-none sm:-mx-8 sm:px-8 lg:hidden ${
+        className={`fixed inset-x-0 top-16 z-30 border-b border-border bg-background px-4 transition-[opacity,transform] duration-200 motion-reduce:transition-none sm:px-8 lg:hidden ${
           shown ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
         }`}
         // Hidden until the reader is inside a section: above the first one,
@@ -57,12 +72,8 @@ export function ChapterTrail({ slug, n }: { slug: string; n: number }) {
       >
         <button
           type="button"
-          onClick={() => {
-            setOpen(true);
-            sheet.current?.showModal();
-          }}
+          onClick={() => sheet.current?.showModal()}
           aria-haspopup="dialog"
-          aria-expanded={open}
           className="flex min-h-12 w-full items-center gap-3 text-left"
         >
           <span className="shrink-0 font-mono text-xs tabular-nums text-subtle">
@@ -80,7 +91,6 @@ export function ChapterTrail({ slug, n }: { slug: string; n: number }) {
       <dialog
         ref={sheet}
         aria-labelledby="trail-sheet-title"
-        onClose={() => setOpen(false)}
         onPointerDown={(e) => {
           pressedBackdrop.current = e.target === e.currentTarget;
         }}

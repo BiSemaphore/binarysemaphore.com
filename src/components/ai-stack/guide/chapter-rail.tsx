@@ -134,7 +134,9 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
     const TICK = 500;
     const tick = () => {
       if (document.visibilityState !== "visible") return;
-      const top = 64; // under the sticky header
+      // Under the sticky header, and on narrow screens under the section
+      // trail too (64px + 48px): text behind either is not being read.
+      const top = window.innerWidth < 1024 ? 112 : 64;
       const view = window.innerHeight - top;
       const end = article.getBoundingClientRect().bottom;
       hs.forEach((h, i) => {
