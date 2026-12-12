@@ -10,6 +10,39 @@ Every release corresponds to a `chore/release-vX.Y.Z` pull request and a matchin
 adds one, and CI checks it. (Releases up to 0.4.2 came from a `staging` to
 `main` pull request; that branch has been dormant since #58.)
 
+## [0.8.0] - 2026-12-12
+
+The guide grew from a summary into a book. Every chapter of AI, from the
+ground up is rewritten to a new depth, every figure explains itself on hover
+or tap, and the contact page joins the new look.
+
+### Added
+
+- **All 17 chapters of the guide, rewritten in depth**: worked numbers in
+  place of claims, code you can run in every chapter (plain Python and
+  NumPy, checked before publishing), honest experiments (including one where
+  hybrid search made retrieval worse until it was applied selectively), and a
+  further reading list of the papers, specifications and laws each chapter
+  draws on. Chapters grew from about 2,000 words to between 3,600 and 7,000
+  (#159, #162, #163, #164).
+- **Tips on every figure**: a dotted part of any diagram opens a short note
+  on hover, keyboard focus or tap, and screen readers hear the same note
+  (#161 to #164).
+
+### Changed
+
+- **The contents switch** (cards, tree, map) is a labelled segmented control
+  on the search field's line, with "Show every section" as its own control
+  (#160).
+- **The contact page** is in the new look: the form on a white card, email
+  and GitHub as tiles, and plain-language replies when a message is refused
+  (#158).
+
+### Fixed
+
+- **Refusals from the contact form** that are not a plain sentence no longer
+  crash the page, and focus moves to the thanks once a message is sent (#158).
+
 ## [0.7.0] - 2026-12-06
 
 ### Added
@@ -323,6 +356,7 @@ marketing site rebrand.
 - Invalid nested `<a>` in template cards (hydration error).
 - Tolerate a missing `text_align` column before the migration runs.
 
+[0.8.0]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.8.0
 [0.7.0]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.7.0
 [0.6.0]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.6.0
 [0.5.0]: https://github.com/BiSemaphore/binarysemaphore.com/releases/tag/v0.5.0
