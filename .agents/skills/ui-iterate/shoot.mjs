@@ -83,7 +83,11 @@ function audit(isPhone) {
     const x = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
     const stack = document.elementsFromPoint(x, y);
     const layers = []; let onImage = false, solid = null, solidEl = null;
+    // An element that paints nothing (a copy button at opacity 0 until hover)
+    // covers nothing either: skip it rather than measure its background.
+    const shown = (e) => { let o = 1; for (let a = e; a; a = a.parentElement) o *= +getComputedStyle(a).opacity; return o >= 0.05; };
     for (const e of stack) {
+      if (!shown(e)) continue;
       const s = getComputedStyle(e);
       if (/^(IMG|VIDEO|CANVAS|PICTURE)$/.test(e.tagName) || (s.backgroundImage !== 'none' && e !== el)) { onImage = true; break; }
       const b = rgba(s.backgroundColor);

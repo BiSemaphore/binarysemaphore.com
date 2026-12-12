@@ -42,10 +42,12 @@ at the bottom. Each: what happened, the cause, what we do now.
 - **A font variable can resolve as invalid at the root.** `.chapter-numbered h2`
   with `var(--font-punch)` fell back to the default face; it now names
   `var(--font-inter-punch)` directly.
-- **shoot.mjs reports code tokens as low contrast on white when a code block
-  scrolls sideways.** Tokens past the block's right edge are clipped, and the
-  checker measures them against the page behind. Check by eye; chapter 5 had
-  215 such spans and none was really on white.
+- **shoot.mjs reported code tokens as low contrast on white.** The cause was
+  not clipping, as first thought: the code block's copy button sat over the
+  top right at opacity 0 (it showed on hover only), and the checker measured
+  the text against its white background. The checker now skips elements that
+  paint nothing (#175). The same button was invisible on phones, which have
+  no hover; it now sits above the block there.
 - **A long-running dev server can miss new utilities.** After #171 added
   the `brand` colour, both local dev servers kept serving CSS without
   `.text-brand`, so the current nav item showed near-black while the live

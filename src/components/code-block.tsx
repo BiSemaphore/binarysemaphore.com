@@ -41,14 +41,17 @@ export function Pre(props: ComponentPropsWithoutRef<"pre">) {
     return <pre {...props} data-figure="" />;
   }
 
+  // With a mouse the button floats over the block's corner and shows on
+  // hover. A touch screen has no hover, so there it sits above the block,
+  // always visible and a full tap target, never over the first line of code.
   return (
-    <div className="group relative">
+    <div className="group relative pointer-coarse:flex pointer-coarse:flex-col">
       <pre ref={ref} {...props} />
       <button
         type="button"
         onClick={copy}
         aria-label={copied ? "Copied to clipboard" : "Copy code to clipboard"}
-        className="absolute right-3 top-3 rounded-md border border-border bg-card px-2 py-1 font-mono text-[11px] leading-none text-subtle opacity-0 transition-opacity duration-150 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue group-hover:opacity-100"
+        className="absolute right-3 top-3 rounded-md border border-border bg-card px-2 py-1 font-mono text-[11px] leading-none text-subtle opacity-0 transition-opacity duration-150 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue group-hover:opacity-100 pointer-coarse:static pointer-coarse:order-first pointer-coarse:-mb-3 pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:self-end pointer-coarse:border-0 pointer-coarse:bg-transparent pointer-coarse:px-1 pointer-coarse:text-xs pointer-coarse:text-muted pointer-coarse:opacity-100"
       >
         {copied ? "copied" : "copy"}
       </button>

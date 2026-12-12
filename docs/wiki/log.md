@@ -489,3 +489,13 @@ caught that), and a repeated `next` (an array) falls back instead of
 crashing the learn sign-in page. Tests cover `@`, `//`, `/\`, dot segments,
 control characters, arrays and full URLs. The forwarded host the callback puts in
 front is accepted only when it is one of ours.
+
+## [2026-12-12] fix | code | the copy button on phones, and a false contrast report (#175)
+
+The copy button on code blocks floated over the top right corner at opacity
+0 and appeared on hover, so on a phone it was never seen (and a tap on the
+first line's end could copy by surprise). On a coarse pointer it now sits
+above the block, always shown, a 44px target. The same invisible button was
+why `shoot.mjs` kept reporting code tokens as low contrast on white: it
+measured them against the button's background. The checker now skips
+elements that paint nothing; the lesson that blamed clipping is corrected.
