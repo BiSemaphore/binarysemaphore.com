@@ -1,14 +1,23 @@
 #!/bin/bash
-# Publishes one chapter body to Postgres, after backing up the live row.
+# Publishes one verified chapter body to Postgres, after backing up the row.
 #   bash publish.sh <slug> <chapter.mdx> <scratch dir>
-# Run verify.sh first. Needs SUPABASE_ACCESS_TOKEN (exported from ~/.zshenv).
-# Reads and writes through the management API, so a draft chapter works too.
+# The body must be the one verify.sh passed (it checks <chapter>.verified), and
+# it compiles again here. Reads and writes through the management API, so a
+# draft chapter works too. The token comes from SUPABASE_ACCESS_TOKEN, or from
+# ~/.zshenv where this machine keeps it (read by zsh, which wrote it).
 set -eo pipefail
-slug=$1; F=$2; SCRATCH=$(mkdir -p "${3:?scratch dir}" && cd "$3" && pwd)
+HERE=$(cd "$(dirname "$0")" && pwd)
+slug=$1; F=$(cd "$(dirname "$2")" && pwd)/$(basename "$2"); SCRATCH=$(mkdir -p "${3:?scratch dir}" && cd "$3" && pwd)
 [[ "$slug" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "not a slug: $slug"; exit 2; }
-REF=yqtycashmmvyoqxilgrn
+[ -f "$F.verified" ] && [ "$(shasum -a 256 "$F" | cut -d' ' -f1)" = "$(cat "$F.verified")" ] \
+  || { echo "not verified, or changed since: run verify.sh on $F first"; exit 2; }
+node "$HERE/compile.mjs" "$F" >/dev/null
+REF=${SUPABASE_PROJECT_REF:-yqtycashmmvyoqxilgrn}
+if [ -z "$SUPABASE_ACCESS_TOKEN" ] && [ -f ~/.zshenv ] && command -v zsh >/dev/null; then
+  SUPABASE_ACCESS_TOKEN=$(zsh -c '. ~/.zshenv >/dev/null 2>&1; print -r -- "$SUPABASE_ACCESS_TOKEN"')
+fi
+[ -n "$SUPABASE_ACCESS_TOKEN" ] || { echo "no SUPABASE_ACCESS_TOKEN"; exit 2; }
 API="https://api.supabase.com/v1/projects/$REF/database/query"
-source ~/.zshenv
 query() { # $1: a JSON file holding {"query": ...}; prints the JSON rows
   curl -sf -X POST "$API" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" --data @"$1"
 }

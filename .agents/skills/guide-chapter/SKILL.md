@@ -24,8 +24,10 @@ publish.sh    checks the slug, backs up the row, writes the body, checks one row
 ```
 
 Every script finds the repo from its own location, so run them from the
-scratch folder. Each exits non-zero when something is wrong; nothing is
-published unless `verify.sh` printed "verified".
+scratch folder by their full path; below, `K` is
+`<repo>/.agents/skills/guide-chapter`. Each exits non-zero when something
+is wrong. `verify.sh` leaves `<chapter>.verified` (the file's hash) only on
+success, and `publish.sh` refuses any body that does not match it.
 
 ## Rules for chapter prose
 
@@ -61,21 +63,26 @@ published unless `verify.sh` printed "verified".
 2. **Write in a scratch folder.** Prose in `template.mdx`; each runnable
    block as its own `.py` file whose first line is `# file: name.py`, pulled
    in with `{{file:name.py}}`, and its output with `{{out:name.out}}`.
-3. **Run the code and save its output**, then assemble:
-   `python3 run.py <dir> <venv>/bin/python`, then
-   `python3 assemble.py <dir> chapter.mdx`. A venv with numpy:
-   `python3 -m venv <scratch>/venv && <scratch>/venv/bin/pip install numpy`.
-4. **Verify:** `bash verify.sh chapter.mdx <scratch> <venv>/bin/python`.
-   It must end with "verified": no dashes, no study clock ("week 2",
-   "day 3", "two weeks", "hours a day"), every python block runs, and the
-   body compiles as the site compiles it.
+3. **Run the code and save its output**, then assemble, from the scratch
+   folder: `python3 $K/run.py <dir> <venv>/bin/python`, then
+   `python3 $K/assemble.py <dir> chapter.mdx` (the chapter lands where you
+   are, not inside `<dir>`). A venv with numpy, if Shahid agrees to the
+   download: `python3 -m venv venv && venv/bin/pip install numpy`.
+4. **Verify:** `bash $K/verify.sh chapter.mdx . venv/bin/python`. It must
+   end with "verified": no dashes, no study clock ("week 2", "day 3", "two
+   weeks", "hours a day"), every `<Diagram name>` is a real diagram or
+   section figure, every python block runs in chapter order (a ```pycon
+   transcript is shown, not run; two blocks may not share a `# file:` name),
+   and the body compiles as the site compiles it.
 5. **Review the numbers** with a second pass (a code-review agent on the
    chapter file works): wrong arithmetic in a worked example is the most
    common defect this guide has shipped.
-6. **Publish:** `bash publish.sh <slug> chapter.mdx <scratch>`. It refuses a
-   slug that is not one, backs up the row (drafts too: it reads through the
-   management API, not the public key), writes the body and checks exactly
-   one row changed, printing the new `reading_minutes` and length.
+6. **Publish:** `bash $K/publish.sh <slug> chapter.mdx .`. It refuses a slug
+   that is not one and a body that is not the verified one, compiles it
+   again, backs up the row (drafts too: it reads through the management API,
+   not the public key), writes the body and checks exactly one row changed,
+   printing the new `reading_minutes` and length. The token is
+   `SUPABASE_ACCESS_TOKEN`, or the one `~/.zshenv` exports.
 7. **Look at it** on the site (`/ai-stack?chapter=<slug>`) with `shoot.mjs`,
    light and `--dark`, at both widths.
 8. **Log it.** Content published to Postgres leaves no trace in git, so add
@@ -86,4 +93,5 @@ published unless `verify.sh` printed "verified".
 ## Rolling back
 
 The backup is the live row as JSON (`<scratch>/backups/<slug>.<time>.json`).
-To restore, write its `body_mdx` to a file and run `publish.sh` with it.
+To restore, write its `body_mdx` to a file, run `verify.sh` on it, then
+`publish.sh`.

@@ -598,4 +598,9 @@ exit non-zero on failure and work from outside the repo; `compile.mjs`
 mirrors the site's chapter plugins exactly and fails on a formula KaTeX
 cannot set (runtime.tsx points back to it); `publish.sh` validates the slug,
 backs up drafts through the management API, and checks one row changed.
-Publishing the live foundation-models body back left its checksum the same.
+Publishing the live foundation-models body back left its checksum the same. A second review's fixes, tested the same way: the assembled chapter lands
+where the next step looks; `verify.sh` checks every `<Diagram name>` against
+the registry, runs blocks in chapter order (not pycon transcripts, no
+duplicate names), and leaves a hash that `publish.sh` requires; publish reads
+the token from the environment or through zsh, never by sourcing a zsh file
+in bash.

@@ -40,8 +40,10 @@ entries in order, then check that no conflict markers are left
 
 ```bash
 git fetch -q && git rebase origin/main
-# for each conflicted wiki file: keep main's side, then ours, in that order
-git add docs/wiki/log.md && GIT_EDITOR=true git rebase --continue
+# Resolve every conflicted wiki file (git diff --name-only --diff-filter=U):
+# in log.md keep main's entries first, then this branch's; in todo.md keep
+# both sides' ticks by hand.
+git add docs/wiki/log.md docs/wiki/todo.md && GIT_EDITOR=true git rebase --continue
 git push --force-with-lease
 ```
 

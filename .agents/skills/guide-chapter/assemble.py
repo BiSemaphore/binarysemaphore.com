@@ -2,7 +2,7 @@
 output in the chapter are exactly what ran.
 
   python3 run.py <chapter dir> [python]      # writes <name>.out for each <name>.py
-  python3 assemble.py <chapter dir> <out.mdx>
+  python3 assemble.py <chapter dir> <out.mdx>   # <out.mdx> relative to where you run it
 
 In <chapter dir>/template.mdx, {{file:name.py}} becomes that file's text and
 {{out:name.out}} becomes the output run.py saved. A missing file stops it.
@@ -23,5 +23,6 @@ def put(m):
 
 
 t = re.sub(r"\{\{(file|out):([\w.]+)\}\}", put, t)
-open(os.path.join(d, sys.argv[2]), "w").write(t)
-print("assembled", len(t.split()), "words")
+out = os.path.abspath(sys.argv[2])
+open(out, "w").write(t)
+print("assembled", len(t.split()), "words to", out)
