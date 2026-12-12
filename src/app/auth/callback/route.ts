@@ -30,5 +30,6 @@ export async function GET(request: Request) {
     }
   }
 
-  return NextResponse.redirect(`${origin}/login?error=auth`);
+  // Keep where they were going, so trying again still lands there.
+  return NextResponse.redirect(`${origin}/login?error=auth&next=${encodeURIComponent(next)}`);
 }

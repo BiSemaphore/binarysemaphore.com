@@ -25,8 +25,8 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [x] Service pages with visuals: a working figure beside the overview,
       offerings as colour tiles, the products that show the work, guide
       chapters to go deeper (#172)
-- [ ] Sign in `/login` (still the older look)
-- [ ] Account `/account` (still the older look)
+- [x] Sign in `/login`, which now returns you to the page that asked (#177)
+- [x] Account `/account` (#177)
 - [ ] Not found and error pages (`not-found.tsx`, `error.tsx`,
       `global-error.tsx`): check and move
 - [ ] Learn, `learn.binarysemaphore.com` (its own look; decide whether it

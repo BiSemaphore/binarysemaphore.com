@@ -389,6 +389,35 @@ export type SiteConfig = {
     items: TabItem[];
     more: { label: string; title: string; close: string; account: string; signIn: string; newTab: string };
   };
+  /** The sign-in page, `/login`. */
+  loginPage: {
+    label: string;
+    description: string;
+    statement: string;
+    aside: string;
+    lead: string;
+    /** What an account is for: only what it really does today. */
+    uses: { title: string; body: string }[];
+    usesTitle: string;
+    github: string;
+    google: string;
+    redirecting: string;
+    error: string;
+    notConfigured: string;
+    promise: string;
+  };
+  /** The signed-in account page, `/account`. */
+  accountPage: {
+    label: string;
+    hello: string;
+    aside: string;
+    lead: string;
+    signedInWith: string;
+    signOut: string;
+    goTitle: string;
+    /** The places an account is for, with where they live. */
+    go: { title: string; body: string; href: string }[];
+  };
   /** The contact page (/contact): the form, the other ways, how a message is kept. */
   contactPage: {
     label: string;

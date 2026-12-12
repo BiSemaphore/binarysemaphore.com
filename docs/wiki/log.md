@@ -499,3 +499,22 @@ above the block, always shown, a 44px target. The same invisible button was
 why `shoot.mjs` kept reporting code tokens as low contrast on white: it
 measured them against the button's background. The checker now skips
 elements that paint nothing; the lesson that blamed clipping is corrected.
+
+## [2026-12-12] feat | auth | sign in and account in the new look (#177)
+
+Shahid: the login page was still the older look. `/login` now has a
+two-voice heading ("Sign in, and keep what you make here."), the two ways
+in on one soft blue block (GitHub filled as the one primary action, Google
+white), and what an account is for: the resume builder keeps your resumes,
+and the study notebooks are free to read today. Nothing else is claimed,
+because nothing else uses an account. `/account` matches: a greeting, who
+you are signed in as, sign out, and tiles to the two places. `/login` now
+honours `?next=` through `safeNext` (#176), so the account page's own link
+back works; it ignored it before. `SignInButtons` gains a `desk` look; the
+learn, resume and admin sign-in pages keep theirs, though every page's
+waiting label is now "One moment" (from `site.ts`, where the copy lives).
+Review fixes: `/login?next=/login` no longer loops for a signed-in visitor;
+a failed sign-in keeps `next`; and the copy no longer says one sign-in
+covers the subdomains, because the session cookie is per host. Sharing it
+would mean a cookie domain in `utils/supabase`, an access change of its
+own.

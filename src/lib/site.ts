@@ -174,6 +174,44 @@ export const site: SiteConfig = {
     },
   },
 
+  // --- Sign in ------------------------------------------------------------
+  // What an account does today, and nothing more: the resume builder keeps
+  // your resumes in it, and it opens the study notebooks (free for now).
+  // The session is per host (no shared cookie domain), so the copy promises
+  // the same account in each place, never one sign-in for all of them.
+  loginPage: {
+    label: "Account",
+    description: "Sign in to Binary Semaphore with GitHub or Google.",
+    statement: "Sign in,",
+    aside: "and keep what you make here.",
+    lead: "The same GitHub or Google account works here, in the resume builder and in the study notebooks; each asks you to sign in once. There is no password to remember.",
+    usesTitle: "What it is for",
+    uses: [
+      { title: "Resume builder", body: "Your resumes are saved to your account, so they are there on any device." },
+      { title: "Study notebooks", body: "Read the notebooks in the browser or download them as a PDF. Access is free today." },
+    ],
+    github: "Continue with GitHub",
+    google: "Continue with Google",
+    redirecting: "One moment",
+    error: "We could not sign you in. Please try again.",
+    notConfigured: "Sign-in is not set up on this copy of the site.",
+    promise: "We only use this to sign you in. We never post on your behalf.",
+  },
+
+  accountPage: {
+    label: "Account",
+    hello: "Hello,",
+    aside: "you are signed in.",
+    lead: "Sign in to the resume builder or the study notebooks with the same GitHub or Google account, and what you made there is waiting.",
+    signedInWith: "Signed in with",
+    signOut: "Sign out",
+    goTitle: "Where to go",
+    go: [
+      { title: "Resume builder", body: "Your resumes, saved to this account.", href: "https://resume.binarysemaphore.com" },
+      { title: "Study notebooks", body: "Read them in the browser or download a PDF.", href: "https://learn.binarysemaphore.com" },
+    ],
+  },
+
   // --- Contact -----------------------------------------------------------
   // The form writes to our own inbox (private.inbox); we reply by email.
   // Discord is left out while the invite is dead: add it back as a way once

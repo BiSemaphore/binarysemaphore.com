@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { DeskPage } from "@/components/desk/desk-page";
+import { AccountView } from "@/components/auth/account-view";
 import { getCurrentUser } from "@/utils/supabase/auth";
 
 export const metadata: Metadata = {
@@ -15,43 +17,15 @@ export default async function AccountPage() {
   if (!user) redirect("/login?next=/account");
 
   const meta = user.user_metadata ?? {};
-  const name = (meta.full_name as string) || (meta.name as string) || user.email;
-  const provider = user.app_metadata?.provider;
+  const name = (meta.full_name as string) || (meta.name as string) || null;
 
   return (
-    <>
+    <DeskPage>
       <Header />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-20">
-        <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-accent-strong">
-          Account
-        </p>
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground">
-          {name ? `Welcome, ${name.split(" ")[0]}` : "Welcome"}
-        </h1>
-        <p className="mt-3 max-w-xl leading-7 text-muted">
-          You&apos;re signed in to Binary Semaphore.
-        </p>
-
-        <div className="mt-8 rounded-panel border border-border bg-card p-6 shadow-soft">
-          <div className="font-medium text-foreground">{name}</div>
-          <div className="mt-1 text-sm text-muted">{user.email}</div>
-          {provider ? (
-            <div className="mt-2 text-xs capitalize text-subtle">
-              Signed in with {provider}
-            </div>
-          ) : null}
-        </div>
-
-        <form action="/auth/signout" method="post" className="mt-8">
-          <button
-            type="submit"
-            className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-card-hover"
-          >
-            Sign out
-          </button>
-        </form>
+      <main className="flex-1 pb-16">
+        <AccountView name={name} email={user.email ?? null} provider={user.app_metadata?.provider} />
       </main>
       <Footer />
-    </>
+    </DeskPage>
   );
 }
