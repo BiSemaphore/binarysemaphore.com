@@ -118,7 +118,7 @@ export function Credentials({ member }: { member: TeamMember }) {
             ))}
             {earlier.length > 0 ? (
               <details className="group space-y-6">
-                <summary className="inline-flex cursor-pointer list-none items-center gap-2 py-1 text-sm font-medium text-foreground transition-colors hover:text-foreground sm:ml-[7rem] [&::-webkit-details-marker]:hidden">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-2 py-1 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:underline sm:ml-[7rem] [&::-webkit-details-marker]:hidden">
                   <span
                     aria-hidden
                     className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-background text-xs ring-1 ring-inset ring-border transition-transform group-open:rotate-90"

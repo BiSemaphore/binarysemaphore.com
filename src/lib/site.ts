@@ -773,6 +773,14 @@ export const team: TeamMember[] = [
     builds: ["inode", "notchify", "resume", "learn"],
     experience: [
       {
+        role: "Software Engineer II",
+        company: "UsefulBI Corporation",
+        period: "Sep 2026 - Present",
+        summary:
+          "Full-stack engineer: writes backend code, reviews code, and designs systems to scale and stay reliable.",
+        stack: ["Python", "FastAPI", "React", "Kubernetes", "AWS"],
+      },
+      {
         role: "Full-Stack Developer",
         company: "NewAgeSys Solutions",
         period: "Nov 2025 - May 2026",

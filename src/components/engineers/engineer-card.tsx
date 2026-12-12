@@ -32,7 +32,7 @@ export function EngineerCard({ member, index }: { member: TeamMember; index: num
   const summary = member.bio?.[0] ?? member.description;
 
   return (
-    <article className="group relative flex h-full flex-col rounded-app border border-border bg-background p-6 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none sm:p-8">
+    <article className="group relative flex h-full flex-col rounded-app border border-border bg-background p-6 transition-transform duration-300 motion-safe:hover:-translate-y-1 sm:p-8">
       <div className="flex items-start gap-5">
         <span className={`flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-[1.25rem] text-ink ${TONE[index % TONE.length]}`}>
           {member.avatar ? (
@@ -59,7 +59,7 @@ export function EngineerCard({ member, index }: { member: TeamMember; index: num
       {summary ? <p className="mt-6 text-[0.9375rem] leading-relaxed text-muted">{summary}</p> : null}
 
       {facts.length ? (
-        <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-5 sm:grid-cols-4">
+        <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-5 lg:grid-cols-4">
           {facts.map((f) => (
             <div key={f.label} className="flex flex-col-reverse">
               <dt className="mt-1 text-xs leading-snug text-subtle">{f.label}</dt>

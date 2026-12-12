@@ -355,3 +355,10 @@ stack as plain lines instead of chip clouds, and the coral band replaced by a
 quiet "Need a hand with something?" card that links to `/contact` and
 `/products`. On a phone the portrait comes first and small, so the screen
 opens on who this is.
+Review fixes: the number strip stays two columns until the card is wide,
+hover lift respects reduced motion, the name alone is the h1 (the
+description is its own paragraph), and the disclosure toggles underline on
+hover. Shahid's profile gains his current role: Software Engineer II at
+UsefulBI Corporation since September 2026 (full stack: backend code, code
+review, system design; Python, FastAPI, React, Kubernetes, AWS). Only the
+public stack is listed, nothing about the employer's internal systems.

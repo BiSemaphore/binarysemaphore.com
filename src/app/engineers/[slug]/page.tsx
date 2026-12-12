@@ -101,14 +101,17 @@ function Hero({ member, index }: { member: TeamMember; index: number }) {
           {member.role}
           {member.focus ? `, ${member.focus.toLowerCase()}` : ""}
         </p>
-        <h1 className="mt-5 text-balance text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[1] text-foreground">
-          <span className="font-punch font-extrabold tracking-[-0.05em]">{member.name},</span>{" "}
-          {member.description ? (
-            <span className="block font-aside text-[clamp(1.5rem,3vw,2.5rem)] font-light italic leading-[1.15] tracking-[-0.02em]">
-              {member.description}
-            </span>
-          ) : null}
+        {/* The name alone is the heading; the description is its second
+            voice, drawn beside it but read as its own paragraph. */}
+        <h1 className="mt-5 text-balance font-punch text-[clamp(2.75rem,6.4vw,5.25rem)] font-extrabold leading-[1] tracking-[-0.05em] text-foreground">
+          {member.name}
+          {member.description ? <span aria-hidden>,</span> : null}
         </h1>
+        {member.description ? (
+          <p className="mt-1 max-w-[30ch] text-balance font-aside text-[clamp(1.5rem,3vw,2.5rem)] font-light italic leading-[1.15] tracking-[-0.02em] text-foreground">
+            {member.description}
+          </p>
+        ) : null}
 
         <div className="mt-8 flex flex-wrap gap-3">
           {member.email ? (

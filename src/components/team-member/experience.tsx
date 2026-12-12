@@ -49,7 +49,7 @@ export function Experience({ stints }: { stints: Stint[] }) {
 
                 {job.highlights && job.highlights.length > 0 ? (
                   <details className="group mt-3" open={s === 0 && r === 0}>
-                    <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full py-1 text-sm font-medium text-foreground transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
+                    <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full py-1 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:underline [&::-webkit-details-marker]:hidden">
                       <span
                         aria-hidden
                         className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-background font-mono text-xs ring-1 ring-inset ring-border transition-transform group-open:rotate-90"

@@ -3,10 +3,9 @@ import Link from "next/link";
 import { ArrowUpRightIcon } from "@/components/icons";
 
 /*
- * A white card resting in an off-white tray, with a footer line printed on
- * the tray below it. Neutral on purpose: the tray is the page ink mixed a few
- * percent into the background, so it reads one step off the page in both
- * themes without introducing a colour.
+ * One bordered card with a ruled footer line (where the thing lives). `tray`
+ * is the page ink mixed a few percent into the background, now used only by
+ * CardTile's letter tile.
  */
 const tray =
   "border-border bg-[color-mix(in_oklab,var(--foreground)_4%,var(--background))]";
