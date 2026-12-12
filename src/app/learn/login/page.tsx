@@ -4,6 +4,7 @@ import { SignInButtons } from "@/components/auth/sign-in-buttons";
 import { isSupabaseConfigured } from "@/utils/supabase/server";
 import { getCurrentUser } from "@/utils/supabase/auth";
 import { learnBase } from "@/lib/learn/paths";
+import { safeNext } from "@/lib/safe-next";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -11,19 +12,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Only same-origin paths are accepted, so `next` cannot bounce a signed-in
- * user off to another site. */
-function safeNext(value: string | undefined, fallback: string): string {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) {
-    return fallback;
-  }
-  return value;
-}
-
 export default async function LearnLoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string | string[] }>;
 }) {
   const base = await learnBase();
   const { next } = await searchParams;
