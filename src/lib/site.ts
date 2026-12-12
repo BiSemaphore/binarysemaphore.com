@@ -286,6 +286,14 @@ export const site: SiteConfig = {
     label: "Services",
     title: "What we work on",
     lead: "The kinds of problems we keep coming back to, in our own tools and when someone asks for help with theirs.",
+    detail: {
+      offerings: "What this involves",
+      built: "Built this way",
+      deeper: "Go deeper in the guide",
+      readChapter: "Read the chapter",
+      cta: "Start a conversation",
+      all: "All services",
+    },
     items: [
       {
         slug: "applied-ai",
@@ -310,6 +318,9 @@ export const site: SiteConfig = {
             body: "We measure whether a feature helps before it ships, and we are upfront about what the model can and cannot do.",
           },
         ],
+        figure: { diagram: "rag-pipeline" },
+        products: ["inode"],
+        chapters: ["data-and-retrieval", "agents-and-tools", "evals-and-testing"],
       },
       {
         slug: "distributed-systems",
@@ -334,6 +345,9 @@ export const site: SiteConfig = {
             body: "Metrics, traces, and logs that show what the system is actually doing, so problems are visible before users feel them.",
           },
         ],
+        figure: { diagram: "queue-capacity" },
+        products: ["ascent", "booking-go"],
+        chapters: ["architecture-and-system-design", "routing-and-caching", "observability-and-tracing"],
       },
       {
         slug: "developer-tools",
@@ -358,6 +372,19 @@ export const site: SiteConfig = {
             body: "Tools that run on your own machine and keep working when the network does not, so your workflow does not depend on someone else's uptime.",
           },
         ],
+        figure: {
+          title: "A tool that disappears",
+          note: "The test for every tool we ship: you stop noticing it, because it starts at once, does its one job, and hands its output straight to the next thing.",
+          moments: [
+            { label: "starts at once", tip: "No daemon to wait for and no login screen. A Go binary starts in milliseconds." },
+            { label: "does one thing", tip: "inode searches your notes; notchify lives in the notch. Neither tries to be everything." },
+            { label: "sensible defaults", mark: "key", tip: "It works on the first run. Flags exist for the cases that need them, not to make it start." },
+            { label: "composes", tip: "Plain text in and out, so it pipes into grep, jq or the next tool without glue code." },
+            { label: "stays out of the way", mark: "go", tip: "Runs on your machine: with its defaults, inode answers from your notes offline." },
+          ],
+        },
+        products: ["inode", "notchify"],
+        chapters: ["agents-and-tools", "deployment-and-llmops", "observability-and-tracing"],
       },
     ],
   },

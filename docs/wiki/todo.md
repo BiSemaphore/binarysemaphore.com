@@ -22,6 +22,9 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [x] Privacy `/privacy` and terms `/terms` (#168)
 - [x] Services `/services`, `/services/applied-ai`,
       `/services/distributed-systems`, `/services/developer-tools` (#168)
+- [x] Service pages with visuals: a working figure beside the overview,
+      offerings as colour tiles, the products that show the work, guide
+      chapters to go deeper (#172)
 - [ ] Sign in `/login` (still the older look)
 - [ ] Account `/account` (still the older look)
 - [ ] Not found and error pages (`not-found.tsx`, `error.tsx`,
@@ -34,14 +37,12 @@ The new look: white ground, headings in two voices, soft colour blocks,
 
 ## Site-wide
 
-- [ ] Header redesign: three zones, Inter, the current place in brand blue,
-      a round account button (built, pull request next)
-- [x] The phone tab bar marks the current place in brand blue (with the
-      header)
+- [x] Header redesign: three zones, Inter, the current place in brand blue,
+      a round account button (#171)
+- [x] The phone tab bar marks the current place in brand blue (#171)
 - [ ] Theme switch: a dark palette for the new look, the switch shown again
       (in progress)
-- [x] Home closing heading in the logo's navy instead of black (with the
-      header)
+- [x] Home closing heading in the logo's navy instead of black (#171)
 - [ ] Discord: a new invite that never expires (waiting on Shahid; every
       Discord link is dead until then)
 - [ ] Discord back on the contact page's "other ways" (after the invite)
@@ -67,10 +68,15 @@ The new look: white ground, headings in two voices, soft colour blocks,
 ## Project process
 
 - [x] Wiki log, decisions, lessons, a required CI check (#154)
+- [x] A to-do list, kept current by every pull request (#170, #172)
+- [x] Smoke tests that do not flake on image loading, and traces kept for
+      failures (#169)
 - [x] Releases from the log: 0.6.0, 0.7.0, 0.8.0
 - [ ] Skills for the work done most lately: writing and verifying a guide
       chapter, figure tips, the wiki log and releases
-- [ ] Release 0.9.0 when the header and theme work is merged
+- [ ] Release 0.9.0 when the theme work is merged
+- [ ] Screenshots for Ascent and Booking.go (their cards show a colour tile
+      until then)
 - [ ] Remove the four local Ollama models (about 4 GB), if Shahid agrees
 
 ## Last, after everything above

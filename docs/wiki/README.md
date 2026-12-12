@@ -14,6 +14,10 @@ way and how it got here.
 
 ## The rules
 
+0. **Every pull request updates `todo.md`** in the same pull request: tick
+   what it finishes (with its number), add what it finds. The list is how
+   Shahid checks the work, so it is never allowed to drift.
+
 1. **Every pull request adds a log entry**, in the same pull request. CI
    fails one that changes code without touching `log.md` (docs-only and
    test-only changes are exempt).

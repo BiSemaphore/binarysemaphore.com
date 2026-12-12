@@ -449,7 +449,18 @@ export type SiteConfig = {
       overview: string[];
       /** "What this involves" sub-areas on the detail page. */
       offerings: { title: string; body: string }[];
+      /** The figure beside the overview: a guide diagram by name, or a path
+       *  figure drawn from data (diagrams/figure-kinds), with tips. */
+      figure:
+        | { diagram: string }
+        | { title: string; note: string; moments: { label: string; detail?: string; mark?: "go" | "stop" | "key"; tip?: string }[] };
+      /** Product slugs that show this kind of work (site.projects). */
+      products: string[];
+      /** Guide chapter slugs that go deeper (src/lib/ai-stack.ts). */
+      chapters: string[];
     }[];
+    /** Headings and links on a service's page. */
+    detail: { offerings: string; built: string; deeper: string; readChapter: string; cta: string; all: string };
   };
   /** Honest at-a-glance facts shown under the hero. */
   stats: { value: string; label: string }[];

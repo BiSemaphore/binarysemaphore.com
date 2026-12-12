@@ -415,3 +415,17 @@ mark alone between md and lg so seven places fit, the brand blue has a dark
 value (#5cb8f5) for pages outside the new look, and Inter applies to the
 nav only inside it (`desk:font-punch`), so no face jumps while a page
 loads.
+
+## [2026-12-12] feat | services | service pages with something to look at (#172)
+
+Shahid: the three service pages were blank text. Each now has a working
+figure beside its overview (the guide's retrieval pipeline for applied AI,
+its queue and capacity simulator for distributed systems, a "tool that
+disappears" path figure with tips for developer tools), its offerings as
+numbered colour tiles, the products that show the work with their own
+pictures (inode; Ascent and Booking.go on colour tiles until they have
+screenshots; inode and notchify), and three guide chapters to go deeper.
+One product runs full width with its picture beside its words. The mapping
+lives with each service in `site.ts`. Also: `todo.md` ticks the header
+(#171) and gains a rule, in the wiki README and AGENTS.md, that every pull
+request keeps it current.
