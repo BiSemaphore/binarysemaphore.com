@@ -18,7 +18,9 @@ way and how it got here.
    what it finishes (with its number), add what it finds. The list is how
    Shahid checks the work, so it is never allowed to drift. No exemptions:
    a docs-only or test-only change that finishes or finds work updates it
-   too. Nothing in CI checks this one; the code review does.
+   too. Nothing in CI checks this one; the code review does. Its "In
+   progress" and "Up next" sections are rewritten at every merge to match
+   what is still in flight, so Shahid can see what is moving.
 2. **Every pull request adds a log entry**, in the same pull request. CI
    fails one that changes code without touching `log.md` (docs-only and
    test-only changes are exempt).

@@ -24,7 +24,7 @@ export function ProfileSection({
             title, so the outline reads h1, h2, h3 and not h1, p, h3. */}
         {title ? (
           <>
-            <p className="flex items-baseline gap-3 font-label text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-foreground desk:text-ink">
+            <p className="flex items-baseline gap-3 font-label text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-foreground">
               <span className="font-typed font-normal text-muted">{String(index).padStart(2, "0")}</span>
               {label}
             </p>

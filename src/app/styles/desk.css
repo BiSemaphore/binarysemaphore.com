@@ -5,10 +5,14 @@
 
    A page opts in by rendering `.desk` (see DeskPage). Like the field, the
    tokens move to the root while that page is mounted, so the header, footer
-   and mobile menu follow. The desk is always light, so it outranks `.dark`:
-   `:root:has(.desk)` is (0,2,0), `.dark` is (0,1,0). */
+   and mobile menu follow. White is the default, so it outranks `.dark`:
+   `:root:has(.desk)` is (0,2,0), `.dark` is (0,1,0). A visitor who chooses
+   dark gets the dark desk below, `:root.dark:has(.desk)` at (0,3,0). */
 :root:has(.desk) {
   color-scheme: light;
+
+  --code-ground: #111111;
+  --code-edge: #111111;
 
   --background: #ffffff; /* white ground: the owner's call, never tint it */
   --foreground: #111111; /* 15.3:1 */
@@ -39,9 +43,85 @@
   --radius-2xl: 2px;
 }
 
-/* One look, so no theme switch. */
-:root:has(.desk) [data-theme-toggle] {
-  display: none;
+/* The new look in dark, for visitors who choose it (Shahid, 2026-12-12: the
+   theme switch is back). White stays the default ground. Every text colour
+   is measured on #121212: foreground 16.7:1, muted 11.3:1, subtle 7.4:1, the
+   brand blue 8.6:1, the warm accent 8.1:1. Pastel tiles and white "paper"
+   figures keep their own light colours and ink type: paper on a dark desk.
+   (0,3,0) outranks the light block's (0,2,0). */
+:root.dark:has(.desk) {
+  color-scheme: dark;
+
+  --background: #121212;
+  --foreground: #f2f2ef;
+  --muted: #c9c9c4;
+  --subtle: #a3a39c;
+  --border: rgb(255 255 255 / 0.14);
+  --border-strong: rgb(255 255 255 / 0.4);
+  --card: #1b1b1b;
+  --card-hover: #202020;
+  --inset: #1f1f1f;
+
+  --band: #1b1b1b;
+  --band-deep: #121212;
+  --band-border: rgb(255 255 255 / 0.14);
+
+  --accent: #f2f2ef;
+  --accent-strong: #f2f2ef;
+
+  --brand: #5cb8f5;
+  --warm: #ff8a5c;
+
+  --shadow-soft: 0 18px 30px -18px rgb(0 0 0 / 0.7), 0 2px 0 rgb(0 0 0 / 0.2);
+  /* Code slips: darker than the ground, so a block still reads as an object;
+     the dimmed theme's grey comments keep 4.9:1 on it. */
+  --code-ground: #0a0a0a;
+  --code-edge: rgb(255 255 255 / 0.14);
+
+  /* Ink and paper swap on the dark desk itself, so a mark drawn straight on
+     the page (a read circle, a filled button, a line in a figure) stays
+     visible; the paper rule below puts them back on every paper surface. */
+  --ink: #f2f2ef;
+  --paper-white: #1b1b1b;
+}
+
+/* Paper on the dark desk. A white figure or a pastel tile keeps the light
+   tokens for everything drawn on it, so its muted and subtle text, borders
+   and inner cards stay ink on paper rather than turning into the dark
+   palette's light greys on white (1.7:1). A grey tile with ink type
+   (`bg-inset text-ink`) is grey paper too, and stays light (its own --inset
+   is the light grey). */
+:root.dark:has(.desk)
+  :is(
+    .bg-paper-white,
+    .bg-mist,
+    .bg-sage,
+    .bg-lavender,
+    .bg-pear,
+    .bg-sticky,
+    .bg-marigold,
+    .bg-coral-mark,
+    .bg-paper,
+    .bg-brand-deep,
+    .bg-inset.text-ink,
+    [class~="desk:bg-sticky"]
+  ) {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #111111;
+  --muted: #4a4a44;
+  --subtle: #5c5b52;
+  --border: rgb(17 17 17 / 0.14);
+  --border-strong: rgb(17 17 17 / 0.4);
+  --card: #ffffff;
+  --card-hover: #fffdf4;
+  --inset: #f4f4f4;
+  --accent: #111111;
+  --accent-strong: #111111;
+  --brand: #0072b5;
+  --warm: #e2531f;
+  --ink: #1e1e1e;
+  --paper-white: #ffffff;
 }
 
 /* The hand voice inside the desk, where Mynerve is loaded. The theme token
@@ -315,10 +395,10 @@
    dual syntax theme, which holds its contrast where the light half's orange
    and red do not on paper. */
 .desk .thread pre:not([data-figure]) {
-  background: var(
-    --foreground
-  ); /* #111: the dimmed theme's grey comments pass 4.5:1 here, not on #1e1e1e */
-  border-color: var(--foreground);
+  /* #111 in light (the dimmed theme's grey comments pass 4.5:1 here, not on
+     #1e1e1e); its own colour, never --foreground, which turns light in dark. */
+  background: var(--code-ground);
+  border-color: var(--code-edge);
   border-radius: 0;
   box-shadow: 0 14px 22px -14px rgb(40 30 10 / 0.5);
 }
@@ -336,6 +416,9 @@
 .desk .thread :not(pre) > code {
   border-radius: 0;
   background: var(--paper);
+}
+:root.dark:has(.desk) .thread :not(pre) > code {
+  background: var(--inset);
 }
 
 /* The question deck on /ai-stack: the drawn card flies off the pile with a

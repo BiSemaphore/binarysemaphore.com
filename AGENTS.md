@@ -42,7 +42,9 @@ flight and next.
   and incidents get an entry too: they leave no trace in git.
 - **Keep `todo.md` current in every pull request**: tick what the pull
   request finishes (with its number) and add anything it finds. It is the
-  checklist Shahid uses to recheck the work (his rule, 2026-12-12).
+  checklist Shahid uses to recheck the work (his rule, 2026-12-12). Its "In
+  progress" section names every open pull request and branch, and is
+  rewritten at every merge so `main` shows what is moving.
 - **Keep `now.md` true** when something goes live, starts or stops. A decision
   that changes how we build gets a numbered record in `docs/wiki/decisions/`;
   a bug that taught us something goes in `lessons.md`.
@@ -196,6 +198,14 @@ When using it:
   GitHub-pattern kit in the same folder (`<PageHead>`, `<BorderBox>`,
   `<Label>`, `<Tabs>`, ...) is for app screens only (account, login, the
   resume app), never a showcase page.
+- **Dark mode on the new look** (`styles/desk.css`): white stays the default;
+  a visitor who chooses dark gets `:root.dark:has(.desk)`. Paper surfaces
+  (white figures, the pastel tiles, coral, `bg-paper`, `bg-inset text-ink`,
+  the sticky quote) keep the light tokens for everything drawn on them, and
+  `--ink`/`--paper-white` swap on the dark page itself, so ink on paper stays
+  dark and ink on the desk turns light. Prose takes `--foreground`, never
+  `--ink`, and a new paper colour joins the list in desk.css. Check both with
+  `shoot.mjs --dark`.
 - **The phone app shell** (`src/components/tab-bar.tsx`, rendered by
   `Header`): below md a floating tab bar (Home, Guide, Products, Threads,
   More) replaces the header menu; More is a native `<dialog>` sheet with the

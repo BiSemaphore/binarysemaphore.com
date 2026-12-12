@@ -7,6 +7,22 @@ says where things stand in a sentence; this is the full list.
 Last checked: 2026-12-12, against `main` (every `page.tsx` inspected for the
 new look, not from memory).
 
+## In progress
+
+What is being built right now, with its pull request or branch. Every merge
+rewrites this section to match what is still in flight at that moment, so
+the copy on `main` is never more than one merge out of date.
+
+- Thread covers in the new look, in place of the old photos (starting next,
+  after #179)
+
+## Up next, in order
+
+1. Skills: writing and verifying a guide chapter, figure tips, the wiki log
+   and releases
+2. Release 0.9.0
+3. Learning tree phase 3: a where-you-are trail inside a chapter
+
 ## Pages in the new look
 
 The new look: white ground, headings in two voices, soft colour blocks,
@@ -41,8 +57,8 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [x] Header redesign: three zones, Inter, the current place in brand blue,
       a round account button (#171)
 - [x] The phone tab bar marks the current place in brand blue (#171)
-- [ ] Theme switch: a dark palette for the new look, the switch shown again
-      (in progress)
+- [x] Theme switch: a dark palette for the new look, the switch shown again
+      (#179)
 - [x] Home closing heading in the logo's navy instead of black (#171)
 - [x] Product covers: the old cover photos replaced by each product's
       drawing on its colour (service pages, engineer profiles), with a new
