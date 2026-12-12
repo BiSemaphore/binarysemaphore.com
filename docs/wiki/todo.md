@@ -13,16 +13,15 @@ What is being built right now, with its pull request or branch. Every merge
 rewrites this section to match what is still in flight at that moment, so
 the copy on `main` is never more than one merge out of date.
 
-- Learning tree phase 3: a where-you-are trail inside a chapter (starting
-  next, after #182)
+- Learning tree phase 4: the chapters' cross-references as a hub chart
+  (starting next, after #183)
 
 ## Up next, in order
 
-1. Learning tree phase 4: the chapters' cross-references as a hub chart
-2. The five new guide chapters, one pull request each
-3. Waiting on Shahid: a Discord invite, the "ask about this chapter" panel,
+1. The five new guide chapters, one pull request each
+2. Waiting on Shahid: a Discord invite, the "ask about this chapter" panel,
    whether to delete the local Ollama models
-4. Last: brief inode-studio on the Instagram carousel
+3. Last: brief inode-studio on the Instagram carousel
 
 ## Pages in the new look
 
@@ -89,7 +88,8 @@ The new look: white ground, headings in two voices, soft colour blocks,
       against an invisible overlay (#175)
 - [x] The contents as cards, tree and map, behind one switch (#152, #156,
       #160)
-- [ ] Learning tree phase 3: a where-you-are trail inside a chapter
+- [x] Learning tree phase 3: a where-you-are trail inside a chapter, on
+      narrow screens (#183)
 - [ ] Learning tree phase 4: the chapters' cross-references as a hub chart
 - [ ] New chapter: neural networks and training
 - [ ] New chapter: inference serving

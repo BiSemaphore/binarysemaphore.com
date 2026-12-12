@@ -613,3 +613,22 @@ dark mode with the switch back; drawn thread covers and inode's logo; reading
 progress rebuilt on one record; the sign-in redirect fix; and skills for
 chapters, figure tips and releases. Gathered into `CHANGELOG.md`;
 `package.json` at 0.9.0, tagged `v0.9.0` on merge (#182).
+
+## [2026-12-13] feat | ai-stack | a trail that names the section you are in (#183)
+
+The learning tree, phase 3 (Shahid's idea: every part of the guide has a
+parent, siblings and children, and a reader should know where they are). On
+screens too narrow for the rail beside the text, a slim bar sticks under the
+header once the first section is reached and names it ("7.3 Choosing well
+and failing well, 3 of 12"); a tap opens a sheet of every section in the
+chapter, read ones ticked and the current one marked, with the way back to
+the chapter's start. The rail works out where the reader is and publishes
+it (`useHere`), so the two never disagree. A link in the sheet closes it
+before scrolling (the open sheet locks the page), and headings leave room
+for the trail when jumped to. Also: the header is solid. Its translucent
+background let page text ghost through, unblurred, because the blur never
+reached the isolated page layer. Review fixes: the trail is fixed under the header
+rather than sticky in the text column, so it takes no room while hidden and
+spans a tablet's width; "back to the start" leaves focus on the breadcrumb;
+the larger heading margin applies to chapters only; read time is measured
+under the trail; and the sheet closes if the screen grows past lg.

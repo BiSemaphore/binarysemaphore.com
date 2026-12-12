@@ -7,6 +7,7 @@ import { LAYER_TONE } from "@/components/ai-stack/layer-tone";
 import { Tex } from "@/components/ai-stack/tex";
 import { CheckYourself, DoneToggle } from "@/components/ai-stack/ticks";
 import { ChapterRail, ReadingBar } from "@/components/ai-stack/guide/chapter-rail";
+import { ChapterTrail } from "@/components/ai-stack/guide/chapter-trail";
 import { AskAi } from "@/components/ai-stack/guide/ask-ai";
 import { sectionsOf } from "@/lib/chapter-sections";
 import { ArrowRightIcon, ArrowUpRightIcon, ChevronDownIcon } from "@/components/icons";
@@ -46,7 +47,7 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
     <main className="flex-1 px-4 pb-24 sm:px-8">
       {body ? <ReadingBar /> : null}
       <div className="mx-auto max-w-6xl">
-        <nav aria-label="Breadcrumb" className="pt-8">
+        <nav id="top" aria-label="Breadcrumb" className="scroll-mt-24 pt-8">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-subtle">
             <li>
               <Link href="/ai-stack#chapters" className="underline-offset-4 hover:text-foreground hover:underline">
@@ -118,6 +119,8 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
                 </ol>
               </details>
             ) : null}
+
+            {body ? <ChapterTrail slug={chapter.slug} n={chapter.n} /> : null}
 
             {body ? (
               <article className="thread chapter-numbered" style={{ "--ch": `"${chapter.n}."` } as React.CSSProperties}>

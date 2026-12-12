@@ -4,22 +4,24 @@ Where the project stands. Rewrite this page, do not append to it: when
 something goes live, starts, or is decided, change the line it affects. The
 history of those changes is the log.
 
-Last updated: 2026-12-12.
+Last updated: 2026-12-13.
 
 ## Live
 
 - **The new look** (white ground, two-voice headings, soft colour blocks):
   home, `/ai-stack`, `/products`, `/threads` and a thread, `/about`,
-  `/contact`, `/engineers` and each profile, the legal pages, `/services`.
-  Every page on binarysemaphore.com is in it, outside learn and the resume
-  app, which have their own looks and have not moved.
+  `/contact`, `/engineers` and each profile, the legal pages, `/services`,
+  sign in and account, the 404 and the error page, in light or dark (the
+  visitor's choice). Every page on binarysemaphore.com is in it, outside
+  learn and the resume app, which have their own looks and have not moved.
 - **`/ai-stack`**: all 17 chapters at the new depth (worked numbers,
   verified plain-Python code, further reading from papers and specs), every
   section with a figure, tips on every figure part, an "Ask an AI" panel per
-  chapter, and the contents as cards, a tree or a map behind one switch.
+  chapter, the contents as cards, a tree or a map behind one switch, and on
+  narrow screens a trail that always names the section you are in.
 - **The admin** at `root.binarysemaphore.com`; **learn** at
   `learn.binarysemaphore.com`.
-- **Version:** 0.8.0 (2026-12-12).
+- **Version:** 0.9.0 (2026-12-13).
 
 ## In flight
 
@@ -27,8 +29,8 @@ Last updated: 2026-12-12.
 
 ## Next, in order
 
-1. The learning tree, phases 3 and 4: a where-you-are trail inside a chapter,
-   and the chapters' cross-references drawn as a hub chart.
+1. The learning tree, phase 4: the chapters' cross-references drawn as a
+   hub chart.
 2. Five new guide chapters: neural networks and training, inference serving,
    context engineering, agents in depth, image and audio generation.
 3. **Last, once everything above is done:** brief the inode-studio session
