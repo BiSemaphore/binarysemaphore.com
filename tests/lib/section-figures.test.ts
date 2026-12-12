@@ -39,15 +39,16 @@ describe("section figures", () => {
     for (const t of tips) expect(t.length).toBeLessThanOrEqual(160);
   });
 
-  it("give every part of every figure in the deepened chapters a tip", () => {
+  it("give every part of every figure a tip", () => {
+    type N = { text: string; tip?: string; children?: N[] };
+    const nodes = (n: N): N[] => [n, ...(n.children ?? []).flatMap(nodes)];
     const tipOf = (x: unknown) => (typeof x === "string" ? undefined : (x as { tip?: string }).tip);
     for (const [name, f] of Object.entries(SECTION_FIGURES)) {
-      if (!/^ch([1-9]|10)-/.test(name)) continue;
       const parts: [string, string | undefined][] =
         f.kind === "path" ? f.moments.map((m) => [m.label, m.tip])
         : f.kind === "compare" ? [...f.left.lines, ...f.right.lines].map((l) => [textOf(l), tipOf(l)])
         : f.kind === "quadrant" ? f.cells.map((c) => [c.text, c.tip])
-        : f.kind === "tree" ? (f.root.children ?? []).map((c) => [c.text, c.tip])
+        : f.kind === "tree" ? nodes(f.root as N).map((n) => [n.text, n.tip])
         : [...f.sets.map((t) => [textOf(t), tipOf(t)] as [string, string | undefined]), [f.centre, f.centreTip]];
       for (const [part, tip] of parts) expect(tip, `${name}: ${part}`).toBeTruthy();
     }

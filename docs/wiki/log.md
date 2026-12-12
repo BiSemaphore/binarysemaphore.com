@@ -309,3 +309,27 @@ sampling). Reading times went from 10 to 13 minutes to 21 to 25.
 45 figures across chapters 6 to 10, applied by script from a table of tips
 so the figure data was not retyped. Every figure in Parts I and II now has
 tips.
+
+## [2026-12-12] content | ai-stack | Part III rewritten; every chapter has further reading (#164)
+
+Chapters 11 to 17 at the new depth, from papers, specs and laws, with
+plain-Python code (no local models): LoRA built from scratch, the memory
+arithmetic for full fine-tuning, LoRA and QLoRA, DPO by hand and dataset
+checks (LoRA, QLoRA, DPO, InstructGPT); judge calibration with Cohen's kappa,
+a position-bias check, Wilson intervals, McNemar and a paired bootstrap, and
+a CI gate with must-pass cases (Zheng and colleagues on model judges); a
+tracer using the OpenTelemetry gen_ai conventions, tail latency, a burn-rate
+alert and tail sampling; a release manifest, a canary z-test with the traffic
+it needs, shadow comparison and availability; idempotency keys, per-tenant
+token buckets, a crash-safe outbox and an M/M/1 simulation; a streaming relay
+that cancels when the user leaves, resumable jobs, feedback per prompt
+version and cost-based usage limits; erasure across every derived store, a
+purpose check, and a fairness audit that passes the 0.8 ratio while failing
+equal opportunity, with the EU AI Act and DPDP Rules dates as of December 2026. Chapters 1 to 5 gained further reading lists, so every chapter now
+ends with its sources.
+
+## [2026-12-12] feat | ai-stack | tips on every Part III figure (#164)
+
+59 figures across chapters 11 to 17, so every part of every figure in the
+guide now opens a note. The test now checks every part of every figure in
+every chapter.
