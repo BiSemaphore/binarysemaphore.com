@@ -65,6 +65,7 @@ function audit(isPhone) {
   const over = (top, under) => top.slice(0, 3).map((c, i) => c * top[3] + under[i] * (1 - top[3]));
   const backdrops = [...document.querySelectorAll('[data-backdrop="image"]')];
   const seen = new Set();
+  const opacityOf = new Map(); // an element's opacity times its ancestors', read once per audit
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (t) => t.textContent.trim().length > 1 ? 1 : 2 });
   const texts = [];
   for (let t; (t = walker.nextNode());) {
@@ -83,7 +84,14 @@ function audit(isPhone) {
     const x = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
     const stack = document.elementsFromPoint(x, y);
     const layers = []; let onImage = false, solid = null, solidEl = null;
+    // An element that paints nothing (a copy button at opacity 0 until hover)
+    // covers nothing either: skip it rather than measure its background.
+    const shown = (e) => {
+      if (!opacityOf.has(e)) opacityOf.set(e, +getComputedStyle(e).opacity * (e.parentElement ? (shown(e.parentElement), opacityOf.get(e.parentElement)) : 1));
+      return opacityOf.get(e) >= 0.05;
+    };
     for (const e of stack) {
+      if (!shown(e)) continue;
       const s = getComputedStyle(e);
       if (/^(IMG|VIDEO|CANVAS|PICTURE)$/.test(e.tagName) || (s.backgroundImage !== 'none' && e !== el)) { onImage = true; break; }
       const b = rgba(s.backgroundColor);
@@ -114,7 +122,10 @@ let bad = 0;
 for (const route of routes) {
   for (const [vp, w, h] of viewports) {
     for (const motion of ['reduce', 'no-preference']) {
-      const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: motion === 'reduce' ? 2 : 1, reducedMotion: motion });
+      // The phone pass is a touch screen, so (pointer: coarse) and no-hover
+      // layouts are what it checks, as a real phone shows them.
+      const touch = vp === 'phone' ? { hasTouch: true, isMobile: true } : {};
+      const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: motion === 'reduce' ? 2 : 1, reducedMotion: motion, ...touch });
       const p = await ctx.newPage();
       const runtime = [];
       p.on('console', (m) => { if (m.type() === 'error') runtime.push(`console: ${m.text().slice(0, 160)}`); });

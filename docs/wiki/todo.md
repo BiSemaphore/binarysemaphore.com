@@ -65,9 +65,9 @@ The new look: white ground, headings in two voices, soft colour blocks,
       product page and the products list, its tile on engineer profiles, and
       the tab icon on its page (#174)
 - [ ] Inode logo in the inode repo (README, its own site)
-- [ ] Code blocks: the copy button is invisible on phones (it only shows on
-      hover); and `shoot.mjs` reports text under an invisible overlay as a
-      contrast failure
+- [x] Code blocks: the copy button shows above the block on touch screens
+      (it only appeared on hover); `shoot.mjs` no longer measures text
+      against an invisible overlay (#175)
 - [x] The contents as cards, tree and map, behind one switch (#152, #156,
       #160)
 - [ ] Learning tree phase 3: a where-you-are trail inside a chapter
