@@ -108,6 +108,10 @@ export const aiStack = {
       crumbHome: "AI, from the ground up",
       before: "Before this",
       inThis: "In this chapter",
+      // The trail on narrow screens (guide/chapter-trail.tsx).
+      trailOpen: "Sections in this chapter",
+      trailTop: "Back to the chapter's start",
+      trailClose: "Close",
       sectionOf: "Section",
       sections: "sections",
       readCount: "read",

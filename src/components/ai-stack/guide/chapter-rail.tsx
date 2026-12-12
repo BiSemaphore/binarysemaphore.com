@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { aiStack } from "@/lib/ai-stack";
 import { progress, useReadSections } from "@/components/ai-stack/progress";
 
@@ -10,6 +10,31 @@ const g = aiStack.copy.guide;
  *  read. Long enough that a jump or a fling past does not count. */
 const DWELL_MS = 4000;
 
+
+/**
+ * Where the reader is in the open chapter: its sections and the current one.
+ * The rail works it out (it is always mounted, hidden on narrow screens) and
+ * publishes it here, so the trail and anything else read one answer.
+ */
+export type Here = { heads: { id: string; text: string }[]; current: number };
+const EMPTY_HERE: Here = { heads: [], current: -1 };
+let here: Here = EMPTY_HERE;
+const hereListeners = new Set<() => void>();
+export function setHere(next: Here) {
+  if (next.current === here.current && next.heads === here.heads) return;
+  here = next;
+  hereListeners.forEach((l) => l());
+}
+export function useHere(): Here {
+  return useSyncExternalStore(
+    (cb) => {
+      hereListeners.add(cb);
+      return () => hereListeners.delete(cb);
+    },
+    () => here,
+    () => EMPTY_HERE,
+  );
+}
 
 /** The line a heading has to cross to become the current section. */
 const line = () => window.innerHeight * 0.3;
@@ -68,9 +93,10 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
     const article = document.querySelector<HTMLElement>("article.thread");
     if (!article) return;
     const hs = Array.from(article.querySelectorAll<HTMLElement>("h2[id]"));
+    const list = hs.map((h) => ({ id: h.id, text: h.textContent ?? "" }));
     // Not a layout effect: this list is beside the text, never above it.
     const first = requestAnimationFrame(() => {
-      setHeads(hs.map((h) => ({ id: h.id, text: h.textContent ?? "" })));
+      setHeads(list);
       // Marks for headings this chapter no longer has would count forever.
       if (hs.length) progress.keepRead(slug, hs.map((h) => h.id));
     });
@@ -92,6 +118,7 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
         // the screen when it opens is at its start, not its end.)
         if (hs.length && window.scrollY > 0 && article.getBoundingClientRect().bottom < window.innerHeight) now = hs.length - 1;
         setCurrent(now);
+        setHere({ heads: list, current: now });
         // Written only when it differs from what is stored (update() checks),
         // so a scroll writes once per section, and the tab being read always
         // wins over another tab's place.
@@ -129,6 +156,7 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
       cancelAnimationFrame(raf);
       clearInterval(timer);
       window.removeEventListener("scroll", onScroll);
+      setHere(EMPTY_HERE);
     };
   }, [slug, title]);
 

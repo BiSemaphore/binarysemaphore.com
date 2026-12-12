@@ -28,19 +28,19 @@ const components: MDXComponents = {
   // section heading, not a second page title.
   h1: (props) => (
     <h2
-      className="mt-12 scroll-mt-24 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl desk:mt-14 desk:font-aside desk:text-[2rem] desk:font-light desk:leading-tight desk:tracking-[-0.02em] sm:desk:text-[2.375rem]"
+      className="mt-12 scroll-mt-32 lg:scroll-mt-24 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl desk:mt-14 desk:font-aside desk:text-[2rem] desk:font-light desk:leading-tight desk:tracking-[-0.02em] sm:desk:text-[2.375rem]"
       {...props}
     />
   ),
   h2: (props) => (
     <h2
-      className="mt-12 scroll-mt-24 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl desk:mt-14 desk:font-aside desk:text-[2rem] desk:font-light desk:leading-tight desk:tracking-[-0.02em] sm:desk:text-[2.375rem]"
+      className="mt-12 scroll-mt-32 lg:scroll-mt-24 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl desk:mt-14 desk:font-aside desk:text-[2rem] desk:font-light desk:leading-tight desk:tracking-[-0.02em] sm:desk:text-[2.375rem]"
       {...props}
     />
   ),
   h3: (props) => (
     <h3
-      className="mt-8 scroll-mt-24 text-xl font-semibold tracking-tight text-foreground desk:font-aside desk:text-[1.625rem] desk:font-normal desk:tracking-[-0.01em]"
+      className="mt-8 scroll-mt-32 lg:scroll-mt-24 text-xl font-semibold tracking-tight text-foreground desk:font-aside desk:text-[1.625rem] desk:font-normal desk:tracking-[-0.01em]"
       {...props}
     />
   ),

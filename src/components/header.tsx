@@ -19,7 +19,7 @@ export async function Header({ linkBase = "" }: { linkBase?: string } = {}) {
   const user = await getCurrentUser();
   return (
     <>
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
       {/* Three zones, after design ref 03: the mark on the left, the places
           centred, the actions on the right. Below md the places move to the
           floating tab bar, so the bar is the mark and the account. */}
@@ -51,9 +51,11 @@ export async function Header({ linkBase = "" }: { linkBase?: string } = {}) {
         </div>
       </div>
     </header>
-    {/* Outside <header> on purpose: the header's backdrop blur would make it
-        the containing block for the bar's position: fixed, pinning the
-        phone tab bar to the header instead of the bottom of the screen. */}
+    {/* Outside <header> on purpose: a backdrop filter on the header (it had
+        one) makes it the containing block for the bar's position: fixed,
+        pinning the phone tab bar to the header instead of the bottom of the
+        screen. The header is solid now: the blur never showed (the page
+        layer is isolated), so text only ghosted through it. */}
     <TabBar tabs={site.tabs} nav={site.nav} authed={Boolean(user)} linkBase={linkBase} />
     </>
   );
