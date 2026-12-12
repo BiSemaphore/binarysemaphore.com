@@ -604,3 +604,12 @@ the registry, runs blocks in chapter order (not pycon transcripts, no
 duplicate names), and leaves a hash that `publish.sh` requires; publish reads
 the token from the environment or through zsh, never by sourcing a zsh file
 in bash.
+
+## [2026-12-13] release | process | 0.9.0
+
+The rest of the site in the new look and dark mode (#166 to #181): sign in
+and account, engineers, services, privacy, terms, the 404 and the error page;
+dark mode with the switch back; drawn thread covers and inode's logo; reading
+progress rebuilt on one record; the sign-in redirect fix; and skills for
+chapters, figure tips and releases. Gathered into `CHANGELOG.md`;
+`package.json` at 0.9.0, tagged `v0.9.0` on merge (#182).

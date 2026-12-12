@@ -10,6 +10,53 @@ Every release corresponds to a `chore/release-vX.Y.Z` pull request and a matchin
 adds one, and CI checks it. (Releases up to 0.4.2 came from a `staging` to
 `main` pull request; that branch has been dormant since #58.)
 
+## [0.9.0] - 2026-12-13
+
+The rest of the site joins the new look, and it can now be read in dark.
+Sign in, the account page, the engineers, services, privacy, terms, the 404
+and the error page all move over; covers and logos are drawn rather than
+photographed; and reading progress in the guide is rebuilt on one record.
+
+### Added
+
+- **Dark mode for the new look**, with the theme switch back in the header.
+  White stays the default; paper surfaces (figures, pastel tiles, covers)
+  stay light with ink type on the dark page (#179).
+- **Drawn thread covers**: every thread drawn as the idea it explains, in
+  place of stock photos, with a generic drawing for any new thread (#180).
+- **inode's own logo**, the pointers mark, on its product page, the products
+  list, engineer profiles and as its tab icon (#174).
+- **Service pages with something to look at**: a working figure beside the
+  overview, offerings as colour tiles, the products that show the work, and
+  guide chapters to go deeper (#172). Product cards show each product's
+  drawing instead of old cover photos.
+- **Skills** for writing and publishing a guide chapter, figure tips, and
+  the wiki and releases (#181).
+
+### Changed
+
+- **The header**: three zones, Inter, the current place in brand blue rather
+  than only a dot, and a round account button; the phone tab bar matches
+  (#171).
+- **Sign in and account** in the new look; `/login` now returns you to the
+  page that asked you to sign in (#177).
+- **The engineers list and profiles** (#166, #167), **privacy, terms and
+  services** (#168), and **the 404 and the error page** (#178) in the new
+  look. A 404 on learn or resume points back to that app.
+- **Reading progress in the guide** is one versioned record in the browser,
+  keyed by chapter slug, so adding chapters no longer moves your ticks; the
+  old keys move over on your next visit (#173).
+- **The copy button on code blocks** shows above the block on phones, where
+  there is no hover (#175).
+
+### Fixed
+
+- **An open redirect in the sign-in callback**: a crafted `next` could send
+  a signed-in reader to another site. Only paths on this site are accepted
+  now (#176).
+- **The engineer profile smoke test** no longer flakes, and failed tests
+  keep their traces (#169).
+
 ## [0.8.0] - 2026-12-12
 
 The guide grew from a summary into a book. Every chapter of AI, from the
