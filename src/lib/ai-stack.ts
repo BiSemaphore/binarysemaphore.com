@@ -77,7 +77,21 @@ export const aiStack = {
       mapLabel: "Contents",
       expandAll: "Show every section",
       collapseAll: "Fold the sections",
-      views: { label: "Show the contents as", cards: "Cards", tree: "Tree", map: "Map" },
+      views: { label: "Show the contents as", cards: "Cards", tree: "Tree", map: "Map", links: "Links" },
+      // The links view (guide/contents-links.tsx): which chapter leans on
+      // which, from the "(chapter 5)" citations in the chapters themselves.
+      links: {
+        label: "How the chapters lean on each other",
+        hint: "Every line is a chapter pointing back to another, coloured by the part it comes from. Pick a chapter to see what it leans on and what leans on it.",
+        legend: "Lines run from the part a chapter is in",
+        leansOn: "Leans on",
+        leanedOnBy: "Leaned on by",
+        none: "nothing yet",
+        pick: "Pick a chapter to see its links.",
+        mostLeanedOn: "Most leaned on",
+        chaptersWord: "chapters",
+        read: "Read chapter",
+      },
       map: {
         label: "The guide as a map",
         hint: "The same contents, drawn as branches. The dark line runs from the start to where you are; open a part or a chapter to follow it further.",

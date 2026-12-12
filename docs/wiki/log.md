@@ -632,3 +632,17 @@ rather than sticky in the text column, so it takes no room while hidden and
 spans a tablet's width; "back to the start" leaves focus on the breadcrumb;
 the larger heading margin applies to chapters only; read time is measured
 under the trail; and the sheet closes if the screen grows past lg.
+
+## [2026-12-13] feat | ai-stack | the chapters' links, drawn as a hub chart (#184)
+
+The learning tree, phase 4, after reference 09 (categories as hubs, items on
+an arc). The contents switch gains a fourth view, Links: the three parts as
+coloured hubs, the seventeen chapters on an arc, and a line from a part to
+every chapter its chapters cite, coloured by the citing part. Picking a
+chapter (click, tap, Enter or Space) lights its links and lists what it
+leans on and what leans on it, with links to read them; with nothing picked
+it names the most leaned-on chapter (today chapter 5, by 13 chapters). On a
+phone the drawing would be too small to tap, so the same facts are a list.
+The links come from the chapters' own "(chapter 5)" citations, parsed by
+`lib/guide-links.ts` (tested) from the same read of the bodies that builds
+the contents (`getGuideIndex`), so it costs no extra query: 131 links today.

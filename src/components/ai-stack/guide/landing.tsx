@@ -10,6 +10,8 @@ import { useDone, useExplained, usePlace, useReadSections } from "@/components/a
 import { useContentsView } from "@/components/ai-stack/guide/reading";
 import { ContentsTree } from "@/components/ai-stack/guide/contents-tree";
 import { ContentsMap } from "@/components/ai-stack/guide/contents-map";
+import { ContentsLinks } from "@/components/ai-stack/guide/contents-links";
+import type { GuideLink } from "@/lib/guide-links";
 import { ViewSwitch } from "@/components/ai-stack/guide/view-switch";
 import { ROMAN, chapterHref } from "@/lib/guide-tree";
 import type { Section } from "@/lib/chapter-sections";
@@ -112,7 +114,7 @@ export function WhereYouAre() {
  * to that section with its read mark. Sections fold away per chapter, with
  * one switch to open them all; the chapter you are reading starts open.
  */
-export function ChapterMap({ contents, search }: { contents: Record<string, Section[]>; search: React.ReactNode }) {
+export function ChapterMap({ contents, links, search }: { contents: Record<string, Section[]>; links: GuideLink[]; search: React.ReactNode }) {
   const place = usePlace();
   const done = useDone();
   const readSections = useReadSections();
@@ -152,6 +154,7 @@ export function ChapterMap({ contents, search }: { contents: Record<string, Sect
       </div>
       {view === "tree" ? <ContentsTree key={String(openAll)} contents={contents} openAll={openAll} /> : null}
       {view === "map" ? <ContentsMap key={String(openAll)} contents={contents} openAll={openAll} /> : null}
+      {view === "links" ? <ContentsLinks links={links} /> : null}
       {view === "cards" && aiStack.books.map((part, pi) => (
         <section key={part.n} aria-labelledby={`part-${part.n}`} className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">

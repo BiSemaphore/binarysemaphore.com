@@ -14,11 +14,11 @@ function subscribeStorage(onChange: () => void) {
   return () => window.removeEventListener("storage", onChange);
 }
 
-// How the contents are shown, cards, tree or map, remembered across visits. Other
+// How the contents are shown, cards, tree, map or links, remembered across visits. Other
 // components on the page hear a change through the event. The server renders
 // the cards, so a reader who chose the tree sees the cards for a moment on
 // load; a cookie would avoid that, at the cost of a dynamic read per visit.
-export type ContentsView = "cards" | "tree" | "map";
+export type ContentsView = "cards" | "tree" | "map" | "links";
 const VIEW_KEY = "ai-stack:contents-view";
 const VIEW_EVENT = "ai-stack:contents-view";
 
@@ -33,7 +33,7 @@ function subscribeView(onChange: () => void) {
 function readView(): ContentsView {
   try {
     const v = window.localStorage.getItem(VIEW_KEY);
-    return v === "tree" || v === "map" ? v : "cards";
+    return v === "tree" || v === "map" || v === "links" ? v : "cards";
   } catch {
     return "cards";
   }
