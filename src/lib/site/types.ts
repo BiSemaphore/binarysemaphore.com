@@ -43,6 +43,10 @@ export type Project = {
    * slug of its own (Learn, which is an offer rather than a product).
    */
   art?: string;
+  /** The product's own logo, a square SVG under /public: shown beside its
+   *  name and as the tab icon on its page. Letters stand in where it has none.
+   *  A 180px PNG of it sits beside it under the same name, for home screens. */
+  mark?: string;
   /** Optional: shown as a small monospace label on the card, e.g. "v0.3". */
   status?: string;
   /** What kind of thing it is, in plain words ("cli", "web app"), for the object label. */

@@ -458,3 +458,18 @@ runs on every load, so a tab still on the old code loses nothing. Reverting
 this would lose progress saved since, because the old code reads only the
 old keys. It stays in the browser on purpose: Safari clears it after seven
 days without a visit, an accepted cost for something this light.
+
+## [2026-12-12] feat | products | inode gets its own logo (#174)
+
+inode never had a mark of its own; only Binary Semaphore's. Shahid chose the
+pointers mark from several rounds of drawings: a coral square (the index
+node) joined by thin lines to three soft dots (the blocks it points at), on
+the ink tile the Binary Semaphore mark also uses, after the dots joined by
+one line in the illustration references. It is
+`public/products/inode/mark.svg`, named by a new `mark` field on a project:
+shown above the name on the product page, beside it in the products list, in
+place of the letter tile on engineer profiles, and as the tab icon on its
+page. Products without a mark keep their letter. Also: two unused constants
+in `home/art.tsx` that warned on every push are gone, and a lesson on dev
+servers serving stale CSS (the current nav item looked black locally while
+the live site was blue).

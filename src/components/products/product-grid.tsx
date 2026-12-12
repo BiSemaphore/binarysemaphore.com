@@ -38,7 +38,11 @@ export function ProductGrid() {
                   <div className="min-w-0">
                     {meta ? <p className="text-xs font-medium text-subtle sm:text-sm">{meta}</p> : null}
                     <h2 className="mt-0.5 font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em] sm:text-[1.625rem]">
-                      <Link href={href} {...ext} className="after:absolute after:inset-0 after:rounded-app focus-visible:outline-none">
+                      <Link href={href} {...ext} className="inline-flex items-center gap-2.5 after:absolute after:inset-0 after:rounded-app focus-visible:outline-none">
+                        {project.mark ? (
+                          // eslint-disable-next-line @next/next/no-img-element -- a tiny local SVG; next/image adds nothing here
+                          <img src={project.mark} alt="" aria-hidden width={28} height={28} className="size-7 rounded-[0.5rem]" />
+                        ) : null}
                         {project.name}
                         {internal ? null : <span className="sr-only">{t.newTab}</span>}
                       </Link>

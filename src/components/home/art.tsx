@@ -6,8 +6,6 @@
  */
 
 const INK = "var(--ink)";
-const PAPER = "var(--paper-white)";
-const LINE = 1.75;
 
 /* ---- The areas, drawn in ink on a soft tile ---------------------------- */
 

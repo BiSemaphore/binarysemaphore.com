@@ -55,7 +55,12 @@ export function TrayCard({
 }
 
 /** The initial-letter tile standing in for a logo. */
-export function CardTile({ label }: { label: string }) {
+export function CardTile({ label, mark }: { label: string; mark?: string }) {
+  // A product's own logo when it has one; decorative, as the name is beside it.
+  if (mark) {
+    // eslint-disable-next-line @next/next/no-img-element -- a tiny local SVG; next/image adds nothing here
+    return <img src={mark} alt="" aria-hidden width={36} height={36} className="size-9 shrink-0 rounded-[0.75rem]" />;
+  }
   return (
     <span
       aria-hidden

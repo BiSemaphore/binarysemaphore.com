@@ -1244,6 +1244,7 @@ export const projects: Project[] = [
     featured: true,
     note: "runs on your machine",
     slug: "inode",
+    mark: "/products/inode/mark.svg",
     subdomain: "inode",
     detail: {
       lede: "A Go CLI that stores notes, commands, and secrets as vector embeddings and answers natural-language questions over them with retrieval-augmented generation.",
