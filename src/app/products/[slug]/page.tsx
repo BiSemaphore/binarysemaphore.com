@@ -30,6 +30,8 @@ export async function generateMetadata({
   return {
     title: project.name,
     description: project.detail.lede,
+    // Its own logo in the tab, where it has one.
+    ...(project.mark ? { icons: { icon: project.mark } } : {}),
     openGraph: {
       title,
       description: project.detail.lede,

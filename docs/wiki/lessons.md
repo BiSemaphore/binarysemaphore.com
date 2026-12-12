@@ -46,6 +46,12 @@ at the bottom. Each: what happened, the cause, what we do now.
   scrolls sideways.** Tokens past the block's right edge are clipped, and the
   checker measures them against the page behind. Check by eye; chapter 5 had
   215 such spans and none was really on white.
+- **A long-running dev server can miss new utilities.** After #171 added
+  the `brand` colour, both local dev servers kept serving CSS without
+  `.text-brand`, so the current nav item showed near-black while the live
+  site was right. Restart the dev server after adding a token; in the
+  worktree, also delete `.next`. Check the live CSS before assuming the
+  code is wrong.
 - **A grid without `grid-cols-1` overflowed on phones** (the agent-loop
   diagram), and its harness `main` needed `min-w-0`.
 

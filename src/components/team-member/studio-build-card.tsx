@@ -20,7 +20,7 @@ export function StudioBuildCard({ project }: { project: Project }) {
         <ProductArt name={art} className="mx-auto h-full w-auto" />
       </div>
       <div className="flex items-center gap-3">
-        <CardTile label={project.name} />
+        <CardTile label={project.name} mark={project.mark} />
         <span className="text-sm font-semibold text-foreground">
           {project.name}
         </span>

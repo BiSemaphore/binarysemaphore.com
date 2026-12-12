@@ -61,8 +61,10 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [x] Reading progress as one record in the browser, no database or
       sign-in: chapters by slug, old keys moved over once, saved only when
       the section changes (#173)
-- [ ] Inode logo: the pointers mark (N4) as final files, on the site and in
-      the inode repo
+- [x] Inode logo on the site: the pointers mark beside its name on the
+      product page and the products list, its tile on engineer profiles, and
+      the tab icon on its page (#174)
+- [ ] Inode logo in the inode repo (README, its own site)
 - [ ] Code blocks: the copy button is invisible on phones (it only shows on
       hover); and `shoot.mjs` reports text under an invisible overlay as a
       contrast failure

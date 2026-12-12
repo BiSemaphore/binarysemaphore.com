@@ -52,6 +52,10 @@ export function ProductDetail({
           </Link>
           <div className="mt-6 grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-7">
+              {project.mark ? (
+                // eslint-disable-next-line @next/next/no-img-element -- a tiny local SVG; next/image adds nothing here
+                <img src={project.mark} alt="" aria-hidden width={64} height={64} className="mb-5 size-14 rounded-[1rem] sm:size-16" />
+              ) : null}
               {meta ? (
                 <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
                   <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
