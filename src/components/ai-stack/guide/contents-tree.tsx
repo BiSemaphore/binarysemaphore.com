@@ -6,7 +6,7 @@ import { aiStack } from "@/lib/ai-stack";
 import { buildGuideTree, type TreeNode } from "@/lib/guide-tree";
 import type { Section } from "@/lib/chapter-sections";
 import { CheckIcon } from "@/components/icons";
-import { useReadSections } from "@/components/ai-stack/guide/reading";
+import { useReadSections } from "@/components/ai-stack/progress";
 import { useGuideFolding } from "@/components/ai-stack/guide/folding";
 
 const g = aiStack.copy.guide;
@@ -83,8 +83,7 @@ function Row({ node, ctx }: { node: TreeNode; ctx: Ctx }) {
   const listId = `tree-${node.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
   const [slug, section] = node.id.split("#");
   const isRead = node.kind === "section" && ctx.read[slug]?.has(section);
-  const chapterN = node.kind === "chapter" ? node.number : undefined;
-  const isDone = chapterN !== undefined && ctx.done.has(chapterN);
+  const isDone = node.kind === "chapter" && ctx.done.has(node.id);
   const readHere = node.kind === "chapter" ? kids.filter((k) => ctx.read[slug]?.has(k.id.split("#")[1])).length : 0;
   const countWord = node.kind === "section" ? "" : t.count[node.kind];
 

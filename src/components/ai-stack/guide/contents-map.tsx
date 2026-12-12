@@ -6,7 +6,7 @@ import { aiStack } from "@/lib/ai-stack";
 import { buildGuideTree, type TreeKind, type TreeNode } from "@/lib/guide-tree";
 import type { Section } from "@/lib/chapter-sections";
 import { CheckIcon } from "@/components/icons";
-import { useReadSections } from "@/components/ai-stack/guide/reading";
+import { useReadSections } from "@/components/ai-stack/progress";
 import { useGuideFolding } from "@/components/ai-stack/guide/folding";
 import { Mark, Toggle } from "@/components/ai-stack/guide/contents-tree";
 
@@ -304,7 +304,7 @@ function MapNode({ f, grid, fold, read }: { f: Frame; grid: Grid; fold: ReturnTy
   const count = node.children.length;
 
   if (node.kind === "chapter") {
-    const isDone = fold.done.has(node.number!);
+    const isDone = fold.done.has(node.id);
     return (
       <div inert={inert} style={{ ...style, width }} className={place}>
         <Link

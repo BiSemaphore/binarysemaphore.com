@@ -183,7 +183,7 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
                 <div className="mt-5 max-w-2xl rounded-app bg-inset px-6 py-5 text-ink">
                   {checks.length ? <CheckYourself items={checks.map((i) => i.text)} /> : null}
                   <div className={checks.length ? "mt-3 border-t border-ink/10 pt-3" : ""}>
-                    <DoneToggle n={chapter.n} />
+                    <DoneToggle slug={chapter.slug} />
                   </div>
                 </div>
               </div>

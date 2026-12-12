@@ -6,8 +6,8 @@ import { aiStack, type LayerId } from "@/lib/ai-stack";
 import { ArrowRightIcon, CheckIcon, ChevronDownIcon, PlusIcon } from "@/components/icons";
 import { TONE_BG } from "@/components/desk/tones";
 import { LAYER_TONE } from "@/components/ai-stack/layer-tone";
-import { CHECK_KEY, DONE_KEY, useTicks } from "@/components/ai-stack/store";
-import { useContentsView, usePlace, useReadSections } from "@/components/ai-stack/guide/reading";
+import { useDone, useExplained, usePlace, useReadSections } from "@/components/ai-stack/progress";
+import { useContentsView } from "@/components/ai-stack/guide/reading";
 import { ContentsTree } from "@/components/ai-stack/guide/contents-tree";
 import { ContentsMap } from "@/components/ai-stack/guide/contents-map";
 import { ViewSwitch } from "@/components/ai-stack/guide/view-switch";
@@ -58,11 +58,11 @@ export function StartButtons() {
 /** Where you are: how far through, what you can explain, saved here only. */
 export function WhereYouAre() {
   const place = usePlace();
-  const done = useTicks(DONE_KEY).ticked;
-  const can = useTicks(CHECK_KEY).ticked;
+  const done = useDone();
+  const can = useExplained();
   const items = aiStack.checklist.flatMap((x) => x.items);
   const explained = items.filter((i) => can.has(i.text)).length;
-  const finished = aiStack.chapters.filter((ch) => done.has(String(ch.n))).length;
+  const finished = aiStack.chapters.filter((ch) => done.has(ch.slug)).length;
   // One big number for the screen (mobile ref 06): chapters finished, with
   // the seventeen chapters as a strip of bars under it.
   return (
@@ -77,7 +77,7 @@ export function WhereYouAre() {
       </p>
       <ol className="mt-6 flex gap-1" aria-label={`${finished} ${g.of} ${aiStack.chapters.length} ${g.chaptersRead}`}>
         {aiStack.chapters.map((ch) => {
-          const isDone = done.has(String(ch.n));
+          const isDone = done.has(ch.slug);
           const here = place?.chapter === ch.slug && !isDone;
           return <li key={ch.n} aria-hidden className={`h-2 flex-1 rounded-full ${isDone ? "bg-ink" : here ? "bg-coral-mark" : "bg-paper-white"}`} />;
         })}
@@ -114,7 +114,7 @@ export function WhereYouAre() {
  */
 export function ChapterMap({ contents, search }: { contents: Record<string, Section[]>; search: React.ReactNode }) {
   const place = usePlace();
-  const done = useTicks(DONE_KEY).ticked;
+  const done = useDone();
   const readSections = useReadSections();
   const ready = new Set(Object.keys(contents));
   const [openAll, setOpenAll] = useState<boolean | null>(null);
@@ -174,7 +174,7 @@ export function ChapterMap({ contents, search }: { contents: Record<string, Sect
               {aiStack.chapters
                 .filter((ch) => ch.book === part.n)
                 .map((ch) => {
-                  const isDone = done.has(String(ch.n));
+                  const isDone = done.has(ch.slug);
                   const here = place?.chapter === ch.slug && !isDone;
                   const isReady = ready.has(ch.slug);
                   const secs = isReady ? contents[ch.slug] : [];

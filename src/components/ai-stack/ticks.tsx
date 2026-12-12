@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import { aiStack } from "@/lib/ai-stack";
-import { CHECK_KEY, DONE_KEY, useTicks } from "@/components/ai-stack/store";
+import { progress, useDone, useExplained } from "@/components/ai-stack/progress";
 
 const c = aiStack.copy;
 
@@ -35,7 +35,8 @@ function Tick({ label, on, onChange }: { label: string; on: boolean; onChange: (
 
 /** The checklist items one chapter answers, at the end of that chapter. */
 export function CheckYourself({ items }: { items: string[] }) {
-  const { ticked, toggle } = useTicks(CHECK_KEY);
+  const ticked = useExplained();
+  const toggle = progress.toggleExplain;
   return (
     <ul className="mt-4">
       {items.map((t) => (
@@ -48,14 +49,15 @@ export function CheckYourself({ items }: { items: string[] }) {
 }
 
 /** Marks the chapter done; the same tick as its card on the overview. */
-export function DoneToggle({ n }: { n: number }) {
-  const { ticked, toggle } = useTicks(DONE_KEY);
-  return <Tick label={c.reader.done} on={ticked.has(String(n))} onChange={() => toggle(String(n))} />;
+export function DoneToggle({ slug }: { slug: string }) {
+  const done = useDone();
+  return <Tick label={c.reader.done} on={done.has(slug)} onChange={() => progress.toggleDone(slug)} />;
 }
 
 /** All 28, grouped, with a count. The overview's version of CheckYourself. */
 export function Checklist() {
-  const { ticked, toggle, clear } = useTicks(CHECK_KEY);
+  const ticked = useExplained();
+  const { toggleExplain: toggle, clearExplain: clear } = progress;
   const all = aiStack.checklist.flatMap((g) => g.items.map((i) => i.text));
   const n = all.filter((t) => ticked.has(t)).length;
   return (

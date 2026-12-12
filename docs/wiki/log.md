@@ -438,3 +438,23 @@ stay in `public/` because published threads may link them. Review fixes: a
 service's figure is typed to a real diagram name or a non-empty path, and a
 test checks every product, chapter and diagram a service names. Thread
 covers are next, separately.
+
+## [2026-12-12] refactor | ai-stack | reading progress as one record in the browser (#173)
+
+Shahid: tracking progress as a pile of localStorage keys was bad practice,
+and it must not need a database or an account. The guide kept 20 or more
+keys: `ai-stack:done` held chapter numbers (so a new chapter would move every
+tick onto its neighbour), each chapter had its own `ai-stack:read:<slug>`,
+and the place was rewritten on every frame of a scroll. Now it is one
+versioned record, `ai-stack:progress` (`components/ai-stack/progress.ts`):
+chapters by slug (the number looked up), the place with the title its
+page showed (an admin edit can change it), anything that no longer names a
+real chapter or checklist item dropped on read, read marks for headings a
+chapter no longer has forgotten, and a write only when something changed (5
+writes for 40 scroll steps, measured). Every read goes to storage, never a
+cached copy, so one tab cannot write over another's ticks. The old keys are
+merged in when the module loads (numbers turned into slugs) and removed; it
+runs on every load, so a tab still on the old code loses nothing. Reverting
+this would lose progress saved since, because the old code reads only the
+old keys. It stays in the browser on purpose: Safari clears it after seven
+days without a visit, an accepted cost for something this light.
