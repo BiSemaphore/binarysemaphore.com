@@ -27,8 +27,9 @@ The new look: white ground, headings in two voices, soft colour blocks,
       chapters to go deeper (#172)
 - [x] Sign in `/login`, which now returns you to the page that asked (#177)
 - [x] Account `/account` (#177)
-- [ ] Not found and error pages (`not-found.tsx`, `error.tsx`,
-      `global-error.tsx`): check and move
+- [x] Not found and error pages in the new look (#178); `global-error.tsx`
+      stays plain and inline on purpose, since it replaces the whole document
+      when the root layout itself fails
 - [ ] Learn, `learn.binarysemaphore.com` (its own look; decide whether it
       moves)
 - [ ] Resume app, `resume.binarysemaphore.com` (its own look; decide

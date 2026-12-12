@@ -212,6 +212,29 @@ export const site: SiteConfig = {
     ],
   },
 
+  // --- Not found and errors ----------------------------------------------
+  notFoundPage: {
+    label: "404",
+    statement: "Nothing here,",
+    aside: "but plenty one tap away.",
+    lead: "The page has moved or never existed. Neither is your fault.",
+    go: [
+      { href: "/", title: "Home", body: "What we build, and who we are." },
+      { href: "/ai-stack", title: "The AI guide", body: "AI engineering from the ground up, in parts and chapters." },
+      { href: "/products", title: "Products", body: "The tools we run: inode, notchify, the resume builder and more." },
+      { href: "/threads", title: "Threads", body: "What we learned building them, written down." },
+    ],
+  },
+  errorPage: {
+    label: "Something broke",
+    statement: "That did not work,",
+    aside: "and the fault is ours.",
+    lead: "Trying again is worth a go: plenty of these pass on their own. If it keeps happening, the reference below helps us find it.",
+    retry: "Try again",
+    home: "Go home",
+    reference: "Reference",
+  },
+
   // --- Contact -----------------------------------------------------------
   // The form writes to our own inbox (private.inbox); we reply by email.
   // Discord is left out while the invite is dead: add it back as a way once
