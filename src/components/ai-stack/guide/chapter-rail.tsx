@@ -2,30 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { aiStack } from "@/lib/ai-stack";
+import { progress, useReadSections } from "@/components/ai-stack/progress";
 
 const g = aiStack.copy.guide;
-export const PLACE_KEY = "ai-stack:place";
-const readKey = (slug: string) => `ai-stack:read:${slug}`;
 
 /** How long a section has to be on screen, in total, before it counts as
  *  read. Long enough that a jump or a fling past does not count. */
 const DWELL_MS = 4000;
 
-export type Place = { chapter: string; n: number; title: string; section?: string; sectionTitle?: string };
-
-function load(key: string): string[] {
-  try {
-    const v = JSON.parse(window.localStorage.getItem(key) ?? "[]");
-    return Array.isArray(v) ? v : [];
-  } catch {
-    return [];
-  }
-}
-function save(key: string, value: unknown) {
-  try {
-    window.localStorage.setItem(key, JSON.stringify(value));
-  } catch {}
-}
 
 /** The line a heading has to cross to become the current section. */
 const line = () => window.innerHeight * 0.3;
@@ -75,10 +59,10 @@ export function ReadingBar() {
  * It reads the sections from the rendered article (the h2s rehype-slug gave
  * ids), so it needs nothing from the server and works for any chapter.
  */
-export function ChapterRail({ slug, n, title }: { slug: string; n: number; title: string }) {
+export function ChapterRail({ slug, n }: { slug: string; n: number }) {
   const [heads, setHeads] = useState<{ id: string; text: string }[]>([]);
   const [current, setCurrent] = useState(-1);
-  const [read, setRead] = useState<string[]>([]);
+  const readHere = useReadSections()[slug];
 
   useEffect(() => {
     const article = document.querySelector<HTMLElement>("article.thread");
@@ -87,22 +71,18 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
     // Not a layout effect: this list is beside the text, never above it.
     const first = requestAnimationFrame(() => {
       setHeads(hs.map((h) => ({ id: h.id, text: h.textContent ?? "" })));
-      setRead(load(readKey(slug)));
+      // Marks for headings this chapter no longer has would count forever.
+      if (hs.length) progress.keepRead(slug, hs.map((h) => h.id));
     });
-
-    const markRead = (id: string) =>
-      setRead((prev) => {
-        if (prev.includes(id)) return prev;
-        const next = [...prev, id];
-        save(readKey(slug), next);
-        return next;
-      });
+    const markRead = (id: string) => progress.markRead(slug, id);
 
     // Which section the reader is in: the last heading above the line, or
     // the last section once the end of the article is on screen (short last
     // sections never reach the line). Also where "continue reading" points,
     // saved even for a chapter with no sections at all.
     let raf = 0;
+    // Saved only when the section changes, not on every frame of a scroll.
+    let saved: number | null = null;
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
@@ -114,8 +94,9 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
         // the screen when it opens is at its start, not its end.)
         if (hs.length && window.scrollY > 0 && article.getBoundingClientRect().bottom < window.innerHeight) now = hs.length - 1;
         setCurrent(now);
-        const place: Place = { chapter: slug, n, title, section: now >= 0 ? hs[now].id : undefined, sectionTitle: now >= 0 ? (hs[now].textContent ?? undefined) : undefined };
-        save(PLACE_KEY, place);
+        if (now === saved) return;
+        saved = now;
+        progress.setPlace(now >= 0 ? { chapter: slug, section: hs[now].id, sectionTitle: hs[now].textContent ?? undefined } : { chapter: slug });
       });
     };
 
@@ -150,10 +131,10 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
       clearInterval(timer);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [slug, n, title]);
+  }, [slug]);
 
   if (!heads.length) return null;
-  const doneCount = heads.filter((h) => read.includes(h.id)).length;
+  const doneCount = heads.filter((h) => readHere?.has(h.id)).length;
 
   return (
     <nav aria-label={g.inThis}>
@@ -163,7 +144,7 @@ export function ChapterRail({ slug, n, title }: { slug: string; n: number; title
       </p>
       <ol className="mt-4 space-y-0.5">
         {heads.map((h, i) => {
-          const isRead = read.includes(h.id);
+          const isRead = readHere?.has(h.id) ?? false;
           const here = i === current;
           return (
             <li key={h.id}>

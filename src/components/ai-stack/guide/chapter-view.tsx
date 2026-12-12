@@ -90,7 +90,7 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
           <aside className="hidden lg:block">
-            <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto">{body ? <ChapterRail slug={chapter.slug} n={chapter.n} title={title} /> : null}</div>
+            <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto">{body ? <ChapterRail slug={chapter.slug} n={chapter.n} /> : null}</div>
           </aside>
 
           <div className="min-w-0 max-w-3xl">
@@ -183,7 +183,7 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
                 <div className="mt-5 max-w-2xl rounded-app bg-inset px-6 py-5 text-ink">
                   {checks.length ? <CheckYourself items={checks.map((i) => i.text)} /> : null}
                   <div className={checks.length ? "mt-3 border-t border-ink/10 pt-3" : ""}>
-                    <DoneToggle n={chapter.n} />
+                    <DoneToggle slug={chapter.slug} />
                   </div>
                 </div>
               </div>

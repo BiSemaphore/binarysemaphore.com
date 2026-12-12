@@ -2,8 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { pathTo, placeId, type TreeNode } from "@/lib/guide-tree";
-import { DONE_KEY, useTicks } from "@/components/ai-stack/store";
-import { usePlace } from "@/components/ai-stack/guide/reading";
+import { useDone, usePlace } from "@/components/ai-stack/progress";
 
 /**
  * Which rows of the guide's tree are open, and where the reader is, shared
@@ -19,7 +18,7 @@ import { usePlace } from "@/components/ai-stack/guide/reading";
  */
 export function useGuideFolding(tree: TreeNode, openAll: boolean | null, startOpen: (n: TreeNode, onPath: boolean) => boolean) {
   const place = usePlace();
-  const done = useTicks(DONE_KEY).ticked;
+  const done = useDone();
   const [flipped, setFlipped] = useState<Record<string, boolean>>({});
 
   // A remembered section can be renamed away; fall back to its chapter.
@@ -42,7 +41,7 @@ export function useGuideFolding(tree: TreeNode, openAll: boolean | null, startOp
     // Read the latest flips, so two quick presses always open and then fold.
     toggle: (n: TreeNode) => setFlipped((f) => ({ ...f, [n.id]: !openIn(f, n) })),
     // A finished chapter is marked finished, not "you are here", as in the cards.
-    hereId: place && done.has(String(place.n)) ? "" : (path.at(-1)?.id ?? ""),
+    hereId: place && done.has(place.chapter) ? "" : (path.at(-1)?.id ?? ""),
     onPath,
     done,
   };

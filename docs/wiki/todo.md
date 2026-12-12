@@ -58,6 +58,14 @@ The new look: white ground, headings in two voices, soft colour blocks,
       content in Postgres)
 - [x] Further reading on every chapter
 - [x] Tips on every part of every figure (#161 to #164)
+- [x] Reading progress as one record in the browser, no database or
+      sign-in: chapters by slug, old keys moved over once, saved only when
+      the section changes (#173)
+- [ ] Inode logo: the pointers mark (N4) as final files, on the site and in
+      the inode repo
+- [ ] Code blocks: the copy button is invisible on phones (it only shows on
+      hover); and `shoot.mjs` reports text under an invisible overlay as a
+      contrast failure
 - [x] The contents as cards, tree and map, behind one switch (#152, #156,
       #160)
 - [ ] Learning tree phase 3: a where-you-are trail inside a chapter
