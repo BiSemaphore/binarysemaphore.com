@@ -73,12 +73,12 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
-      # A failed smoke test leaves its trace (screenshots, network, console)
-      # here, so a failure can be read instead of guessed at.
+      # A failed smoke run leaves the trace and screenshot of every failed
+      # test here (playwright.config.ts), one artifact per attempt.
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-traces
+          name: playwright-traces-${{ github.run_attempt }}
           path: test-results/
           retention-days: 7
 

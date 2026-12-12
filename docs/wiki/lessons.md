@@ -17,6 +17,11 @@ at the bottom. Each: what happened, the cause, what we do now.
   SDE 2 change missed #166 because commitlint refused its capital first
   letter and the next commands ran anyway. Check the commit landed before
   pushing.
+- **A smoke test that waits for the full load event can time out on a busy
+  CI runner.** The engineer profile timed out twice on #167 and #168, passed
+  on main and on a rerun, and passed locally in 139 ms. Smoke tests wait for
+  `domcontentloaded`, and every failed test keeps its trace and screenshot,
+  uploaded per attempt.
 - **macOS sed has no `\b`.** Use perl or a short Python script for word
   boundaries.
 
@@ -45,12 +50,6 @@ at the bottom. Each: what happened, the cause, what we do now.
   diagram), and its harness `main` needed `min-w-0`.
 
 ## Deploys
-
-- **A smoke test that waits for the full load event can time out on a busy
-  CI runner.** The engineer profile timed out twice on #167 and #168, passed
-  on main and on a rerun, and passed locally in 139 ms. Tests that check a
-  link or a heading wait for `domcontentloaded`, and failed runs upload their
-  Playwright traces.
 
 - **The first requests after a deploy can be slow.** The production smoke test
   timed out on /threads twice right after #151 went live; the page loaded in
