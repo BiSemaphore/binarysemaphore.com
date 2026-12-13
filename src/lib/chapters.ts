@@ -9,7 +9,7 @@ import { crossRefs, type GuideLink } from "@/lib/guide-links";
  * A chapter is a row in `documents` (collection `chapter`, scope `ai-stack`)
  * holding only what is written: a title, a one-line summary and an MDX body.
  * Its number, part and order are configuration in `src/lib/ai-stack.ts`,
- * which is why the reader can list all seventeen while only some are written.
+ * which is why the reader can list every chapter while only some are written.
  *
  * Drafts are invisible for the same reason they are for threads: the select
  * policy on `documents` is `status = 'published'`. No cache layer either; the

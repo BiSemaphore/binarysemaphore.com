@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { aiStack, type Chapter } from "@/lib/ai-stack";
-import type { ChapterBody } from "@/lib/chapters";
+import { getWrittenChapters, type ChapterBody } from "@/lib/chapters";
 import { MdxBody } from "@/lib/mdx/runtime";
 import { TONE_BG } from "@/components/desk/tones";
 import { LAYER_TONE } from "@/components/ai-stack/layer-tone";
@@ -10,11 +10,11 @@ import { ChapterRail, ReadingBar } from "@/components/ai-stack/guide/chapter-rai
 import { ChapterTrail } from "@/components/ai-stack/guide/chapter-trail";
 import { AskAi } from "@/components/ai-stack/guide/ask-ai";
 import { sectionsOf } from "@/lib/chapter-sections";
+import { ROMAN } from "@/lib/guide-tree";
 import { ArrowRightIcon, ArrowUpRightIcon, ChevronDownIcon } from "@/components/icons";
 
 const c = aiStack.copy;
 const g = c.guide;
-const ROMAN = ["I", "II", "III"];
 
 export const chapterHref = (ch: Chapter) => `/ai-stack?chapter=${ch.slug}`;
 
@@ -38,7 +38,10 @@ function Setup({ children, className = "" }: { children: React.ReactNode; classN
 export async function ChapterView({ chapter, body }: { chapter: Chapter; body: ChapterBody | null }) {
   const part = aiStack.books[chapter.book - 1];
   const prev = aiStack.chapters[chapter.n - 2];
-  const next = aiStack.chapters[chapter.n];
+  // The next chapter, if a reader can open it; an unwritten one is a stub,
+  // so the end of a chapter sends them back to the contents instead.
+  const following = aiStack.chapters[chapter.n];
+  const next = following && (await getWrittenChapters()).has(following.slug) ? following : undefined;
   const checks = aiStack.checklist.flatMap((x) => x.items).filter((i) => i.chapters.includes(chapter.n));
   const title = body?.title ?? chapter.title;
   const sections = body ? await sectionsOf(body.body) : [];

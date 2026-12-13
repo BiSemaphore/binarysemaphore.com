@@ -3,11 +3,20 @@ import { aiStack } from "@/lib/ai-stack";
 import { DIAGRAMS } from "@/components/ai-stack/diagrams";
 
 describe("the AI engineering stack data", () => {
-  it("numbers the chapters 1 to 17 in order, across three parts", () => {
-    expect(aiStack.chapters.map((c) => c.n)).toEqual(Array.from({ length: 17 }, (_, i) => i + 1));
-    expect(new Set(aiStack.chapters.map((c) => c.book))).toEqual(new Set([1, 2, 3]));
-    expect(aiStack.books).toHaveLength(3);
-    expect(aiStack.projects).toHaveLength(3);
+  it("numbers the chapters 1 to 22 in order, across four parts", () => {
+    expect(aiStack.chapters.map((c) => c.n)).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
+    expect(new Set(aiStack.chapters.map((c) => c.book))).toEqual(new Set([1, 2, 3, 4]));
+    expect(aiStack.books).toHaveLength(4);
+    expect(aiStack.projects).toHaveLength(4);
+  });
+
+  // Chapters cite each other by number ("(chapter 5)") and the checklist
+  // points at numbers, so a new chapter goes at the end, never in between.
+  it("keeps every part's chapters in one unbroken run of numbers", () => {
+    for (const part of aiStack.books) {
+      const ns = aiStack.chapters.filter((c) => c.book === part.n).map((c) => c.n);
+      expect(ns).toEqual(Array.from({ length: ns.length }, (_, i) => ns[0] + i));
+    }
   });
 
   it("points every chapter at maths notes that exist", () => {

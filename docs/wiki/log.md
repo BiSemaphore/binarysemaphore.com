@@ -650,3 +650,30 @@ further reading list ("chapter 3 of" another book) or a section number
 ("chapter 5.3") is not a link; the picked chapter's own links start at it;
 the spoken update follows a pick, never a hover; a separate focus ring;
 "Show every section" hides in this view; `getContents` is gone.
+
+## [2026-12-13] feat | ai-stack | Part IV, and chapter 18: neural networks and training (#185)
+
+The five new chapters (from the gaps found when the guide was deepened) go
+in a new Part IV, "Under the hood", as chapters 18 to 22. They go at the end
+on purpose: chapters cite each other by number (130 links) and the checklist
+points at numbers, so inserting one in the middle would quietly break both.
+A test now holds every part to one unbroken run of numbers. The guide says
+"Twenty-two chapters in four parts"; the unwritten ones show as being
+written. Part IV has a project, a pear tone, an olive line in the links
+chart (5.4:1 on white), and the chart is taller so 22 chapters fit.
+
+Chapter 18 (neural networks and training, 4,635 words, ten figures with
+tips): a neuron, gradient descent on one hill at three learning rates (0.1
+converges, 0.9 bounces, 1.1 diverges), one step of backpropagation by hand,
+a 40-line autograd engine that reproduces it exactly, a 33-parameter network
+trained on two moons in plain Python (a plateau at 81%, then 99% on
+validation), overfitting made on purpose (training loss 0.001 while
+validation loss climbs from 0.599 to 1.201), and the step to billions of
+parameters (Adam, 16-bit training, 6ND, about 20 tokens per parameter).
+Every number came from running the code or from a cited paper; the body was
+verified with the guide-chapter skill and is published to Postgres once
+this merges (its own log entry records it).
+Glossary: ten new terms. Review fixes: the home page's number and
+the guide's copy count chapters a reader can open, not the plan ("the last
+few being written"); a chapter's "Next chapter" card appears only when the
+next one is written; the new glossary terms go at the end.

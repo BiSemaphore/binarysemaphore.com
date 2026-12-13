@@ -25,7 +25,7 @@ export type TreeNode = {
   children: TreeNode[];
 };
 
-export const ROMAN = ["I", "II", "III"];
+export const ROMAN = ["I", "II", "III", "IV"];
 /** A chapter's URL, or one of its sections'. The one place that shape lives. */
 export const chapterHref = (slug: string, section?: string) => `/ai-stack?chapter=${slug}${section ? `#${section}` : ""}`;
 
