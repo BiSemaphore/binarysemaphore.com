@@ -37,9 +37,5 @@ Last updated: 2026-12-13.
 
 ## Waiting on a decision
 
-- **A new Discord invite.** The current one is dead, so every Discord link
-  leads nowhere. Make one that never expires in the Discord app and put it in
-  `site.discord`; then add Discord back to the contact page's other ways.
-
 - **An AI side panel for chapters** (ask about the chapter you are reading):
   needs the model, who may ask, a spending cap, and whose API key.

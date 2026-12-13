@@ -770,3 +770,12 @@ With 0.10.0 live and nothing else of ours left, the inode-studio session got
 the brief for an Instagram carousel and a LinkedIn PDF about the revamped
 site: what changed, the brand rules, real screenshots only, honest numbers.
 It makes drafts for Shahid and posts nothing itself.
+
+## [2026-12-13] feat | contact | a Discord invite that never expires, Discord back on contact (#190)
+
+The old invite had expired, so every Discord link on the site (the footer,
+learn, `/discord`) led to "Unknown Invite". Shahid made a new one in #welcome
+with no expiry and no use limit, checked against Discord's API before it went
+in `site.discord`. The contact page lists Discord again among the other ways,
+linked through `/discord` rather than the invite, so the next change is one
+edit. Also recorded: the local Ollama models (five, 3.8 GB) were deleted.

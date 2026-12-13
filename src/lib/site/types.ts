@@ -451,7 +451,7 @@ export type SiteConfig = {
       failed: string;
     };
     /** The links themselves come from site.email and site.org. */
-    ways: { title: string; email: { title: string; body: string }; github: { title: string; body: string } };
+    ways: { title: string; email: { title: string; body: string }; github: { title: string; body: string }; discord: { title: string; body: string } };
     kept: string;
     privacy: string;
   };
