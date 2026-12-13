@@ -849,3 +849,11 @@ figure's crayon line now ends at the "b." tile, which pops in as the line
 finishes drawing. The footer, learn and resume bars and the files in
 `public/brand/` use the same colours. The favicon and share images are not
 changed yet.
+
+## [2026-12-14] feat | brand | a custom cursor (#196)
+
+Shahid asked whether the site could have its own cursor; he left the design
+to us. On a mouse the pointer is an ink arrow with a white edge (so it reads
+on light and dark pages) and the logo's coral dot beside it
+(`public/cursor/arrow.svg`, rules in globals.css). Links and buttons keep
+the system hand and text fields the text cursor; touch screens never see it.

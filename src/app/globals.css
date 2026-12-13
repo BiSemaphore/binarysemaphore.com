@@ -829,6 +829,40 @@ html:has(.more-sheet[open]) {
   }
 }
 
+/* ---- The cursor (Shahid, 2026-12-14) ----------------------------------- */
+/* An ink arrow with a white edge and the logo's coral dot beside it, on a
+   mouse only (no touch screen ever shows a cursor). Links and buttons keep
+   the system hand and text fields the text cursor, so what can be clicked
+   or typed into still reads the way everyone expects. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor:
+      url("/cursor/arrow.svg") 3 3,
+      auto;
+  }
+  a,
+  button,
+  summary,
+  label[for],
+  [role="button"],
+  [role="tab"],
+  [role="radio"],
+  [role="option"],
+  select {
+    cursor: pointer;
+  }
+  input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="button"],
+    [type="submit"]
+  ),
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+  }
+}
+
 /* ---- Home hero: the signal on the figure (components/home/signal-figure) - */
 /* The token rides the line from wait() to signal() by SVG's own
    animateMotion and is hidden when motion is not welcome. Where motion is
