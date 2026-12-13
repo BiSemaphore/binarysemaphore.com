@@ -98,7 +98,7 @@ export function Hero({ writtenChapters }: { writtenChapters: number }) {
             </div>
           </div>
           <div className="hidden sm:block lg:col-span-5">
-            <SignalFigure className="mx-auto w-full max-w-[24rem] lg:max-w-none" />
+            <SignalFigure className="mx-auto w-full max-w-[24rem] lg:ml-auto lg:mr-6 lg:max-w-[26rem]" />
           </div>
         </div>
 

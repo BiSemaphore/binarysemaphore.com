@@ -685,10 +685,33 @@ html:has(.more-sheet[open]) {
 }
 
 /* ---- Home hero: the signal on the figure (components/home/signal-figure) - */
-/* The dot rides the route from wait() to signal() by SVG's own animateMotion
-   (it rests at each end), and is hidden when motion is not welcome. */
+/* The token rides the line from wait() to signal() by SVG's own
+   animateMotion and is hidden when motion is not welcome. Where motion is
+   welcome the crayon line draws itself once, then the spark strokes appear;
+   without motion both are simply there. */
 @media (prefers-reduced-motion: reduce) {
   .signal-dot {
     display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: hero-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+  }
+  .hero-spark {
+    opacity: 0;
+    animation: hero-spark 0.4s ease-out 2.5s forwards;
+  }
+}
+@keyframes hero-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hero-spark {
+  to {
+    opacity: 1;
   }
 }
