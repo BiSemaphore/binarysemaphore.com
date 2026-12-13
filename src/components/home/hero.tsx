@@ -8,14 +8,12 @@ type Tile = { key: string; title: string; line: string; href: string; tone: stri
 /**
  * The home hero (.agents/skills/app-feel; design refs 02, 03, 09, illustration
  * ref 01; font refs 2026-12-13). A headline in two voices: "We build" huge in
- * the heavy sans, solid and shadowed, then the areas in the thin hand face,
- * each area in its own ink; one plain line of substance; one button. Beside it, the signal
+ * the heavy sans, solid and shadowed, then the areas in a thin sans in the
+ * same ink; one plain line of substance; one button. Beside it, the signal
  * figure. Under it, a launcher: the main places as soft tiles, each with one
  * true number taken from the data, never typed. On a phone the tiles stack
  * as rows, the way an app's home screen lists its places.
  */
-// Literal classes so Tailwind sees them.
-const INK = { ai: "text-area-ai", systems: "text-area-systems", tools: "text-area-tools" } as const;
 
 export function Hero({ writtenChapters }: { writtenChapters: number }) {
   const { setup, lead, areas, subhead, primary, secondary, launcher } = site.hero;
@@ -51,16 +49,11 @@ export function Hero({ writtenChapters }: { writtenChapters: number }) {
               <span className="sr-only">{site.wordmark}: </span>
               <span className="soft-emboss block font-punch text-[1.6em] font-black leading-[0.95] tracking-[-0.055em]">{lead}</span>{" "}
               {areas.map((line, i) => (
-                <span key={i} className={`block text-balance font-hand text-[0.78em] font-normal leading-[1.08] tracking-[-0.01em] sm:text-[0.86em] lg:whitespace-nowrap ${i === 0 ? "mt-3" : ""}`}>
-                  {line.map((part, j) =>
-                    typeof part === "string" ? (
-                      part
-                    ) : (
-                      <span key={j} className={INK[part.tone]}>
-                        {part.text}
-                      </span>
-                    ),
-                  )}{" "}
+                <span
+                  key={line}
+                  className={`block text-balance font-punch text-[0.8em] font-light leading-[1.05] tracking-[-0.035em] sm:text-[0.86em] lg:whitespace-nowrap ${i === 0 ? "mt-3" : ""}`}
+                >
+                  {line}{" "}
                 </span>
               ))}
             </h1>

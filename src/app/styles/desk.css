@@ -77,9 +77,6 @@
   --emboss-1: #4a4a47;
   --emboss-2: #373735;
   --emboss-3: #262625;
-  --area-ai: #5cb8f5;
-  --area-systems: #86d993;
-  --area-tools: #f5a65b;
 
   --shadow-soft: 0 18px 30px -18px rgb(0 0 0 / 0.7), 0 2px 0 rgb(0 0 0 / 0.2);
   /* Code slips: darker than the ground, so a block still reads as an object;

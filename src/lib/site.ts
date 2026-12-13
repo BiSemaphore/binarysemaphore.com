@@ -566,9 +566,9 @@ export const site: SiteConfig = {
     setup: "wait(); signal(); ship();",
     lead: "We build",
     areas: [
-      [{ text: "AI systems", tone: "ai" }, ","],
-      [{ text: "distributed systems", tone: "systems" }],
-      ["and ", { text: "the tools to build them", tone: "tools" }, "."],
+      "AI systems,",
+      "distributed systems",
+      "and the tools to build them.",
     ],
     subhead:
       "On the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",

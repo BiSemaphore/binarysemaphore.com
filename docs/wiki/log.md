@@ -789,9 +789,10 @@ Shahid asked for a new font and colour in the hero, then sent references
   heading reads "We build / AI systems, / distributed systems / and the tools
   to build them." (`site.hero`, lines of parts so each area keeps its ink).
 - "We build" is solid black and shadowed (`.soft-emboss`: a short stepped
-  extrusion and a soft drop). The areas are in the thin hand face (Mynerve),
-  each in its own ink: three `area-*` tokens, 5:1 or more on white, lighter
-  on the dark desk. Serif, italic and bold versions were tried and rejected.
+  extrusion and a soft drop). The areas sit under it in a thin sans (Inter
+  300), in the same ink, copied from Shahid's "Clarity / before you build"
+  reference. Hand, serif, italic, bold caps and per-area colours were tried
+  and rejected.
 - The figure is a crayon line (an SVG turbulence filter) that loops over flat
   shapes on a raised sage panel, straightens and ends at signal(); the
   travelling token now comes to rest in the centre of the end node.

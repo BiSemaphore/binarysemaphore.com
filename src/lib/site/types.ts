@@ -543,11 +543,10 @@ export type SiteConfig = {
     /** Set in the bold sans. */
     lead: string;
     /**
-     * In the thin hand face, one line each on wide screens. Each area is
-     * written in its own ink (the `area-*` tokens), from the colour family it
-     * wears in "What we work on" further down the page.
+     * Thin sans under the heavy "We build", one line each on wide screens,
+     * all in one ink (Shahid's font references, 2026-12-13).
      */
-    areas: (string | { text: string; tone: "ai" | "systems" | "tools" })[][];
+    areas: string[];
     subhead: string;
     primary: CTA;
     secondary: CTA;
