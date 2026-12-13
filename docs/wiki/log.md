@@ -746,3 +746,20 @@ an hour", "for a week"); all are reworded, and chapters 18 and 19, already
 live, were republished. The guide-chapter skill's check now lists any such
 time word for a check by eye (and still fails on a real schedule), because
 the old pattern caught "week 2" but not "the first week".
+
+## [2026-12-13] content | ai-stack | chapters 20 to 22 published
+
+Context engineering, agents in depth, and image and audio generation,
+published to Postgres after #187 merged and deployed (a draft row each, the
+verified body through `publish.sh`, then marked published): 21,044, 21,015
+and 20,200 characters; 17, 17 and 16 minutes. All 22 chapters are live and
+the home page counts 22. Chapters 18 and 19 were republished with the
+reworded time phrases. The production pages were checked in light and dark.
+
+## [2026-12-13] release | process | 0.10.0
+
+Part IV and its five chapters, the chapter trail on narrow screens, the
+Links view, a solid header, and honest chapter counts (#183 to #187),
+gathered into `CHANGELOG.md`; `package.json` at 0.10.0, tagged `v0.10.0`
+on merge (#188). The guide's copy no longer says the fourth part is being
+written, now that it is all live.

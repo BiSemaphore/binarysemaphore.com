@@ -13,7 +13,7 @@ What is being built right now, with its pull request or branch. Every merge
 rewrites this section to match what is still in flight at that moment, so
 the copy on `main` is never more than one merge out of date.
 
-- Chapters 20 to 22 (#187); then release 0.10.0
+- Nothing in flight. Everything left waits on Shahid, then the carousel.
 
 ## Up next, in order
 
@@ -95,9 +95,8 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [x] Chapter 18: neural networks and training (#185; body published to
       Postgres, live)
 - [x] Chapter 19: inference serving (#186; body published, live)
-- [ ] Chapters 20 to 22: context engineering, agents in depth, image and
-      audio generation (figures in #187; bodies published once it merges
-      and deploys)
+- [x] Chapters 20 to 22: context engineering, agents in depth, image and
+      audio generation (#187; bodies published, live)
 - [ ] An "ask about this chapter" side panel (waiting on Shahid: model, who
       may ask, a spending cap, whose API key)
 
@@ -112,7 +111,7 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [x] A to-do list, kept current by every pull request (#170, #172)
 - [x] Smoke tests that do not flake on image loading, and traces kept for
       failures (#169)
-- [x] Releases from the log: 0.6.0, 0.7.0, 0.8.0, 0.9.0
+- [x] Releases from the log: 0.6.0, 0.7.0, 0.8.0, 0.9.0, 0.10.0 (#188)
 - [x] Skills for the work done most lately: `guide-chapter` (write, verify
       and publish a chapter, with its scripts), `figure-tips`, `wiki-release`
       (#181)

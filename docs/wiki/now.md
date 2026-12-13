@@ -14,7 +14,7 @@ Last updated: 2026-12-13.
   sign in and account, the 404 and the error page, in light or dark (the
   visitor's choice). Every page on binarysemaphore.com is in it, outside
   learn and the resume app, which have their own looks and have not moved.
-- **`/ai-stack`**: all 17 chapters at the new depth (worked numbers,
+- **`/ai-stack`**: all 22 chapters in four parts at the new depth (worked numbers,
   verified plain-Python code, further reading from papers and specs), every
   section with a figure, tips on every figure part, an "Ask an AI" panel per
   chapter, the contents as cards, a tree, a map or the links between
@@ -22,7 +22,7 @@ Last updated: 2026-12-13.
   names the section you are in.
 - **The admin** at `root.binarysemaphore.com`; **learn** at
   `learn.binarysemaphore.com`.
-- **Version:** 0.9.0 (2026-12-13).
+- **Version:** 0.10.0 (2026-12-13).
 
 ## In flight
 
@@ -30,9 +30,7 @@ Last updated: 2026-12-13.
 
 ## Next, in order
 
-1. Part IV, "Under the hood": chapters 18 and 19 are live; chapters 20 to 22
-   (context engineering, agents in depth, image and audio generation) go
-   live with #187. Then release 0.10.0.
+1. Nothing of ours in flight: every chapter of all four parts is live.
 2. **Last, once everything above is done:** brief the inode-studio session
    to make an Instagram carousel about the revamped website (Shahid,
    2026-12-12). Not before.
