@@ -566,7 +566,11 @@ export const aiStack = {
     overfitting: "Learning the training examples themselves, noise and all, instead of the pattern behind them. The validation score gets worse while the training score improves.",
     batch: "Several examples or requests processed together. In training, the examples behind one step; in serving, requests that share each read of the weights.",
     "grouped-query attention": "Letting several attention heads share one set of keys and values, which shrinks the KV cache.",
-    "time to first token": "How long a person waits before the first word of the answer appears: queueing plus reading the prompt."
+    "time to first token": "How long a person waits before the first word of the answer appears: queueing plus reading the prompt.",
+    compaction: "Replacing the older part of a conversation with a short summary, so each call stops carrying the whole history.",
+    trajectory: "The steps an agent took on a task: every tool call, its arguments and its result, in order.",
+    "durable execution": "Saving a long job's progress after every step, so a restart carries on from where it stopped.",
+    diffusion: "Generating by starting from random noise and removing it step by step, guided by a prompt."
   },
   request: [
     { name: "The question arrives", layer: "application", what: "An authenticated request reaches the API, is checked against the user's usage limit, and opens a stream so the answer can arrive as it is written.", chapters: [16] },
