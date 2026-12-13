@@ -85,7 +85,7 @@ export function Hero({ writtenChapters }: { writtenChapters: number }) {
               <li key={t.key}>
                 <Link
                   href={t.href}
-                  className={`group flex h-full items-center gap-5 rounded-app p-5 text-ink transition-transform hover:-translate-y-1 motion-reduce:transition-none sm:min-h-[15.5rem] sm:flex-col sm:items-stretch sm:gap-0 sm:p-6 ${t.tone}`}
+                  className={`soft-raised soft-tap group flex h-full items-center gap-5 rounded-app p-5 text-ink sm:min-h-[15.5rem] sm:flex-col sm:items-stretch sm:gap-0 sm:p-6 ${t.tone}`}
                 >
                   <span className="flex w-16 shrink-0 flex-col items-start font-punch sm:flex-row sm:items-baseline text-[2.75rem] font-extrabold leading-none tracking-[-0.05em] sm:order-2 sm:mt-auto sm:w-auto sm:text-[4.25rem]">
                     {t.big}
@@ -93,7 +93,7 @@ export function Hero({ writtenChapters }: { writtenChapters: number }) {
                   </span>
                   <span className="min-w-0 flex-1 sm:order-1 sm:flex sm:flex-none sm:items-start sm:justify-between">
                     <span className="block text-[1.0625rem] font-semibold leading-tight">{t.title}</span>
-                    <span aria-hidden className="hidden size-9 shrink-0 items-center justify-center rounded-full bg-paper-white/70 transition-transform group-hover:rotate-45 sm:inline-flex">
+                    <span aria-hidden className="soft-key hidden size-9 shrink-0 items-center justify-center rounded-full bg-paper-white sm:inline-flex">
                       <ArrowUpRightIcon className="size-4" />
                     </span>
                     <span className="mt-1 block text-sm leading-snug text-ink/80 sm:hidden">{t.line}</span>

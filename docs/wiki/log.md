@@ -798,3 +798,12 @@ Shahid asked for a new font and colour in the hero, then sent references
   travelling token now comes to rest in the centre of the end node.
 - `.soft-raised` and `.soft-pressed` hold the soft UI recipe for the next
   items on the home page. `shoot.mjs` measures outlined type by its edge.
+
+## [2026-12-14] feat | home | the launcher tiles raised and pressable (#192)
+
+The first soft UI item after the hero, copied from Shahid's references (the
+raised squircle cards and the round keys). The four tiles under the hero
+keep their colours, text and layout and become raised solid cards: a soft
+shade down-right, a glow up-left on the face. On hover they lift a little,
+on tap they sink in (`.soft-tap`). The arrow circle is a raised round key
+that presses in while its card is hovered (`.soft-key`).

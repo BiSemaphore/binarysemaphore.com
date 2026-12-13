@@ -697,6 +697,38 @@ html:has(.more-sheet[open]) {
     inset 4px 4px 14px var(--soft-glow),
     inset -4px -4px 12px var(--soft-edge);
 }
+/* A raised thing you can press: lifts a little on hover, sinks when tapped
+   (the soft UI references' button states). Transitions only where motion is
+   welcome. */
+.soft-tap:hover {
+  box-shadow:
+    18px 22px 40px -8px var(--soft-shade),
+    inset 4px 4px 14px var(--soft-glow),
+    inset -4px -4px 12px var(--soft-edge);
+}
+.soft-tap:active {
+  box-shadow:
+    inset 5px 5px 12px var(--soft-shade),
+    inset -4px -4px 10px var(--soft-glow);
+}
+/* A small round key, raised; pressed in while its card is hovered. */
+.soft-key {
+  box-shadow:
+    3px 4px 9px -2px var(--soft-shade),
+    inset 1px 1px 3px var(--soft-glow),
+    inset -2px -2px 4px var(--soft-edge);
+}
+.group:hover .soft-key {
+  box-shadow:
+    inset 2px 2px 5px var(--soft-shade),
+    inset -2px -2px 4px var(--soft-glow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .soft-tap,
+  .soft-key {
+    transition: box-shadow 0.25s ease;
+  }
+}
 .soft-pressed {
   box-shadow:
     inset 5px 5px 12px var(--soft-shade),
