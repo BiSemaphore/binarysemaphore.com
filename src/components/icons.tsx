@@ -459,3 +459,58 @@ export function UserIcon(props: IconProps) {
     </Glyph>
   );
 }
+
+/** Two people, for the engineers. */
+export function UsersIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <circle cx="9" cy="8.5" r="3" />
+      <path d="M3.5 19c.7-2.9 2.8-4.5 5.5-4.5s4.8 1.6 5.5 4.5" />
+      <path d="M15.5 5.7a3 3 0 0 1 0 5.6" />
+      <path d="M17.2 14.7c1.6.6 2.7 2 3.3 4.3" />
+    </Glyph>
+  );
+}
+
+/** A mortarboard, for the study notebooks. */
+export function CapIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M2.8 9.2 12 4.8l9.2 4.4-9.2 4.4z" />
+      <path d="M6.8 11.3v4.4c1.4 1.4 3.2 2.1 5.2 2.1s3.8-.7 5.2-2.1v-4.4" />
+      <path d="M21.2 9.2v5" />
+    </Glyph>
+  );
+}
+
+/** A page with lines, for the resume builder. */
+export function PageIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M6.5 3.8h7.2l4.3 4.3v11.1a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V4.8a1 1 0 0 1 1-1z" />
+      <path d="M13.5 3.8v4.5H18" />
+      <path d="M8.8 12.5h6.4M8.8 15.8h4.4" />
+    </Glyph>
+  );
+}
+
+/** An i in a circle, for about. */
+export function InfoIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <circle cx="12" cy="12" r="8.2" />
+      <path d="M12 11v5.2" />
+      <circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" />
+    </Glyph>
+  );
+}
+
+/** A large spark and a small one, the common mark for AI: the guide's tab. */
+export function SparkIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M10 4.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z" />
+      <path d="M17.5 14.2c.3 1.6 1.1 2.4 2.7 2.7-1.6.3-2.4 1.1-2.7 2.7-.3-1.6-1.1-2.4-2.7-2.7 1.6-.3 2.4-1.1 2.7-2.7z" />
+    </Glyph>
+  );
+}

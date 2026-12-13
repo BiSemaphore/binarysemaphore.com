@@ -807,3 +807,16 @@ keep their colours, text and layout and become raised solid cards: a soft
 shade down-right, a glow up-left on the face. On hover they lift a little,
 on tap they sink in (`.soft-tap`). The arrow circle is a raised round key
 that presses in while its card is hovered (`.soft-key`).
+
+## [2026-12-14] feat | header | the navigation as a white bar with a keycap (#193)
+
+Copied from Shahid's navbar reference (the white bar with a keycap): on
+desktop and phones alike the places sit in one softly rounded white bar
+(`.nav-bar`), each a plain line icon with a very tiny name under it, and the
+current place is a light grey key with a darker bottom edge (`.nav-key`).
+Dark mode is the reference's dark half. The theme and account controls are
+round raised keys (`.capsule-key`). The guide's place is "AI" with a spark
+icon; four icons are new (engineers, learn, resume, about), and
+`src/components/nav-icons.ts` maps every place to its icon. Tried and
+rejected on the way: a raised capsule with a pressed pill, and bare links.
+This replaces the earlier "icons only, no labels, brand blue" rule.

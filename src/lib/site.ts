@@ -144,13 +144,13 @@ export const site: SiteConfig = {
   nav: [
     // The study guide leads: it is the newest thing here and the one most
     // people come for.
-    { href: "/ai-stack", label: aiStack.copy.guide.label, short: "AI stack" },
-    { href: "/products", label: "Products" },
-    { href: "/threads", label: "Threads" },
-    { href: "/engineers", label: "Engineers" },
-    { href: "https://learn.binarysemaphore.com", label: "Learn", external: true },
-    { href: "https://resume.binarysemaphore.com", label: "Resume", external: true },
-    { href: "/about", label: "About" },
+    { href: "/ai-stack", label: aiStack.copy.guide.label, short: "AI", icon: "guide" },
+    { href: "/products", label: "Products", icon: "products" },
+    { href: "/threads", label: "Threads", icon: "threads" },
+    { href: "/engineers", label: "Engineers", icon: "engineers" },
+    { href: "https://learn.binarysemaphore.com", label: "Learn", external: true, icon: "learn" },
+    { href: "https://resume.binarysemaphore.com", label: "Resume", external: true, icon: "resume" },
+    { href: "/about", label: "About", icon: "about" },
   ],
 
   // --- Phone app shell ------------------------------------------------------
@@ -160,7 +160,7 @@ export const site: SiteConfig = {
   tabs: {
     items: [
       { href: "/", label: "Home", icon: "home" },
-      { href: "/ai-stack", label: "Guide", icon: "guide" },
+      { href: "/ai-stack", label: "AI", icon: "guide" },
       { href: "/products", label: "Products", icon: "products" },
       { href: "/threads", label: "Threads", icon: "threads" },
     ],

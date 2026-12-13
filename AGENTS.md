@@ -209,15 +209,18 @@ When using it:
   dark and ink on the desk turns light. Prose takes `--foreground`, never
   `--ink`, and a new paper colour joins the list in desk.css. Check both with
   `shoot.mjs --dark`.
-- **The phone app shell** (`src/components/tab-bar.tsx`, rendered by
-  `Header`): below md a floating tab bar (Home, Guide, Products, Threads,
-  More) replaces the header menu; More is a native `<dialog>` sheet with the
-  rest of `site.nav`. Tab copy is `site.tabs`. Icons only, no fills, no
-  labels: the current place turns brand blue (`text-brand`, #0072b5) with a small dot under it, on
-  phones and in the desktop header alike (Shahid rejected filled pills and
-  underlines). App surfaces use
-  `rounded-app` (1.5rem) even on desk pages. Before designing any page, read
-  the **`app-feel` skill**: what Shahid's December 2026 references teach.
+- **The navigation** (`src/components/header-nav.tsx` on desktop,
+  `src/components/tab-bar.tsx` below md, both rendered by `Header`), copied
+  from Shahid's navbar reference (2026-12-14, the white bar with a keycap):
+  one softly rounded white bar (`.nav-bar`), each place a line icon with a
+  very tiny name under it, the current place a light grey key with a darker
+  bottom edge (`.nav-key`). No pills and no capsule around the links (both
+  rejected). The theme and account controls are round raised keys
+  (`.capsule-key`). On phones the same bar floats at the bottom (Home, AI,
+  Products, Threads, More); More is a native `<dialog>` sheet with the rest
+  of `site.nav`. Icons come from `src/components/nav-icons.ts`, keyed by each
+  item's `icon`. App surfaces use `rounded-app` (1.5rem) even on desk pages.
+  Before designing any page, read the **`app-feel` skill**.
 - **No native selects, dropdowns or date pickers** (Shahid's rule): they open
   the operating system's menu. Use `<Listbox>` (`src/components/listbox.tsx`,
   the WAI-ARIA select-only combobox) or build our own; no new dependency
