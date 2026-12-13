@@ -15,11 +15,12 @@ the copy on `main` is never more than one merge out of date.
 
 - The Instagram carousel about the revamped site: briefed to the inode-studio
   session on 2026-12-13; it shows Shahid drafts before anything is posted.
+- A never-expiring Discord invite and Discord back on the contact page
+  (`feat/discord-invite`).
 
 ## Up next, in order
 
-1. Waiting on Shahid: a Discord invite, the "ask about this chapter" panel,
-   whether to delete the local Ollama models
+1. Waiting on Shahid: the "ask about this chapter" panel
 2. Shahid reviews the carousel drafts from inode-studio
 
 ## Pages in the new look
@@ -65,9 +66,10 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [x] Thread covers: every thread drawn as the idea it explains, on its own
       colour, in place of the stock photos; a new thread gets a generic
       drawing until it has its own (#180)
-- [ ] Discord: a new invite that never expires (waiting on Shahid; every
-      Discord link is dead until then)
-- [ ] Discord back on the contact page's "other ways" (after the invite)
+- [x] Discord: a new invite that never expires and has no use limit, opening
+      in #welcome (#190)
+- [x] Discord back on the contact page's "other ways", linked through
+      `/discord` so a changed invite is one edit (#190)
 
 ## The AI guide
 
@@ -119,7 +121,8 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [x] Release 0.9.0 (#182)
 - [ ] Screenshots for Ascent and Booking.go (their cards show a colour tile
       until then)
-- [ ] Remove the four local Ollama models (about 4 GB), if Shahid agrees
+- [x] Remove the local Ollama models: five models, 3.8 GB, deleted
+      2026-12-13 with Shahid's go-ahead; the app stays installed
 
 ## Last, after everything above
 

@@ -24,6 +24,7 @@ export default function ContactPage() {
   const ways = [
     { ...t.ways.email, href: `mailto:${site.email}`, detail: site.email, tone: "bg-mist", external: false },
     { ...t.ways.github, href: site.org, detail: site.org.replace("https://", ""), tone: "bg-lavender", external: true },
+    { ...t.ways.discord, href: "/discord", detail: "binarysemaphore.com/discord", tone: "bg-sage", external: true },
   ];
   return (
     <DeskPage>

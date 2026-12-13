@@ -30,10 +30,9 @@ export const site: SiteConfig = {
   // Company LinkedIn page.
   linkedin: "https://www.linkedin.com/company/binary-semaphore/",
   org: "https://github.com/BiSemaphore",
-  // TODO(shahid): this invite expires 2026-09-30. Replace it with a
-  // never-expiring one (Server Settings -> Invites -> Edit -> Expire After:
-  // Never), or every Discord link on the site breaks that day.
-  discord: "https://discord.gg/cKtUvbC5K",
+  // Never expires and has no use limit (made 2026-12-13, opens in #welcome).
+  // Link to /discord, which redirects here, so a changed invite is one edit.
+  discord: "https://discord.gg/eNbwAPkTNx",
   instagram: "https://www.instagram.com/binary.semaphore/",
   instagramHandle: "binary.semaphore",
 
@@ -235,8 +234,6 @@ export const site: SiteConfig = {
 
   // --- Contact -----------------------------------------------------------
   // The form writes to our own inbox (private.inbox); we reply by email.
-  // Discord is left out while the invite is dead: add it back as a way once
-  // site.discord works again.
   contactPage: {
     label: "Contact",
     description: "Write to Binary Semaphore about the tools, the guide, a bug, or something you are building.",
@@ -258,6 +255,7 @@ export const site: SiteConfig = {
       title: "Other ways",
       email: { title: "Email", body: "If you would rather write from your own mail." },
       github: { title: "GitHub", body: "Our code is public. Open an issue on anything we have published." },
+      discord: { title: "Discord", body: "Ask in the open, where the answer helps the next person too." },
     },
     kept: "We keep a message for 12 months, use it only to reply, and then delete it.",
     privacy: "How we handle it",
