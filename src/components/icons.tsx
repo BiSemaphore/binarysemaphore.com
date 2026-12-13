@@ -505,12 +505,23 @@ export function InfoIcon(props: IconProps) {
   );
 }
 
-/** A large spark and a small one, the common mark for AI: the guide's tab. */
-export function SparkIcon(props: IconProps) {
+/** A chip with pins and an A, for the AI guide (Shahid's pick, 2026-12-14). */
+export function ChipIcon(props: IconProps) {
   return (
     <Glyph {...props}>
-      <path d="M10 4.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z" />
-      <path d="M17.5 14.2c.3 1.6 1.1 2.4 2.7 2.7-1.6.3-2.4 1.1-2.7 2.7-.3-1.6-1.1-2.4-2.7-2.7 1.6-.3 2.4-1.1 2.7-2.7z" />
+      <rect x="6.5" y="6.5" width="11" height="11" rx="2" />
+      <path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3" />
+      <path d="M10 14.2l1.2-4.4h1.6l1.2 4.4M10.4 12.8h3.2" />
+    </Glyph>
+  );
+}
+
+/** A box, for the products (Shahid's pick, 2026-12-14). */
+export function BoxIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M12 3.6l7.6 4.2v8.4L12 20.4l-7.6-4.2V7.8z" />
+      <path d="M4.4 7.8L12 12l7.6-4.2M12 12v8.4" />
     </Glyph>
   );
 }
