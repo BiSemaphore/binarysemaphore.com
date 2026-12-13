@@ -8,9 +8,9 @@ import { site } from "@/lib/site";
  * panel (the chair hero). The tangle is concurrent work; the straight run is
  * the same work once it takes turns; it ends at signal().
  *
- * The panel is a real `bg-sage` box and the drawing sits inside it, so on
- * the dark desk it keeps the light tokens (desk.css, paper on the dark desk)
- * and the line stays ink on paper. Only flat colour breaks past its edges.
+ * The panel is a real `bg-sage` box, raised (globals.css, .soft-raised),
+ * and the drawing sits inside it, so on the dark desk it keeps the light
+ * tokens (desk.css, paper on the dark desk) and the line stays ink on paper.
  */
 
 // One continuous stroke in a 400 x 360 box: loops over the shapes at the
@@ -25,9 +25,11 @@ const TANGLE = [
   "C 250 240, 254 154, 214 162",
   "C 176 170, 196 266, 160 284",
   "C 140 296, 150 300, 182 300",
-  "L 318 300",
+  "L 324 300",
 ].join(" ");
 
+// The line ends exactly at the centre of the signal node, so the token that
+// rides it comes to rest in the middle of the dark circle.
 const END = { x: 324, y: 300 };
 
 // Flat shapes under the line, the processes it runs through (the faces
@@ -44,7 +46,7 @@ export function SignalFigure({ className = "" }: { className?: string }) {
   const { wait, signal } = site.hero.figure;
   return (
     <div className={`relative ${className}`}>
-      <div className="relative aspect-[400/360] rounded-app bg-sage">
+      <div className="soft-raised relative aspect-[400/360] rounded-app bg-sage">
         <svg aria-hidden viewBox="0 0 400 360" className="absolute inset-0 h-full w-full overflow-visible">
           <defs>
             {/* Roughens every stroke it is applied to into a crayon line. */}

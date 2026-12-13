@@ -72,6 +72,11 @@
   --brand: #5cb8f5;
   --warm: #ff8a5c;
 
+  --soft-shade: rgb(0 0 0 / 0.6);
+  --soft-glow: rgb(255 255 255 / 0.4);
+  --emboss-1: #4a4a47;
+  --emboss-2: #373735;
+  --emboss-3: #262625;
   --area-ai: #5cb8f5;
   --area-systems: #86d993;
   --area-tools: #f5a65b;

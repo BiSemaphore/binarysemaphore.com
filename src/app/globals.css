@@ -103,6 +103,15 @@
   --sage: #cfe8c4;
   /* The three areas as text: deep enough for 4.5:1 on white, from the same
      families as mist, sage and the coral mark. Lighter on the dark desk. */
+  /* Soft depth (Shahid, 2026-12-13): the existing surfaces, lifted the way
+     his neumorphism references lift them. A shade down-right, a highlight
+     up-left on the face, and the type that comes out of the page. */
+  --soft-shade: rgb(120 136 160 / 0.32);
+  --soft-glow: rgb(255 255 255 / 0.55);
+  --soft-edge: rgb(0 0 0 / 0.06);
+  --emboss-1: #c9d1dc;
+  --emboss-2: #d6dce5;
+  --emboss-3: #e3e8ee;
   --area-ai: #0072b5;
   --area-systems: #2f7d3a;
   --area-tools: #c2410c;
@@ -684,18 +693,32 @@ html:has(.more-sheet[open]) {
   }
 }
 
-/* ---- Home hero: the lifted line (components/home/hero) ------------------ */
-/* "We build software for" as a sticker on the page (Shahid, 2026-12-13):
-   a white face, an ink edge so it reads on white, a solid offset in the
-   logo's navy, and a soft shadow under that so it lifts off the surface.
-   The edge is painted under the fill so the letters keep their weight. */
-.hero-lift {
-  color: #ffffff;
-  -webkit-text-stroke: 0.045em var(--ink);
-  paint-order: stroke fill;
+/* ---- Soft depth: raised, pressed, embossed ------------------------------- */
+/* The references' recipe (Shahid, 2026-12-13) on the surfaces we already
+   have, in their own colours: a soft shade down-right on the page, and on
+   the face a glow up-left and a faint edge down-right, so a pastel tile or
+   a button reads as a solid thing. Pressed sinks it in. Embossed is for
+   display type only: a white face that reads by its shade. */
+.soft-raised {
+  box-shadow:
+    14px 16px 32px -8px var(--soft-shade),
+    inset 4px 4px 14px var(--soft-glow),
+    inset -4px -4px 12px var(--soft-edge);
+}
+.soft-pressed {
+  box-shadow:
+    inset 5px 5px 12px var(--soft-shade),
+    inset -4px -4px 10px var(--soft-glow);
+}
+.soft-emboss {
+  color: var(--foreground);
+  /* Solid ink letters standing on the page (Shahid, "solid black,
+     shadowed"): a short stepped extrusion in soft grey, then the soft drop. */
   text-shadow:
-    0.06em 0.07em 0 var(--brand-deep),
-    0.1em 0.22em 0.3em rgb(0 53 84 / 0.22);
+    0.012em 0.016em 0 var(--emboss-1),
+    0.024em 0.032em 0 var(--emboss-2),
+    0.036em 0.048em 0 var(--emboss-3),
+    0.05em 0.09em 0.14em var(--soft-shade);
 }
 
 /* ---- Home hero: the signal on the figure (components/home/signal-figure) - */

@@ -562,21 +562,16 @@ export const site: SiteConfig = {
 
   // --- Landing hero ------------------------------------------------------
   hero: {
-    setup: "Two engineers, one bench.",
-    lead: "We build software for",
+    // A binary semaphore is wait() and signal(); the third call is ours.
+    setup: "wait(); signal(); ship();",
+    lead: "We build",
     areas: [
-      [{ text: "AI", tone: "ai" }, ", ", { text: "distributed systems", tone: "systems" }],
-      ["and ", { text: "developer tools", tone: "tools" }, "."],
+      [{ text: "AI systems", tone: "ai" }, ","],
+      [{ text: "distributed systems", tone: "systems" }],
+      ["and ", { text: "the tools to build them", tone: "tools" }, "."],
     ],
-    subhead: [
-      "On the fundamentals: ",
-      { text: "correct concurrency", mark: true },
-      ", ",
-      { text: "honest abstractions", mark: true },
-      ", and systems that stay ",
-      { text: "reliable as they scale", mark: true },
-      ".",
-    ],
+    subhead:
+      "On the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",
     primary: { label: "See the work", href: "/products" },
     secondary: { label: "Read the threads", href: "/threads" },
     figure: { wait: "wait()", signal: "signal()" },

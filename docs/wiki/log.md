@@ -780,27 +780,20 @@ in `site.discord`. The contact page lists Discord again among the other ways,
 linked through `/discord` rather than the invite, so the next change is one
 edit. Also recorded: the local Ollama models (five, 3.8 GB) were deleted.
 
-## [2026-12-13] feat | home | the hero redrawn from Shahid's references: handwritten areas, a crayon figure (#191)
+## [2026-12-13] feat | home | the hero reworked from Shahid's references (#191)
 
-Shahid asked for a different font and more colour on "AI, distributed systems
-and developer tools." The line is now in the hand face (Mynerve) instead of
-the light serif italic, and each area is written in its own ink: three new
-`area-*` tokens, deep enough for 4.5:1 on white and lighter on the dark desk,
-from the colour families the areas wear in "What we work on". The copy is
-now lines of parts in `site.hero.areas`, so the colours live with the words.
-On phones the hand line is set a little smaller so each line stays whole. The
-line under it now sets the three fundamentals in the foreground, semibold,
-each with a drawn underline in the coral mark, drawn one after another.
+Shahid asked for a new font and colour in the hero, then sent references
+(soft UI, font pairings, crayon drawings). What ships:
 
-Then Shahid sent seven references for the hero (saved outside the repo):
-crayon line over flat colour, a tangle that straightens into one line, a
-drawing breaking out of a rounded colour panel. The grid figure is replaced
-by that: a crayon line (an SVG turbulence filter) loops over flat shapes on a
-sage panel, settles into one straight run and ends at signal(). The panel is
-a real `bg-sage` box, so the line stays ink on paper in dark mode. It draws
-itself once where motion is welcome; without motion it is simply there.
-
-"We build software for" is lifted off the page like a sticker (`.hero-lift`
-in globals.css): a white face, an ink edge, a solid offset in the logo's
-navy and a soft shadow. `shoot.mjs` now measures outlined type by its edge,
-since the white face alone reads as 1:1 on white.
+- Copy: the setup line is `wait(); signal(); ship();` in mono, and the
+  heading reads "We build / AI systems, / distributed systems / and the tools
+  to build them." (`site.hero`, lines of parts so each area keeps its ink).
+- "We build" is solid black and shadowed (`.soft-emboss`: a short stepped
+  extrusion and a soft drop). The areas are in the thin hand face (Mynerve),
+  each in its own ink: three `area-*` tokens, 5:1 or more on white, lighter
+  on the dark desk. Serif, italic and bold versions were tried and rejected.
+- The figure is a crayon line (an SVG turbulence filter) that loops over flat
+  shapes on a raised sage panel, straightens and ends at signal(); the
+  travelling token now comes to rest in the centre of the end node.
+- `.soft-raised` and `.soft-pressed` hold the soft UI recipe for the next
+  items on the home page. `shoot.mjs` measures outlined type by its edge.
