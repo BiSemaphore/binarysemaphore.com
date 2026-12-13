@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { projects, site, team } from "@/lib/site";
-import { aiStack } from "@/lib/ai-stack";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { SignalFigure } from "@/components/home/signal-figure";
 
@@ -14,11 +13,11 @@ type Tile = { key: string; title: string; line: string; href: string; tone: stri
  * true number taken from the data, never typed. On a phone the tiles stack
  * as rows, the way an app's home screen lists its places.
  */
-export function Hero() {
+export function Hero({ writtenChapters }: { writtenChapters: number }) {
   const { setup, lead, areas, subhead, primary, secondary, launcher } = site.hero;
 
   const tiles: Tile[] = [
-    { key: "guide", ...launcher.guide, tone: "bg-mist", big: aiStack.chapters.length, unit: launcher.guide.unit },
+    { key: "guide", ...launcher.guide, tone: "bg-mist", big: writtenChapters, unit: launcher.guide.unit },
     { key: "products", ...launcher.products, tone: "bg-sage", big: projects.length, unit: launcher.products.unit },
     {
       key: "threads",

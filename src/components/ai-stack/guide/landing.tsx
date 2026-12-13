@@ -66,7 +66,7 @@ export function WhereYouAre() {
   const explained = items.filter((i) => can.has(i.text)).length;
   const finished = aiStack.chapters.filter((ch) => done.has(ch.slug)).length;
   // One big number for the screen (mobile ref 06): chapters finished, with
-  // the seventeen chapters as a strip of bars under it.
+  // every chapter as a strip of bars under it.
   return (
     <div className="rounded-app bg-mist p-6 text-ink sm:p-8">
       <p className="text-sm font-medium">{g.hereLabel}</p>

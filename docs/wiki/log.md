@@ -671,5 +671,9 @@ validation), overfitting made on purpose (training loss 0.001 while
 validation loss climbs from 0.599 to 1.201), and the step to billions of
 parameters (Adam, 16-bit training, 6ND, about 20 tokens per parameter).
 Every number came from running the code or from a cited paper; the body was
-verified with the guide-chapter skill and published to Postgres after merge.
-Glossary: ten new terms.
+verified with the guide-chapter skill and is published to Postgres once
+this merges (its own log entry records it).
+Glossary: ten new terms. Review fixes: the home page's number and
+the guide's copy count chapters a reader can open, not the plan ("the last
+few being written"); a chapter's "Next chapter" card appears only when the
+next one is written; the new glossary terms go at the end.

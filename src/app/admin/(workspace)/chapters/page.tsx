@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Chapters" };
 /**
  * The /ai-stack guide, in its own order.
  *
- * The list is the seventeen chapters from `src/lib/ai-stack.ts`, not the rows:
+ * The list is every chapter from `src/lib/ai-stack.ts`, not the rows:
  * the guide's order, numbers and parts are configuration, and a row only holds
  * what is written. A chapter with no row shows as not started, so the page
  * answers "what is left to write", which is the question it gets opened for.
