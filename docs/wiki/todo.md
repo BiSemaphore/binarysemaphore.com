@@ -13,7 +13,7 @@ What is being built right now, with its pull request or branch. Every merge
 rewrites this section to match what is still in flight at that moment, so
 the copy on `main` is never more than one merge out of date.
 
-- Chapters 19 to 22, one pull request each (starting next, after #185)
+- Chapters 20 to 22, one pull request each (chapter 20 next, after #186)
 
 ## Up next, in order
 
@@ -92,9 +92,9 @@ The new look: white ground, headings in two voices, soft colour blocks,
       a fourth contents view, Links (#184)
 - [x] Part IV, "Under the hood", for the new chapters: numbered 18 to 22
       at the end, so no citation or checklist number moves (#185)
-- [ ] Chapter 18: neural networks and training (figures in #185; the body
-      is published to Postgres right after it merges)
-- [ ] Chapter 19: inference serving
+- [x] Chapter 18: neural networks and training (#185; body published to
+      Postgres, live)
+- [x] Chapter 19: inference serving (#186; body published after merge)
 - [ ] Chapter 20: context engineering
 - [ ] Chapter 21: agents in depth
 - [ ] Chapter 22: image and audio generation

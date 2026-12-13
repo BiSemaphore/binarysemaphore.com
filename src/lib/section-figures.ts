@@ -18,6 +18,106 @@ export type FigureSpec =
   | { kind: "overlap"; title: string; sets: [Tipped, Tipped] | [Tipped, Tipped, Tipped]; centre: string; centreTip?: string; note: string };
 
 export const SECTION_FIGURES: Record<string, FigureSpec> = {
+  // ---- Chapter 19: inference serving -------------------------------------------
+  "ch19-why": {
+    kind: "compare",
+    title: "One decode step, one request or sixty-four",
+    left: { label: "a batch of 1", mark: "stop", lines: [{ text: "reads all the weights", tip: "About 16 GB for an 8B model in 16-bit, every step." }, { text: "writes one token", tip: "The whole read pays for a single token." }, { text: "the chip waits on memory", tip: "Decode is limited by reading weights, not by arithmetic." }] },
+    right: { label: "a batch of 64", mark: "go", lines: [{ text: "reads the same weights once", tip: "Shared by every request in the batch." }, { text: "writes 64 tokens", tip: "Each request gets its next token from the same read." }, { text: "the arithmetic was idle anyway", tip: "So throughput rises almost in step with batch size, for a while." }] },
+    note: "Throughput rises with batch size until the arithmetic becomes the limit; each person's own speed barely changes. Keeping the batch full is the serving system's job.",
+  },
+  "ch19-batching": {
+    kind: "compare",
+    title: "Same 64 requests, same 8 slots",
+    left: { label: "static", mark: "stop", lines: [{ text: "2,732 steps", tip: "Each group of eight waits for its longest answer." }, { text: "4.45 tokens a step", tip: "On average fewer than five of the eight slots are working." }, { text: "median done at step 1,364", tip: "Half the requests have finished by then." }] },
+    right: { label: "continuous", mark: "go", lines: [{ text: "1,599 steps", tip: "A slot is refilled the moment its request finishes." }, { text: "7.60 tokens a step", tip: "All eight slots stay busy: 1.7 times the throughput." }, { text: "median done at step 781", tip: "The typical request finishes in about half the time." }] },
+    note: "Nothing about the model changed, only the scheduling. Every modern server refills slots step by step, after Orca's iteration-level scheduling.",
+  },
+  "ch19-kv": {
+    kind: "path",
+    title: "Where 80 GB goes, for Llama 3 8B",
+    moments: [
+      { label: "per token", tip: "2 × 32 layers × 8 heads × 128 numbers × 2 bytes = 131,072 bytes.", detail: "128 KiB" },
+      { label: "one long request", tip: "8,192 tokens of context at 128 KiB each is exactly 1 GiB.", detail: "1 GiB" },
+      { label: "16-bit weights", tip: "8.03 billion parameters at 2 bytes: shared by every request.", detail: "16.1 GB" },
+      { label: "what fits", tip: "The rest of 80 GB holds 59 sequences of 8,192 tokens.", detail: "59 sequences", mark: "key" },
+      { label: "4-bit weights", tip: "Frees 12 GB, room for only 11 more: the cache is the limit.", detail: "70 sequences", mark: "stop" },
+    ],
+    note: "Weights are shared; every request's KV cache is its own and grows with its length. On long contexts the cache, not the weights, caps the batch.",
+  },
+  "ch19-paging": {
+    kind: "compare",
+    title: "1,000 requests, up to 2,048 tokens each",
+    left: { label: "reserve the maximum", mark: "stop", lines: [{ text: "2,048,000 slots", tip: "Room for the longest possible answer, for every request." }, { text: "62% wasted", tip: "They really used 770,294 tokens between them." }] },
+    right: { label: "pages of 16", mark: "go", lines: [{ text: "777,920 slots", tip: "Handed out as each request grows, a page at a time." }, { text: "1.0% wasted", tip: "Only the unused end of each request's last page." }] },
+    note: "The memory reclaimed is more requests in the batch. The vLLM paper reports 2 to 4 times the throughput of earlier systems at the same latency.",
+  },
+  "ch19-speculative": {
+    kind: "path",
+    title: "One pass of the big model, several tokens",
+    moments: [
+      { label: "draft guesses", tip: "A small, fast model writes k tokens ahead.", detail: "k = 4" },
+      { label: "big model checks", tip: "All four in one pass, about the cost of one token.", detail: "one pass", mark: "key" },
+      { label: "keep the agreed", tip: "Up to the first guess it disagrees with.", detail: "first disagreement stops" },
+      { label: "plus its own", tip: "The big model's own token at the point it disagreed.", detail: "+1 token" },
+      { label: "3.36 on average", tip: "At acceptance 0.8; the simulation gives 3.36 too.", detail: "per pass", mark: "go" },
+    ],
+    note: "The output is exactly what the big model would have written, only sooner. It pays most on predictable text and small batches; bad guesses buy little.",
+  },
+  "ch19-quant": {
+    kind: "quadrant",
+    title: "What to quantize, for which workload",
+    cols: ["short contexts", "long contexts"],
+    rows: ["small batches", "large batches"],
+    cells: [
+      { text: "4-bit weights", tip: "Fewer bytes read per step is faster decode when memory is the limit.", line: "faster tokens", on: true },
+      { text: "both", tip: "Weights for speed, the cache for room to hold the long contexts.", line: "weights and cache" },
+      { text: "8-bit weights", tip: "A safer accuracy trade at a modest gain.", line: "modest gain" },
+      { text: "8-bit cache", tip: "The cache dominates memory here: halving it nearly doubles the batch.", line: "twice the batch" },
+    ],
+    note: "Quantizing reads fewer bytes, which speeds memory-bound decode. Measure accuracy on your own tasks: an average can hide a drop on exactly the one you care about.",
+  },
+  "ch19-latency": {
+    kind: "path",
+    title: "What a person waiting feels",
+    moments: [
+      { label: "queued", tip: "Waiting for a slot. A cap on the queue keeps this bounded.", detail: "for a slot" },
+      { label: "first token", tip: "Queueing plus the prefill: the number people notice most.", detail: "time to first token", mark: "key" },
+      { label: "streaming", tip: "The time between tokens; bigger batches slow it a little.", detail: "tokens a second" },
+      { label: "the tail", tip: "95th percentile finished at step 1,558, twice the median's 781.", detail: "p95, not the mean", mark: "stop" },
+    ],
+    note: "Promise percentiles, not averages: 95% of requests see a first token within a set time and stream at a set rate. The slow ones are the ones people remember.",
+  },
+  "ch19-maths": {
+    kind: "path",
+    title: "Three formulas behind the chapter",
+    moments: [
+      { label: "KV per token", tip: "2 × layers × KV heads × head size × bytes.", detail: "2 L H d b" },
+      { label: "speculative yield", tip: "Expected tokens per pass with k guesses accepted at rate a.", detail: "(1 - a^(k+1)) / (1 - a)" },
+      { label: "Little's law", tip: "In flight = arrival rate × time each spends: 20 a second × 4 s = 80.", detail: "L = λW", mark: "go" },
+    ],
+    note: "The first sizes memory, the second says when guessing ahead pays, and the third turns traffic into the batch and memory you must provide.",
+  },
+  "ch19-build": {
+    kind: "path",
+    title: "Build it in four files, then grow it",
+    moments: [
+      { label: "kv_memory.py", tip: "How many sequences fit, by bits of weights.", detail: "capacity" },
+      { label: "batching.py", tip: "Static against continuous, in decode steps.", detail: "scheduling", mark: "key" },
+      { label: "paging.py", tip: "Reserved against paged memory.", detail: "waste" },
+      { label: "speculative.py", tip: "The formula, checked by simulation.", detail: "guessing" },
+      { label: "your server", tip: "Arrivals over time, a memory budget, a service level.", detail: "next", mark: "go" },
+    ],
+    note: "Plain Python. Then add arrivals, a KV memory budget and a 95th percentile target to batching.py, and find the most traffic it can serve within the promise.",
+  },
+  "ch19-wrong": {
+    kind: "compare",
+    title: "Where serving goes wrong",
+    left: { label: "measuring", mark: "stop", lines: [{ text: "quoting averages", tip: "The tail is what people feel; promise percentiles." }, { text: "sizing for the weights", tip: "Long contexts fill memory with KV cache, not weights." }, { text: "quantizing blind", tip: "Measure on your own tasks, not the benchmark average." }] },
+    right: { label: "scheduling", mark: "stop", lines: [{ text: "static batching", tip: "Slots sit idle waiting for the longest answer." }, { text: "speculating everywhere", tip: "Bad guesses or full batches make it extra work." }, { text: "one huge prompt", tip: "A long prefill stalls everyone else's decode." }] },
+    note: "Most serving problems are measurement or scheduling, not the model: percentiles, capacity per token of context, and keeping every slot busy.",
+  },
+
   // ---- Chapter 18: neural networks and training ----------------------------
   "ch18-neuron": {
     kind: "path",

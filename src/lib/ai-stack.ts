@@ -564,6 +564,9 @@ export const aiStack = {
     "cross-entropy": "The usual loss for choosing between answers: minus the log of the probability given to the right one.",
     minibatch: "The handful of training examples used for one step, instead of all of them.",
     overfitting: "Learning the training examples themselves, noise and all, instead of the pattern behind them. The validation score gets worse while the training score improves.",
+    batch: "Several requests run through the model together, so each read of its weights serves all of them.",
+    "grouped-query attention": "Letting several attention heads share one set of keys and values, which shrinks the KV cache.",
+    "time to first token": "How long a person waits before the first word of the answer appears: queueing plus reading the prompt."
   },
   request: [
     { name: "The question arrives", layer: "application", what: "An authenticated request reaches the API, is checked against the user's usage limit, and opens a stream so the answer can arrive as it is written.", chapters: [16] },

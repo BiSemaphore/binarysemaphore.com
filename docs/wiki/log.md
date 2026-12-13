@@ -677,3 +677,28 @@ Glossary: ten new terms. Review fixes: the home page's number and
 the guide's copy count chapters a reader can open, not the plan ("the last
 few being written"); a chapter's "Next chapter" card appears only when the
 next one is written; the new glossary terms go at the end.
+
+## [2026-12-13] content | ai-stack | chapter 18 published
+
+Chapter 18, neural networks and training, published to Postgres after #185
+merged and its production deploy finished, so the figures it names existed
+first: a new draft row, the body written by the guide-chapter skill's
+`publish.sh` (verified hash, backup, one row changed), then marked
+published. 28,311 characters, 23 minutes. The home page's count of readable
+chapters went from 17 to 18.
+
+## [2026-12-13] feat | ai-stack | chapter 19: inference serving (#186)
+
+Ten figures with tips and three glossary terms (batch, grouped-query
+attention, time to first token) for chapter 19, whose body (3,528 words) is
+published once this merges. What it teaches, every number from a run of its
+plain-Python simulations or a cited source: why a batch shares the weight
+read; static against continuous batching on the same 64 requests (4.45
+against 7.60 tokens a step, the median finish from step 1,364 to 781); the
+KV cache of Llama 3 8B from its real config (128 KiB a token, 1 GiB for
+8,192 tokens, so 59 long sequences beside 16-bit weights and only 70 with
+4-bit ones); paging (62% of memory wasted by reserving the maximum, 1% in
+pages of 16; vLLM's reported 2 to 4 times the throughput); speculative
+decoding's expected tokens per pass, checked by simulation (3.36 at
+acceptance 0.8 with four guesses); quantization by workload; and latency as
+percentiles.
