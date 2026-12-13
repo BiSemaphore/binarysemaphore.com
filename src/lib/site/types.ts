@@ -180,7 +180,7 @@ export type NavLinkItem = {
   external?: boolean;
   /** A shorter label for when the header is tight. */
   short?: string;
-  /** Its icon in the capsule bars (components/nav-icons.ts). */
+  /** Its icon in the header and tab bar (components/nav-icons.ts). */
   icon?: import("@/components/nav-icons").NavIconName;
 };
 

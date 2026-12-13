@@ -26,13 +26,13 @@ function Slot({ on, icon: Icon, label }: { on: boolean; icon: typeof HomeIcon; l
 }
 
 const slotLink = (on: boolean) =>
-  `flex items-center justify-center rounded-[0.7rem] transition-colors ${on ? "nav-key text-foreground" : "text-subtle hover:text-foreground"}`;
+  `flex items-center justify-center transition-colors ${on ? "text-foreground" : "text-subtle hover:text-foreground"}`;
 
 /**
- * The phone's app shell (below md): the same white bar as the desktop header,
- * floating above the page with the four main places and More, each a line
- * icon with a very tiny name, the current place a grey key with a darker
- * bottom edge (Shahid's navbar reference, 2026-12-14). Replaces
+ * The phone's app shell (below md): a plain white bar (a rounded rectangle,
+ * not a pill) floating above the page with the four main places and More, each a line
+ * icon with a very tiny name. The current place is a heavier icon with its
+ * name in full ink, with no effect behind it (Shahid, 2026-12-14). Replaces
  * the header menu on phones.
  *
  * The sheet is a native <dialog> opened with showModal(): focus moves into it

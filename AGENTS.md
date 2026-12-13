@@ -210,17 +210,18 @@ When using it:
   `--ink`, and a new paper colour joins the list in desk.css. Check both with
   `shoot.mjs --dark`.
 - **The navigation** (`src/components/header-nav.tsx` on desktop,
-  `src/components/tab-bar.tsx` below md, both rendered by `Header`), copied
-  from Shahid's navbar reference (2026-12-14, the white bar with a keycap):
-  one softly rounded white bar (`.nav-bar`), each place a line icon with a
-  very tiny name under it, the current place a light grey key with a darker
-  bottom edge (`.nav-key`). No pills and no capsule around the links (both
-  rejected). The theme and account controls are round raised keys
-  (`.capsule-key`). On phones the same bar floats at the bottom (Home, AI,
-  Products, Threads, More); More is a native `<dialog>` sheet with the rest
-  of `site.nav`. Icons come from `src/components/nav-icons.ts`, keyed by each
-  item's `icon`. App surfaces use `rounded-app` (1.5rem) even on desk pages.
-  Before designing any page, read the **`app-feel` skill**.
+  `src/components/tab-bar.tsx` below md, both rendered by `Header`), from
+  the icons of Shahid's navbar reference (2026-12-14): every place is a
+  plain line icon with a very tiny name under it, and the current place is a
+  heavier icon with its name in full ink. Nothing around or behind any item:
+  no pill, no capsule, no key, no raised effect (all tried, all rejected).
+  On desktop the icons sit straight in the header and the theme and account
+  controls are plain icons too. On phones they sit in a plain floating white
+  bar (`.nav-bar`, a rounded rectangle) with Home, AI, Products, Threads,
+  More; More is a native `<dialog>` sheet with the rest of `site.nav`. Icons
+  come from `src/components/nav-icons.ts`, keyed by each item's `icon`. Ask
+  Shahid before changing it. Before designing any page, read the
+  **`app-feel` skill**.
 - **No native selects, dropdowns or date pickers** (Shahid's rule): they open
   the operating system's menu. Use `<Listbox>` (`src/components/listbox.tsx`,
   the WAI-ARIA select-only combobox) or build our own; no new dependency

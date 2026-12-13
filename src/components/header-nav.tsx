@@ -12,10 +12,11 @@ export function isCurrent(href: string, pathname: string | null) {
 }
 
 /**
- * The header's places in one white bar, copied from Shahid's navbar reference
- * (2026-12-14, the white bar with a keycap): plain line icons with very tiny
- * names, the current place a light grey key with a darker bottom edge
- * (globals.css, .nav-bar and .nav-key). Announced with aria-current.
+ * The header's places as plain line icons with very tiny names, straight in
+ * the bar with nothing around them (Shahid, 2026-12-14: the icons of his
+ * navbar reference; no pill, no bar, no effect on any item). The current
+ * place is a heavier icon with its name in full ink; announced with
+ * aria-current.
  * The only client code in the header: it needs the pathname to know where you
  * are.
  */
@@ -23,12 +24,12 @@ export function HeaderNav({ items, linkBase = "" }: { items: NavLinkItem[]; link
   const pathname = usePathname();
   return (
     <nav aria-label="Main" className="hidden md:block">
-      <ul className="nav-bar flex items-center gap-1 rounded-[1.1rem] p-1.5 lg:gap-3 xl:gap-4">
+      <ul className="flex items-center gap-2 lg:gap-5 xl:gap-7">
         {items.map((item) => {
           const current = !linkBase && isCurrent(item.href, pathname);
           const Icon = item.icon ? NAV_ICONS[item.icon] : null;
-          const cls = `flex h-[3.25rem] w-[3.5rem] flex-col items-center justify-center gap-1 rounded-[0.7rem] transition-colors lg:w-[4rem] ${
-            current ? "nav-key text-foreground" : "text-subtle hover:text-foreground"
+          const cls = `flex h-14 min-w-[3.25rem] flex-col items-center justify-center gap-1 transition-colors ${
+            current ? "text-foreground" : "text-subtle hover:text-foreground"
           }`;
           const inner = (
             <>

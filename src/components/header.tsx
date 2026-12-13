@@ -11,7 +11,7 @@ import { getCurrentUser } from "@/utils/supabase/auth";
 /**
  * The global header in three zones: the mark on the left, the places centred
  * as icons with tiny names (HeaderNav), the theme switch and the account as
- * round keys on the right, after Shahid's navbar references (2026-12-14). Below md the sections move to the floating tab bar at the bottom
+ * plain icons on the right, after Shahid's navbar reference (2026-12-14). Below md the sections move to the floating tab bar at the bottom
  * (TabBar), so the phone's header is only the mark and the account. There is no contact button here on purpose; the ask on this site is to
  * see the work (docs/brand.md), and contact lives in the footer.
  */
@@ -30,12 +30,12 @@ export async function Header({ linkBase = "" }: { linkBase?: string } = {}) {
         </NavLink>
         <HeaderNav items={site.nav} linkBase={linkBase} />
 
-        <div className="flex items-center justify-self-end gap-2.5">
+        <div className="flex items-center justify-self-end gap-1">
           {/* Wrappers do the hiding, since each control's own inline-flex
               would outrank `hidden` in the stylesheet. The phone finds the
               theme toggle in the tab bar's More sheet. */}
           <div className="hidden md:block">
-            <ThemeToggle className="capsule-key size-12 text-foreground" />
+            <ThemeToggle className="size-10 border-transparent text-subtle hover:text-foreground" />
           </div>
           {/* The account as one round control, not a wide pill: it is a
               secondary action on a site whose ask is to see the work. */}
@@ -43,7 +43,7 @@ export async function Header({ linkBase = "" }: { linkBase?: string } = {}) {
             <NavLink
               href={`${linkBase}${user ? "/account" : "/login"}`}
               aria-label={user ? site.tabs.more.account : site.tabs.more.signIn}
-              className="capsule-key inline-flex size-11 items-center justify-center rounded-full text-foreground md:size-12"
+              className="-mr-2 inline-flex size-11 items-center justify-center text-subtle transition-colors hover:text-foreground md:mr-0 md:size-10"
             >
               <UserIcon className="size-[20px]" />
             </NavLink>
