@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Wordmark } from "@/components/wordmark";
+import { BrandLogo } from "@/components/brand-logo";
 import { TabBar } from "@/components/tab-bar";
 import { UserIcon } from "@/components/icons";
 import { NavLink } from "@/components/nav-link";
@@ -26,7 +26,7 @@ export async function Header({ linkBase = "" }: { linkBase?: string } = {}) {
       <div className="mx-auto grid h-16 w-full md:h-20 max-w-7xl grid-cols-[1fr_auto] items-center gap-6 px-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-10">
         <NavLink href={`${linkBase}/`} aria-label="Binary Semaphore home" className="justify-self-start">
           {/* Between md and lg the places need the room: the mark alone. */}
-          <Wordmark textClassName="md:max-lg:hidden" />
+          <BrandLogo play textClassName="md:max-lg:hidden" />
         </NavLink>
         <HeaderNav items={site.nav} linkBase={linkBase} />
 

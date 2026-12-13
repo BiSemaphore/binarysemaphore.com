@@ -833,3 +833,19 @@ from what leans on it, and the legend says so. "What to read first" numbers
 the earlier chapters it leans on, and theirs, in chapter order, on the
 drawing and in the card; only citations back to an earlier chapter count,
 since following every citation pulled in nearly the whole guide.
+||||||| parent of 5c6b4e8 (feat(brand): the logo recoloured and played once on a visit)
+
+## [2026-12-14] feat | brand | the logo recoloured and played once on a visit (#195)
+
+Shahid wanted the logo in new colours with the same shapes, animated once
+when someone visits or refreshes, and on the hero; he left the choices to
+us. The logo is now drawn inline (`components/brand-logo.tsx`, shapes in
+`brand-shapes.ts`) in the `logo-*` tokens, colourway L2: an ink tile and
+wordmark with a coral dot (light on the dark desk). In the header it plays
+once per page load: the tile pops, the b rises, the dot drops with a small
+bounce, the wordmark types in, its dot lands last; moving between pages
+does not replay it, and with reduced motion it is still. On the hero the
+figure's crayon line now ends at the "b." tile, which pops in as the line
+finishes drawing. The footer, learn and resume bars and the files in
+`public/brand/` use the same colours. The favicon and share images are not
+changed yet.
