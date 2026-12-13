@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Underline } from "@/components/annotate";
 import { projects, site, team } from "@/lib/site";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { SignalFigure } from "@/components/home/signal-figure";
@@ -7,12 +8,20 @@ type Tile = { key: string; title: string; line: string; href: string; tone: stri
 
 /**
  * The home hero (.agents/skills/app-feel; design refs 02, 03, 09, illustration
- * ref 01). A headline in two voices, bold sans then the areas in a light
- * serif italic; one line of substance; one button. Beside it, the signal
+ * ref 01). A headline in two voices, bold sans then the areas handwritten,
+ * each in its own ink; one line of substance; one button. Beside it, the signal
  * figure. Under it, a launcher: the main places as soft tiles, each with one
  * true number taken from the data, never typed. On a phone the tiles stack
  * as rows, the way an app's home screen lists its places.
  */
+// Literal classes so Tailwind sees them.
+const INK = { ai: "text-area-ai", systems: "text-area-systems", tools: "text-area-tools" } as const;
+
+/** Which mark this is, counting marked parts only, for staggering the pen. */
+function markOrder(parts: readonly (string | object)[], index: number) {
+  return parts.slice(0, index).filter((p) => typeof p !== "string").length;
+}
+
 export function Hero({ writtenChapters }: { writtenChapters: number }) {
   const { setup, lead, areas, subhead, primary, secondary, launcher } = site.hero;
 
@@ -46,13 +55,32 @@ export function Hero({ writtenChapters }: { writtenChapters: number }) {
             <h1 className="mt-5 text-[clamp(2.5rem,4.6vw,4.25rem)] leading-[1.02] text-foreground">
               <span className="sr-only">{site.wordmark}: </span>
               <span className="block text-balance font-punch font-extrabold tracking-[-0.045em] lg:whitespace-nowrap">{lead}</span>{" "}
-              {areas.map((a) => (
-                <span key={a} className="block font-aside font-light italic tracking-[-0.025em] lg:whitespace-nowrap">
-                  {a}{" "}
+              {areas.map((line, i) => (
+                <span key={i} className="block text-balance font-hand text-[0.84em] font-normal tracking-[-0.01em] sm:text-[1em] lg:whitespace-nowrap">
+                  {line.map((part, j) =>
+                    typeof part === "string" ? (
+                      part
+                    ) : (
+                      <span key={j} className={INK[part.tone]}>
+                        {part.text}
+                      </span>
+                    ),
+                  )}{" "}
                 </span>
               ))}
             </h1>
-            <p className="mt-7 max-w-[44ch] text-[1.0625rem] leading-relaxed text-muted">{subhead}</p>
+            <p className="mt-7 max-w-[44ch] text-[1.0625rem] leading-relaxed text-muted">
+              {subhead.map((part, i) =>
+                typeof part === "string" ? (
+                  part
+                ) : (
+                  // Drawn one after another, the way a pen would go along the line.
+                  <Underline key={i} color="var(--coral-mark)" delay={300 + markOrder(subhead, i) * 350}>
+                    <span className="font-semibold text-foreground">{part.text}</span>
+                  </Underline>
+                ),
+              )}
+            </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3">
               <Link
                 href={primary.href}

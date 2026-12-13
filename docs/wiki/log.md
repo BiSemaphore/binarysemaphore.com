@@ -779,3 +779,15 @@ with no expiry and no use limit, checked against Discord's API before it went
 in `site.discord`. The contact page lists Discord again among the other ways,
 linked through `/discord` rather than the invite, so the next change is one
 edit. Also recorded: the local Ollama models (five, 3.8 GB) were deleted.
+
+## [2026-12-13] feat | home | the hero's areas handwritten in their own inks, fundamentals underlined (#191)
+
+Shahid asked for a different font and more colour on "AI, distributed systems
+and developer tools." The line is now in the hand face (Mynerve) instead of
+the light serif italic, and each area is written in its own ink: three new
+`area-*` tokens, deep enough for 4.5:1 on white and lighter on the dark desk,
+from the colour families the areas wear in "What we work on". The copy is
+now lines of parts in `site.hero.areas`, so the colours live with the words.
+On phones the hand line is set a little smaller so each line stays whole. The
+line under it now sets the three fundamentals in the foreground, semibold,
+each with a drawn underline in the coral mark, drawn one after another.

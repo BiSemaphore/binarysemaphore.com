@@ -101,6 +101,11 @@
   --marigold: #f0b74c;
   --lavender: #b6b7d5;
   --sage: #cfe8c4;
+  /* The three areas as text: deep enough for 4.5:1 on white, from the same
+     families as mist, sage and the coral mark. Lighter on the dark desk. */
+  --area-ai: #0072b5;
+  --area-systems: #2f7d3a;
+  --area-tools: #c2410c;
   --ink: #1e1e1e;
   --coral-mark: #f47554; /* hand marks and lines only, never small text */
 }
@@ -186,6 +191,9 @@
   --color-marigold: var(--marigold);
   --color-lavender: var(--lavender);
   --color-sage: var(--sage);
+  --color-area-ai: var(--area-ai);
+  --color-area-systems: var(--area-systems);
+  --color-area-tools: var(--area-tools);
   --color-ink: var(--ink);
   --color-coral-mark: var(--coral-mark);
 

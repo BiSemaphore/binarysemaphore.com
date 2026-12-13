@@ -542,9 +542,17 @@ export type SiteConfig = {
     setup: string;
     /** Set in the bold sans. */
     lead: string;
-    /** Set in the light serif italic, one per line on wide screens. */
-    areas: string[];
-    subhead: string;
+    /**
+     * Handwritten, one line each on wide screens. Each area is written in its
+     * own ink (the `area-*` tokens), from the colour family it wears in "What
+     * we work on" further down the page.
+     */
+    areas: (string | { text: string; tone: "ai" | "systems" | "tools" })[][];
+    /**
+     * One line of substance. Each marked part is one of the fundamentals:
+     * set in the foreground with a drawn underline, the rest stays muted.
+     */
+    subhead: (string | { text: string; mark: true })[];
     primary: CTA;
     secondary: CTA;
     /** Labels for the signal figure: a semaphore's two operations. */

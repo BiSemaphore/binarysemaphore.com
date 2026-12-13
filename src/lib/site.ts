@@ -564,9 +564,19 @@ export const site: SiteConfig = {
   hero: {
     setup: "Two engineers, one bench.",
     lead: "We build software for",
-    areas: ["AI, distributed systems", "and developer tools."],
-    subhead:
-      "On the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",
+    areas: [
+      [{ text: "AI", tone: "ai" }, ", ", { text: "distributed systems", tone: "systems" }],
+      ["and ", { text: "developer tools", tone: "tools" }, "."],
+    ],
+    subhead: [
+      "On the fundamentals: ",
+      { text: "correct concurrency", mark: true },
+      ", ",
+      { text: "honest abstractions", mark: true },
+      ", and systems that stay ",
+      { text: "reliable as they scale", mark: true },
+      ".",
+    ],
     primary: { label: "See the work", href: "/products" },
     secondary: { label: "Read the threads", href: "/threads" },
     figure: { wait: "wait()", signal: "signal()" },

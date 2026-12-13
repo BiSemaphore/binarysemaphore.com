@@ -15,8 +15,8 @@ the copy on `main` is never more than one merge out of date.
 
 - The Instagram carousel about the revamped site: briefed to the inode-studio
   session on 2026-12-13; it shows Shahid drafts before anything is posted.
-- A never-expiring Discord invite and Discord back on the contact page
-  (`feat/discord-invite`).
+- The home hero's second line handwritten, each area in its own colour
+  (#191, `feat/hero-aside`).
 
 ## Up next, in order
 
