@@ -31,9 +31,9 @@ Last updated: 2026-12-13.
 ## Next, in order
 
 1. Nothing of ours in flight: every chapter of all four parts is live.
-2. **Last, once everything above is done:** brief the inode-studio session
-   to make an Instagram carousel about the revamped website (Shahid,
-   2026-12-12). Not before.
+2. The inode-studio session has the brief for an Instagram carousel about
+   the revamped website (sent 2026-12-13). Its drafts go to Shahid first;
+   nothing is posted without him.
 
 ## Waiting on a decision
 
