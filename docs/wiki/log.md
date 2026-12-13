@@ -735,3 +735,14 @@ once this merges and deploys.
   the DDPM schedule (noise back to the data's shape: spread 2.03 against
   2.04), classifier-free guidance, latents 48 times smaller than pixels,
   speech, and judging and labelling generated media.
+
+Review fixes: √ᾱ at the last step is 0.0064, under 1% of the signal (the
+run prints it rounded as 0.01), not "about 0.0066"; and a caption named four
+methods where the figure draws three. The review also caught "an agent
+working for hours" against the guide's rule of no weeks or hours anywhere.
+A search of all five new chapters found six more such phrases, figures of
+speech rather than schedules ("the first week you take wrong turns", "cups
+an hour", "for a week"); all are reworded, and chapters 18 and 19, already
+live, were republished. The guide-chapter skill's check now lists any such
+time word for a check by eye (and still fails on a real schedule), because
+the old pattern caught "week 2" but not "the first week".

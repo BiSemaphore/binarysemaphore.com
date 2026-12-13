@@ -84,7 +84,7 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     sets: [{ text: "notes", tip: "A progress file outside the window, reread after a compaction or restart." }, { text: "handles", tip: "Paths, ids and queries instead of contents: a cheap map of what exists." }, { text: "helpers", tip: "A sub-agent with its own window reads 50,000 tokens, reports back 1,000." }],
     centre: "a clean window",
     centreTip: "Each moves information out of the window and brings back only what the next step needs.",
-    note: "An agent working for hours cannot hold everything at once. Compaction, notes, handles and sub-agents keep the current step's window small and relevant.",
+    note: "An agent on a long task cannot hold everything at once. Notes, handles and helpers keep the current step's window small and relevant.",
   },
   "ch20-maths": {
     kind: "path",
@@ -232,7 +232,7 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     moments: [
       { label: "the data", tip: "Numbers clustered at -2 and +2: 95% near a cluster.", detail: "spread 2.04" },
       { label: "step 500", tip: "28% of the signal left; 21% of points near a cluster.", detail: "blurring" },
-      { label: "step 999", tip: "1% of the signal: spread 0.99, plain random noise.", detail: "pure noise", mark: "stop" },
+      { label: "step 999", tip: "Under 1% of the signal: spread 0.99, plain random noise.", detail: "pure noise", mark: "stop" },
       { label: "1,000 steps back", tip: "Each step removes a little of the predicted noise.", detail: "denoising", mark: "key" },
       { label: "new samples", tip: "Spread 2.03, 96% near a cluster, split 49 to 51.", detail: "the data's shape", mark: "go" },
     ],
@@ -283,7 +283,7 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
       { label: "one jump forward", tip: "x_t = √ᾱ x_0 + √(1 - ᾱ) ε: make any step directly.", detail: "cheap training" },
       { label: "predict ε", tip: "The network learns the noise in x_t, by gradient descent.", detail: "maths note 7" },
       { label: "one step back", tip: "Remove a scaled share of the predicted noise, add a little fresh.", detail: "1,000 times", mark: "key" },
-      { label: "√ᾱ at the end", tip: "About 0.0066 here: the 1% of signal the run printed.", detail: "≈ 0.01", mark: "go" },
+      { label: "√ᾱ at the end", tip: "About 0.0064 here: under 1%, printed rounded as 0.01.", detail: "≈ 0.006", mark: "go" },
     ],
     note: "Training samples a random step and predicts its noise; generation walks every step back from pure noise. Guidance swaps in the mixed prediction.",
   },
