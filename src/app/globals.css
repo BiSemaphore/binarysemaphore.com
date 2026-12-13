@@ -684,6 +684,20 @@ html:has(.more-sheet[open]) {
   }
 }
 
+/* ---- Home hero: the lifted line (components/home/hero) ------------------ */
+/* "We build software for" as a sticker on the page (Shahid, 2026-12-13):
+   a white face, an ink edge so it reads on white, a solid offset in the
+   logo's navy, and a soft shadow under that so it lifts off the surface.
+   The edge is painted under the fill so the letters keep their weight. */
+.hero-lift {
+  color: #ffffff;
+  -webkit-text-stroke: 0.045em var(--ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0.06em 0.07em 0 var(--brand-deep),
+    0.1em 0.22em 0.3em rgb(0 53 84 / 0.22);
+}
+
 /* ---- Home hero: the signal on the figure (components/home/signal-figure) - */
 /* The token rides the line from wait() to signal() by SVG's own
    animateMotion and is hidden when motion is not welcome. Where motion is

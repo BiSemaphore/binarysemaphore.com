@@ -799,3 +799,8 @@ by that: a crayon line (an SVG turbulence filter) loops over flat shapes on a
 sage panel, settles into one straight run and ends at signal(). The panel is
 a real `bg-sage` box, so the line stays ink on paper in dark mode. It draws
 itself once where motion is welcome; without motion it is simply there.
+
+"We build software for" is lifted off the page like a sticker (`.hero-lift`
+in globals.css): a white face, an ink edge, a solid offset in the logo's
+navy and a soft shadow. `shoot.mjs` now measures outlined type by its edge,
+since the white face alone reads as 1:1 on white.

@@ -54,7 +54,7 @@ export function Hero({ writtenChapters }: { writtenChapters: number }) {
                 sans line balances so no word is left alone. */}
             <h1 className="mt-5 text-[clamp(2.5rem,4.6vw,4.25rem)] leading-[1.02] text-foreground">
               <span className="sr-only">{site.wordmark}: </span>
-              <span className="block text-balance font-punch font-extrabold tracking-[-0.045em] lg:whitespace-nowrap">{lead}</span>{" "}
+              <span className="hero-lift block text-balance font-punch font-extrabold tracking-[-0.015em] lg:whitespace-nowrap">{lead}</span>{" "}
               {areas.map((line, i) => (
                 <span key={i} className="block text-balance font-hand text-[0.84em] font-normal tracking-[-0.01em] sm:text-[1em] lg:whitespace-nowrap">
                   {line.map((part, j) =>
