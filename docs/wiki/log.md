@@ -763,3 +763,10 @@ Links view, a solid header, and honest chapter counts (#183 to #187),
 gathered into `CHANGELOG.md`; `package.json` at 0.10.0, tagged `v0.10.0`
 on merge (#188). The guide's copy no longer says the fourth part is being
 written, now that it is all live.
+
+## [2026-12-13] ops | social | carousel brief sent to inode-studio (#189)
+
+With 0.10.0 live and nothing else of ours left, the inode-studio session got
+the brief for an Instagram carousel and a LinkedIn PDF about the revamped
+site: what changed, the brand rules, real screenshots only, honest numbers.
+It makes drafts for Shahid and posts nothing itself.

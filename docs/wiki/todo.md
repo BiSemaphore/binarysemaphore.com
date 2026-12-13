@@ -4,7 +4,7 @@ Everything on the website, done or not, in one list Shahid can check. Tick a
 box only when the change is merged and live; give the pull request. `now.md`
 says where things stand in a sentence; this is the full list.
 
-Last checked: 2026-12-12, against `main` (every `page.tsx` inspected for the
+Last checked: 2026-12-13, against `main` (every `page.tsx` inspected for the
 new look, not from memory).
 
 ## In progress
@@ -13,13 +13,14 @@ What is being built right now, with its pull request or branch. Every merge
 rewrites this section to match what is still in flight at that moment, so
 the copy on `main` is never more than one merge out of date.
 
-- Nothing in flight. Everything left waits on Shahid, then the carousel.
+- The Instagram carousel about the revamped site: briefed to the inode-studio
+  session on 2026-12-13; it shows Shahid drafts before anything is posted.
 
 ## Up next, in order
 
 1. Waiting on Shahid: a Discord invite, the "ask about this chapter" panel,
    whether to delete the local Ollama models
-2. Last: brief inode-studio on the Instagram carousel
+2. Shahid reviews the carousel drafts from inode-studio
 
 ## Pages in the new look
 
@@ -122,6 +123,6 @@ The new look: white ground, headings in two voices, soft colour blocks,
 
 ## Last, after everything above
 
-- [ ] Brief the inode-studio session to make an Instagram carousel about the
+- [x] Brief the inode-studio session to make an Instagram carousel about the
       revamped website (Shahid, 2026-12-12: only when everything else is
-      done)
+      done). Sent 2026-12-13, after 0.10.0 went live (#189)
