@@ -30,9 +30,9 @@ Last updated: 2026-12-13.
 
 ## Next, in order
 
-1. Part IV, "Under the hood": chapter 18 is live, chapter 19 goes live
-   with #186, then chapters 20 to 22: context engineering, agents in depth,
-   image and audio generation.
+1. Part IV, "Under the hood": chapters 18 and 19 are live; chapters 20 to 22
+   (context engineering, agents in depth, image and audio generation) go
+   live with #187. Then release 0.10.0.
 2. **Last, once everything above is done:** brief the inode-studio session
    to make an Instagram carousel about the revamped website (Shahid,
    2026-12-12). Not before.
