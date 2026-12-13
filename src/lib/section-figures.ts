@@ -37,7 +37,7 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     kind: "path",
     title: "Where 80 GB goes, for Llama 3 8B",
     moments: [
-      { label: "per token", tip: "2 × 32 layers × 8 heads × 128 numbers × 2 bytes = 131,072 bytes.", detail: "128 KiB" },
+      { label: "per token", tip: "2 × 32 layers × 8 KV heads × 128 numbers × 2 bytes = 131,072 bytes.", detail: "128 KiB" },
       { label: "one long request", tip: "8,192 tokens of context at 128 KiB each is exactly 1 GiB.", detail: "1 GiB" },
       { label: "16-bit weights", tip: "8.03 billion parameters at 2 bytes: shared by every request.", detail: "16.1 GB" },
       { label: "what fits", tip: "The rest of 80 GB holds 59 sequences of 8,192 tokens.", detail: "59 sequences", mark: "key" },
@@ -71,7 +71,7 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
     rows: ["small batches", "large batches"],
     cells: [
       { text: "4-bit weights", tip: "Fewer bytes read per step is faster decode when memory is the limit.", line: "faster tokens", on: true },
-      { text: "both", tip: "Weights for speed, the cache for room to hold the long contexts.", line: "weights and cache" },
+      { text: "4-bit weights, then the cache", tip: "Weights for speed; an 8-bit cache too once a long cache read slows each step.", line: "weights first" },
       { text: "8-bit weights", tip: "A safer accuracy trade at a modest gain.", line: "modest gain" },
       { text: "8-bit cache", tip: "The cache dominates memory here: halving it nearly doubles the batch.", line: "twice the batch" },
     ],
@@ -84,7 +84,7 @@ export const SECTION_FIGURES: Record<string, FigureSpec> = {
       { label: "queued", tip: "Waiting for a slot. A cap on the queue keeps this bounded.", detail: "for a slot" },
       { label: "first token", tip: "Queueing plus the prefill: the number people notice most.", detail: "time to first token", mark: "key" },
       { label: "streaming", tip: "The time between tokens; bigger batches slow it a little.", detail: "tokens a second" },
-      { label: "the tail", tip: "95th percentile finished at step 1,558, twice the median's 781.", detail: "p95, not the mean", mark: "stop" },
+      { label: "the tail", tip: "In the 64-at-once run: p95 at step 1,558, twice the median, mostly time queued for a slot.", detail: "p95, not the mean", mark: "stop" },
     ],
     note: "Promise percentiles, not averages: 95% of requests see a first token within a set time and stream at a set rate. The slow ones are the ones people remember.",
   },

@@ -94,7 +94,8 @@ The new look: white ground, headings in two voices, soft colour blocks,
       at the end, so no citation or checklist number moves (#185)
 - [x] Chapter 18: neural networks and training (#185; body published to
       Postgres, live)
-- [x] Chapter 19: inference serving (#186; body published after merge)
+- [ ] Chapter 19: inference serving (figures in #186; the body is published
+      once it merges and deploys)
 - [ ] Chapter 20: context engineering
 - [ ] Chapter 21: agents in depth
 - [ ] Chapter 22: image and audio generation

@@ -701,4 +701,7 @@ KV cache of Llama 3 8B from its real config (128 KiB a token, 1 GiB for
 pages of 16; vLLM's reported 2 to 4 times the throughput); speculative
 decoding's expected tokens per pass, checked by simulation (3.36 at
 acceptance 0.8 with four guesses); quantization by workload; and latency as
-percentiles.
+percentiles. Review fixes: the KV figure names KV heads (8 of 32), the
+latency tail says it is mostly queueing in the 64-at-once run, the
+quantization grid puts weights first for small batches, and "batch" is
+defined for training and serving alike.
