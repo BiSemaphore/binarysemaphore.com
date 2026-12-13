@@ -816,7 +816,7 @@ name under it, straight in the header with nothing around or behind it; the
 current place is a heavier icon with its name in full ink. The theme and
 account controls are plain icons too. On phones the same icons sit in a
 plain floating white bar (`.nav-bar`, a rounded rectangle, not a pill), dark
-in dark mode. The guide's place is "AI" with a chip icon and products a box (his picks); five icons are
+in dark mode. The guide's place is "AI" with a coloured bar mark copied from his reference (`AiMarkIcon`, `ai-mark-*` tokens) and products a box; five icons are
 new (engineers, learn, resume, about), and `src/components/nav-icons.ts`
 maps every place to its icon. Tried and rejected on the way: a raised
 capsule, a pressed pill, a keycap for the current place, raised round keys.

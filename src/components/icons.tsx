@@ -505,17 +505,6 @@ export function InfoIcon(props: IconProps) {
   );
 }
 
-/** A chip with pins and an A, for the AI guide (Shahid's pick, 2026-12-14). */
-export function ChipIcon(props: IconProps) {
-  return (
-    <Glyph {...props}>
-      <rect x="6.5" y="6.5" width="11" height="11" rx="2" />
-      <path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3" />
-      <path d="M10 14.2l1.2-4.4h1.6l1.2 4.4M10.4 12.8h3.2" />
-    </Glyph>
-  );
-}
-
 /** A box, for the products (Shahid's pick, 2026-12-14). */
 export function BoxIcon(props: IconProps) {
   return (
@@ -523,5 +512,33 @@ export function BoxIcon(props: IconProps) {
       <path d="M12 3.6l7.6 4.2v8.4L12 20.4l-7.6-4.2V7.8z" />
       <path d="M4.4 7.8L12 12l7.6-4.2M12 12v8.4" />
     </Glyph>
+  );
+}
+
+/**
+ * The AI guide's nav mark, copied from Shahid's reference (2026-12-14): four
+ * rows of rounded bars, a dark part and a coloured part in each. Filled, in
+ * its own colours (the `ai-mark-*` tokens, lighter where the page is dark).
+ */
+export function AiMarkIcon({ strokeWidth: _stroke, ...props }: IconProps) {
+  void _stroke;
+  const bar = (x1: number, x2: number, y: number, fill: string) => (
+    <rect x={x1} y={y - 1.75} width={x2 - x1} height={3.5} rx={1.75} fill={fill} />
+  );
+  // The coloured part is flat where it meets the dark one, round at its end.
+  const tip = (x1: number, x2: number, y: number, fill: string) => (
+    <path d={`M${x1} ${y - 1.75}H${x2 - 1.75}a1.75 1.75 0 0 1 0 3.5H${x1}z`} fill={fill} />
+  );
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      {bar(5.9, 12.7, 4.6, "var(--ai-mark-ink)")}
+      {tip(13.3, 17.8, 4.6, "var(--ai-mark-1)")}
+      {bar(3, 11, 9.4, "var(--ai-mark-ink)")}
+      {tip(11.6, 21, 9.4, "var(--ai-mark-2)")}
+      {bar(4.2, 13.9, 14.2, "var(--ai-mark-ink)")}
+      {tip(14.5, 20, 14.2, "var(--ai-mark-3)")}
+      {bar(6.6, 12.5, 19, "var(--ai-mark-ink)")}
+      {tip(13.1, 17.8, 19, "var(--ai-mark-4)")}
+    </svg>
   );
 }

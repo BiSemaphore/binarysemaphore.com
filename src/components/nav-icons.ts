@@ -1,9 +1,9 @@
-import { BoxIcon, CapIcon, ChipIcon, HomeIcon, InfoIcon, PageIcon, PenIcon, UsersIcon } from "@/components/icons";
+import { AiMarkIcon, BoxIcon, CapIcon, HomeIcon, InfoIcon, PageIcon, PenIcon, UsersIcon } from "@/components/icons";
 
 /** Every place in the navigation, drawn as one line icon (header and tab bar). */
 export const NAV_ICONS = {
   home: HomeIcon,
-  guide: ChipIcon,
+  guide: AiMarkIcon,
   products: BoxIcon,
   threads: PenIcon,
   engineers: UsersIcon,

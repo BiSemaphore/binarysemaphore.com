@@ -104,6 +104,12 @@
   /* Soft depth (Shahid, 2026-12-13): the existing surfaces, lifted the way
      his neumorphism references lift them. A shade down-right, a highlight
      up-left on the face, and the type that comes out of the page. */
+  /* The AI nav mark's colours (Shahid's reference, 2026-12-14). */
+  --ai-mark-ink: #2f4858;
+  --ai-mark-1: #f06a3c;
+  --ai-mark-2: #3cc8ce;
+  --ai-mark-3: #ddd9c4;
+  --ai-mark-4: #7c86ba;
   /* The phone tab bar's ground. */
   --bar-face: #ffffff;
   --soft-shade: rgb(120 136 160 / 0.32);
