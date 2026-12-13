@@ -7,12 +7,14 @@ type Tile = { key: string; title: string; line: string; href: string; tone: stri
 
 /**
  * The home hero (.agents/skills/app-feel; design refs 02, 03, 09, illustration
- * ref 01). A headline in two voices, bold sans then the areas in a light
- * serif italic; one line of substance; one button. Beside it, the signal
+ * ref 01; font refs 2026-12-13). A headline in two voices: "We build" huge in
+ * the heavy sans, solid and shadowed, then the areas in a thin sans in the
+ * same ink; one plain line of substance; one button. Beside it, the signal
  * figure. Under it, a launcher: the main places as soft tiles, each with one
  * true number taken from the data, never typed. On a phone the tiles stack
  * as rows, the way an app's home screen lists its places.
  */
+
 export function Hero({ writtenChapters }: { writtenChapters: number }) {
   const { setup, lead, areas, subhead, primary, secondary, launcher } = site.hero;
 
@@ -37,18 +39,21 @@ export function Hero({ writtenChapters }: { writtenChapters: number }) {
       <div className="mx-auto max-w-6xl">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
-            <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+            <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
               <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
               {setup}
             </p>
             {/* Three lines on wide screens, each kept whole; on a phone the
                 sans line balances so no word is left alone. */}
-            <h1 className="mt-5 text-[clamp(2.5rem,4.6vw,4.25rem)] leading-[1.02] text-foreground">
+            <h1 className="mt-5 text-[clamp(2.5rem,4.6vw,4.25rem)] leading-[1.04] text-foreground">
               <span className="sr-only">{site.wordmark}: </span>
-              <span className="block text-balance font-punch font-extrabold tracking-[-0.045em] lg:whitespace-nowrap">{lead}</span>{" "}
-              {areas.map((a) => (
-                <span key={a} className="block font-aside font-light italic tracking-[-0.025em] lg:whitespace-nowrap">
-                  {a}{" "}
+              <span className="soft-emboss block font-punch text-[1.6em] font-black leading-[0.95] tracking-[-0.055em]">{lead}</span>{" "}
+              {areas.map((line, i) => (
+                <span
+                  key={line}
+                  className={`block text-balance font-punch text-[0.8em] font-light leading-[1.05] tracking-[-0.035em] sm:text-[0.86em] lg:whitespace-nowrap ${i === 0 ? "mt-3" : ""}`}
+                >
+                  {line}{" "}
                 </span>
               ))}
             </h1>
@@ -70,7 +75,7 @@ export function Hero({ writtenChapters }: { writtenChapters: number }) {
             </div>
           </div>
           <div className="hidden sm:block lg:col-span-5">
-            <SignalFigure className="mx-auto w-full max-w-[24rem] lg:max-w-none" />
+            <SignalFigure className="mx-auto w-full max-w-[24rem] lg:ml-auto lg:mr-6 lg:max-w-[26rem]" />
           </div>
         </div>
 

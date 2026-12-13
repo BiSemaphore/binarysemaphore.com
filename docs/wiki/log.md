@@ -779,3 +779,22 @@ with no expiry and no use limit, checked against Discord's API before it went
 in `site.discord`. The contact page lists Discord again among the other ways,
 linked through `/discord` rather than the invite, so the next change is one
 edit. Also recorded: the local Ollama models (five, 3.8 GB) were deleted.
+
+## [2026-12-13] feat | home | the hero reworked from Shahid's references (#191)
+
+Shahid asked for a new font and colour in the hero, then sent references
+(soft UI, font pairings, crayon drawings). What ships:
+
+- Copy: the setup line is `wait(); signal(); ship();` in mono, and the
+  heading reads "We build / AI systems, / distributed systems / and the tools
+  to build them." (`site.hero`, lines of parts so each area keeps its ink).
+- "We build" is solid black and shadowed (`.soft-emboss`: a short stepped
+  extrusion and a soft drop). The areas sit under it in a thin sans (Inter
+  300), in the same ink, copied from Shahid's "Clarity / before you build"
+  reference. Hand, serif, italic, bold caps and per-area colours were tried
+  and rejected.
+- The figure is a crayon line (an SVG turbulence filter) that loops over flat
+  shapes on a raised sage panel, straightens and ends at signal(); the
+  travelling token now comes to rest in the centre of the end node.
+- `.soft-raised` and `.soft-pressed` hold the soft UI recipe for the next
+  items on the home page. `shoot.mjs` measures outlined type by its edge.

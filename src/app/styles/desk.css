@@ -72,6 +72,12 @@
   --brand: #5cb8f5;
   --warm: #ff8a5c;
 
+  --soft-shade: rgb(0 0 0 / 0.6);
+  --soft-glow: rgb(255 255 255 / 0.4);
+  --emboss-1: #4a4a47;
+  --emboss-2: #373735;
+  --emboss-3: #262625;
+
   --shadow-soft: 0 18px 30px -18px rgb(0 0 0 / 0.7), 0 2px 0 rgb(0 0 0 / 0.2);
   /* Code slips: darker than the ground, so a block still reads as an object;
      the dimmed theme's grey comments keep 4.9:1 on it. */

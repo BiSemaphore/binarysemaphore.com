@@ -15,8 +15,6 @@ the copy on `main` is never more than one merge out of date.
 
 - The Instagram carousel about the revamped site: briefed to the inode-studio
   session on 2026-12-13; it shows Shahid drafts before anything is posted.
-- A never-expiring Discord invite and Discord back on the contact page
-  (`feat/discord-invite`).
 
 ## Up next, in order
 
@@ -53,6 +51,13 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [ ] Admin, `root.binarysemaphore.com` (internal; lowest priority)
 
 ## Site-wide
+
+- [x] Home hero from Shahid's references: "We build" solid and shadowed, the
+      areas in a thin sans in one ink, `wait(); signal(); ship();`, the
+      crayon figure on a raised panel, its token ending in the signal node
+      (#191)
+- [ ] Soft UI on the home page, one item at a time with screenshots: the
+      launcher tiles, buttons, then the cards further down
 
 - [x] Header redesign: three zones, Inter, the current place in brand blue,
       a round account button (#171)

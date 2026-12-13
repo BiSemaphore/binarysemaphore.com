@@ -130,7 +130,11 @@ function audit(isPhone) {
     for (let i = layers.length - 1; i >= 0; i--) bg = over(layers[i], bg);
     const fg = rgba(cs.color); const text = over([fg[0], fg[1], fg[2], fg[3] * opacity], bg);
     const big = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && +cs.fontWeight >= 700);
-    const cr = ratio(text, bg); const floor = big ? 3 : 4.5;
+    // Outlined type (a white face with an ink edge, the hero's lifted line)
+    // reads by its edge: measure the outline too and keep the better of the two.
+    const sw = parseFloat(cs.webkitTextStrokeWidth || '0');
+    const edge = sw >= 1 ? ratio(over(rgba(cs.webkitTextStrokeColor), bg), bg) : 0;
+    const cr = Math.max(ratio(text, bg), edge); const floor = big ? 3 : 4.5;
     if (cr < floor) errors.push(`contrast ${cr.toFixed(2)}:1 < ${floor} for ${label} (text rgb(${text.map(Math.round)}) on rgb(${bg.map(Math.round)}))`);
   }
   scrollTo(0, 0);

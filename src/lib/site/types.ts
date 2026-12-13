@@ -542,7 +542,10 @@ export type SiteConfig = {
     setup: string;
     /** Set in the bold sans. */
     lead: string;
-    /** Set in the light serif italic, one per line on wide screens. */
+    /**
+     * Thin sans under the heavy "We build", one line each on wide screens,
+     * all in one ink (Shahid's font references, 2026-12-13).
+     */
     areas: string[];
     subhead: string;
     primary: CTA;

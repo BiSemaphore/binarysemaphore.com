@@ -562,9 +562,14 @@ export const site: SiteConfig = {
 
   // --- Landing hero ------------------------------------------------------
   hero: {
-    setup: "Two engineers, one bench.",
-    lead: "We build software for",
-    areas: ["AI, distributed systems", "and developer tools."],
+    // A binary semaphore is wait() and signal(); the third call is ours.
+    setup: "wait(); signal(); ship();",
+    lead: "We build",
+    areas: [
+      "AI systems,",
+      "distributed systems",
+      "and the tools to build them.",
+    ],
     subhead:
       "On the fundamentals: correct concurrency, honest abstractions, and systems that stay reliable as they scale.",
     primary: { label: "See the work", href: "/products" },
