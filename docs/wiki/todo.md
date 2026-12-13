@@ -13,14 +13,13 @@ What is being built right now, with its pull request or branch. Every merge
 rewrites this section to match what is still in flight at that moment, so
 the copy on `main` is never more than one merge out of date.
 
-- Nothing in flight. Next: the first item below.
+- Chapters 19 to 22, one pull request each (starting next, after #185)
 
 ## Up next, in order
 
-1. The five new guide chapters, one pull request each
-2. Waiting on Shahid: a Discord invite, the "ask about this chapter" panel,
+1. Waiting on Shahid: a Discord invite, the "ask about this chapter" panel,
    whether to delete the local Ollama models
-3. Last: brief inode-studio on the Instagram carousel
+2. Last: brief inode-studio on the Instagram carousel
 
 ## Pages in the new look
 
@@ -91,11 +90,13 @@ The new look: white ground, headings in two voices, soft colour blocks,
       narrow screens (#183)
 - [x] Learning tree phase 4: the chapters' cross-references as a hub chart,
       a fourth contents view, Links (#184)
-- [ ] New chapter: neural networks and training
-- [ ] New chapter: inference serving
-- [ ] New chapter: context engineering
-- [ ] New chapter: agents in depth
-- [ ] New chapter: image and audio generation
+- [x] Part IV, "Under the hood", for the new chapters: numbered 18 to 22
+      at the end, so no citation or checklist number moves (#185)
+- [x] Chapter 18: neural networks and training (#185, body in Postgres)
+- [ ] Chapter 19: inference serving
+- [ ] Chapter 20: context engineering
+- [ ] Chapter 21: agents in depth
+- [ ] Chapter 22: image and audio generation
 - [ ] An "ask about this chapter" side panel (waiting on Shahid: model, who
       may ask, a spending cap, whose API key)
 

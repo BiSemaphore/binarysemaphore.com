@@ -12,19 +12,20 @@ const t = g.links;
 // Each part's colour: its paper for the hub and its chapters' nodes, and a
 // darker line of the same hue for the links it makes (3:1 or more on white,
 // the figure's own paper in either theme). Figure colours live here.
-const PART_FILL = ["var(--mist)", "var(--sage)", "var(--lavender)"];
-const PART_LINE = ["#0072b5", "#2e7d4f", "#6b5fb5"];
+const PART_FILL = ["var(--mist)", "var(--sage)", "var(--lavender)", "var(--pear)"];
+const PART_LINE = ["#0072b5", "#2e7d4f", "#6b5fb5", "#7a6a00"];
 
 // The drawing, after the hub chart in the learning tree references (ref 09):
 // the parts as hubs on the left, the chapters on an arc to the right, and a
 // line from a part's hub to every chapter its chapters lean on.
-const W = 960;
-const H = 660;
-const CX = 200; // the arc's centre, level with the middle hub
-const CY = 330;
-const R = 460;
-const SPREAD = (38 * Math.PI) / 180;
-const HUB_Y = [230, 330, 430];
+const W = 1000;
+const H = 860;
+const CX = 150; // the arc's centre, level with the middle of the hubs
+const CY = 430;
+const R = 560;
+const SPREAD = (41 * Math.PI) / 180;
+const NODE = 14; // a chapter's radius: 22 of them fit the arc without touching
+const HUB_Y = [280, 380, 480, 580];
 
 type Node = { n: number; title: string; part: number; x: number; y: number; slug: string };
 
@@ -82,8 +83,8 @@ export function ContentsLinks({ links }: { links: GuideLink[] }) {
             const own = focus !== null && l.from === focus;
             const from = nodes[l.from - 1];
             const d = own
-              ? `M${from.x - 17} ${from.y} C${from.x - 240} ${from.y}, ${to.x - 240} ${to.y}, ${to.x - 17} ${to.y}`
-              : `M${CX - 60} ${HUB_Y[partOf(l.from)]} C${CX + 160} ${HUB_Y[partOf(l.from)]}, ${to.x - 200} ${to.y}, ${to.x - 17} ${to.y}`;
+              ? `M${from.x - NODE} ${from.y} C${from.x - 240} ${from.y}, ${to.x - 240} ${to.y}, ${to.x - NODE} ${to.y}`
+              : `M${CX - 60} ${HUB_Y[partOf(l.from)]} C${CX + 160} ${HUB_Y[partOf(l.from)]}, ${to.x - 200} ${to.y}, ${to.x - NODE} ${to.y}`;
             return (
               <path
                 key={`${l.from}-${l.to}`}
@@ -134,12 +135,12 @@ export function ContentsLinks({ links }: { links: GuideLink[] }) {
                 opacity={dim ? 0.35 : 1}
               >
                 {/* The keyboard's ring: ink, outside the node, unlike a pick. */}
-                <circle cx={node.x} cy={node.y} r={24} fill="none" stroke="var(--ink)" strokeWidth={2} strokeDasharray="3 3" className="opacity-0 group-focus-visible/node:opacity-100" />
-                <circle cx={node.x} cy={node.y} r={17} fill={PART_FILL[node.part]} stroke={isPicked ? "var(--ink)" : PART_LINE[node.part]} strokeWidth={isPicked ? 3 : 1.5} />
-                <text x={node.x} y={node.y + 5} textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="14" fill="var(--ink)">
+                <circle cx={node.x} cy={node.y} r={NODE + 7} fill="none" stroke="var(--ink)" strokeWidth={2} strokeDasharray="3 3" className="opacity-0 group-focus-visible/node:opacity-100" />
+                <circle cx={node.x} cy={node.y} r={NODE} fill={PART_FILL[node.part]} stroke={isPicked ? "var(--ink)" : PART_LINE[node.part]} strokeWidth={isPicked ? 3 : 1.5} />
+                <text x={node.x} y={node.y + 4.5} textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="12" fill="var(--ink)">
                   {node.n}
                 </text>
-                <text x={node.x + 28} y={node.y + 5} fontSize="15" fontWeight={isPicked ? 700 : 400} fill="var(--ink)">
+                <text x={node.x + 24} y={node.y + 5} fontSize="15" fontWeight={isPicked ? 700 : 400} fill="var(--ink)">
                   {node.title}
                 </text>
               </g>

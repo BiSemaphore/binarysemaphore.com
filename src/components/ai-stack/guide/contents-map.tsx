@@ -48,7 +48,7 @@ const NARROW: Grid = {
   label: 150,
 };
 const PAD = 12;
-const PART_TONE = ["bg-mist", "bg-sage", "bg-lavender"];
+const PART_TONE = ["bg-mist", "bg-sage", "bg-lavender", "bg-pear"];
 
 const narrowQuery = "(max-width: 639px)";
 function subscribeWidth(onChange: () => void) {

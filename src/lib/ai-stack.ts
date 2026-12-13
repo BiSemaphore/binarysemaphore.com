@@ -16,7 +16,7 @@ export type Chapter = {
   n: number;
   /** The `?chapter=` in the URL, and the slug of its row in `documents`. */
   slug: string;
-  book: 1 | 2 | 3;
+  book: 1 | 2 | 3 | 4;
   title: string;
   layer: LayerId;
   what: string;
@@ -58,7 +58,7 @@ export const aiStack = {
       label: "AI stack engineering",
       title: "AI,",
       aside: "from the ground up.",
-      lead: "Software with a model inside it: how it works, how to build it, and how to run it safely. Seventeen chapters in three parts, read in order, at your own pace.",
+      lead: "Software with a model inside it: how it works, how to build it, and how to run it safely. Twenty-two chapters in four parts, read in order, at your own pace.",
       who: "Written for people who can already write some code. Words you may not know are underlined where they first appear: tap one for a plain meaning.",
       howLabel: "How it works",
       how: [
@@ -104,7 +104,7 @@ export const aiStack = {
         open: "Open",
         fold: "Fold",
       },
-      mapTitle: ["Seventeen chapters,", "in three parts."],
+      mapTitle: ["Twenty-two chapters,", "in four parts."],
       mapHint: "Read them in order. Each one builds on the one before.",
       part: "Part",
       partBuild: "At the end of this part you can build",
@@ -202,6 +202,7 @@ export const aiStack = {
     { n: 1, title: "Foundation and retrieval" },
     { n: 2, title: "Advanced AI applications" },
     { n: 3, title: "Production AI engineering" },
+    { n: 4, title: "Under the hood" },
   ],
   chapters: [
     {
@@ -339,6 +340,46 @@ export const aiStack = {
       inside: ["bias, fairness, human oversight", "consent, retention, deletion, residency", "GDPR and India's DPDP Act", "audit trails, documentation, data lineage"],
       build: "A one-page data and privacy note for Project 3: what is stored, for how long, and who can see it.",
       maths: [],
+    },
+    {
+      n: 18, slug: "neural-networks-and-training", book: 4, title: "Neural networks and training", layer: "foundations",
+      what: "How a network learns: a loss, gradients, backpropagation and a training loop.",
+      why: "Every model you use was trained this way. The loop explains plateaus, overfitting, why fine-tuning needs so much memory and what training costs.",
+      inside: ["neurons, layers and activations", "loss, gradients and the learning rate", "backpropagation and automatic differentiation", "training loops, minibatches and Adam", "overfitting, validation and early stopping", "scale: 6ND, compute-optimal data, mixed precision"],
+      build: "A two-layer network trained from scratch in plain Python, on an autograd engine you write yourself.",
+      maths: [7, 8, 11],
+    },
+    {
+      n: 19, slug: "inference-serving", book: 4, title: "Inference serving", layer: "model",
+      what: "Serving a model to many people at once: batching, memory and the latency you promise.",
+      why: "The same model can cost five times more or answer five times slower depending on how it is served.",
+      inside: ["static and continuous batching", "KV cache memory and paged attention", "speculative decoding", "quantization and its trade-offs", "throughput against latency, and service levels"],
+      build: "A serving simulator that compares static and continuous batching on throughput and latency.",
+      maths: [10, 12],
+    },
+    {
+      n: 20, slug: "context-engineering", book: 4, title: "Context engineering", layer: "intelligence",
+      what: "Deciding what goes into the context window, in what order, and what stays out.",
+      why: "Most failures of a capable model are failures of its context: the wrong things in it, the right things lost in it, or too much of it.",
+      inside: ["the context budget", "order, and what gets lost in the middle", "compaction and running summaries", "retrieval against putting everything in", "tool results and memory in the window"],
+      build: "A context assembler that fits instructions, history, documents and tool results into a fixed token budget.",
+      maths: [5, 10],
+    },
+    {
+      n: 21, slug: "agents-in-depth", book: 4, title: "Agents in depth", layer: "agents",
+      what: "Agents that run for a long time, recover from failure, and can be measured.",
+      why: "A demo agent works once; a useful one is measured, resumable and bounded in what it costs.",
+      inside: ["evaluating agents: outcomes and trajectories", "durable execution and resumable runs", "several agents: when it helps and when it does not", "budgets, loops and cost", "computer and browser use"],
+      build: "An agent harness with checkpoints, a budget and an evaluation of its trajectories.",
+      maths: [5, 9],
+    },
+    {
+      n: 22, slug: "image-and-audio-generation", book: 4, title: "Image and audio generation", layer: "model",
+      what: "How models make images and sound: diffusion, and speech from text.",
+      why: "Generating media follows different rules from generating text: different models, costs, failure modes and questions of provenance.",
+      inside: ["diffusion: adding noise and learning to remove it", "latent diffusion and guidance", "speech from text, and voices", "music and sound", "judging generated media; provenance and watermarks"],
+      build: "A one-dimensional diffusion model in plain Python that learns to draw samples from a simple distribution.",
+      maths: [5, 7],
     },
   ] satisfies Chapter[],
   maths: [
@@ -483,6 +524,16 @@ export const aiStack = {
     },
   ] satisfies CheckGroup[],
   glossary: {
+    parameter: "One of the numbers a network learns: its weights and biases. Training changes them; using the model reads them.",
+    loss: "One number that says how wrong a model is on its training examples. Training tries to make it smaller.",
+    gradient: "For each parameter, which way the loss goes if that parameter grows a little, and how fast.",
+    "learning rate": "How big a step training takes against the gradient. Too small crawls; too large overshoots.",
+    backpropagation: "Working out every parameter's gradient by walking the calculation backwards from the loss, using the chain rule.",
+    epoch: "One pass over all the training examples.",
+    logit: "A model's raw score before it is turned into a probability. Positive and large means sure of yes.",
+    "cross-entropy": "The usual loss for choosing between answers: minus the log of the probability given to the right one.",
+    minibatch: "The handful of training examples used for one step, instead of all of them.",
+    overfitting: "Learning the training examples themselves, noise and all, instead of the pattern behind them. The validation score gets worse while the training score improves.",
     model: "A program that has learned patterns from a huge amount of text, and uses them to predict what text should come next.",
     token: "A small piece of text, often part of a word, that a model reads and writes one at a time.",
     embedding: "A list of numbers that stands for the meaning of a piece of text. Texts that mean similar things get lists that point in a similar direction.",
@@ -530,6 +581,7 @@ export const aiStack = {
     { n: 1, name: "Knowledge assistant", what: "Upload documents, parse, chunk, embed into pgvector, answer with citations and per-document permissions." },
     { n: 2, name: "Research and workflow agent", what: "Project 1 plus an orchestration graph, tools, web search, MCP, memory and human approval." },
     { n: 3, name: "Production AI product", what: "Project 2 plus a web front end, an API, Redis, routing, guardrails, evals, tracing, containers and CI/CD." },
+    { n: 4, name: "A model you trained and serve", what: "A small network trained from scratch, served with batching and a latency budget, behind a context assembler and an agent harness you can measure." },
   ],
   questions: [
     "What problem does it solve?",

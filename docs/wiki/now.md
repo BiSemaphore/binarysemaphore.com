@@ -30,7 +30,8 @@ Last updated: 2026-12-13.
 
 ## Next, in order
 
-1. Five new guide chapters: neural networks and training, inference serving,
+1. The new chapters 19 to 22 (Part IV, "Under the hood"; chapter 18 is
+   live). Five chapters in all: neural networks and training, inference serving,
    context engineering, agents in depth, image and audio generation.
 2. **Last, once everything above is done:** brief the inode-studio session
    to make an Instagram carousel about the revamped website (Shahid,

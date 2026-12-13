@@ -19,7 +19,7 @@ import type { Section } from "@/lib/chapter-sections";
 const c = aiStack.copy;
 const g = c.guide;
 // One soft colour per part, behind its written chapters.
-const PART_TONE = ["bg-mist", "bg-sage", "bg-lavender"];
+const PART_TONE = ["bg-mist", "bg-sage", "bg-lavender", "bg-pear"];
 const href = chapterHref;
 
 // ------------------------------------------------------------- start here

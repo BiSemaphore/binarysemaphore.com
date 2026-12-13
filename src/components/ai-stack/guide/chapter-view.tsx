@@ -10,11 +10,11 @@ import { ChapterRail, ReadingBar } from "@/components/ai-stack/guide/chapter-rai
 import { ChapterTrail } from "@/components/ai-stack/guide/chapter-trail";
 import { AskAi } from "@/components/ai-stack/guide/ask-ai";
 import { sectionsOf } from "@/lib/chapter-sections";
+import { ROMAN } from "@/lib/guide-tree";
 import { ArrowRightIcon, ArrowUpRightIcon, ChevronDownIcon } from "@/components/icons";
 
 const c = aiStack.copy;
 const g = c.guide;
-const ROMAN = ["I", "II", "III"];
 
 export const chapterHref = (ch: Chapter) => `/ai-stack?chapter=${ch.slug}`;
 

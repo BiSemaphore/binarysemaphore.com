@@ -18,6 +18,114 @@ export type FigureSpec =
   | { kind: "overlap"; title: string; sets: [Tipped, Tipped] | [Tipped, Tipped, Tipped]; centre: string; centreTip?: string; note: string };
 
 export const SECTION_FIGURES: Record<string, FigureSpec> = {
+  // ---- Chapter 18: neural networks and training ----------------------------
+  "ch18-neuron": {
+    kind: "path",
+    title: "One neuron, from inputs to an answer",
+    moments: [
+      { label: "inputs", tip: "Numbers in: two of them for a point on a page.", detail: "x1, x2" },
+      { label: "weighted sum", tip: "Each input times its weight, added up: what this neuron cares about.", detail: "w1 x1 + w2 x2" },
+      { label: "plus a bias", tip: "A nudge that shifts where the neuron switches on.", detail: "+ b" },
+      { label: "squashed", tip: "tanh maps any number into -1 to 1. Without it, layers collapse into one.", detail: "tanh(z)", mark: "key" },
+      { label: "out to the next layer", tip: "Layers of these are a network; their weights and biases are its parameters.", detail: "or the answer", mark: "go" },
+    ],
+    note: "A network is layers of these. The squashing step is what lets layers bend the space; without it, any number of layers is one straight line.",
+  },
+  "ch18-downhill": {
+    kind: "compare",
+    title: "Three learning rates, same hill",
+    left: { label: "steps that fit", mark: "go", lines: [{ text: "0.1: steady to the bottom", tip: "0.60, 1.08, 1.46, 1.77, 2.02, 2.21: closing in on 3." }, { text: "each step shrinks as it flattens", tip: "The slope gets smaller near the bottom, so the step does too." }] },
+    right: { label: "steps too big", mark: "stop", lines: [{ text: "0.9: bounces across", tip: "5.40, 1.08, 4.54, 1.77: overshooting, closing in slowly." }, { text: "1.1: flies off", tip: "6.60, -1.32, 8.18, -3.22, 10.46: every overshoot bigger." }] },
+    note: "Gradient descent on (w - 3)², starting at 0. The learning rate is the first setting anyone tunes: too small crawls, too large overshoots or diverges.",
+  },
+  "ch18-byhand": {
+    kind: "path",
+    title: "One example, one step, worked by hand",
+    moments: [
+      { label: "forward", tip: "z = 0.5 × 2 + 0 = 1, then p = sigmoid(1) = 0.731.", detail: "p = 0.731" },
+      { label: "loss", tip: "The right answer is 1, so the loss is -log p = 0.313.", detail: "-log p = 0.313" },
+      { label: "backward", tip: "Multiply the local slopes: (-1/p) × p(1 - p) × x = (p - 1) x.", detail: "dw = -0.538", mark: "key" },
+      { label: "step", tip: "w goes up by 0.1 × 0.538 because the gradient is negative.", detail: "w = 0.554" },
+      { label: "less wrong", tip: "p rises to 0.757 and the loss falls to 0.279.", detail: "loss 0.279", mark: "go" },
+    ],
+    note: "Backpropagation is the chain rule walked backwards from the loss. One step moves the answer a little closer; training repeats it across every example and parameter.",
+  },
+  "ch18-autograd": {
+    kind: "compare",
+    title: "What the engine keeps, and what it does with it",
+    left: { label: "going forward", lines: [{ text: "every number is a Value", tip: "It holds its data and, later, its gradient." }, { text: "it remembers its parents", tip: "The values it was computed from." }, { text: "and each local slope", tip: "For a × b, the slope towards a is b." }] },
+    right: { label: "going back", mark: "go", lines: [{ text: "visit in reverse order", tip: "Each value after everything that depends on it." }, { text: "pass the gradient down", tip: "Parent gets child's gradient times the local slope." }, { text: "add, never overwrite", tip: "A value used twice gets blame from both uses, so zero gradients before each step." }] },
+    note: "Forty lines of Python reproduce the hand-worked gradients exactly. PyTorch, JAX and TensorFlow do the same for whole arrays at once.",
+  },
+  "ch18-loop": {
+    kind: "path",
+    title: "The training run, epoch by epoch",
+    moments: [
+      { label: "epoch 0", tip: "Guessing: 25% right on training, worse than a coin.", detail: "25% right" },
+      { label: "epochs 50 to 150", tip: "A plateau at about 81%: the easy, nearly straight part of the boundary.", detail: "stuck near 81%", mark: "stop" },
+      { label: "epoch 200", tip: "It finds the bend: 97% on training, 99% on validation.", detail: "97%", mark: "key" },
+      { label: "epoch 300", tip: "98% training, 99% validation. Loss 0.039.", detail: "98%", mark: "go" },
+    ],
+    note: "Two half-moons, 160 training points, 100 held back. A flat stretch is normal; the run broke through after around a hundred epochs on the plateau.",
+  },
+  "ch18-overfit": {
+    kind: "tree",
+    title: "Validation is rising. Now what?",
+    root: {
+      text: "train down, validation up",
+      tip: "In the run: training loss 0.001, validation loss climbing to 1.201.",
+      children: [
+        { text: "stop early", tip: "Keep the weights from the epoch with the lowest validation loss.", chip: "go", children: [{ text: "about epoch 250 here", tip: "Validation loss fell to 0.599 by then, and only rose after." }] },
+        { text: "more data", tip: "Overfitting is too many parameters for too few examples.", children: [{ text: "the cure that always works", tip: "When you can get the data." }] },
+        { text: "shrink or regularise", tip: "Fewer parameters, weight decay, or dropout.", children: [{ text: "less room to memorise", tip: "Dropout switches off a random part of the network each step." }] },
+      ],
+    },
+    note: "129 parameters, 20 noisy examples: the network threaded a boundary through every training point and got worse on new ones. The validation set exists to see this.",
+  },
+  "ch18-scale": {
+    kind: "quadrant",
+    title: "What changes between 33 parameters and billions",
+    cols: ["the same", "different"],
+    rows: ["the method", "the engineering"],
+    cells: [
+      { text: "the loop", tip: "Forward, loss, backward, step. Unchanged at any size.", line: "forward, loss, backward, step", on: true },
+      { text: "the optimiser", tip: "Adam scales each parameter's step by its own gradient history.", line: "Adam, minibatches" },
+      { text: "the gradients", tip: "Autograd, the same idea as the engine in this chapter, on arrays.", line: "autograd on arrays" },
+      { text: "the scale", tip: "About 6ND operations: 3.15 × 10²³ for GPT-3, in 16-bit numbers across many chips.", line: "6ND, 16-bit, many chips" },
+    ],
+    note: "A language model trains with the same loop. What changes is how many examples per step, which optimiser, what number format, and how the work is spread.",
+  },
+  "ch18-maths": {
+    kind: "path",
+    title: "The chain rule, right to left",
+    moments: [
+      { label: "dL/dp", tip: "How the loss changes with the probability: -1/p for a true label of 1.", detail: "-1/p" },
+      { label: "dp/dz", tip: "The sigmoid's own slope: p(1 - p).", detail: "p(1 - p)" },
+      { label: "dz/dw", tip: "The input: z = wx + b, so the slope towards w is x.", detail: "x" },
+      { label: "their product", tip: "(p - y) x: prediction minus truth, times the input.", detail: "(p - y) x", mark: "go" },
+    ],
+    note: "Backpropagation evaluates this product right to left and reuses each partial product upstream, so one backward pass costs about one forward pass.",
+  },
+  "ch18-build": {
+    kind: "path",
+    title: "Build it in five files",
+    moments: [
+      { label: "by_hand.py", tip: "One step of learning, worked out.", detail: "one step" },
+      { label: "autograd.py", tip: "The engine, checked against the hand-worked gradients.", detail: "the engine" },
+      { label: "train.py", tip: "33 parameters, two moons, 99% on validation.", detail: "the loop", mark: "key" },
+      { label: "learning_rate.py", tip: "0.1, 0.9 and 1.1 on one simple hill.", detail: "the step size" },
+      { label: "overfit.py", tip: "Training loss to 0.001 while validation rises.", detail: "the warning", mark: "go" },
+    ],
+    note: "Plain Python, no libraries. Then change one thing at a time: minibatches, momentum, early stopping, and predict each result before running it.",
+  },
+  "ch18-wrong": {
+    kind: "compare",
+    title: "Where training goes wrong",
+    left: { label: "misreading the run", mark: "stop", lines: [{ text: "trusting training loss", tip: "It says the model fits the training set, not new data." }, { text: "quitting on a plateau", tip: "The run sat at about 81% for around a hundred epochs, then reached 98%." }, { text: "tuning on the test set", tip: "It becomes a second validation set and the score is optimistic." }] },
+    right: { label: "breaking the loop", mark: "stop", lines: [{ text: "not zeroing gradients", tip: "They add up by design; each step would use all the steps before." }, { text: "the wrong learning rate", tip: "Too small looks like a plateau; too large jumps or explodes." }, { text: "a feature that leaks the answer", tip: "Brilliant validation scores, useless predictions." }] },
+    note: "Most failed training runs are measurement mistakes or a broken loop, not a weak model. Watch validation, zero gradients, and tune the learning rate first.",
+  },
+
   // ---- Chapter 7: agents and tools ---------------------------------------
   "ch7-what": {
     kind: "path",
