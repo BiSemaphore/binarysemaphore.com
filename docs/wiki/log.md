@@ -705,3 +705,44 @@ percentiles. Review fixes: the KV figure names KV heads (8 of 32), the
 latency tail says it is mostly queueing in the 64-at-once run, the
 quantization grid puts weights first for small batches, and "batch" is
 defined for training and serving alike.
+
+## [2026-12-13] content | ai-stack | chapter 19 published
+
+Chapter 19, inference serving, published to Postgres after #186 merged and
+deployed, the same way as chapter 18: a draft row, the verified body through
+`publish.sh`, then marked published. 21,330 characters, 17 minutes; the
+live page shows the chapter, not the being-written stub.
+
+## [2026-12-13] feat | ai-stack | chapters 20 to 22: context, agents, generation (#187)
+
+The last three chapters of Part IV in one pull request, because each adds
+its figures at the top of the same file and three in a row would have
+conflicted: 29 figures with tips and four glossary terms (compaction,
+trajectory, durable execution, diffusion). The bodies (3,500, 3,465 and
+3,382 words, each verified with the guide-chapter skill) are published
+once this merges and deploys.
+
+- Chapter 20, context engineering: packing a window by priority, order and
+  "lost in the middle" (Liu and others), compaction (123,000 input tokens
+  for forty turns without it, 50,100 with), retrieval against putting a
+  whole manual in (2.5% against 98% relevant), tool results trimmed from
+  4,633 tokens to 47, and Anthropic's long-task patterns.
+- Chapter 21, agents in depth: pass@k against pass^k (τ-bench), scoring
+  trajectories, resuming after a crash, idempotency keys so a retry sends
+  one email, when several agents pay (Anthropic's 4 and 15 times the tokens
+  of a chat), and screen-using agents.
+- Chapter 22, image and audio generation: diffusion in one dimension with
+  the DDPM schedule (noise back to the data's shape: spread 2.03 against
+  2.04), classifier-free guidance, latents 48 times smaller than pixels,
+  speech, and judging and labelling generated media.
+
+Review fixes: √ᾱ at the last step is 0.0064, under 1% of the signal (the
+run prints it rounded as 0.01), not "about 0.0066"; and a caption named four
+methods where the figure draws three. The review also caught "an agent
+working for hours" against the guide's rule of no weeks or hours anywhere.
+A search of all five new chapters found six more such phrases, figures of
+speech rather than schedules ("the first week you take wrong turns", "cups
+an hour", "for a week"); all are reworded, and chapters 18 and 19, already
+live, were republished. The guide-chapter skill's check now lists any such
+time word for a check by eye (and still fails on a real schedule), because
+the old pattern caught "week 2" but not "the first week".

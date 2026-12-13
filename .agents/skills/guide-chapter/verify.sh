@@ -28,9 +28,13 @@ for i, b in enumerate(re.findall(r"```(?:python|py)(?![\w-])[^\n]*\n(.*?)```", s
     open(f"{d}/{name}", "w").write(b)
 open(f"{d}/.order", "w").write("".join(n + "\n" for n in names))
 dashes = len(re.findall("[\u2013\u2014]", s))
-# A study clock (no weeks, days or schedules for the reader), not any number
-# of hours: "an outage of 3 hours" is fine, "week 2" is not.
+# A study clock fails (no weeks, hours or schedules for the reader). Other
+# time words are listed to check by eye: "what the user said last week" in
+# a chapter about memory is content, "the first week you learn" is not.
 clock = re.findall(r"\b(?:\d+|one|two|three|four|six|twelve|twenty)[- ]weeks?\b|\b(?:week|day|month) \d+\b|\bhours? a (?:day|week)\b", s, re.I)
+check = re.findall(r"\bweeks?\b|\bfor hours\b|\bhalf an hour\b|\b(?:first|second|next|last) (?:week|day|month)\b", s, re.I)
+if check:
+    print("time words to check by eye:", check)
 print("words", len(s.split()), "| dashes", dashes, "| clock words", clock)
 # Every <Diagram name> must be a drawn diagram or a section figure.
 diagrams = open(f"{root}/src/components/ai-stack/diagrams/index.tsx").read()

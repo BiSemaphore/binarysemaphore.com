@@ -70,7 +70,9 @@ success, and `publish.sh` refuses any body that does not match it.
    download: `python3 -m venv venv && venv/bin/pip install numpy`.
 4. **Verify:** `bash $K/verify.sh chapter.mdx . venv/bin/python`. It must
    end with "verified": no dashes, no study clock ("week 2", "day 3", "two
-   weeks", "hours a day"), every `<Diagram name>` is a real diagram or
+   weeks", "hours a day"; other time words, such as "the first week" or "for
+   hours", are listed to check by eye: the rule is no weeks or hours anywhere
+   in the guide, but "what the user said last week" can be content), every `<Diagram name>` is a real diagram or
    section figure, every python block runs in chapter order (a ```pycon
    transcript is shown, not run; two blocks may not share a `# file:` name),
    and the body compiles as the site compiles it.

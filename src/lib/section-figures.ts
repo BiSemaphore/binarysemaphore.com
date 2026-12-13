@@ -18,6 +18,294 @@ export type FigureSpec =
   | { kind: "overlap"; title: string; sets: [Tipped, Tipped] | [Tipped, Tipped, Tipped]; centre: string; centreTip?: string; note: string };
 
 export const SECTION_FIGURES: Record<string, FigureSpec> = {
+  // ---- Chapter 20: context engineering -------------------------------------------
+  "ch20-what": {
+    kind: "tree",
+    title: "What goes into one call",
+    root: {
+      text: "the context",
+      tip: "Everything the model sees this call, and nothing else.",
+      children: [
+        { text: "fixed", tip: "Changes rarely: written by you, the same for every call.", children: [{ text: "instructions", tip: "Who the model is, its rules, the output format." }, { text: "tool definitions", tip: "Often the largest fixed cost: forty tools can outweigh the question." }] },
+        { text: "per user", tip: "Changes slowly, specific to this person.", children: [{ text: "memory", tip: "The few facts relevant now, not the whole profile (chapter 6)." }] },
+        { text: "per call", tip: "Changes every time; the part that needs budgeting.", chip: "go", children: [{ text: "retrieved passages", tip: "The evidence for this question (chapter 5)." }, { text: "history", tip: "Grows every turn, and resent every call." }, { text: "the question", tip: "Put it last, right before the answer." }] },
+      ],
+    },
+    note: "Context engineering is choosing, each call, how much of each goes in and in what order. Most failures of a capable model are failures here.",
+  },
+  "ch20-budget": {
+    kind: "path",
+    title: "Packing an 8,000-token window",
+    moments: [
+      { label: "instructions", tip: "Never cut: cutting changes the task.", detail: "600, whole" },
+      { label: "the question", tip: "Never cut.", detail: "100, whole" },
+      { label: "tool definitions", tip: "Never cut; trim the tool list instead.", detail: "1,500, whole" },
+      { label: "passages", tip: "Fit in full at this budget.", detail: "3,000" },
+      { label: "history", tip: "The lowest priority: the oldest turns go first.", detail: "1,800 of 4,000", mark: "stop" },
+      { label: "the answer's room", tip: "Kept free, or the model has nowhere to write.", detail: "1,000 kept", mark: "go" },
+    ],
+    note: "Fill by priority, cut only what can be cut, and keep room for the reply. A part that cannot be cut and does not fit is a design problem, not a truncation.",
+  },
+  "ch20-order": {
+    kind: "path",
+    title: "Where things go in a long context",
+    moments: [
+      { label: "instructions", tip: "First, where they frame everything after.", detail: "the start", mark: "key" },
+      { label: "best evidence", tip: "Strongest passages at the edges of the evidence block.", detail: "near the edges" },
+      { label: "the middle", tip: "Where models use information least well (Liu and others).", detail: "used least", mark: "stop" },
+      { label: "the question", tip: "Last, right before the answer; restate it after long material.", detail: "the end", mark: "go" },
+    ],
+    note: "Models often use the start and end of a long context best and the middle worst. The effect varies by model: check it on your own evaluation set.",
+  },
+  "ch20-history": {
+    kind: "compare",
+    title: "Forty turns of 150 tokens",
+    left: { label: "resend everything", mark: "stop", lines: [{ text: "123,000 input tokens", tip: "Call t sends t turns: 150 × (1 + 2 + ... + 40)." }, { text: "the last call: 6,000", tip: "And it keeps growing until it no longer fits." }] },
+    right: { label: "compact at 2,000", mark: "go", lines: [{ text: "50,100 input tokens", tip: "Three compactions in forty turns: 59% fewer tokens." }, { text: "no call over 2,000", tip: "A 300-token summary plus the last three turns." }] },
+    note: "Resending the whole history makes cost grow with the square of the conversation. Compaction keeps it flat, at the price of a summary call that must keep what later turns need.",
+  },
+  "ch20-stuffing": {
+    kind: "compare",
+    title: "A 200-page manual, 2,000 questions a day",
+    left: { label: "the whole manual", mark: "stop", lines: [{ text: "100,050 tokens a call", tip: "The manual and the question, every time." }, { text: "2.5% relevant", tip: "The answer is in five passages either way." }, { text: "$600 a day", tip: "At an illustrative $3 per million input tokens." }] },
+    right: { label: "five passages", mark: "go", lines: [{ text: "2,550 tokens a call", tip: "Retrieved for this question (chapter 5)." }, { text: "98% relevant", tip: "Almost everything the model reads matters." }, { text: "$15 a day", tip: "Forty times cheaper, and faster to read." }] },
+    note: "A large window is a limit, not a target. Caching narrows the price for a fixed context, but not the dilution or the time to read it.",
+  },
+  "ch20-tools": {
+    kind: "compare",
+    title: "One search, two kinds of result",
+    left: { label: "everything", mark: "stop", lines: [{ text: "25 full order records", tip: "Customer, items, ten tracking events each." }, { text: "4,633 tokens", tip: "And they stay in the window for every later call." }] },
+    right: { label: "an answer and a handle", mark: "go", lines: [{ text: "which are delayed", tip: "Nine order ids, and the count." }, { text: "47 tokens", tip: "Plus how to ask for one: get_order(id)." }] },
+    note: "Return what the model needs to decide and a way to fetch more. Progressive disclosure: load the detail when the agent decides it needs it.",
+  },
+  "ch20-long": {
+    kind: "overlap",
+    title: "Keeping a long task coherent",
+    sets: [{ text: "notes", tip: "A progress file outside the window, reread after a compaction or restart." }, { text: "handles", tip: "Paths, ids and queries instead of contents: a cheap map of what exists." }, { text: "helpers", tip: "A sub-agent with its own window reads 50,000 tokens, reports back 1,000." }],
+    centre: "a clean window",
+    centreTip: "Each moves information out of the window and brings back only what the next step needs.",
+    note: "An agent on a long task cannot hold everything at once. Notes, handles and helpers keep the current step's window small and relevant.",
+  },
+  "ch20-maths": {
+    kind: "path",
+    title: "Why resending history costs so much",
+    moments: [
+      { label: "call i sends i turns", tip: "Each call carries everything before it.", detail: "t · i tokens" },
+      { label: "add them up", tip: "1 + 2 + ... + n is n(n + 1) / 2.", detail: "t · n(n+1)/2" },
+      { label: "quadratic", tip: "150 × 820 = 123,000 for forty turns.", detail: "grows with n²", mark: "stop" },
+      { label: "cap the history", tip: "At most n × H with a cap of H tokens: linear.", detail: "n · H", mark: "go" },
+    ],
+    note: "The same arithmetic explains why long chats get slow and expensive, and why a summary of the old turns pays for itself after a few calls.",
+  },
+  "ch20-build": {
+    kind: "path",
+    title: "A context assembler in four steps",
+    moments: [
+      { label: "budget", tip: "Priorities, room for the answer, refuse what cannot fit.", detail: "budget.py" },
+      { label: "order", tip: "Instructions first, evidence at the edges, question last.", detail: "the policy", mark: "key" },
+      { label: "compact", tip: "A summary and the last turns past a threshold.", detail: "history.py" },
+      { label: "log", tip: "Tokens per part and what was cut, for every call.", detail: "for debugging", mark: "go" },
+    ],
+    note: "Join budget.py, history.py and tool_results.py into one build() that returns the messages to send, and log what each part cost.",
+  },
+  "ch20-wrong": {
+    kind: "compare",
+    title: "Where context goes wrong",
+    left: { label: "too much", mark: "stop", lines: [{ text: "filling the window", tip: "Cost, speed and focus all worsen as it fills." }, { text: "unbounded history", tip: "Resent forever, until it no longer fits." }, { text: "tools that return everything", tip: "A dump that stays for every later call." }] },
+    right: { label: "the wrong shape", mark: "stop", lines: [{ text: "the question in the middle", tip: "Put it last; restate it after long evidence." }, { text: "silent truncation", tip: "Cutting the instructions changes the task unseen." }, { text: "no record of what was sent", tip: "The first question when an answer is wrong." }] },
+    note: "Most context failures are either too much in the window or the right things in the wrong place. Budget, order, compact, and log.",
+  },
+
+  // ---- Chapter 21: agents in depth -------------------------------------------
+  "ch21-beyond": {
+    kind: "path",
+    title: "From a demo agent to one you rely on",
+    moments: [
+      { label: "outcomes, repeated", tip: "Does it succeed every time, not just once?", detail: "pass^k" },
+      { label: "the path", tip: "Steps, repeats and forbidden calls, not only the answer.", detail: "trajectories" },
+      { label: "survives a crash", tip: "Saved after every step, resumed where it stopped.", detail: "durable", mark: "key" },
+      { label: "effects once", tip: "A retried send cannot send twice.", detail: "idempotency keys" },
+      { label: "more agents?", tip: "Only for independent parts worth about four times the tokens.", detail: "when it pays", mark: "go" },
+    ],
+    note: "Each step is its own discipline: measurement, recovery and cost. A demo needs none of them; a product needs all of them.",
+  },
+  "ch21-passk": {
+    kind: "compare",
+    title: "An agent that succeeds 60% of the time",
+    left: { label: "pass@k: at least once", lines: [{ text: "k = 4: 0.974", tip: "Fine when a person can pick the best of several runs." }, { text: "k = 8: 0.999", tip: "Looks nearly perfect." }] },
+    right: { label: "pass^k: every time", mark: "stop", lines: [{ text: "k = 4: 0.130", tip: "What a customer meeting it four times sees." }, { text: "k = 8: 0.017", tip: "τ-bench found real agents' pass^8 under 25% in retail." }] },
+    note: "Same agent, two questions. Report pass^k for anything customers rely on, and look at which tasks fail, not only the average.",
+  },
+  "ch21-trajectory": {
+    kind: "compare",
+    title: "Same score, different paths",
+    left: { label: "agent A", mark: "go", lines: [{ text: "67% success", tip: "Two of three runs right." }, { text: "3.0 steps a run", tip: "Search, read, answer." }, { text: "no forbidden calls", tip: "Stayed within what it was allowed." }] },
+    right: { label: "agent B", mark: "stop", lines: [{ text: "67% success", tip: "The same final answers." }, { text: "7.0 steps, 12 repeats", tip: "More than twice the cost, nearly a loop." }, { text: "1 forbidden call", tip: "Deleted a draft it had no permission to touch." }] },
+    note: "An outcome-only eval calls them equal. Score each recorded run on steps, repeated calls, calls outside the allowed set and required steps.",
+  },
+  "ch21-durable": {
+    kind: "compare",
+    title: "Killed after step 4 of 5",
+    left: { label: "restart from scratch", mark: "stop", lines: [{ text: "steps 1 to 4 run again", tip: "Including step 3, which sends an email." }, { text: "2 emails sent", tip: "The customer hears twice." }] },
+    right: { label: "resume from a checkpoint", mark: "go", lines: [{ text: "steps 1 to 4 skipped", tip: "Saved after every step to durable storage." }, { text: "1 email sent", tip: "The job finishes from step 5." }] },
+    note: "Save the job's state after every step, not in the process. Workflow engines such as Temporal do this for you.",
+  },
+  "ch21-exactly": {
+    kind: "path",
+    title: "A crash between doing and recording",
+    moments: [
+      { label: "send, with a key", tip: "The key is the job and the step: job-1:email.", detail: "job-1:email" },
+      { label: "crash", tip: "Before the checkpoint says it was sent.", detail: "not recorded", mark: "stop" },
+      { label: "retry, same key", tip: "The resumed job sends again, with the same key.", detail: "job-1:email" },
+      { label: "already sent", tip: "The service ignores a key it has handled: one email.", detail: "nothing repeated", mark: "go" },
+    ],
+    note: "Checkpoints cannot close the gap between doing a thing and recording it. An idempotency key on every side effect makes the retry harmless.",
+  },
+  "ch21-multi": {
+    kind: "compare",
+    title: "One agent or a lead with helpers",
+    left: { label: "one agent", lines: [{ text: "about 4x a chat's tokens", tip: "Anthropic's measurement, June 2025." }, { text: "$0.16 a task", tip: "At an illustrative 8,000-token chat and $5 per million." }, { text: "right for dependent steps", tip: "Most coding: each step needs the last." }] },
+    right: { label: "lead + helpers", mark: "key", lines: [{ text: "about 15x a chat's tokens", tip: "Each helper explores in its own window." }, { text: "$0.60 a task", tip: "44 cents more than one agent, per task." }, { text: "+90.2% on research", tip: "Over single-agent Claude Opus 4, on Anthropic's research eval." }] },
+    note: "Several agents pay when a task splits into independent parts and the answer is worth the bill. Try one agent with better tools and context first.",
+  },
+  "ch21-screen": {
+    kind: "quadrant",
+    title: "Guarding an agent that uses a screen",
+    cols: ["reading", "acting"],
+    rows: ["inside the sandbox", "reaching out"],
+    cells: [
+      { text: "let it look", tip: "Screenshots of an isolated machine, no saved logins.", line: "sandboxed, recorded", on: true },
+      { text: "log every click", tip: "Reversible actions inside the sandbox, with screenshots kept.", line: "recorded" },
+      { text: "allow-listed sites only", tip: "Every page is untrusted input that may carry instructions.", line: "allow-list" },
+      { text: "a person confirms", tip: "Send, pay, delete or post waits for someone who sees the exact step.", line: "confirm first" },
+    ],
+    note: "A screen-driving agent can reach anything, so the old rules apply more strictly. Prefer an API wherever one exists.",
+  },
+  "ch21-maths": {
+    kind: "path",
+    title: "Reliability as probability",
+    moments: [
+      { label: "pass@k", tip: "1 minus the chance that every try fails.", detail: "1 - (1 - p)^k" },
+      { label: "pass^k", tip: "Every one of k independent tries succeeds.", detail: "p^k", mark: "key" },
+      { label: "from records", tip: "Choose k of n tries; all from the c successes.", detail: "C(c, k) / C(n, k)" },
+      { label: "noise", tip: "40 tasks × 8 tries is 320 runs: small gaps may be chance.", detail: "say how many runs", mark: "stop" },
+    ],
+    note: "τ-bench averages the per-task estimate over tasks. Report how many tasks and tries a number rests on, because few runs make noisy estimates.",
+  },
+  "ch21-build": {
+    kind: "path",
+    title: "An agent harness in four parts",
+    moments: [
+      { label: "record", tip: "Every step's tool, arguments, result and tokens.", detail: "trajectory.py" },
+      { label: "checkpoint", tip: "After every step, to a file or a table.", detail: "durable.py", mark: "key" },
+      { label: "key", tip: "Job and step on every side effect.", detail: "exactly once" },
+      { label: "evaluate", tip: "Eight tries per task: pass^1, pass^8, steps, bad calls.", detail: "pass_k.py", mark: "go" },
+    ],
+    note: "Wrap chapter 7's loop with these four, then measure a fixed set of tasks eight times before trusting any change.",
+  },
+  "ch21-wrong": {
+    kind: "compare",
+    title: "Where agents go wrong in production",
+    left: { label: "measuring", mark: "stop", lines: [{ text: "best of several runs", tip: "pass@k flatters; customers meet pass^k." }, { text: "only the answer", tip: "Hides twice the cost and a forbidden call." }, { text: "many agents first", tip: "About four times the tokens before one good agent was tried." }] },
+    right: { label: "running", mark: "stop", lines: [{ text: "jobs held in memory", tip: "A restart loses the work and repeats it." }, { text: "effects without keys", tip: "A retry sends or pays twice." }, { text: "your own logins", tip: "A screen agent can reach everything you are signed in to." }] },
+    note: "Most production agent failures are measurement or recovery problems, not model problems: report pass^k, score the path, checkpoint and key every effect.",
+  },
+
+  // ---- Chapter 22: image and audio generation --------------------------------
+  "ch22-making": {
+    kind: "tree",
+    title: "Three ways models make media",
+    root: {
+      text: "generating media",
+      tip: "A large output from a short prompt, with many right answers.",
+      children: [
+        { text: "diffusion", tip: "Start from noise, remove it step by step, steered by the prompt.", chip: "go", children: [{ text: "images, video", tip: "Most image generators work this way." }] },
+        { text: "codec tokens", tip: "Compress audio into tokens, predict them like text, decode.", children: [{ text: "speech, music", tip: "Streams well: audio can start before the reply is done." }] },
+        { text: "native multimodal", tip: "One model writes image or audio tokens inside its answer.", children: [{ text: "mixed replies", tip: "Text and media from the same model." }] },
+      ],
+    },
+    note: "Reading media turns a large input into a short answer; generating it does the reverse, with no single correct result. That changes the models, the judging and the cost.",
+  },
+  "ch22-diffusion": {
+    kind: "path",
+    title: "Data to noise, and back",
+    moments: [
+      { label: "the data", tip: "Numbers clustered at -2 and +2: 95% near a cluster.", detail: "spread 2.04" },
+      { label: "step 500", tip: "28% of the signal left; 21% of points near a cluster.", detail: "blurring" },
+      { label: "step 999", tip: "Under 1% of the signal: spread 0.99, plain random noise.", detail: "pure noise", mark: "stop" },
+      { label: "1,000 steps back", tip: "Each step removes a little of the predicted noise.", detail: "denoising", mark: "key" },
+      { label: "new samples", tip: "Spread 2.03, 96% near a cluster, split 49 to 51.", detail: "the data's shape", mark: "go" },
+    ],
+    note: "The forward half needs no learning. A network learns to predict the noise; here the exact prediction is used, which is what a perfectly trained network would give.",
+  },
+  "ch22-guidance": {
+    kind: "path",
+    title: "Asking for the cluster at +2",
+    moments: [
+      { label: "w = 0", tip: "The request is ignored: half land in each cluster.", detail: "50% where asked", mark: "stop" },
+      { label: "w = 1", tip: "Follows the request: every sample where asked.", detail: "100% where asked", mark: "go" },
+      { label: "w = 3", tip: "Little change here: the exact prediction is already perfect.", detail: "100%, spread 0.29" },
+      { label: "a real model", tip: "Higher w follows the prompt closely and makes results alike.", detail: "variety traded", mark: "key" },
+    ],
+    note: "Classifier-free guidance mixes a prediction that sees the prompt with one that does not. The guidance scale in image tools is this w.",
+  },
+  "ch22-latent": {
+    kind: "compare",
+    title: "How much there is to generate",
+    left: { label: "raw", mark: "stop", lines: [{ text: "786,432 numbers", tip: "A 512 by 512 colour image, every pixel." }, { text: "384 kbps", tip: "24 kHz mono audio at 16 bits." }] },
+    right: { label: "compressed", mark: "go", lines: [{ text: "16,384 numbers", tip: "A 64 × 64 × 4 latent: 48 times fewer to denoise." }, { text: "1.5 to 24 kbps", tip: "EnCodec's 24 kHz model, as 2 to 32 streams of tokens." }] },
+    note: "Generators work in a compressed space and decode only the result. The decoder sets the ceiling: small text and crisp consonants are lost first.",
+  },
+  "ch22-speech": {
+    kind: "quadrant",
+    title: "Building with generated speech",
+    cols: ["sounds right", "behaves right"],
+    rows: ["the words", "the voice"],
+    cells: [
+      { text: "normalise first", tip: "Prices, dates, codes and names into words before speaking.", line: "$4.99 to words", on: true },
+      { text: "stream it", tip: "Start speaking before the reply is finished.", line: "first audio fast" },
+      { text: "choose or design", tip: "A stock voice or one designed from a description.", line: "a voice per product" },
+      { text: "consent to clone", tip: "A real person's voice needs their written consent.", line: "proof required" },
+    ],
+    note: "Speech is priced by length, judged by ear on names and numbers, and a real voice belongs to its owner.",
+  },
+  "ch22-judging": {
+    kind: "compare",
+    title: "Two questions about generated media",
+    left: { label: "is it good?", lines: [{ text: "automated scores", tip: "Prompt match and distance from real images: loosely tied to preference." }, { text: "blind human comparison", tip: "On your own prompts, scored as chapter 12 scores text." }] },
+    right: { label: "is it labelled?", mark: "key", lines: [{ text: "content credentials", tip: "Signed C2PA metadata: easy to read, easy to strip." }, { text: "watermarks", tip: "A hidden signal such as SynthID: survives some edits, not all." }] },
+    note: "Quality and provenance are separate problems, and neither is solved by the model alone. Disclose generated media to the people who see it.",
+  },
+  "ch22-maths": {
+    kind: "path",
+    title: "The two formulas of diffusion",
+    moments: [
+      { label: "one jump forward", tip: "x_t = √ᾱ x_0 + √(1 - ᾱ) ε: make any step directly.", detail: "cheap training" },
+      { label: "predict ε", tip: "The network learns the noise in x_t, by gradient descent.", detail: "maths note 7" },
+      { label: "one step back", tip: "Remove a scaled share of the predicted noise, add a little fresh.", detail: "1,000 times", mark: "key" },
+      { label: "√ᾱ at the end", tip: "About 0.0064 here: under 1%, printed rounded as 0.01.", detail: "≈ 0.006", mark: "go" },
+    ],
+    note: "Training samples a random step and predicts its noise; generation walks every step back from pure noise. Guidance swaps in the mixed prediction.",
+  },
+  "ch22-build": {
+    kind: "path",
+    title: "Build it, then grow it",
+    moments: [
+      { label: "diffusion.py", tip: "Forward and reverse, with the exact denoiser.", detail: "the mechanism" },
+      { label: "guidance.py", tip: "Steering towards the cluster asked for.", detail: "steering" },
+      { label: "sizes.py", tip: "Why the work happens in a compressed space.", detail: "the scale" },
+      { label: "a learned denoiser", tip: "Train a small network as in chapter 18 to predict the noise.", detail: "next", mark: "go" },
+    ],
+    note: "Plain Python. Then replace the exact denoiser with a trained one, sample with fewer steps, and move to two dimensions.",
+  },
+  "ch22-wrong": {
+    kind: "compare",
+    title: "Where generated media goes wrong",
+    left: { label: "quality", mark: "stop", lines: [{ text: "judging three prompts by eye", tip: "Compare blind, on a fixed set of your own." }, { text: "guidance turned right up", tip: "Samey and distorted; fix the prompt first." }, { text: "text inside images", tip: "Set the text in your own code instead." }] },
+    right: { label: "trust", mark: "stop", lines: [{ text: "numbers read aloud wrong", tip: "Normalise them into words before speaking." }, { text: "a voice without consent", tip: "A person's voice is theirs." }, { text: "no provenance", tip: "Metadata alone does not survive a screenshot." }] },
+    note: "Most failures are judging too little or labelling too little. Compare blind, keep exact text out of the pixels, and mark what was made.",
+  },
+
   // ---- Chapter 19: inference serving -------------------------------------------
   "ch19-why": {
     kind: "compare",
