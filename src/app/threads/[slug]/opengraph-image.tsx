@@ -84,7 +84,7 @@ export default async function Image({
           }}
         >
           <span style={{ fontWeight: 700 }}>
-            binary<span style={{ color: "#00a6fb" }}>.</span>semaphore
+            binary<span style={{ color: "#e85d3f" }}>.</span>semaphore
           </span>
           <span style={{ color: "#78716c" }}>binarysemaphore.com</span>
         </div>

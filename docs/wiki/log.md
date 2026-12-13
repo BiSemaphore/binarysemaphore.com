@@ -872,3 +872,10 @@ panels are raised (`.soft-raised`, lifting and pressing where they move),
 bordered white cards lost the border for the same depth, and the primary
 black buttons are solid (`.soft-btn`). Learn, Resume and Admin keep their own
 look; the chapter diagrams are unchanged.
+
+## [2026-12-14] feat | brand | the favicon and share images in the new logo colours (#197)
+
+The favicon (`src/app/icon.svg`, `public/brand/icon.svg`) and the home-screen
+icon (`apple-icon.png`, rendered again from the svg) now use the new logo
+colours: an ink b with a coral dot. The thread share image's wordmark dot is
+coral too.

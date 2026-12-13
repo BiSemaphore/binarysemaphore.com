@@ -56,7 +56,8 @@ The new look: white ground, headings in two voices, soft colour blocks,
 
 - [x] The logo in new colours (ink, coral dot), played once on a visit in the
       header, landing at the end of the hero figure's line (#195)
-- [ ] The favicon and share images in the new logo colours
+- [x] The favicon, home-screen icon and thread share image in the new logo
+      colours (#197)
 - [x] A custom cursor: an ink arrow with the coral dot, mouse only (#196)
 
 - [x] Home hero from Shahid's references: "We build" solid and shadowed, the
