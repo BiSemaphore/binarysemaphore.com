@@ -68,8 +68,9 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [x] The navigation as plain line icons with very tiny names, the current
       place darker, nothing around any item; a plain floating bar on phones
       (#193)
-- [ ] Soft UI on the rest of the home page, one item at a time with
-      screenshots: the buttons, then the cards further down
+- [x] Every page in the home hero's look: solid shadowed statements, thin
+      second lines, raised cards and tiles, solid buttons (#197)
+- [ ] Learn, Resume and Admin in the same look (not started)
 
 - [x] Header redesign: three zones, Inter, the current place in brand blue,
       a round account button (#171)

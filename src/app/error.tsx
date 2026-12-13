@@ -46,7 +46,7 @@ export default function Error({
       </div>
       <main className="flex-1 px-4 pt-10 pb-24 sm:px-8 sm:pt-20">
         <div className="mx-auto max-w-6xl">
-          <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+          <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
             <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
             {t.label}
           </p>
@@ -66,7 +66,7 @@ export default function Error({
             <button
               type="button"
               onClick={reset}
-              className="inline-flex min-h-12 items-center rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+              className="soft-btn inline-flex min-h-12 items-center rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
             >
               {t.retry}
             </button>

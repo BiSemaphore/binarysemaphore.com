@@ -92,13 +92,13 @@ export default async function AiStackPage({ searchParams }: { searchParams: Sear
             {/* The home hero's two voices (.agents/skills/app-feel): the
                 subject in bold sans, the promise in light serif italic. */}
             <div className="lg:col-span-7">
-              <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+              <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
                 <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
                 {g.label}
               </p>
               <h1 className="mt-5 text-[clamp(3rem,6.4vw,5.5rem)] leading-[0.98] text-foreground">
-                <span className="font-punch font-extrabold tracking-[-0.05em]">{g.title}</span>{" "}
-                <span className="block font-aside font-light italic tracking-[-0.03em]">{g.aside}</span>
+                <span className="soft-emboss font-punch font-extrabold tracking-[-0.05em]">{g.title}</span>{" "}
+                <span className="block font-punch font-light tracking-[-0.035em]">{g.aside}</span>
               </h1>
               <p className="mt-7 max-w-[48ch] text-[1.0625rem] leading-relaxed text-muted">{g.lead}</p>
               <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-subtle">{g.who}</p>
@@ -114,7 +114,7 @@ export default async function AiStackPage({ searchParams }: { searchParams: Sear
           {/* How to use it: three colour blocks that touch, one strip of
               distinct steps (design ref 04), as the home page's steps. */}
           <div className="mx-auto mt-16 max-w-6xl sm:mt-24">
-            <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+            <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
               <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
               {g.howLabel}
             </p>

@@ -39,7 +39,7 @@ export function ProductDetail({
   const key = project.slug ?? project.name.toLowerCase();
   const meta = [project.kind ? kindLabel(project.kind) : null, project.status ? statusLabel(project.status) : null].filter(Boolean).join("  ·  ");
   const close = isRepo ? t.close.repo : t.close.live;
-  const solid = "inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-transform hover:-translate-y-0.5 motion-reduce:transition-none";
+  const solid = "soft-btn inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-transform hover:-translate-y-0.5 motion-reduce:transition-none";
   const quiet = "inline-flex min-h-12 items-center gap-2 rounded-full bg-inset px-6 text-[0.9375rem] font-semibold text-foreground transition-colors hover:bg-border";
 
   return (
@@ -57,13 +57,13 @@ export function ProductDetail({
                 <img src={project.mark} alt="" aria-hidden width={64} height={64} className="mb-5 size-14 rounded-[1rem] sm:size-16" />
               ) : null}
               {meta ? (
-                <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+                <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
                   <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
                   {meta}
                 </p>
               ) : null}
-              <h1 className="mt-4 font-punch text-[clamp(3rem,8vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-foreground">{project.name}</h1>
-              <p className="mt-5 max-w-[40ch] font-aside text-[clamp(1.375rem,2.6vw,1.875rem)] font-light italic leading-snug tracking-[-0.015em] text-muted">{detail.lede}</p>
+              <h1 className="soft-emboss mt-4 font-punch text-[clamp(3rem,8vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-foreground">{project.name}</h1>
+              <p className="mt-5 max-w-[40ch] font-punch text-[clamp(1.375rem,2.6vw,1.875rem)] font-light leading-snug tracking-[-0.015em] text-muted">{detail.lede}</p>
               <div className="mt-8 flex flex-wrap items-center gap-2">
                 {liveUrl ? (
                   <a href={liveUrl} target="_blank" rel="noreferrer noopener" className={solid}>
@@ -80,7 +80,7 @@ export function ProductDetail({
               </div>
               <p className="mt-5 text-sm text-subtle">{project.tags.join("  ·  ")}</p>
             </div>
-            <div className={`hidden aspect-[16/11] overflow-hidden rounded-app sm:block lg:col-span-5 ${PRODUCT_TONE[key] ?? "bg-mist"}`}>
+            <div className={`soft-raised hidden aspect-[16/11] overflow-hidden rounded-app sm:block lg:col-span-5 ${PRODUCT_TONE[key] ?? "bg-mist"}`}>
               <ProductArt name={key} className="size-full" />
             </div>
           </div>
@@ -107,7 +107,7 @@ export function ProductDetail({
         </section>
       ) : project.image ? (
         <section aria-label={project.name} className={wrap}>
-          <div className="mx-auto max-w-5xl overflow-hidden rounded-app border border-border">
+          <div className="mx-auto max-w-5xl overflow-hidden soft-raised rounded-app">
             <Image src={project.image} alt={`${project.name} preview`} width={1200} height={627} priority sizes="(max-width: 768px) 100vw, 1024px" className="aspect-[1200/627] w-full object-cover" />
           </div>
         </section>
@@ -116,7 +116,7 @@ export function ProductDetail({
       <section aria-labelledby="overview-title" className={wrap}>
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-8">
-            <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+            <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
               <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
               {t.overview}
             </p>
@@ -132,7 +132,7 @@ export function ProductDetail({
             </div>
           </div>
           <aside aria-label={t.facts} className="self-start lg:col-span-4 lg:mt-10">
-            <div className="rounded-app bg-inset px-6 py-5 text-foreground">
+            <div className="soft-raised rounded-app bg-inset px-6 py-5 text-foreground">
               <p className="text-sm font-semibold">{t.facts}</p>
               <dl className="mt-2 divide-y divide-border">
                 {detail.facts.map((f) => (
@@ -153,7 +153,7 @@ export function ProductDetail({
             <TwoVoiceHeading id="shots-title" label={t.screenshots} statement={`${project.name},`} aside={t.asides.shots} />
             <ul className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
               {detail.screenshots.map((shot) => (
-                <li key={shot.src} className="rounded-app bg-inset p-2">
+                <li key={shot.src} className="soft-raised rounded-app bg-inset p-2">
                   <div className="relative aspect-square overflow-hidden rounded-[1.1rem]">
                     <Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 360px" className="object-cover" />
                   </div>
@@ -170,7 +170,7 @@ export function ProductDetail({
             <TwoVoiceHeading id="how-title" label={t.howItWorks} statement={t.asides.how[0]} aside={t.asides.how[1]} />
             <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {detail.howItWorks.map((s, i) => (
-                <li key={s.step} className={`flex flex-col rounded-app p-6 text-ink ${TONES[i % TONES.length]}`}>
+                <li key={s.step} className={`flex flex-col soft-raised rounded-app p-6 text-ink ${TONES[i % TONES.length]}`}>
                   <span className="font-mono text-xs">{`// ${String(i + 1).padStart(2, "0")}`}</span>
                   <h3 className="mt-6 font-punch text-[1.25rem] font-extrabold leading-tight tracking-[-0.03em]">{s.step}</h3>
                   <p className="mt-2 text-[0.9375rem] leading-relaxed">{s.body}</p>
@@ -186,7 +186,7 @@ export function ProductDetail({
           <TwoVoiceHeading id="does-title" label={t.capabilities} statement={t.asides.does[0]} aside={t.asides.does[1]} />
           <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {detail.features.map((f, i) => (
-              <li key={f.title} className={`rounded-app p-6 text-ink ${TONES[(i + 1) % TONES.length]}`}>
+              <li key={f.title} className={`soft-raised rounded-app p-6 text-ink ${TONES[(i + 1) % TONES.length]}`}>
                 <h3 className="font-punch text-[1.25rem] font-extrabold leading-tight tracking-[-0.03em]">{f.title}</h3>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed">{f.body}</p>
               </li>
@@ -201,7 +201,7 @@ export function ProductDetail({
             <TwoVoiceHeading id="try-title" label={t.usage} statement={t.asides.usage[0]} aside={t.asides.usage[1]} />
             <ul className="mt-10 space-y-3">
               {detail.usage.map((u) => (
-                <li key={u.command} className="overflow-hidden rounded-app bg-inset text-foreground">
+                <li key={u.command} className="overflow-hidden soft-raised rounded-app bg-inset text-foreground">
                   <pre className="overflow-x-auto border-b border-border px-6 py-4 font-mono text-[0.8125rem]">
                     <code>
                       <span aria-hidden className="select-none text-subtle">$ </span>
@@ -219,10 +219,10 @@ export function ProductDetail({
       {/* The close, as the home page's: one coral block, one statement, one
           way on. Ink on coral is 6.6:1. */}
       <section className={wrap}>
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 rounded-app bg-coral-mark px-6 py-10 text-ink sm:px-12 sm:py-14 md:flex-row md:items-end md:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 soft-raised rounded-app bg-coral-mark px-6 py-10 text-ink sm:px-12 sm:py-14 md:flex-row md:items-end md:justify-between">
           <h2 className="text-balance text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.04]">
-            <span className="font-punch font-extrabold tracking-[-0.04em]">{close[0]}</span>{" "}
-            <span className="block font-aside font-light italic tracking-[-0.02em]">{close[1]}</span>
+            <span className="soft-emboss font-punch font-extrabold tracking-[-0.04em]">{close[0]}</span>{" "}
+            <span className="block font-punch font-light tracking-[-0.035em]">{close[1]}</span>
           </h2>
           <a
             href={project.href}

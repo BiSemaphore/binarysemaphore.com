@@ -30,7 +30,7 @@ export function ProfileSection({
             </p>
             <h2
               id={`${id}-heading`}
-              className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl desk:font-aside desk:text-[clamp(2rem,4vw,3rem)] desk:font-light desk:leading-[1.05] desk:tracking-[-0.03em]"
+              className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl desk:font-punch desk:text-[clamp(2rem,4vw,3rem)] desk:font-extrabold desk:leading-[1.05] desk:tracking-[-0.03em]"
             >
               {title}
             </h2>

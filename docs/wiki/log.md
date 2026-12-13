@@ -857,3 +857,18 @@ to us. On a mouse the pointer is an ink arrow with a white edge (so it reads
 on light and dark pages) and the logo's coral dot beside it
 (`public/cursor/arrow.svg`, rules in globals.css). Links and buttons keep
 the system hand and text fields the text cursor; touch screens never see it.
+
+## [2026-12-14] feat | site | every page in the home hero's look (#197)
+
+Shahid asked for the whole site to follow the references the home hero
+was built from. Every page heading now reads the same way: a small mono
+setup line with the coral dot, the statement solid and shadowed
+(`.soft-emboss`), and the second line in a thin sans in the same ink, no
+serif and no italic (`TwoVoiceHeading`, `PageIntro` and each page's own
+hero). Large intro lines (thread descriptions, chapter summaries, product
+ledes, profile taglines) moved from the serif italic to the thin sans, and
+prose headings in threads and chapters to the solid sans. Coloured tiles and
+panels are raised (`.soft-raised`, lifting and pressing where they move),
+bordered white cards lost the border for the same depth, and the primary
+black buttons are solid (`.soft-btn`). Learn, Resume and Admin keep their own
+look; the chapter diagrams are unchanged.

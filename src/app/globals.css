@@ -731,6 +731,20 @@ html:has(.more-sheet[open]) {
     inset 5px 5px 12px var(--soft-shade),
     inset -4px -4px 10px var(--soft-glow);
 }
+/* A primary button, solid: a soft drop under it, a light top edge and a
+   darker bottom edge, pressed in when tapped. */
+.soft-btn {
+  box-shadow:
+    0 12px 22px -12px var(--soft-shade),
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 -2px 0 rgb(0 0 0 / 0.22);
+}
+.soft-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 4px 10px -6px var(--soft-shade),
+    inset 0 2px 4px rgb(0 0 0 / 0.3);
+}
 /* A small round key, raised; pressed in while its card is hovered. */
 .soft-key {
   box-shadow:

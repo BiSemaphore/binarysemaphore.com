@@ -92,7 +92,7 @@ export default async function ServicePage({
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {service.offerings.map((offering, i) => (
-                <li key={offering.title} className={`flex flex-col rounded-app p-6 text-ink sm:p-7 ${TONE[i % TONE.length]}`}>
+                <li key={offering.title} className={`flex flex-col soft-raised rounded-app p-6 text-ink sm:p-7 ${TONE[i % TONE.length]}`}>
                   <span className="font-mono text-xs">{`// ${String(i + 1).padStart(2, "0")}`}</span>
                   <h3 className="mt-4 font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em]">{offering.title}</h3>
                   <p className="mt-2 text-[0.9375rem] leading-relaxed">{offering.body}</p>
@@ -115,7 +115,7 @@ export default async function ServicePage({
                   <li key={p.slug}>
                     <Link
                       href={`/products/${p.slug}`}
-                      className={`group flex h-full flex-col overflow-hidden rounded-app border border-border bg-background transition-transform duration-300 motion-safe:hover:-translate-y-1 ${
+                      className={`group flex h-full flex-col overflow-hidden soft-raised soft-tap rounded-app bg-background transition-transform duration-300 motion-safe:hover:-translate-y-1 ${
                         built.length === 1 ? "md:grid md:grid-cols-2" : ""
                       }`}
                     >
@@ -154,7 +154,7 @@ export default async function ServicePage({
                   <li key={ch.slug}>
                     <Link
                       href={`/ai-stack?chapter=${ch.slug}`}
-                      className="group flex h-full flex-col rounded-app border border-border p-6 transition-colors hover:border-foreground"
+                      className="group flex h-full flex-col soft-raised rounded-app p-6 transition-colors hover:border-foreground"
                     >
                       <span className="font-punch text-[3rem] font-extrabold leading-none tracking-[-0.05em] text-foreground">
                         {String(ch.n).padStart(2, "0")}
@@ -177,7 +177,7 @@ export default async function ServicePage({
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4">
             <Link
               href="/contact"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-colors hover:bg-foreground/85"
+              className="soft-btn inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-colors hover:bg-foreground/85"
             >
               {t.cta}
               <ArrowRightIcon className="size-4" />

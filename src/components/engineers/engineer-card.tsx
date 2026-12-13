@@ -32,7 +32,7 @@ export function EngineerCard({ member, index }: { member: TeamMember; index: num
   const summary = member.bio?.[0] ?? member.description;
 
   return (
-    <article className="group relative flex h-full flex-col rounded-app border border-border bg-background p-6 transition-transform duration-300 motion-safe:hover:-translate-y-1 sm:p-8">
+    <article className="group relative flex h-full flex-col soft-raised soft-tap rounded-app bg-background p-6 transition-transform duration-300 motion-safe:hover:-translate-y-1 sm:p-8">
       <div className="flex items-start gap-5">
         <span className={`flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-[1.25rem] text-ink ${TONE[index % TONE.length]}`}>
           {member.avatar ? (

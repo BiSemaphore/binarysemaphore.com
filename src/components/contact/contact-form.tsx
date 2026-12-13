@@ -58,7 +58,7 @@ export function ContactForm() {
 
   if (status.kind === "sent") {
     return (
-      <div ref={thanks} tabIndex={-1} role="status" className="rounded-app bg-sage p-6 text-ink outline-none sm:p-8">
+      <div ref={thanks} tabIndex={-1} role="status" className="soft-raised rounded-app bg-sage p-6 text-ink outline-none sm:p-8">
         <p className="font-punch text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em]">{t.sent.title}</p>
         <p className="mt-2 text-[0.9375rem] leading-relaxed">{t.sent.body}</p>
       </div>
@@ -66,7 +66,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} aria-labelledby="form-title" className="relative rounded-app border border-border bg-background p-6 sm:p-8">
+    <form onSubmit={onSubmit} aria-labelledby="form-title" className="relative soft-raised rounded-app bg-background p-6 sm:p-8">
       <Honeypot />
       <h2 id="form-title" className="font-punch text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
         {t.title}
@@ -92,7 +92,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status.kind === "sending"}
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-transform hover:-translate-y-0.5 disabled:opacity-60 motion-reduce:transition-none"
+          className="soft-btn inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-transform hover:-translate-y-0.5 disabled:opacity-60 motion-reduce:transition-none"
         >
           {status.kind === "sending" ? t.sending : t.send}
           <ArrowRightIcon className="size-4" />

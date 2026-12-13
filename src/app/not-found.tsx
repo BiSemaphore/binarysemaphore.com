@@ -40,13 +40,13 @@ export default async function NotFound() {
       <main className="flex-1 pb-16">
         <section className="px-4 pt-10 pb-16 sm:px-8 sm:pt-20">
           <div className="mx-auto max-w-6xl">
-            <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+            <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
               <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
               {t.label}
             </p>
             <h1 className="mt-5 text-balance text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[1] text-foreground">
-              <span className="font-punch font-extrabold tracking-[-0.05em]">{t.statement}</span>{" "}
-              <span className="block font-aside font-light italic tracking-[-0.03em]">{t.aside}</span>
+              <span className="soft-emboss font-punch font-extrabold tracking-[-0.05em]">{t.statement}</span>{" "}
+              <span className="block font-punch font-light tracking-[-0.035em]">{t.aside}</span>
             </h1>
             <p className="mt-7 max-w-[52ch] text-[1.0625rem] leading-relaxed text-muted">{t.lead}</p>
 
@@ -55,7 +55,7 @@ export default async function NotFound() {
                 <li key={`${g.local}${g.href}`}>
                   <Link
                     href={g.local ? g.href : `${linkBase}${g.href}`}
-                    className={`group flex h-full flex-col rounded-app p-6 text-ink transition-transform duration-300 motion-safe:hover:-translate-y-1 sm:p-7 ${TONE[i % TONE.length]}`}
+                    className={`group flex h-full flex-col soft-raised soft-tap rounded-app p-6 text-ink transition-transform duration-300 motion-safe:hover:-translate-y-1 sm:p-7 ${TONE[i % TONE.length]}`}
                   >
                     <span className="font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em]">{g.title}</span>
                     <span className="mt-2 mb-5 text-[0.9375rem] leading-relaxed">{g.body}</span>

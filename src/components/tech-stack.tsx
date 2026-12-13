@@ -11,7 +11,7 @@ export function TechStack() {
   return (
     <section id="stack" aria-labelledby="stack-title" className="scroll-mt-20 px-4 py-10 sm:px-8 sm:py-14">
       <div className="mx-auto max-w-6xl">
-        <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+        <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
           <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
           {label}
         </p>

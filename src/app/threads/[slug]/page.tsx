@@ -95,14 +95,14 @@ export default async function ThreadPage({
                 {thread.readingMinutes} {t.minutes}
               </span>
             </p>
-            <h1 className="mt-4 text-balance font-punch text-[clamp(2.5rem,6vw,4.25rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-foreground">{thread.title}</h1>
+            <h1 className="soft-emboss mt-4 text-balance font-punch text-[clamp(2.5rem,6vw,4.25rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-foreground">{thread.title}</h1>
             {thread.description ? (
-              <p className="mt-5 max-w-[48ch] font-aside text-[clamp(1.375rem,2.4vw,1.75rem)] font-light italic leading-snug tracking-[-0.015em] text-muted">{thread.description}</p>
+              <p className="mt-5 max-w-[48ch] font-punch text-[clamp(1.375rem,2.4vw,1.75rem)] font-light leading-snug tracking-[-0.015em] text-muted">{thread.description}</p>
             ) : null}
             {thread.tags.length > 0 ? <p className="mt-5 font-mono text-xs text-subtle">{thread.tags.map((tag) => `#${tag}`).join("  ")}</p> : null}
           </header>
 
-          <div className="mt-10 rounded-app border border-border p-2">
+          <div className="mt-10 soft-raised rounded-app p-2">
             <ThreadArt slug={slug} className="aspect-[5/2] w-full rounded-[1.1rem]" />
           </div>
 
@@ -117,7 +117,7 @@ export default async function ThreadPage({
               </h2>
               <ul className="mt-6 grid gap-3">
                 {related.map((r) => (
-                  <li key={r.slug} className="group relative flex items-center gap-4 rounded-app border border-border p-5 transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none">
+                  <li key={r.slug} className="group relative flex items-center gap-4 soft-raised rounded-app p-5 transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none">
                     <div className="min-w-0 flex-1">
                       <p className="text-sm text-subtle">
                         {formatDate(r.date)} · {r.readingMinutes} {t.minutes}

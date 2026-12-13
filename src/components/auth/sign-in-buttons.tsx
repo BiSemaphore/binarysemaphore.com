@@ -17,7 +17,7 @@ const LOOK = {
     google: "inline-flex w-full items-center justify-center gap-3 rounded-xl border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-card-hover disabled:opacity-60",
   },
   desk: {
-    github: "inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-colors hover:bg-foreground/85 disabled:opacity-60",
+    github: "soft-btn inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-colors hover:bg-foreground/85 disabled:opacity-60",
     google: "inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full border border-ink/15 bg-paper-white px-6 text-[0.9375rem] font-semibold text-ink transition-colors hover:border-ink/40 disabled:opacity-60",
   },
 };

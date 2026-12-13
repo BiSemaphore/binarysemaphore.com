@@ -31,7 +31,7 @@ export function StartButtons() {
   // One filled button: continue when there is a place to return to, start
   // when there is not. The other ways in are quiet text buttons beside it.
   const solid =
-    "inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-6 py-2 text-[0.9375rem] font-semibold text-background transition-transform hover:-translate-y-0.5 motion-reduce:transition-none";
+    "soft-btn inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-6 py-2 text-[0.9375rem] font-semibold text-background transition-transform hover:-translate-y-0.5 motion-reduce:transition-none";
   const quiet = "inline-flex min-h-12 items-center rounded-full sm:px-5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:bg-inset";
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-2">
@@ -68,7 +68,7 @@ export function WhereYouAre() {
   // One big number for the screen (mobile ref 06): chapters finished, with
   // every chapter as a strip of bars under it.
   return (
-    <div className="rounded-app bg-mist p-6 text-ink sm:p-8">
+    <div className="soft-raised rounded-app bg-mist p-6 text-ink sm:p-8">
       <p className="text-sm font-medium">{g.hereLabel}</p>
       <p className="mt-4 flex items-baseline gap-3">
         <span className="font-punch text-[clamp(4.5rem,9vw,6.5rem)] font-extrabold leading-[0.8] tracking-[-0.06em]">{finished}</span>
@@ -160,7 +160,7 @@ export function ChapterMap({ contents, links, search }: { contents: Record<strin
         <section key={part.n} aria-labelledby={`part-${part.n}`} className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+              <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
                 <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
                 {g.part} {ROMAN[pi]}
               </p>
@@ -237,7 +237,7 @@ export function ChapterMap({ contents, links, search }: { contents: Record<strin
                   );
                 })}
             </ol>
-            <div className="mt-4 rounded-app border border-border p-5 sm:p-6">
+            <div className="mt-4 soft-raised rounded-app p-5 sm:p-6">
               <p className="text-sm font-medium text-subtle">{g.partBuild}</p>
               <p className="mt-2 font-punch text-[1.25rem] font-extrabold leading-tight tracking-[-0.03em]">{aiStack.projects[pi].name}</p>
               <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">{aiStack.projects[pi].what}</p>
@@ -383,7 +383,7 @@ export function QuestionsPanel() {
           <button
             type="button"
             onClick={draw}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-transform active:scale-95 motion-reduce:transition-none"
+            className="soft-btn inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-transform active:scale-95 motion-reduce:transition-none"
           >
             {c.askNext}
             <ArrowRightIcon className="size-4" />
@@ -404,12 +404,12 @@ export function QuestionsPanel() {
         <div className={`${card} translate-x-2 translate-y-2 rotate-2 ${DECK_TONES[at(n + 1) % DECK_TONES.length]}`} />
         {/* The card on top; a new key each draw replays its rise. */}
         <div key={n} className={`${card} deck-rise ${DECK_TONES[at(n) % DECK_TONES.length]}`}>
-          <p className="font-aside text-[1.625rem] font-light italic leading-snug">{qs[at(n)]}</p>
+          <p className="font-punch text-[1.625rem] font-light leading-snug tracking-[-0.02em]">{qs[at(n)]}</p>
         </div>
         {/* Cards just drawn, flying off the pile, then gone. */}
         {flying.map((f) => (
           <div key={`out-${f.key}`} onAnimationEnd={() => setFlying((all) => all.filter((x) => x.key !== f.key))} className={`${card} deck-fly ${DECK_TONES[f.at % DECK_TONES.length]}`}>
-            <p className="font-aside text-[1.625rem] font-light italic leading-snug">{qs[f.at]}</p>
+            <p className="font-punch text-[1.625rem] font-light leading-snug tracking-[-0.02em]">{qs[f.at]}</p>
           </div>
         ))}
       </div>

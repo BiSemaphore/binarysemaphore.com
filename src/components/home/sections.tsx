@@ -148,7 +148,7 @@ export function StackType() {
             );
           })}
         </ul>
-        <p className="mt-3 max-w-[30ch] font-aside text-[clamp(1.625rem,4vw,3rem)] font-light italic leading-[1.12] tracking-[-0.02em] text-muted">
+        <p className="mt-3 max-w-[30ch] font-punch text-[clamp(1.625rem,4vw,3rem)] font-light leading-[1.12] tracking-[-0.02em] text-muted">
           {t.ideasLead} {ideas.slice(0, -1).join(", ")} {t.and} {ideas[ideas.length - 1]}.
         </p>
         <dl className="mt-10 flex gap-10 border-t border-border pt-6 sm:mt-14">
@@ -175,13 +175,13 @@ export function ClosingBlock() {
   const { body, cta } = site.closing;
   return (
     <section id="contact" aria-labelledby="closing-title" className={wrap}>
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 rounded-app bg-coral-mark px-6 py-10 text-ink sm:px-12 sm:py-14 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 soft-raised rounded-app bg-coral-mark px-6 py-10 text-ink sm:px-12 sm:py-14 md:flex-row md:items-end md:justify-between">
         <div>
           {/* The heading in the logo's navy (Shahid, 2026-12-12: not black);
               navy on coral is 4.59:1, white would be 2.79:1. */}
           <h2 id="closing-title" className="text-balance text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.04] text-brand-deep">
-            <span className="font-punch font-extrabold tracking-[-0.04em]">{t.statement}</span>{" "}
-            <span className="block font-aside font-light italic tracking-[-0.02em]">{t.aside}</span>
+            <span className="soft-emboss font-punch font-extrabold tracking-[-0.04em]">{t.statement}</span>{" "}
+            <span className="block font-punch font-light tracking-[-0.035em]">{t.aside}</span>
           </h2>
           <p className="mt-4 max-w-[46ch] text-[1.0625rem] leading-relaxed">{body}</p>
         </div>

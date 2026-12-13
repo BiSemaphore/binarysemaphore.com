@@ -28,19 +28,19 @@ const components: MDXComponents = {
   // section heading, not a second page title.
   h1: (props) => (
     <h2
-      className="mt-12 scroll-mt-24 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl desk:mt-14 desk:font-aside desk:text-[2rem] desk:font-light desk:leading-tight desk:tracking-[-0.02em] sm:desk:text-[2.375rem]"
+      className="mt-12 scroll-mt-24 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl desk:mt-14 desk:font-punch desk:text-[2rem] desk:font-extrabold desk:leading-tight desk:tracking-[-0.02em] sm:desk:text-[2.375rem]"
       {...props}
     />
   ),
   h2: (props) => (
     <h2
-      className="mt-12 scroll-mt-24 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl desk:mt-14 desk:font-aside desk:text-[2rem] desk:font-light desk:leading-tight desk:tracking-[-0.02em] sm:desk:text-[2.375rem]"
+      className="mt-12 scroll-mt-24 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl desk:mt-14 desk:font-punch desk:text-[2rem] desk:font-extrabold desk:leading-tight desk:tracking-[-0.02em] sm:desk:text-[2.375rem]"
       {...props}
     />
   ),
   h3: (props) => (
     <h3
-      className="mt-8 scroll-mt-24 text-xl font-semibold tracking-tight text-foreground desk:font-aside desk:text-[1.625rem] desk:font-normal desk:tracking-[-0.01em]"
+      className="mt-8 scroll-mt-24 text-xl font-semibold tracking-tight text-foreground desk:font-punch desk:text-[1.5rem] desk:font-bold desk:tracking-[-0.01em]"
       {...props}
     />
   ),
@@ -84,7 +84,7 @@ const components: MDXComponents = {
   li: (props) => <li className="pl-1" {...props} />,
   blockquote: (props) => (
     <blockquote
-      className="my-6 border-l-2 border-accent pl-4 font-hand text-xl text-foreground desk:my-8 desk:-rotate-[0.6deg] desk:border-l-0 desk:bg-sticky desk:px-6 desk:py-5 desk:font-aside desk:text-2xl desk:font-light desk:italic desk:text-ink desk:shadow-[0_14px_20px_-14px_rgb(40_30_10/0.45)]"
+      className="my-6 border-l-2 border-accent pl-4 font-hand text-xl text-foreground desk:my-8 desk:-rotate-[0.6deg] desk:border-l-0 desk:bg-sticky desk:px-6 desk:py-5 desk:font-punch desk:font-light desk:text-2xl desk:font-light desk:italic desk:text-ink desk:shadow-[0_14px_20px_-14px_rgb(40_30_10/0.45)]"
       {...props}
     />
   ),

@@ -75,10 +75,10 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
             <Setup>
               {g.part} {ROMAN[part.n - 1]} · {g.chapter} {chapter.n} {g.of} {aiStack.chapters.length}
             </Setup>
-            <h1 className="mt-4 text-balance font-punch text-[clamp(2.75rem,6.4vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.05em] text-foreground">{title}</h1>
-            <p className="mt-5 max-w-[40ch] font-aside text-[clamp(1.375rem,2.6vw,1.875rem)] font-light italic leading-snug tracking-[-0.015em] text-muted">{body?.summary || chapter.what}</p>
+            <h1 className="soft-emboss mt-4 text-balance font-punch text-[clamp(2.75rem,6.4vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.05em] text-foreground">{title}</h1>
+            <p className="mt-5 max-w-[40ch] font-punch text-[clamp(1.375rem,2.6vw,1.875rem)] font-light leading-snug tracking-[-0.015em] text-muted">{body?.summary || chapter.what}</p>
           </div>
-          <div className={`rounded-app p-6 text-ink lg:col-span-4 ${TONE_BG[LAYER_TONE[chapter.layer]]}`}>
+          <div className={`soft-raised rounded-app p-6 text-ink lg:col-span-4 ${TONE_BG[LAYER_TONE[chapter.layer]]}`}>
             <p className="text-sm font-medium">{c.reader.why}</p>
             <p className="mt-2 text-[1rem] leading-relaxed">{chapter.why}</p>
             {prev ? (
@@ -130,7 +130,7 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
                 <MdxBody source={body.body} math />
               </article>
             ) : (
-              <div className="rounded-app bg-inset p-7 text-foreground sm:p-9">
+              <div className="soft-raised rounded-app bg-inset p-7 text-foreground sm:p-9">
                 <Setup>{g.soon}</Setup>
                 <p className="mt-4 text-[1.0625rem] leading-relaxed">{g.unwritten}</p>
                 <ul className="mt-5 space-y-2 text-[1rem] leading-relaxed">
@@ -151,11 +151,11 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
 
             <section aria-labelledby="end-title" className="mt-24 border-t border-border pt-12">
               <h2 id="end-title" className="text-balance text-[clamp(2rem,4.2vw,3rem)] leading-[1.04] text-foreground">
-                <span className="font-punch font-extrabold tracking-[-0.04em]">{g.endTitle[0]}</span>{" "}
-                <span className="font-aside font-light italic tracking-[-0.02em]">{g.endTitle[1]}</span>
+                <span className="soft-emboss font-punch font-extrabold tracking-[-0.04em]">{g.endTitle[0]}</span>{" "}
+                <span className="font-punch font-light tracking-[-0.035em]">{g.endTitle[1]}</span>
               </h2>
 
-              <div className="mt-10 rounded-app bg-sticky p-7 text-ink sm:p-9">
+              <div className="mt-10 soft-raised rounded-app bg-sticky p-7 text-ink sm:p-9">
                 <h3 className="text-sm font-medium">{c.reader.build}</h3>
                 <p className="mt-3 max-w-[56ch] text-[1.125rem] leading-relaxed">{chapter.build}</p>
               </div>
@@ -167,7 +167,7 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
                     {chapter.maths.map((m) => {
                       const x = aiStack.maths[m - 1];
                       return (
-                        <li key={m} className="min-w-0 rounded-app bg-inset p-6 text-ink">
+                        <li key={m} className="min-w-0 soft-raised rounded-app bg-inset p-6 text-ink">
                           <p className="font-mono text-xs">
                             {g.mathsNote} {m}
                           </p>
@@ -186,7 +186,7 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
               <div className="mt-14">
                 <h3 className="font-punch text-[1.5rem] font-extrabold tracking-[-0.03em]">{c.reader.check}</h3>
                 <p className="mt-2 max-w-[56ch] text-[1rem] leading-relaxed text-muted">{c.reader.checkHint}</p>
-                <div className="mt-5 max-w-2xl rounded-app bg-inset px-6 py-5 text-ink">
+                <div className="mt-5 max-w-2xl soft-raised rounded-app bg-inset px-6 py-5 text-ink">
                   {checks.length ? <CheckYourself items={checks.map((i) => i.text)} /> : null}
                   <div className={checks.length ? "mt-3 border-t border-ink/10 pt-3" : ""}>
                     <DoneToggle slug={chapter.slug} />
@@ -200,7 +200,7 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
 
               <div className="mt-14 grid gap-3 sm:grid-cols-2">
                 {next ? (
-                  <Link href={chapterHref(next)} className="group order-last flex items-center gap-4 rounded-app bg-sage p-6 text-ink sm:order-none">
+                  <Link href={chapterHref(next)} className="group order-last flex items-center gap-4 soft-raised rounded-app bg-sage p-6 text-ink sm:order-none">
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-medium">{g.nextChapter}</span>
                       <span className="mt-1 block font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em]">
@@ -210,7 +210,7 @@ export async function ChapterView({ chapter, body }: { chapter: Chapter; body: C
                     <ArrowRightIcon className="size-5 shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
                   </Link>
                 ) : null}
-                <Link href="/ai-stack#chapters" className="group flex items-center gap-4 rounded-app border border-border p-6 text-foreground">
+                <Link href="/ai-stack#chapters" className="group flex items-center gap-4 soft-raised rounded-app p-6 text-foreground">
                   <span className="min-w-0 flex-1">
                     <span className="block text-[1.0625rem] font-semibold">{g.backToMap}</span>
                     <span className="mt-1 block text-sm text-muted">{g.backHint}</span>
