@@ -39,7 +39,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   if (!chapter) {
     return {
       title: `${g.title} ${g.aside.replace(/\.$/, "")} · ${g.label}`,
-      description: "A field guide to building software with a model inside it: twenty-two chapters in four parts (the fourth being written), with diagrams you can click through. Read at your own pace.",
+      description: "A field guide to building software with a model inside it: twenty-two chapters in four parts, with diagrams you can click through. Read at your own pace.",
       alternates: { canonical: "/ai-stack" },
     };
   }

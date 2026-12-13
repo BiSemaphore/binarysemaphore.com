@@ -58,7 +58,7 @@ export const aiStack = {
       label: "AI stack engineering",
       title: "AI,",
       aside: "from the ground up.",
-      lead: "Software with a model inside it: how it works, how to build it, and how to run it safely. Twenty-two chapters in four parts, read in order, at your own pace; the fourth part, under the hood, is being written now.",
+      lead: "Software with a model inside it: how it works, how to build it, and how to run it safely. Twenty-two chapters in four parts, read in order, at your own pace.",
       who: "Written for people who can already write some code. Words you may not know are underlined where they first appear: tap one for a plain meaning.",
       howLabel: "How it works",
       how: [
@@ -104,7 +104,7 @@ export const aiStack = {
         open: "Open",
         fold: "Fold",
       },
-      mapTitle: ["Twenty-two chapters,", "the last few being written."],
+      mapTitle: ["Twenty-two chapters,", "in four parts."],
       mapHint: "Read them in order. Each one builds on the one before.",
       part: "Part",
       partBuild: "At the end of this part you can build",

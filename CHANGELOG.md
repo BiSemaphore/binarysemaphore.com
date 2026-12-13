@@ -10,6 +10,42 @@ Every release corresponds to a `chore/release-vX.Y.Z` pull request and a matchin
 adds one, and CI checks it. (Releases up to 0.4.2 came from a `staging` to
 `main` pull request; that branch has been dormant since #58.)
 
+## [0.10.0] - 2026-12-13
+
+The guide grows a fourth part. Part IV, under the hood, adds five chapters on
+how models are trained, served, given context, run as agents and used to make
+images and sound. Readers on a phone now always see which section they are
+in, and the contents can be drawn as the links between chapters.
+
+### Added
+
+- **Part IV, "Under the hood", with five new chapters**, each with code you
+  can run in plain Python, a figure for every section and further reading:
+  neural networks and training (an autograd engine and a network trained
+  from scratch), inference serving (batching, the KV cache, paging,
+  speculative decoding), context engineering (budgets, order, compaction,
+  retrieval), agents in depth (pass^k, trajectories, resuming after a crash,
+  idempotency keys) and image and audio generation (diffusion and guidance,
+  latents, speech, provenance). The new chapters go at the end, so no
+  existing chapter number or citation moved (#185, #186, #187).
+- **A trail inside each chapter on narrow screens**: a bar under the header
+  names the section you are in and opens the chapter's sections in a sheet
+  (#183).
+- **The Links view** of the contents: the parts as hubs and every chapter on
+  an arc, joined wherever one chapter cites another. Pick a chapter to see
+  what it leans on and what leans on it (#184).
+
+### Changed
+
+- **The header is solid.** Its translucent background let page text show
+  through without the blur it was meant to have (#183).
+- **The guide counts only chapters you can read.** The home page's number
+  and the guide's copy say how many are written, not how many are planned,
+  and a chapter's "Next chapter" card appears only when the next one is
+  written (#185).
+- **The guide-chapter skill** publishes only a body it has verified, checks
+  every figure name, and lists any time words for a check by eye (#187).
+
 ## [0.9.0] - 2026-12-13
 
 The rest of the site joins the new look, and it can now be read in dark.
