@@ -11,7 +11,7 @@ export function Experience({ stints }: { stints: Stint[] }) {
       {stints.map((stint, s) => (
         <li
           key={`${stint.company}-${s}`}
-          className="rounded-app border border-border bg-background p-6 sm:p-7"
+          className="soft-raised rounded-app bg-background p-6 sm:p-7"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="font-punch text-xl font-extrabold tracking-[-0.03em] text-foreground">

@@ -19,7 +19,7 @@ export function Services() {
           <li key={item.slug} className="flex">
             <Link
               href={`/services/${item.slug}`}
-              className={`group flex w-full flex-col rounded-app p-6 text-ink transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none sm:p-7 ${TONE[i % TONE.length]}`}
+              className={`group flex w-full flex-col soft-raised soft-tap rounded-app p-6 text-ink transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none sm:p-7 ${TONE[i % TONE.length]}`}
             >
               <span className="font-mono text-xs">{`// ${String(i + 1).padStart(2, "0")}`}</span>
               <h2 className="mt-4 font-punch text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em]">{item.title}</h2>

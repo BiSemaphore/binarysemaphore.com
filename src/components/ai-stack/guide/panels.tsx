@@ -58,7 +58,7 @@ export function TrapsPanel() {
         ))}
       </ul>
       {/* The one thing to keep, said in the serif voice on one soft block. */}
-      <p className="self-start rounded-app bg-sticky p-7 font-aside text-[1.375rem] font-light italic leading-snug text-ink sm:p-9">{c.edge}</p>
+      <p className="self-start soft-raised rounded-app bg-sticky p-7 font-punch text-[1.375rem] font-light leading-snug tracking-[-0.02em] text-ink sm:p-9">{c.edge}</p>
     </div>
   );
 }

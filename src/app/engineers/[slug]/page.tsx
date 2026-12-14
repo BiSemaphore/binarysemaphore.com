@@ -96,19 +96,19 @@ function Hero({ member, index }: { member: TeamMember; index: number }) {
   return (
     <header className="grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-16">
       <div>
-        <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+        <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
           <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
           {member.role}
           {member.focus ? `, ${member.focus.toLowerCase()}` : ""}
         </p>
         {/* The name alone is the heading; the description is its second
             voice, drawn beside it but read as its own paragraph. */}
-        <h1 className="mt-5 text-balance font-punch text-[clamp(2.75rem,6.4vw,5.25rem)] font-extrabold leading-[1] tracking-[-0.05em] text-foreground">
+        <h1 className="soft-emboss mt-5 text-balance font-punch text-[clamp(2.75rem,6.4vw,5.25rem)] font-extrabold leading-[1] tracking-[-0.05em] text-foreground">
           {member.name}
           {member.description ? <span aria-hidden>,</span> : null}
         </h1>
         {member.description ? (
-          <p className="mt-1 max-w-[30ch] text-balance font-aside text-[clamp(1.5rem,3vw,2.5rem)] font-light italic leading-[1.15] tracking-[-0.02em] text-foreground">
+          <p className="mt-1 max-w-[30ch] text-balance font-punch text-[clamp(1.5rem,3vw,2.5rem)] font-light leading-[1.15] tracking-[-0.02em] text-foreground">
             {member.description}
           </p>
         ) : null}
@@ -148,7 +148,7 @@ function Hero({ member, index }: { member: TeamMember; index: number }) {
 
       {/* On a phone the portrait comes first and small, so the screen opens on
           who this is; from lg it sits beside the name, large. */}
-      <div className={`order-first flex size-24 items-center justify-center overflow-hidden rounded-[1.25rem] text-ink sm:size-40 lg:order-none lg:size-64 lg:rounded-app ${TONE[index % TONE.length]}`}>
+      <div className={`order-first flex size-24 items-center justify-center overflow-hidden rounded-[1.25rem] text-ink sm:size-40 lg:order-none lg:size-64 lg:soft-raised rounded-app ${TONE[index % TONE.length]}`}>
         {member.avatar ? (
           <Image src={member.avatar} alt={member.avatarAlt ?? member.name} width={288} height={288} priority className="size-full object-cover" />
         ) : (
@@ -362,10 +362,10 @@ export default async function TeamMemberPage({
             ))}
 
             {/* Help on request, as a quiet card: a consequence of the work, never a pitch. */}
-            <section aria-labelledby="hand-title" className="rounded-app border border-border p-6 sm:p-10">
+            <section aria-labelledby="hand-title" className="soft-raised rounded-app p-6 sm:p-10">
               <h2 id="hand-title" className="text-balance text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.05] text-foreground">
-                <span className="font-punch font-extrabold tracking-[-0.04em]">Need a hand</span>{" "}
-                <span className="font-aside font-light italic tracking-[-0.02em]">with something?</span>
+                <span className="soft-emboss font-punch font-extrabold tracking-[-0.04em]">Need a hand</span>{" "}
+                <span className="font-punch font-light tracking-[-0.035em]">with something?</span>
               </h2>
               <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-muted">{site.services.lead}</p>
               <div className="mt-6 flex flex-wrap gap-3">

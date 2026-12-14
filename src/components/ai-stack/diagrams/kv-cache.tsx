@@ -66,15 +66,15 @@ export function KvCache() {
       <dl className="mt-4 grid grid-cols-3 gap-3 font-sans text-xs" aria-live="polite">
         <div className="bg-mist px-3 py-2">
           <dt>weights</dt>
-          <dd className="font-aside text-xl font-light">{weights.toFixed(1)} GB</dd>
+          <dd className="font-punch text-xl font-light">{weights.toFixed(1)} GB</dd>
         </div>
         <div className="bg-marker px-3 py-2">
           <dt>KV cache</dt>
-          <dd className="font-aside text-xl font-light">{kv.toFixed(1)} GB</dd>
+          <dd className="font-punch text-xl font-light">{kv.toFixed(1)} GB</dd>
         </div>
         <div className="bg-paper px-3 py-2">
           <dt>needs</dt>
-          <dd className="font-aside text-xl font-light">{fits ? `a ${fits} GB GPU` : "more than one GPU"}</dd>
+          <dd className="font-punch text-xl font-light">{fits ? `a ${fits} GB GPU` : "more than one GPU"}</dd>
         </div>
       </dl>
     </Figure>

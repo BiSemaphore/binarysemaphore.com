@@ -104,6 +104,13 @@
   /* Soft depth (Shahid, 2026-12-13): the existing surfaces, lifted the way
      his neumorphism references lift them. A shade down-right, a highlight
      up-left on the face, and the type that comes out of the page. */
+  /* The logo (components/brand-logo.tsx): a black tile and wordmark with the
+     logo's own azure dot. Never red (Shahid, 2026-12-14). */
+  --logo-tile: #1e1e1e;
+  --logo-b: #ffffff;
+  --logo-dot: #38bdf8;
+  --logo-text: #1e1e1e;
+  --logo-text-dot: #00a6fb;
   /* The AI nav mark's colours (Shahid's reference, 2026-12-14). */
   --ai-mark-ink: #2f4858;
   --ai-mark-1: #f06a3c;
@@ -124,6 +131,9 @@
 
 .dark {
   --brand: #5cb8f5; /* 7.3:1 on #1e1e1e */
+  --logo-tile: #f2f2ef;
+  --logo-b: #121212;
+  --logo-text: #f2f2ef;
   --background: #1e1e1e; /* deep neutral */
   --foreground: #f5f5f5;
   --muted: #d1d1d1; /* light-grey */
@@ -719,6 +729,20 @@ html:has(.more-sheet[open]) {
     inset 5px 5px 12px var(--soft-shade),
     inset -4px -4px 10px var(--soft-glow);
 }
+/* A primary button, solid: a soft drop under it, a light top edge and a
+   darker bottom edge, pressed in when tapped. */
+.soft-btn {
+  box-shadow:
+    0 12px 22px -12px var(--soft-shade),
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 -2px 0 rgb(0 0 0 / 0.22);
+}
+.soft-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 4px 10px -6px var(--soft-shade),
+    inset 0 2px 4px rgb(0 0 0 / 0.3);
+}
 /* A small round key, raised; pressed in while its card is hovered. */
 .soft-key {
   box-shadow:
@@ -761,6 +785,94 @@ html:has(.more-sheet[open]) {
   box-shadow:
     0 0 0 1px var(--soft-edge),
     0 10px 24px -12px var(--soft-shade);
+}
+
+/* ---- The logo, played once on a visit (components/brand-logo.tsx) ------ */
+/* About a second: the tile pops in, the b rises, the dot drops with a small
+   bounce, the wordmark types in left to right, its dot lands last. Only
+   where motion is welcome; otherwise the logo is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-play .logo-tile {
+    animation: logo-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .logo-play .logo-b {
+    animation: logo-rise 0.3s ease-out 0.12s both;
+  }
+  .logo-play .logo-b-dot {
+    animation: logo-drop 0.42s cubic-bezier(0.34, 1.7, 0.64, 1) 0.36s both;
+  }
+  .logo-play .logo-type-rect {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: logo-type 0.5s steps(16, end) 0.6s both;
+  }
+  .logo-play .logo-text-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: logo-dot 0.3s cubic-bezier(0.34, 1.9, 0.64, 1) 1.05s both;
+  }
+}
+@keyframes logo-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes logo-rise {
+  from {
+    transform: translateY(90px);
+    opacity: 0;
+  }
+}
+@keyframes logo-drop {
+  from {
+    transform: translateY(-260px);
+    opacity: 0;
+  }
+}
+@keyframes logo-type {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes logo-dot {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* ---- The cursor (Shahid, 2026-12-14) ----------------------------------- */
+/* An ink arrow with a white edge and the logo's coral dot beside it, on a
+   mouse only (no touch screen ever shows a cursor). Links and buttons keep
+   the system hand and text fields the text cursor, so what can be clicked
+   or typed into still reads the way everyone expects. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor:
+      url("/cursor/arrow.svg") 3 3,
+      auto;
+  }
+  a,
+  button,
+  summary,
+  label[for],
+  [role="button"],
+  [role="tab"],
+  [role="radio"],
+  [role="option"],
+  select {
+    cursor: pointer;
+  }
+  input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="button"],
+    [type="submit"]
+  ),
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+  }
 }
 
 /* ---- Home hero: the signal on the figure (components/home/signal-figure) - */

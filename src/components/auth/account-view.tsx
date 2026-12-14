@@ -18,18 +18,18 @@ export function AccountView({ name, email, provider }: { name: string | null; em
     <section className="px-4 pt-10 pb-16 sm:px-8 sm:pt-20">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
         <div className="lg:col-span-7">
-          <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+          <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
             <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
             {t.label}
           </p>
           <h1 className="mt-5 text-balance text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[1] text-foreground">
-            <span className="font-punch font-extrabold tracking-[-0.05em]">{first ? `${t.hello} ${first},` : t.hello}</span>{" "}
-            <span className="block font-aside font-light italic tracking-[-0.03em]">{t.aside}</span>
+            <span className="soft-emboss font-punch font-extrabold tracking-[-0.05em]">{first ? `${t.hello} ${first},` : t.hello}</span>{" "}
+            <span className="block font-punch font-light tracking-[-0.035em]">{t.aside}</span>
           </h1>
           <p className="mt-7 max-w-[52ch] text-[1.0625rem] leading-relaxed text-muted">{t.lead}</p>
         </div>
 
-        <div className="rounded-app bg-mist p-6 text-ink sm:p-8 lg:col-span-5 lg:mt-12">
+        <div className="soft-raised rounded-app bg-mist p-6 text-ink sm:p-8 lg:col-span-5 lg:mt-12">
           {name ? <p className="font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em]">{name}</p> : null}
           {email ? <p className="mt-1 break-all text-[0.9375rem]">{email}</p> : null}
           {provider ? (
@@ -57,7 +57,7 @@ export function AccountView({ name, email, provider }: { name: string | null; em
                 href={g.href}
                 target="_blank"
                 rel="noreferrer noopener"
-                className={`group flex h-full items-start justify-between gap-4 rounded-app p-6 text-ink transition-transform duration-300 motion-safe:hover:-translate-y-1 sm:p-7 ${GO_TONE[i % GO_TONE.length]}`}
+                className={`group flex h-full items-start justify-between gap-4 soft-raised soft-tap rounded-app p-6 text-ink transition-transform duration-300 motion-safe:hover:-translate-y-1 sm:p-7 ${GO_TONE[i % GO_TONE.length]}`}
               >
                 <span>
                   <span className="block font-punch text-[1.375rem] font-extrabold leading-tight tracking-[-0.03em]">{g.title}</span>

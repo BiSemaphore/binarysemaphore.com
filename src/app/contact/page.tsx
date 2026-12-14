@@ -32,13 +32,13 @@ export default function ContactPage() {
       <main className="flex-1 pb-16">
         <section className="px-4 pt-10 pb-6 sm:px-8 sm:pt-20">
           <div className="mx-auto max-w-6xl">
-            <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+            <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
               <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
               {t.label}
             </p>
             <h1 className="mt-5 text-balance text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[1] text-foreground">
-              <span className="font-punch font-extrabold tracking-[-0.05em]">{t.statement}</span>{" "}
-              <span className="block font-aside font-light italic tracking-[-0.03em]">{t.aside}</span>
+              <span className="soft-emboss font-punch font-extrabold tracking-[-0.05em]">{t.statement}</span>{" "}
+              <span className="block font-punch font-light tracking-[-0.035em]">{t.aside}</span>
             </h1>
             <p className="mt-7 max-w-[56ch] text-[1.0625rem] leading-relaxed text-muted">{t.lead}</p>
           </div>
@@ -59,7 +59,7 @@ export default function ContactPage() {
                     <a
                       href={w.href}
                       {...(w.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-                      className={`group flex flex-col rounded-app p-6 text-ink transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none ${w.tone}`}
+                      className={`group flex flex-col soft-raised soft-tap rounded-app p-6 text-ink transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none ${w.tone}`}
                     >
                       <span className="flex items-start justify-between gap-4">
                         <span className="font-punch text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em]">{w.title}</span>

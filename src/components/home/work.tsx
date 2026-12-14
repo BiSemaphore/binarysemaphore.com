@@ -35,7 +35,7 @@ export function WorkShelf() {
             const key = project.slug ?? project.name.toLowerCase();
             return (
               <li key={project.name}>
-                <article className="group relative flex h-full items-center gap-4 rounded-app border border-border bg-background p-2 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none md:flex-col md:items-stretch md:gap-0">
+                <article className="group relative flex h-full items-center gap-4 soft-raised soft-tap rounded-app bg-background p-2 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none md:flex-col md:items-stretch md:gap-0">
                   <div className={`flex size-24 shrink-0 items-center overflow-hidden rounded-[1.1rem] sm:size-28 md:aspect-[16/11] md:size-auto ${PRODUCT_TONE[key] ?? "bg-mist"}`}>
                     <ProductArt name={key} className="size-full" />
                   </div>

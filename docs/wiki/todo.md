@@ -15,8 +15,8 @@ the copy on `main` is never more than one merge out of date.
 
 - The Instagram carousel about the revamped site: briefed to the inode-studio
   session on 2026-12-13; it shows Shahid drafts before anything is posted.
-- The navigation as plain icons with very tiny names (#193,
-  `feat/capsule-nav`).
+- The logo played once on a visit, the cursor, and every page in the home
+  hero's look (#195, `feat/brand-and-revamp`).
 
 ## Up next, in order
 
@@ -54,6 +54,12 @@ The new look: white ground, headings in two voices, soft colour blocks,
 
 ## Site-wide
 
+- [x] The logo black with its azure dot, played once on a visit in the
+      header (#195)
+- [x] The favicon, home-screen icon and thread share image in the new logo
+      colours (#195)
+- [x] A custom cursor: an ink arrow with the azure dot, mouse only (#195)
+
 - [x] Home hero from Shahid's references: "We build" solid and shadowed, the
       areas in a thin sans in one ink, `wait(); signal(); ship();`, the
       crayon figure on a raised panel, its token ending in the signal node
@@ -63,8 +69,9 @@ The new look: white ground, headings in two voices, soft colour blocks,
 - [x] The navigation as plain line icons with very tiny names, the current
       place darker, nothing around any item; a plain floating bar on phones
       (#193)
-- [ ] Soft UI on the rest of the home page, one item at a time with
-      screenshots: the buttons, then the cards further down
+- [x] Every page in the home hero's look: solid shadowed statements, thin
+      second lines, raised cards and tiles, solid buttons (#195)
+- [ ] Learn, Resume and Admin in the same look (not started)
 
 - [x] Header redesign: three zones, Inter, the current place in brand blue,
       a round account button (#171)

@@ -44,7 +44,7 @@ export function ThreadIndex({ threads, tags, activeTag }: { threads: ThreadMeta[
       ) : null}
 
       {threads.length === 0 ? (
-        <div className="mt-8 rounded-app bg-inset px-6 py-8 text-foreground">
+        <div className="mt-8 soft-raised rounded-app bg-inset px-6 py-8 text-foreground">
           <p className="text-[1.0625rem] font-semibold">{t.empty.title}</p>
           <Link href="/threads" className="mt-3 inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold underline underline-offset-4">
             {t.empty.body}
@@ -67,7 +67,7 @@ export function ThreadIndex({ threads, tags, activeTag }: { threads: ThreadMeta[
         href={site.org}
         target="_blank"
         rel="noreferrer noopener"
-        className="group mt-3 flex items-center gap-4 rounded-app bg-inset p-6 text-foreground transition-colors hover:bg-border"
+        className="group mt-3 flex items-center gap-4 soft-raised rounded-app bg-inset p-6 text-foreground transition-colors hover:bg-border"
       >
         <span className="min-w-0 flex-1">
           <span className="block text-[1.0625rem] font-semibold">{t.more.title}</span>
@@ -96,10 +96,10 @@ function Meta({ thread }: { thread: ThreadMeta }) {
 function Featured({ thread }: { thread: ThreadMeta }) {
   const t = site.threadsPage;
   return (
-    <article className="group relative mt-8 overflow-hidden rounded-app border border-border bg-background p-2 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none">
+    <article className="group relative mt-8 overflow-hidden soft-raised soft-tap rounded-app bg-background p-2 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none">
       <ThreadArt slug={thread.slug} className="aspect-[3/1] w-full rounded-[1.1rem]" />
       <div className="px-4 pt-5 pb-4 sm:px-6">
-        <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+        <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
           <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
           {t.newest}
           <span aria-hidden>·</span>
@@ -122,7 +122,7 @@ function Featured({ thread }: { thread: ThreadMeta }) {
 /** One thread as a card: words left, the cover as the object on the right. */
 function ThreadCard({ thread }: { thread: ThreadMeta }) {
   return (
-    <li className="group relative flex items-center gap-4 rounded-app border border-border bg-background p-4 transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none sm:gap-6 sm:p-5">
+    <li className="group relative flex items-center gap-4 soft-raised rounded-app bg-background p-4 transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none sm:gap-6 sm:p-5">
       <div className="min-w-0 flex-1">
         <Meta thread={thread} />
         <h2 className="mt-1.5 font-punch text-[1.25rem] font-extrabold leading-snug tracking-[-0.025em] text-foreground sm:text-[1.5rem]">

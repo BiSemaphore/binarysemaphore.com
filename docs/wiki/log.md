@@ -820,7 +820,7 @@ in dark mode. The guide's place is "AI" with a coloured bar mark copied from his
 new (engineers, learn, resume, about), and `src/components/nav-icons.ts`
 maps every place to its icon. Tried and rejected on the way: a raised
 capsule, a pressed pill, a keycap for the current place, raised round keys.
-||||||| parent of 5717c1e (feat(ai-stack): the links view easier to use)
+
 ## [2026-12-14] feat | ai-stack | the Links view easier to use (#194)
 
 Shahid found the Links view impressive but hard to use, and picked four
@@ -833,3 +833,48 @@ from what leans on it, and the legend says so. "What to read first" numbers
 the earlier chapters it leans on, and theirs, in chapter order, on the
 drawing and in the card; only citations back to an earlier chapter count,
 since following every citation pulled in nearly the whole guide.
+
+## [2026-12-14] feat | brand | the logo recoloured and played once on a visit (#195)
+
+Shahid wanted the logo in new colours with the same shapes, animated once
+when someone visits or refreshes, and on the hero; he left the choices to
+us. The logo is now drawn inline (`components/brand-logo.tsx`, shapes in
+`brand-shapes.ts`) in the `logo-*` tokens: a black tile and wordmark with
+the logo's own azure dot (light on the dark desk). A coral dot was tried and
+rejected: the logo's dot is never red. In the header it plays
+once per page load: the tile pops, the b rises, the dot drops with a small
+bounce, the wordmark types in, its dot lands last; moving between pages
+does not replay it, and with reduced motion it is still. A version that put
+the "b." tile at the end of the hero figure's line was rejected; the line
+ends at its plain node. The footer, learn and resume bars and the files in
+`public/brand/` use the same colours. The favicon and share images are not
+changed yet.
+
+## [2026-12-14] feat | brand | a custom cursor (#195)
+
+Shahid asked whether the site could have its own cursor; he left the design
+to us. On a mouse the pointer is an ink arrow with a white edge (so it reads
+on light and dark pages) and the logo's azure dot beside it
+(`public/cursor/arrow.svg`, rules in globals.css). Links and buttons keep
+the system hand and text fields the text cursor; touch screens never see it.
+
+## [2026-12-14] feat | site | every page in the home hero's look (#195)
+
+Shahid asked for the whole site to follow the references the home hero
+was built from. Every page heading now reads the same way: a small mono
+setup line with the coral dot, the statement solid and shadowed
+(`.soft-emboss`), and the second line in a thin sans in the same ink, no
+serif and no italic (`TwoVoiceHeading`, `PageIntro` and each page's own
+hero). Large intro lines (thread descriptions, chapter summaries, product
+ledes, profile taglines) moved from the serif italic to the thin sans, and
+prose headings in threads and chapters to the solid sans. Coloured tiles and
+panels are raised (`.soft-raised`, lifting and pressing where they move),
+bordered white cards lost the border for the same depth, and the primary
+black buttons are solid (`.soft-btn`). Learn, Resume and Admin keep their own
+look; the chapter diagrams are unchanged.
+
+## [2026-12-14] feat | brand | the favicon and share images in the new logo colours (#195)
+
+The favicon (`src/app/icon.svg`, `public/brand/icon.svg`) and the home-screen
+icon (`apple-icon.png`, rendered again from the svg) now use the new logo
+colours: a black b with the azure dot.

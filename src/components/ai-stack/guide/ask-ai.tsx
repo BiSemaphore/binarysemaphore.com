@@ -106,7 +106,7 @@ export function AskAi({ n, slug, chapter, what, sections }: { n: number; slug: s
       </p>
       {/* The prompt as text at its full height, never a box that hides
           half of it on a phone. */}
-      <div role="group" aria-labelledby={promptId} className="relative mt-2 rounded-app bg-inset p-5 pr-16 sm:p-6 sm:pr-16">
+      <div role="group" aria-labelledby={promptId} className="relative mt-2 soft-raised rounded-app bg-inset p-5 pr-16 sm:p-6 sm:pr-16">
         {/* Copy is a small icon in the corner: the prompt is the point, the
             copy is how you take it away. */}
         <button

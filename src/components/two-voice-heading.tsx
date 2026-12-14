@@ -18,7 +18,7 @@ export function TwoVoiceHeading({
 }) {
   return (
     <div className={className}>
-      <p className="flex items-center gap-2.5 text-sm font-medium text-subtle">
+      <p className="flex items-center gap-2.5 font-mono text-sm text-subtle">
         <span aria-hidden className="size-2 rounded-full bg-coral-mark" />
         {label}
       </p>
@@ -26,8 +26,8 @@ export function TwoVoiceHeading({
         id={id}
         className="mt-4 text-balance text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.04] text-foreground"
       >
-        <span className="font-punch font-extrabold tracking-[-0.04em]">{statement}</span>{" "}
-        <span className="font-aside font-light italic tracking-[-0.02em]">{aside}</span>
+        <span className="soft-emboss font-punch font-extrabold tracking-[-0.04em]">{statement}</span>{" "}
+        <span className="font-punch font-light tracking-[-0.035em]">{aside}</span>
       </h2>
     </div>
   );

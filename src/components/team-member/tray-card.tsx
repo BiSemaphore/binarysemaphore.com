@@ -25,7 +25,7 @@ export function TrayCard({
 }) {
   const body = (
     <div
-      className="flex h-full flex-col rounded-app border border-border bg-background transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
+      className="flex h-full flex-col soft-raised soft-tap rounded-app bg-background transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
     >
       <div className="flex flex-1 flex-col p-6">
         {children}

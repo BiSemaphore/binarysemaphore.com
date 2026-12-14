@@ -82,7 +82,7 @@ export function RequestPath() {
       </div>
 
       <div className="md:sticky md:top-24 md:self-start">
-        <div id={panel} role="tabpanel" aria-live="polite" className={`rounded-app p-7 text-ink sm:p-9 ${TONE_BG[LAYER_TONE[s.layer]]}`}>
+        <div id={panel} role="tabpanel" aria-live="polite" className={`soft-raised rounded-app p-7 text-ink sm:p-9 ${TONE_BG[LAYER_TONE[s.layer]]}`}>
           <p className="font-mono text-xs">
             {i + 1} / {stages.length} · {layer.name}
           </p>

@@ -32,7 +32,7 @@ export default function ServicesPage() {
           <div className="mx-auto max-w-6xl">
             <Link
               href="/contact"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-colors hover:bg-foreground/85"
+              className="soft-btn inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-colors hover:bg-foreground/85"
             >
               Start a conversation
               <ArrowRightIcon className="size-4" />

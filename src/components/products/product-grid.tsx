@@ -29,7 +29,7 @@ export function ProductGrid() {
         const meta = [project.kind ? kindLabel(project.kind) : null, project.status ? statusLabel(project.status) : null].filter(Boolean).join("  ·  ");
         return (
           <li key={project.name}>
-            <article className="group relative flex h-full items-center gap-4 rounded-app border border-border bg-background p-2 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none sm:flex-col sm:items-stretch sm:gap-0">
+            <article className="group relative flex h-full items-center gap-4 soft-raised soft-tap rounded-app bg-background p-2 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none sm:flex-col sm:items-stretch sm:gap-0">
               <div className={`flex size-24 shrink-0 items-center overflow-hidden rounded-[1.1rem] sm:aspect-[16/11] sm:size-auto ${PRODUCT_TONE[key] ?? "bg-mist"}`}>
                 <ProductArt name={key} className="size-full" />
               </div>
@@ -68,7 +68,7 @@ export function ProductGrid() {
           href={site.org}
           target="_blank"
           rel="noreferrer noopener"
-          className="group flex h-full min-h-28 flex-col justify-between gap-6 rounded-app bg-inset p-6 text-foreground transition-colors hover:bg-border sm:min-h-[22rem] sm:p-7"
+          className="group flex h-full min-h-28 flex-col justify-between gap-6 soft-raised rounded-app bg-inset p-6 text-foreground transition-colors hover:bg-border sm:min-h-[22rem] sm:p-7"
         >
           <span className="flex items-start justify-between gap-4">
             <span className="text-sm font-medium text-subtle">{t.moreLabel}</span>

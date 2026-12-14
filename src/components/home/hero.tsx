@@ -61,7 +61,7 @@ export function Hero({ writtenChapters }: { writtenChapters: number }) {
             <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3">
               <Link
                 href={primary.href}
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+                className="soft-btn inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.9375rem] font-semibold text-background transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
               >
                 {primary.label}
                 <ArrowRightIcon className="size-4" />
