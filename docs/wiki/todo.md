@@ -85,6 +85,9 @@ The new look: white ground, headings in two voices, soft colour blocks,
 
 ## The AI guide
 
+- [x] The Links view: a calm start, a card beside the picked chapter, arrows
+      for direction, and a read-first path (#194)
+
 - [x] All 17 chapters rewritten in depth, with verified code (#159 to #164,
       content in Postgres)
 - [x] Further reading on every chapter

@@ -820,3 +820,16 @@ in dark mode. The guide's place is "AI" with a coloured bar mark copied from his
 new (engineers, learn, resume, about), and `src/components/nav-icons.ts`
 maps every place to its icon. Tried and rejected on the way: a raised
 capsule, a pressed pill, a keycap for the current place, raised round keys.
+||||||| parent of 5717c1e (feat(ai-stack): the links view easier to use)
+## [2026-12-14] feat | ai-stack | the Links view easier to use (#194)
+
+Shahid found the Links view impressive but hard to use, and picked four
+changes. It opens calm, the lines barely there, with a line above the
+drawing saying what picking does. Picking a chapter opens a card beside it
+(what it leans on, what leans on it, open the chapter; Escape or the close
+button shuts it) in place of the panel under the drawing. The picked
+chapter's own lines carry an arrow, solid to what it leans on and dashed
+from what leans on it, and the legend says so. "What to read first" numbers
+the earlier chapters it leans on, and theirs, in chapter order, on the
+drawing and in the card; only citations back to an earlier chapter count,
+since following every citation pulled in nearly the whole guide.
