@@ -840,13 +840,14 @@ since following every citation pulled in nearly the whole guide.
 Shahid wanted the logo in new colours with the same shapes, animated once
 when someone visits or refreshes, and on the hero; he left the choices to
 us. The logo is now drawn inline (`components/brand-logo.tsx`, shapes in
-`brand-shapes.ts`) in the `logo-*` tokens, colourway L2: an ink tile and
-wordmark with a coral dot (light on the dark desk). In the header it plays
+`brand-shapes.ts`) in the `logo-*` tokens: a black tile and wordmark with
+the logo's own azure dot (light on the dark desk). A coral dot was tried and
+rejected: the logo's dot is never red. In the header it plays
 once per page load: the tile pops, the b rises, the dot drops with a small
 bounce, the wordmark types in, its dot lands last; moving between pages
-does not replay it, and with reduced motion it is still. On the hero the
-figure's crayon line now ends at the "b." tile, which pops in as the line
-finishes drawing. The footer, learn and resume bars and the files in
+does not replay it, and with reduced motion it is still. A version that put
+the "b." tile at the end of the hero figure's line was rejected; the line
+ends at its plain node. The footer, learn and resume bars and the files in
 `public/brand/` use the same colours. The favicon and share images are not
 changed yet.
 
@@ -854,7 +855,7 @@ changed yet.
 
 Shahid asked whether the site could have its own cursor; he left the design
 to us. On a mouse the pointer is an ink arrow with a white edge (so it reads
-on light and dark pages) and the logo's coral dot beside it
+on light and dark pages) and the logo's azure dot beside it
 (`public/cursor/arrow.svg`, rules in globals.css). Links and buttons keep
 the system hand and text fields the text cursor; touch screens never see it.
 
@@ -877,5 +878,4 @@ look; the chapter diagrams are unchanged.
 
 The favicon (`src/app/icon.svg`, `public/brand/icon.svg`) and the home-screen
 icon (`apple-icon.png`, rendered again from the svg) now use the new logo
-colours: an ink b with a coral dot. The thread share image's wordmark dot is
-coral too.
+colours: a black b with the azure dot.

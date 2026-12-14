@@ -1,5 +1,4 @@
 import { site } from "@/lib/site";
-import { B, B_DOT } from "@/components/brand-shapes";
 
 /*
  * What a binary semaphore does, drawn the way the December hero references
@@ -76,9 +75,9 @@ export function SignalFigure({ className = "" }: { className?: string }) {
 
           {/* Three short strokes off the end node: the signal going out. */}
           <g stroke="var(--foreground)" strokeWidth="2.5" strokeLinecap="round" filter="url(#hero-crayon)" className="hero-spark">
-            <path d={`M${END.x + 30} ${END.y - 24} l 10 -10`} />
-            <path d={`M${END.x + 34} ${END.y} l 14 0`} />
-            <path d={`M${END.x + 30} ${END.y + 24} l 10 10`} />
+            <path d={`M${END.x + 16} ${END.y - 16} l 10 -10`} />
+            <path d={`M${END.x + 20} ${END.y} l 14 0`} />
+            <path d={`M${END.x + 16} ${END.y + 16} l 10 10`} />
           </g>
           {/* A small four-point spark, as the line-drawn hero reference has. */}
           <path
@@ -86,17 +85,7 @@ export function SignalFigure({ className = "" }: { className?: string }) {
             fill="var(--foreground)"
           />
 
-          {/* Where the signal lands: the Binary Semaphore "b." tile, which pops
-              in as the line finishes drawing (globals.css, .hero-logo). */}
-          <g className="hero-logo" transform={`translate(${END.x - 22} ${END.y - 22}) scale(${44 / 512})`}>
-            {/* The panel's own ink, so it stays a dark tile on the green in
-                either theme (the page logo turns light on the dark desk). */}
-            <rect width="512" height="512" rx="140" fill="var(--foreground)" />
-            <g transform="translate(108.40 365.80)">
-              <path d={B} fill="var(--background)" />
-              <path d={B_DOT} transform="translate(203.70 0)" fill="var(--logo-dot)" />
-            </g>
-          </g>
+          <circle cx={END.x} cy={END.y} r="9" fill="var(--foreground)" />
 
           {/* A token riding the line from wait() to signal(); hidden when
               motion is not welcome (globals.css, .signal-dot). */}
@@ -109,7 +98,7 @@ export function SignalFigure({ className = "" }: { className?: string }) {
           <text x="64" y="74" textAnchor="middle" className="fill-foreground font-mono text-[13px]">
             {wait}
           </text>
-          <text x={END.x - 18} y={END.y + 42} textAnchor="middle" className="fill-foreground font-mono text-[13px]">
+          <text x={END.x - 44} y={END.y + 30} textAnchor="middle" className="fill-foreground font-mono text-[13px]">
             {signal}
           </text>
         </svg>
