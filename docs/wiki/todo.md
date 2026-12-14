@@ -15,7 +15,8 @@ the copy on `main` is never more than one merge out of date.
 
 - The Instagram carousel about the revamped site: briefed to the inode-studio
   session on 2026-12-13; it shows Shahid drafts before anything is posted.
-- Soft UI on the launcher tiles (#192, `feat/soft-tiles`).
+- The navigation as plain icons with very tiny names (#193,
+  `feat/capsule-nav`).
 
 ## Up next, in order
 
@@ -59,6 +60,9 @@ The new look: white ground, headings in two voices, soft colour blocks,
       (#191)
 - [x] Soft UI on the launcher tiles: raised, lift on hover, sink on tap, the
       arrow a round key (#192)
+- [x] The navigation as plain line icons with very tiny names, the current
+      place darker, nothing around any item; a plain floating bar on phones
+      (#193)
 - [ ] Soft UI on the rest of the home page, one item at a time with
       screenshots: the buttons, then the cards further down
 

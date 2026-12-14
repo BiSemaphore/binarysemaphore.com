@@ -104,6 +104,14 @@
   /* Soft depth (Shahid, 2026-12-13): the existing surfaces, lifted the way
      his neumorphism references lift them. A shade down-right, a highlight
      up-left on the face, and the type that comes out of the page. */
+  /* The AI nav mark's colours (Shahid's reference, 2026-12-14). */
+  --ai-mark-ink: #2f4858;
+  --ai-mark-1: #f06a3c;
+  --ai-mark-2: #3cc8ce;
+  --ai-mark-3: #ddd9c4;
+  --ai-mark-4: #7c86ba;
+  /* The phone tab bar's ground. */
+  --bar-face: #ffffff;
   --soft-shade: rgb(120 136 160 / 0.32);
   --soft-glow: rgb(255 255 255 / 0.55);
   --soft-edge: rgb(0 0 0 / 0.06);
@@ -743,6 +751,16 @@ html:has(.more-sheet[open]) {
     0.024em 0.032em 0 var(--emboss-2),
     0.036em 0.048em 0 var(--emboss-3),
     0.05em 0.09em 0.14em var(--soft-shade);
+}
+
+/* ---- The phone tab bar ------------------------------------------------- */
+/* The phone's floating tab bar (Shahid, 2026-12-14): a plain white rounded
+   rectangle, a faint edge and a light shadow, nothing on the items. */
+.nav-bar {
+  background: var(--bar-face);
+  box-shadow:
+    0 0 0 1px var(--soft-edge),
+    0 10px 24px -12px var(--soft-shade);
 }
 
 /* ---- Home hero: the signal on the figure (components/home/signal-figure) - */

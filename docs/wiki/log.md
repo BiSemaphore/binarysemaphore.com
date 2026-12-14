@@ -807,3 +807,16 @@ keep their colours, text and layout and become raised solid cards: a soft
 shade down-right, a glow up-left on the face. On hover they lift a little,
 on tap they sink in (`.soft-tap`). The arrow circle is a raised round key
 that presses in while its card is hovered (`.soft-key`).
+
+## [2026-12-14] feat | header | the navigation as plain icons with very tiny names (#193)
+
+From the icons of Shahid's navbar reference, and confirmed with him before
+this build: on desktop every place is a plain line icon with a very tiny
+name under it, straight in the header with nothing around or behind it; the
+current place is a heavier icon with its name in full ink. The theme and
+account controls are plain icons too. On phones the same icons sit in a
+plain floating white bar (`.nav-bar`, a rounded rectangle, not a pill), dark
+in dark mode. The guide's place is "AI" with a coloured bar mark copied from his reference (`AiMarkIcon`, `ai-mark-*` tokens) and products a box; five icons are
+new (engineers, learn, resume, about), and `src/components/nav-icons.ts`
+maps every place to its icon. Tried and rejected on the way: a raised
+capsule, a pressed pill, a keycap for the current place, raised round keys.

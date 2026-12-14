@@ -170,7 +170,7 @@ export type Testimonial = { quote: string; name: string; role: string };
 export type TabItem = {
   href: string;
   label: string;
-  icon: "home" | "guide" | "products" | "threads";
+  icon: import("@/components/nav-icons").NavIconName;
 };
 
 /** A link in the global header. `external` opens a product on its own subdomain. */
@@ -180,6 +180,8 @@ export type NavLinkItem = {
   external?: boolean;
   /** A shorter label for when the header is tight. */
   short?: string;
+  /** Its icon in the header and tab bar (components/nav-icons.ts). */
+  icon?: import("@/components/nav-icons").NavIconName;
 };
 
 export type FooterColumn = {

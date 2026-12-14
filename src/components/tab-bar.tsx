@@ -5,43 +5,35 @@ import { usePathname } from "next/navigation";
 import { NavLink } from "@/components/nav-link";
 import { isCurrent } from "@/components/header-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { ArrowUpRightIcon, BookIcon, CloseIcon, GridIcon, HomeIcon, MoreIcon, PenIcon } from "@/components/icons";
+import { ArrowUpRightIcon, CloseIcon, HomeIcon, MoreIcon } from "@/components/icons";
+import { NAV_ICONS } from "@/components/nav-icons";
 import type { NavLinkItem } from "@/lib/site";
-import type { SiteConfig, TabItem } from "@/lib/site/types";
+import type { SiteConfig } from "@/lib/site/types";
 
-const glyph: Record<TabItem["icon"], typeof HomeIcon> = {
-  home: HomeIcon,
-  guide: BookIcon,
-  products: GridIcon,
-  threads: PenIcon,
-};
 
 function current(href: string, pathname: string | null) {
   return href === "/" ? pathname === "/" : isCurrent(href, pathname);
 }
 
-/** One slot in the bar: an icon, and a small dot under it when it is the current place. */
-function Slot({ on, children }: { on: boolean; children: React.ReactNode }) {
+/** One slot in the bar: a line icon with its tiny name under it. */
+function Slot({ on, icon: Icon, label }: { on: boolean; icon: typeof HomeIcon; label: string }) {
   return (
-    <span className="relative flex size-11 items-center justify-center">
-      {children}
-      <span
-        aria-hidden
-        className={`absolute bottom-0.5 size-1 rounded-full bg-brand transition-opacity ${on ? "opacity-100" : "opacity-0"}`}
-      />
+    <span className="flex h-[3.25rem] w-[3.5rem] flex-col items-center justify-center gap-1">
+      <Icon className="size-[21px]" strokeWidth={on ? 2 : 1.6} />
+      <span className={`text-[0.5625rem] leading-none tracking-[0.02em] ${on ? "font-semibold" : "font-medium"}`}>{label}</span>
     </span>
   );
 }
 
 const slotLink = (on: boolean) =>
-  `flex items-center justify-center rounded-full transition-colors ${on ? "text-brand" : "text-subtle hover:text-foreground"}`;
+  `flex items-center justify-center transition-colors ${on ? "text-foreground" : "text-subtle hover:text-foreground"}`;
 
 /**
- * The phone's app shell (below md): a small frosted pill that floats above
- * the page with the four main places and More. Icons only, no fills: the
- * current place turns brand blue with a blue dot under it, as in the header. Names are for screen
- * readers (aria-label). Replaces the header menu on phones
- * (.agents/skills/app-feel, mobile refs 10 and 12).
+ * The phone's app shell (below md): a plain white bar (a rounded rectangle,
+ * not a pill) floating above the page with the four main places and More, each a line
+ * icon with a very tiny name. The current place is a heavier icon with its
+ * name in full ink, with no effect behind it (Shahid, 2026-12-14). Replaces
+ * the header menu on phones.
  *
  * The sheet is a native <dialog> opened with showModal(): focus moves into it
  * and stays there, Escape closes it, and the page behind is inert, with no
@@ -90,21 +82,18 @@ export function TabBar({
   return (
     <>
       <nav aria-label="Main" className="tab-bar fixed inset-x-0 z-50 flex justify-center md:hidden">
-        <ul className="flex items-center gap-1 rounded-full border border-border bg-background/80 px-2 py-1 shadow-[0_8px_24px_-12px_rgb(17_17_17/0.25)] backdrop-blur-xl">
+        <ul className="nav-bar flex items-center gap-1.5 rounded-[1.1rem] p-1.5">
           {tabs.items.map((tab) => {
             const on = !linkBase && current(tab.href, pathname);
-            const Icon = glyph[tab.icon];
+            const Icon = NAV_ICONS[tab.icon];
             return (
               <li key={tab.href}>
                 <NavLink
                   href={`${linkBase}${tab.href}`}
                   aria-current={on ? "page" : undefined}
-                  aria-label={tab.label}
                   className={slotLink(on)}
                 >
-                  <Slot on={on}>
-                    <Icon className="size-[22px]" />
-                  </Slot>
+                  <Slot on={on} icon={Icon} label={tab.label} />
                 </NavLink>
               </li>
             );
@@ -119,12 +108,9 @@ export function TabBar({
               aria-haspopup="dialog"
               aria-expanded={open}
               aria-controls="more-sheet"
-              aria-label={more.label}
               className={slotLink(moreIsCurrent)}
             >
-              <Slot on={moreIsCurrent}>
-                <MoreIcon className="size-[22px]" />
-              </Slot>
+              <Slot on={moreIsCurrent} icon={MoreIcon} label={more.label} />
             </button>
           </li>
         </ul>

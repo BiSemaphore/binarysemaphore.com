@@ -459,3 +459,86 @@ export function UserIcon(props: IconProps) {
     </Glyph>
   );
 }
+
+/** Two people, for the engineers. */
+export function UsersIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <circle cx="9" cy="8.5" r="3" />
+      <path d="M3.5 19c.7-2.9 2.8-4.5 5.5-4.5s4.8 1.6 5.5 4.5" />
+      <path d="M15.5 5.7a3 3 0 0 1 0 5.6" />
+      <path d="M17.2 14.7c1.6.6 2.7 2 3.3 4.3" />
+    </Glyph>
+  );
+}
+
+/** A mortarboard, for the study notebooks. */
+export function CapIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M2.8 9.2 12 4.8l9.2 4.4-9.2 4.4z" />
+      <path d="M6.8 11.3v4.4c1.4 1.4 3.2 2.1 5.2 2.1s3.8-.7 5.2-2.1v-4.4" />
+      <path d="M21.2 9.2v5" />
+    </Glyph>
+  );
+}
+
+/** A page with lines, for the resume builder. */
+export function PageIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M6.5 3.8h7.2l4.3 4.3v11.1a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V4.8a1 1 0 0 1 1-1z" />
+      <path d="M13.5 3.8v4.5H18" />
+      <path d="M8.8 12.5h6.4M8.8 15.8h4.4" />
+    </Glyph>
+  );
+}
+
+/** An i in a circle, for about. */
+export function InfoIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <circle cx="12" cy="12" r="8.2" />
+      <path d="M12 11v5.2" />
+      <circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" />
+    </Glyph>
+  );
+}
+
+/** A box, for the products (Shahid's pick, 2026-12-14). */
+export function BoxIcon(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M12 3.6l7.6 4.2v8.4L12 20.4l-7.6-4.2V7.8z" />
+      <path d="M4.4 7.8L12 12l7.6-4.2M12 12v8.4" />
+    </Glyph>
+  );
+}
+
+/**
+ * The AI guide's nav mark, copied from Shahid's reference (2026-12-14): four
+ * rows of rounded bars, a dark part and a coloured part in each. Filled, in
+ * its own colours (the `ai-mark-*` tokens, lighter where the page is dark).
+ */
+export function AiMarkIcon({ strokeWidth: _stroke, ...props }: IconProps) {
+  void _stroke;
+  const bar = (x1: number, x2: number, y: number, fill: string) => (
+    <rect x={x1} y={y - 1.75} width={x2 - x1} height={3.5} rx={1.75} fill={fill} />
+  );
+  // The coloured part is flat where it meets the dark one, round at its end.
+  const tip = (x1: number, x2: number, y: number, fill: string) => (
+    <path d={`M${x1} ${y - 1.75}H${x2 - 1.75}a1.75 1.75 0 0 1 0 3.5H${x1}z`} fill={fill} />
+  );
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      {bar(5.9, 12.7, 4.6, "var(--ai-mark-ink)")}
+      {tip(13.3, 17.8, 4.6, "var(--ai-mark-1)")}
+      {bar(3, 11, 9.4, "var(--ai-mark-ink)")}
+      {tip(11.6, 21, 9.4, "var(--ai-mark-2)")}
+      {bar(4.2, 13.9, 14.2, "var(--ai-mark-ink)")}
+      {tip(14.5, 20, 14.2, "var(--ai-mark-3)")}
+      {bar(6.6, 12.5, 19, "var(--ai-mark-ink)")}
+      {tip(13.1, 17.8, 19, "var(--ai-mark-4)")}
+    </svg>
+  );
+}

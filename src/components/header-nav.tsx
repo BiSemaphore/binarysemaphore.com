@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { NavLink } from "@/components/nav-link";
 import type { NavLinkItem } from "@/lib/site";
+import { NAV_ICONS } from "@/components/nav-icons";
 
 /** True when `pathname` is this section or a page inside it. */
 export function isCurrent(href: string, pathname: string | null) {
@@ -10,23 +11,12 @@ export function isCurrent(href: string, pathname: string | null) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** A link's text: the short label where the bar is tight, the full one at xl. */
-export function NavLabel({ item }: { item: NavLinkItem }) {
-  if (!item.short) return item.label;
-  return (
-    <>
-      <span className="hidden xl:inline">{item.label}</span>
-      <span className="xl:hidden">{item.short}</span>
-    </>
-  );
-}
-
 /**
- * The header's links, centred in the bar. The section you are in turns brand
- * blue with a blue dot under it (Shahid, 2026-12-12: the current item should
- * change colour, not only gain a dot), and is announced with aria-current.
- * No fills, no underlines. Inter, the headline face, so the bar matches the
- * page.
+ * The header's places as plain line icons with very tiny names, straight in
+ * the bar with nothing around them (Shahid, 2026-12-14: the icons of his
+ * navbar reference; no pill, no bar, no effect on any item). The current
+ * place is a heavier icon with its name in full ink; announced with
+ * aria-current.
  * The only client code in the header: it needs the pathname to know where you
  * are.
  */
@@ -34,26 +24,31 @@ export function HeaderNav({ items, linkBase = "" }: { items: NavLinkItem[]; link
   const pathname = usePathname();
   return (
     <nav aria-label="Main" className="hidden md:block">
-      <ul className="flex items-center gap-0.5">
+      <ul className="flex items-center gap-2 lg:gap-5 xl:gap-7">
         {items.map((item) => {
           const current = !linkBase && isCurrent(item.href, pathname);
-          const cls = `relative flex h-10 shrink-0 items-center whitespace-nowrap px-2 text-sm font-medium tracking-[-0.01em] desk:font-punch lg:px-3 lg:text-[0.9375rem] transition-colors after:absolute after:bottom-0.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-brand after:transition-opacity ${
-            current ? "text-brand after:opacity-100" : "text-muted after:opacity-0 hover:text-foreground"
+          const Icon = item.icon ? NAV_ICONS[item.icon] : null;
+          const cls = `flex h-14 min-w-[3.25rem] flex-col items-center justify-center gap-1 transition-colors ${
+            current ? "text-foreground" : "text-subtle hover:text-foreground"
           }`;
+          const inner = (
+            <>
+              {Icon ? <Icon className="size-[21px]" strokeWidth={current ? 2 : 1.6} /> : null}
+              <span className={`text-[0.5625rem] leading-none tracking-[0.02em] ${current ? "font-semibold" : "font-medium"}`}>
+                {item.short ?? item.label}
+              </span>
+            </>
+          );
           return (
             <li key={item.href}>
               {item.external ? (
                 <a href={item.href} target="_blank" rel="noreferrer noopener" className={cls}>
-                  <NavLabel item={item} />
+                  {inner}
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : (
-                <NavLink
-                  href={`${linkBase}${item.href}`}
-                  className={cls}
-                  aria-current={current ? "page" : undefined}
-                >
-                  <NavLabel item={item} />
+                <NavLink href={`${linkBase}${item.href}`} className={cls} aria-current={current ? "page" : undefined}>
+                  {inner}
                 </NavLink>
               )}
             </li>
@@ -63,4 +58,3 @@ export function HeaderNav({ items, linkBase = "" }: { items: NavLinkItem[]; link
     </nav>
   );
 }
-
