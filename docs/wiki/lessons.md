@@ -69,3 +69,8 @@ at the bottom. Each: what happened, the cause, what we do now.
   timed out on /threads twice right after #151 went live; the page loaded in
   2.6 s minutes later and the rerun passed. Rerun once before treating a smoke
   timeout as a broken page.
+- **A three-way conflict leaves a base section.** With `merge.conflictStyle`
+  set to diff3 or zdiff3, a conflict has a `|||||||` line and the base text
+  between the two sides. A script that keeps "ours and theirs" must drop it,
+  or the marker line reaches `main` (it did, in the log, with #194). The gate
+  in `check.sh` catches it; run it after every rebase.
